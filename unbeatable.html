@@ -48,7 +48,6 @@
   .intro > div:last-child{display:grid; grid-template-columns:1.2fr 1fr; gap:48px; align-items:end}
   .intro .facts{margin-top:0}
   .kicker{color:var(--muted); margin-bottom:22px; display:flex; gap:10px; align-items:center}
-  .kicker::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--pink); box-shadow:0 0 10px var(--pink)}
   h1{font-size:clamp(54px,8vw,124px); line-height:.86; letter-spacing:-.055em; font-weight:900}
   h1 .dim{color:rgba(255,255,255,.3); font-weight:800}
   .lead{font-size:19px; line-height:1.55; color:var(--soft)}
@@ -84,7 +83,6 @@
   /* ---------- seções ---------- */
   .group{margin-top:110px; scroll-margin-top:110px; display:grid; grid-template-columns:280px minmax(0,1fr); gap:48px}
   .group h2{font-size:30px; font-weight:800; letter-spacing:-.03em; line-height:1.05}
-  .group h2 small{display:block; margin-top:10px; color:var(--muted); font-family:"JetBrains Mono"; font-size:12px; font-weight:400; letter-spacing:.04em; text-transform:uppercase}
   .rows{border-top:1px solid var(--line)}
   .row{display:grid; grid-template-columns:1fr 40px 1fr; gap:12px; align-items:center; padding:20px 0; border-bottom:1px solid var(--line)}
   .row .en{color:var(--muted); font-size:clamp(20px,2.2vw,28px); font-weight:500; letter-spacing:-.02em; text-decoration:line-through; text-decoration-color:rgba(255,95,162,.6); text-decoration-thickness:2px}
@@ -146,7 +144,7 @@
 <main class="wrap">
   <section class="intro">
     <div>
-      <p class="kicker mono">Mod de tradução — PT-BR <span class="ia-tag">feita com Claude Code</span></p>
+      <p class="kicker mono"><span class="ia-tag">feita com Claude Code</span></p>
       <h1>UNBEATABLE<br><span class="dim">em português.</span></h1>
     </div>
     <div>
@@ -160,18 +158,18 @@
 
   <div class="hl" id="instalar">
     <div class="hl-part">
-      <p class="hl-lbl mono"><span>01</span> Instalar o mod <em>Steam / PC</em></p>
-      <a class="hl-btn" href="https://github.com/kaua0f0m/unbeatable-ptbr/releases/latest" target="_blank" rel="noopener">Baixar a última versão <span>→</span></a>
+      <p class="hl-lbl mono">Instalar o mod <em>Steam / PC</em></p>
+      <a class="hl-btn" href="https://github.com/kaua0f0m/unbeatable-ptbr/releases/latest" target="_blank" rel="noopener">Baixar a última versão</a>
       <ol class="steps">
         <li>Instale o <a href="https://github.com/BepInEx/BepInEx/releases" target="_blank" rel="noopener">BepInEx 5</a> (<code>win_x64</code>) na pasta do jogo. Na Steam: botão direito no jogo → Gerenciar → Procurar arquivos locais.</li>
         <li>Abra o jogo uma vez, para o BepInEx criar as pastas, e feche.</li>
         <li>Extraia o <code>.zip</code> dentro da pasta do jogo. Deve ficar em <code>BepInEx/plugins/UnbeatablePTBR</code>.</li>
         <li>No jogo, deixe o idioma em <b>English</b>. O mod troca o inglês pelo português.</li>
       </ol>
-      <p class="hl-alt mono">Para desinstalar, apague a pasta <code>UnbeatablePTBR</code> · <a href="https://store.steampowered.com/app/2240620/UNBEATABLE/" target="_blank" rel="noopener">Jogo na Steam</a></p>
+      <p class="hl-alt mono">Para desinstalar, apague a pasta <code>UnbeatablePTBR</code>. Você precisa do <a href="https://store.steampowered.com/app/2240620/UNBEATABLE/" target="_blank" rel="noopener">jogo original na Steam</a>.</p>
     </div>
     <div class="hl-part warn">
-      <p class="hl-lbl mono"><span>02</span> Aviso sobre testes</p>
+      <p class="hl-lbl mono">Aviso sobre testes</p>
       <p class="txt">Até agora só foram testados no jogo <b>os acentos</b> e <b>o começo do capítulo 1</b> (o pseudo tutorial, as configurações e a calibração).</p>
       <p class="txt">O jogo espalha texto por tudo quanto é canto e em caixas de tamanho fixo, então outras partes podem aparecer mal colocadas: palavras grandes demais, texto estourando a borda, encavalando ou cortado.</p>
       <p class="txt">Achou um caso? Abra uma <a href="https://github.com/kaua0f0m/unbeatable-ptbr/issues" target="_blank" rel="noopener">issue</a> com print e o lugar do jogo onde aconteceu.</p>
@@ -179,7 +177,7 @@
   </div>
 
   <section class="group" id="escolhas">
-    <h2>Escolhas de tradução<small>sem spoilers</small></h2>
+    <h2>Escolhas de tradução</h2>
     <div>
       <div class="rows">
         <div class="row"><span class="en">HARM</span><span class="ar mono">→</span><span class="pt">DANO<small>a sigla também foi traduzida, mas não vou estragar aqui</small></span></div>
@@ -196,7 +194,7 @@
   </section>
 
   <section class="group">
-    <h2>Quer ajudar?<small>fork à vontade</small></h2>
+    <h2>Quer ajudar?</h2>
     <div>
       <p class="txt">Os arquivos <code>traducao/dialogos.csv</code> e <code>traducao/interface.csv</code> têm só o texto traduzido. O texto original não é distribuído.</p>
       <p class="txt">Para ver o inglês ao lado, rode o extrator, que tira os textos da sua própria cópia do jogo em menos de um minuto: <code>pip install UnityPy</code> e depois <code>python extrator/extrair_textos.py</code>.</p>
@@ -205,7 +203,7 @@
   </section>
 
   <section class="group">
-    <h2>Como funciona<small>por baixo do capô</small></h2>
+    <h2>Como funciona</h2>
     <ul class="tech">
       <li><span class="mono">Plugin</span>BepInEx 5 com patches Harmony (Unity 6, Mono)</li>
       <li><span class="mono">Diálogos</span>Yarn Spinner</li>
@@ -214,7 +212,7 @@
     </ul>
   </section>
   <section class="group depot">
-    <h2>Se o jogo atualizar<small>e a tradução quebrar</small></h2>
+    <h2>Se o jogo atualizar</h2>
     <ul class="notes">
         <li><b>Ache a versão certa no SteamDB:</b> abra <a href="https://steamdb.info/app/2240620/depots/" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">steamdb.info/app/2240620/depots</a>, entre no depot do Windows e, na aba <b>Manifests</b>, anote o número do manifest de por volta de 18/11/2026, quando a tradução v0.2.0 saiu.</li>
         <li><b>Baixe pelo console da Steam:</b> cole <code>steam://open/console</code> na barra do navegador e digite (troque DEPOT e MANIFEST pelos números que você anotou):
@@ -226,8 +224,8 @@
 </main>
 
 <footer class="mono">
-  <span>Mod não oficial, feito por fã com ajuda de IA · sem ligação com a D-CELL GAMES ou a Playstack · feito com IA (Claude Code)</span>
-  <a href="index.html#projetos">← voltar aos projetos</a>
+  <span>Mod não oficial, feito por fã, sem ligação com a D-CELL GAMES ou a Playstack · feito com IA (Claude Code)</span>
+  <a href="index.html#projetos">voltar aos projetos</a>
 </footer>
 
 <script>
