@@ -42,7 +42,6 @@
   .intro{display:grid; gap:30px; padding:34px 0 10px}
   .intro > div:last-child{display:grid; grid-template-columns:1.2fr 1fr; gap:48px; align-items:end}
   .kicker{color:var(--muted); margin-bottom:22px; display:flex; gap:10px; align-items:center}
-  .kicker::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--acc); box-shadow:0 0 10px var(--acc)}
   h1{font-size:clamp(48px,7.4vw,116px); line-height:.88; letter-spacing:-.055em; font-weight:900}
   h1 .dim{color:rgba(255,255,255,.3); font-weight:800}
   .lead{font-size:19px; line-height:1.55; color:var(--soft)}
@@ -57,7 +56,6 @@
   .hl-lbl{color:var(--text); display:flex; gap:12px; align-items:baseline; margin-bottom:8px}
   .hl-lbl span{color:var(--muted)}
   .hl-lbl em{font-style:normal; color:var(--muted); margin-left:auto}
-  .hl h3{font-size:30px; font-weight:800; letter-spacing:-.03em; margin-bottom:10px}
   .hl .txt{margin-bottom:20px}
   .hl-btn{align-self:flex-start; display:inline-flex; align-items:center; gap:14px; background:var(--text); color:#000; font-weight:700; font-size:19px; letter-spacing:-.02em; padding:13px 22px; border-radius:999px; transition:transform .2s, box-shadow .2s}
   .hl-btn span{transition:transform .2s}
@@ -79,7 +77,6 @@
   /* ---------- seções ---------- */
   .group{margin-top:110px; scroll-margin-top:110px; display:grid; grid-template-columns:280px minmax(0,1fr); gap:48px}
   .group h2{font-size:30px; font-weight:800; letter-spacing:-.03em; line-height:1.05}
-  .group h2 small{display:block; margin-top:10px; color:var(--muted); font-family:"JetBrains Mono"; font-size:12px; font-weight:400; letter-spacing:.04em; text-transform:uppercase}
   .rows{border-top:1px solid var(--line)}
   .row{display:grid; grid-template-columns:1fr 40px 1fr; gap:12px; align-items:center; padding:18px 0; border-bottom:1px solid var(--line)}
   .row .en{color:var(--muted); font-size:clamp(18px,2vw,24px); font-weight:500; letter-spacing:-.02em; text-decoration:line-through; text-decoration-color:rgba(255,210,63,.55); text-decoration-thickness:2px}
@@ -133,7 +130,7 @@
 <main class="wrap">
   <section class="intro">
     <div>
-      <p class="kicker mono">Tradução + mod — PC / Steam <span class="ia-tag">feita com Codex</span></p>
+      <p class="kicker mono"><span class="ia-tag">feita com Codex</span></p>
       <h1>Katamari Damacy<br>REROLL <span class="dim">em português.</span></h1>
     </div>
     <div>
@@ -147,14 +144,12 @@
 
   <div class="hl" id="baixar">
     <div class="hl-part">
-      <p class="hl-lbl mono"><span>01</span> Tradução PT-BR <em>v0.3</em></p>
-      <h3>Textos em português</h3>
+      <p class="hl-lbl mono">Tradução PT-BR <em>v0.3</em></p>
       <p class="txt">Diálogos do Rei, objetivos, resultados, nomes de estrelas e as descrições de objetos. No jogo, selecione <b>English</b> nas opções.</p>
-      <a class="hl-btn" href="https://github.com/kaua0f0m/katamari-mods/releases/tag/traducao-v0.3" target="_blank" rel="noopener">Baixar a tradução <span>→</span></a>
+      <a class="hl-btn" href="https://github.com/kaua0f0m/katamari-mods/releases/tag/traducao-v0.3" target="_blank" rel="noopener">Baixar a tradução</a>
     </div>
     <div class="hl-part">
-      <p class="hl-lbl mono"><span>02</span> Katamari Plus <em>v0.3</em></p>
-      <h3>Mais conforto</h3>
+      <p class="hl-lbl mono">Katamari Plus <em>v0.3</em></p>
       <ul class="feat">
         <li>Tempo infinito configurável</li>
         <li>Encerrar a fase pela pausa</li>
@@ -163,20 +158,20 @@
         <li>Pular a abertura</li>
       </ul>
       <p class="txt" style="margin-top:14px">Menu em japonês, inglês, francês, alemão, italiano ou espanhol, e em português com a tradução instalada.</p>
-      <a class="hl-btn" style="margin-top:18px" href="https://github.com/kaua0f0m/katamari-mods/releases/tag/plus-v0.3" target="_blank" rel="noopener">Baixar o Plus <span>→</span></a>
+      <a class="hl-btn" style="margin-top:18px" href="https://github.com/kaua0f0m/katamari-mods/releases/tag/plus-v0.3" target="_blank" rel="noopener">Baixar o Plus</a>
     </div>
     <div class="install">
-      <p class="hl-lbl mono" style="margin:0"><span>→</span> Como instalar</p>
+      <p class="hl-lbl mono" style="margin:0">Como instalar</p>
       <div>
-        <p class="txt">Baixe o ZIP, extraia, <b>feche o jogo</b> e execute <code>Instalar.ps1</code> no PowerShell. O instalador confere os arquivos e guarda backup dos originais.</p>
+        <p class="txt">Você precisa do <a href="https://store.steampowered.com/app/848350/" target="_blank" rel="noopener">jogo original na Steam</a>. Baixe o ZIP, extraia, <b>feche o jogo</b> e execute <code>Instalar.ps1</code> no PowerShell. O instalador confere os arquivos e guarda backup dos originais.</p>
         <p class="txt">Se o jogo não estiver em <code>D:\SteamLibrary\steamapps\common\Katamari Damacy REROLL</code>, informe o caminho: <code>.\Instalar.ps1 -GameDir 'C:\caminho\do\jogo'</code>.</p>
-        <p class="txt">Para desfazer: <code>Restaurar.ps1</code> (tradução) e <code>Restaurar-original.ps1</code> (Plus). · <a href="https://store.steampowered.com/app/848350/" target="_blank" rel="noopener">Jogo na Steam</a></p>
+        <p class="txt">Para desfazer, rode <code>Restaurar.ps1</code> (tradução) ou <code>Restaurar-original.ps1</code> (Plus).</p>
       </div>
     </div>
   </div>
 
   <section class="group" id="traducao">
-    <h2>A tradução<small>trechos de verdade</small></h2>
+    <h2>A tradução</h2>
     <div>
       <div class="rows">
         <div class="row"><span class="en">Hole in one!</span><span class="ar mono">→</span><span class="pt">De primeira no buraco!</span></div>
@@ -195,17 +190,17 @@
   </section>
 
   <section class="group">
-    <h2>Bom saber<small>antes de instalar</small></h2>
+    <h2>Bom saber</h2>
     <ul class="notes">
       <li>A base foi <b>traduzida automaticamente</b> e a revisão 0.3 é contextual, com prioridade para o Rei e as primeiras fases. Várias descrições de objetos ainda usam a tradução anterior.</li>
       <li>A revisão ainda <b>não foi percorrida inteira no jogo</b>. Ajustes de redação ou de encaixe podem ser necessários.</li>
       <li>Texturas, fontes e textos dentro dos vídeos continuam originais.</li>
-      <li>Os dois mods convivem: o instalador de um preserva o outro, além dos seus saves e opções.</li>
+      <li>Os dois mods convivem. O instalador de um preserva o outro, além dos seus saves e opções.</li>
       <li>Projeto de fã. Use por sua conta e risco e <b>mantenha backup dos seus saves</b>.</li>
     </ul>
   </section>
   <section class="group depot">
-    <h2>Se o jogo atualizar<small>e a tradução quebrar</small></h2>
+    <h2>Se o jogo atualizar</h2>
     <ul class="notes">
         <li><b>Ache a versão certa no SteamDB:</b> abra <a href="https://steamdb.info/app/848350/depots/" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">steamdb.info/app/848350/depots</a>, entre no depot do Windows e, na aba <b>Manifests</b>, anote o número do manifest de por volta de 18/11/2026, quando a tradução v0.3 saiu.</li>
         <li><b>Baixe pelo console da Steam:</b> cole <code>steam://open/console</code> na barra do navegador e digite (troque DEPOT e MANIFEST pelos números que você anotou):
@@ -218,7 +213,7 @@
 
 <footer class="mono">
   <span>Projeto de fã, sem vínculo com a Bandai Namco · feito com IA (Codex)</span>
-  <a href="index.html#projetos">← voltar aos projetos</a>
+  <a href="index.html#projetos">voltar aos projetos</a>
 </footer>
 
 <script>
