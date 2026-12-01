@@ -38,7 +38,6 @@
   main{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); padding:0 48px; gap:48px}
   .left{padding:22vh 0 10vh}
   .kicker{color:var(--muted); margin-bottom:30px; display:flex; gap:10px; align-items:center}
-  .kicker::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--acc); transition:background .4s}
   h1{font-size:clamp(48px,6.4vw,104px); line-height:.92; letter-spacing:-.05em; font-weight:800}
   h1 .dim{color:rgba(255,255,255,.28)}
   .lead{margin-top:30px; max-width:480px; font-size:18px; line-height:1.55; color:var(--soft)}
@@ -72,12 +71,11 @@
   .group h2{display:flex; justify-content:space-between; color:var(--muted); padding-bottom:14px; border-bottom:1px solid var(--line)}
   .group h2 b{color:var(--text); font-weight:500}
 
-  .game{--c:#fff; display:grid; grid-template-columns:40px 1fr; gap:4px 12px; padding:22px 0 22px; border-bottom:1px solid var(--line); cursor:default; position:relative; transition:padding .35s cubic-bezier(.2,.8,.2,1)}
+  .game{--c:#fff; display:grid; gap:4px; padding:22px 0 22px; border-bottom:1px solid var(--line); cursor:default; position:relative; transition:padding .35s cubic-bezier(.2,.8,.2,1)}
   .game::before{content:""; position:absolute; left:-48px; top:0; bottom:0; width:2px; background:var(--c); transform:scaleY(0); transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-  .game .n{color:var(--muted); padding-top:6px}
   .game h3{font-size:clamp(22px,2.2vw,28px); font-weight:700; letter-spacing:-.025em; line-height:1.1; transition:color .3s}
-  .game p{grid-column:2; color:#8a8a8a; font-size:15px; line-height:1.5; max-width:520px}
-  .game .tr{grid-column:2; color:var(--muted); margin-top:8px; line-height:1.6}
+  .game p{color:#8a8a8a; font-size:15px; line-height:1.5; max-width:520px}
+  .game .tr{color:var(--muted); margin-top:8px; line-height:1.6}
   .game.on{padding-left:14px}
   .game.on::before{transform:scaleY(1)}
   .game.on h3{color:var(--c)}
@@ -172,7 +170,7 @@
 
 <main>
   <section class="left">
-    <p class="kicker mono">Tradução não oficial — PT-BR <span class="ia-tag">feita com Claude Code</span></p>
+    <p class="kicker mono"><span class="ia-tag">feita com Claude Code</span></p>
     <h1>The Jackbox<br>Party Pack 8 <span class="dim">em português.</span></h1>
     <p class="lead">Os cinco jogos do pacote traduzidos e <b>abrasileirados</b>. Onde a piada dependia de trocadilho em inglês ou de referência americana demais, entrou uma nova, daqui: novela, futebol, padaria, festa junina.</p>
     <div class="facts mono">
@@ -183,17 +181,17 @@
 
     <div class="hl" id="instalar">
       <div class="hl-part">
-        <p class="hl-lbl mono"><span>01</span> Instalar a tradução <em>Steam / PC</em></p>
-        <a class="hl-btn" href="https://github.com/kaua0f0m/jackbox-party-pack-8-ptbr/releases/latest" target="_blank" rel="noopener">Baixar instalador <span>→</span></a>
+        <p class="hl-lbl mono">Instalar a tradução <em>Steam / PC</em></p>
+        <a class="hl-btn" href="https://github.com/kaua0f0m/jackbox-party-pack-8-ptbr/releases/latest" target="_blank" rel="noopener">Baixar instalador</a>
         <ol class="steps">
-          <li>Feche o jogo. Precisa ter o original na Steam.</li>
+          <li>Feche o jogo. Precisa ter o <a href="https://store.steampowered.com/app/1552350/" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">original na Steam</a>.</li>
           <li>Abra o <code>Instalar-Traducao-PTBR.exe</code> e escolha <code>1) Instalar</code>. Ele acha o jogo sozinho e guarda os originais em <code>_backup_ptbr</code>.</li>
           <li>Para voltar ao inglês, rode de novo e escolha <code>2) Desinstalar</code>.</li>
         </ol>
-        <p class="hl-alt mono">Prefere código aberto? <a href="https://github.com/kaua0f0m/jackbox-party-pack-8-ptbr" target="_blank" rel="noopener">Use o instalar.bat com Python</a> · <a href="https://store.steampowered.com/app/1552350/" target="_blank" rel="noopener">Jogo na Steam</a></p>
+        <p class="hl-alt mono">Prefere código aberto? <a href="https://github.com/kaua0f0m/jackbox-party-pack-8-ptbr" target="_blank" rel="noopener">Use o instalar.bat com Python</a></p>
       </div>
       <div class="hl-part">
-        <p class="hl-lbl mono"><span>02</span> Controle no celular em português</p>
+        <p class="hl-lbl mono">Controle no celular em português</p>
         <p class="hl-txt">Na hora de entrar na sala, os jogadores abrem:</p>
         <a class="hl-url" href="https://kaua0f0m.github.io/jackbox-lol" target="_blank" rel="noopener">kaua0f0m.github.io/jackbox-lol</a>
         <p class="hl-txt">e digitam o código da sala normalmente. Pelo jackbox.tv também dá para jogar, mas o controle fica em inglês.</p>
@@ -201,36 +199,36 @@
     </div>
 
     <div class="group" id="jogos" style="margin-top:72px">
-      <h2 class="mono"><b>Os jogos</b><span>passe o mouse</span></h2>
+      <h2 class="mono"><b>Os jogos</b></h2>
       <div class="game" data-g="wheel" style="--c:#b69cff">
-        <span class="n mono">01</span><h3>The Wheel of Enormous Proportions</h3>
+        <h3>The Wheel of Enormous Proportions</h3>
         <p>Trivia em que uma roda mística faz as perguntas e quem acerta ganha fatias dela para girar no final.</p>
         <span class="tr mono">2–8 jogadores · perguntas, respostas, dicas, legendas da roda</span>
       </div>
       <div class="game" data-g="drawful" style="--c:#7fb0ff">
-        <span class="n mono">02</span><h3>Drawful Animate</h3>
+        <h3>Drawful Animate</h3>
         <p>Cada um desenha uma animação de dois quadros para um tema esquisito. Os outros inventam títulos falsos.</p>
         <span class="tr mono">3–10 jogadores · temas, respostas-isca</span>
       </div>
       <div class="game" data-g="job" style="--c:#7dd3c0">
-        <span class="n mono">03</span><h3>Job Job</h3>
+        <h3>Job Job</h3>
         <p>Entrevista de emprego em que você só pode responder com palavras que os outros escreveram.</p>
         <span class="tr mono">3–10 jogadores · quebra-gelos, entrevistas, pôsteres</span>
       </div>
       <div class="game" data-g="poll" style="--c:#ffb35c">
-        <span class="n mono">04</span><h3>The Poll Mine</h3>
+        <h3>The Poll Mine</h3>
         <p>Times presos numa mina tentam adivinhar como o grupo ranqueou cada pesquisa. Errou, apaga uma tocha.</p>
         <span class="tr mono">2–10 jogadores · 600 pesquisas, nomes de time</span>
       </div>
       <div class="game" data-g="weap" style="--c:#ff5a5a">
-        <span class="n mono">05</span><h3>Weapons Drawn</h3>
+        <h3>Weapons Drawn</h3>
         <p>Mistério de assassinato: você desenha a arma do crime escondendo nela uma letra do seu nome.</p>
         <span class="tr mono">4–8 jogadores · convidados, armas</span>
       </div>
     </div>
 
     <div class="group">
-      <h2 class="mono"><b>Bom saber</b><span>limitações</span></h2>
+      <h2 class="mono"><b>Limitações</b></h2>
       <ul class="notes">
         <li>A voz dos apresentadores continua em inglês, com legendas em português.</li>
         <li>As perguntas novas, abrasileiradas, não têm narração.</li>
@@ -241,7 +239,7 @@
     </div>
 
     <div class="group depot">
-      <h2 class="mono"><b>Se o jogo atualizar</b><span>e a tradução quebrar</span></h2>
+      <h2 class="mono"><b>Se o jogo atualizar</b></h2>
       <div class="online-alert" role="note">
         <b>⚠ Atenção: o Party Pack 8 é um jogo online.</b> Os jogadores entram pelo jackbox.tv, e depois de um update os servidores podem deixar de aceitar a versão antiga, então voltar a versão pode simplesmente parar de funcionar. O caminho mais seguro é <a href="https://github.com/kaua0f0m/jackbox-party-pack-8-ptbr/fork" target="_blank" rel="noopener">fazer um fork da tradução no GitHub</a> e atualizar os textos para a versão nova do jogo. Use o passo a passo abaixo só como último recurso.
       </div>
@@ -270,7 +268,7 @@
 
 <footer class="mono">
   <span>Tradução feita por fã, sem vínculo com a Jackbox Games · feito com IA (Claude Code)</span>
-  <a href="index.html#projetos">← voltar aos projetos</a>
+  <a href="index.html#projetos">voltar aos projetos</a>
 </footer>
 
 <script>
