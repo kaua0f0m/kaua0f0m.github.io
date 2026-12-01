@@ -9,14 +9,14 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Lobster&display=swap" rel="stylesheet">
 <style>
   /* Date Everything!: céu pastel, corações e fichas de namoro. Logo, personagens e fontes (VerySpecsial e Crayonest) vêm do jogo. */
-  @font-face{font-family:"VerySpecsial"; src:url("date-everything/VerySpecsial.ttf") format("truetype"); font-weight:400; font-display:swap}
-  @font-face{font-family:"VerySpecsial"; src:url("date-everything/VerySpecsial-Bold.ttf") format("truetype"); font-weight:700; font-display:swap}
+  /* só a versão regular da fonte do jogo: a negrito é densa demais. O intervalo 400-700 evita que o navegador finja um negrito */
+  @font-face{font-family:"VerySpecsial"; src:url("date-everything/VerySpecsial.ttf") format("truetype"); font-weight:400 700; font-display:swap}
   @font-face{font-family:"Crayonest"; src:url("date-everything/Crayonest.ttf") format("truetype"); font-display:swap}
   :root{ --navy:#231757; --rosa:#ff3d7f; --rosa2:#ffc2d9; --lav:#e3d9ff; --ceu:#aee0ff; --sol:#ffbf1f; --creme:#fff8f2; --text:#231757; --muted:#6a5f93; --soft:#3a2d78 }
   *{box-sizing:border-box;margin:0;padding:0}
   html{background:#ffd9e8; scroll-behavior:smooth}
-  body{color:var(--text); font-family:"VerySpecsial","Trebuchet MS",system-ui,sans-serif; font-size:19px; overflow-x:hidden}
-  .mono{font-family:"VerySpecsial",sans-serif; font-weight:700; font-size:13px; letter-spacing:.06em; text-transform:uppercase}
+  body{color:var(--text); font-family:"VerySpecsial","Trebuchet MS",system-ui,sans-serif; font-size:19px; line-height:1.4; letter-spacing:.012em; overflow-x:hidden}
+  .mono{font-family:"VerySpecsial",sans-serif; font-weight:400; font-size:14px; letter-spacing:.06em; text-transform:uppercase}
   .caps{font-family:"Crayonest","VerySpecsial",sans-serif; text-transform:uppercase; letter-spacing:.02em}
   a{color:inherit; text-decoration:none}
 
@@ -29,7 +29,7 @@
   @keyframes sobe{from{transform:translateY(0) rotate(-8deg)} 50%{transform:translateY(-55vh) rotate(8deg)} to{transform:translateY(-120vh) rotate(-8deg)}}
 
   header{display:flex; justify-content:space-between; align-items:center; padding:18px 48px; position:fixed; inset:0 0 auto; z-index:20}
-  .voltar{background:var(--creme); border:3px solid var(--navy); border-radius:999px; padding:4px 18px 6px; font-weight:700; font-size:20px; display:flex; gap:10px; align-items:center; box-shadow:4px 4px 0 var(--rosa)}
+  .voltar{background:var(--creme); border:3px solid var(--navy); border-radius:999px; padding:4px 18px 6px; font-weight:400; font-size:21px; letter-spacing:.03em; display:flex; gap:10px; align-items:center; box-shadow:4px 4px 0 var(--rosa)}
   .voltar span{color:var(--muted); transition:transform .2s}
   .voltar:hover span{transform:translateX(-3px)}
   .voltar i{font-style:normal; color:var(--rosa)}
@@ -42,14 +42,14 @@
   /* ---------- capa: logo + elenco ---------- */
   .capa{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-areas:"tit txt" "elenco elenco"; gap:20px 44px; align-items:center; padding:100px 0 24px}
   .capa .tit{grid-area:tit} .capa .txt{grid-area:txt} .capa .elenco{grid-area:elenco}
-  .ia-tag{display:inline-block; margin-bottom:16px; padding:1px 12px 3px; background:var(--creme); border:3px dashed var(--navy); border-radius:999px}
+  .ia-tag{display:inline-block; margin-bottom:16px; padding:2px 14px 4px; background:var(--creme); border:2px dashed var(--navy); border-radius:999px; font-size:15px; letter-spacing:.03em; text-transform:none; color:var(--soft)}
   .capa .logo{display:block; width:min(100%,520px); transform:rotate(-3deg); filter:drop-shadow(5px 7px 0 rgba(35,23,87,.2))}
   .sticker{display:inline-block; margin:14px 0 0 8%; padding:2px 20px 6px; background:var(--rosa); color:#fff; font-size:clamp(28px,3.2vw,44px); border:4px solid var(--navy); border-radius:999px; transform:rotate(2deg); box-shadow:5px 5px 0 var(--navy)}
   .lead{margin-top:26px; font-size:21px; line-height:1.45; color:var(--soft); max-width:520px}
-  .lead b{color:var(--navy); font-weight:700; background:linear-gradient(transparent 58%, rgba(255,61,127,.35) 58%)}
+  .lead b{color:var(--navy); font-weight:400; background:linear-gradient(transparent 58%, rgba(255,61,127,.35) 58%)}
   .facts{display:flex; gap:18px; margin-top:22px; flex-wrap:wrap}
   .facts span{background:var(--creme); border:3px solid var(--navy); border-radius:22px; padding:8px 18px; color:var(--muted); box-shadow:4px 4px 0 var(--sol)}
-  .facts b{display:block; color:var(--navy); font-family:"Crayonest"; font-weight:400; font-size:32px; letter-spacing:.02em; text-transform:none; line-height:1.1}
+  .capa .facts b{background:none !important; display:block; color:var(--navy); font-family:"Crayonest"; font-weight:400; font-size:32px; letter-spacing:.02em; text-transform:none; line-height:1.1}
 
   .elenco{position:relative; display:flex; justify-content:center; align-items:flex-end; height:min(62vh,560px); padding-bottom:34px; margin-top:10px}
   .elenco::after{content:""; position:absolute; left:6%; right:6%; bottom:12px; height:30px; border-radius:50%; background:rgba(35,23,87,.16); z-index:0}
@@ -61,7 +61,7 @@
   .pers:hover .feliz{opacity:1}
   .pers .nome{position:absolute; left:50%; bottom:-22px; transform:translateX(-50%) rotate(-2deg); white-space:nowrap; text-align:center; background:var(--creme); border:3px solid var(--navy); border-radius:16px; padding:0 12px 3px; box-shadow:3px 3px 0 var(--rosa); line-height:1.15}
   .pers:nth-child(even) .nome{transform:translateX(-50%) rotate(2deg)}
-  .pers .nome b{display:block; font-size:18px}
+  .pers .nome b{display:block; font-size:19px; font-weight:400; letter-spacing:.03em}
   .pers .nome small{display:block; color:var(--muted); font-size:12px; text-decoration:line-through; text-decoration-color:var(--rosa); text-decoration-thickness:2px}
   .pers .cora{position:absolute; left:50%; top:4%; font-size:30px; color:var(--rosa); opacity:0; transform:translate(-50%,10px) scale(.4); transition:opacity .2s, transform .3s}
   .pers:hover .cora{opacity:1; transform:translate(-50%,-10px) scale(1)}
@@ -70,8 +70,8 @@
   .hl{margin-top:80px; display:grid; grid-template-columns:1.2fr 1fr; gap:28px; scroll-margin-top:100px; align-items:start}
   .hl-part{background:var(--creme); border:4px solid var(--navy); border-radius:30px; padding:30px 30px 28px; box-shadow:8px 8px 0 var(--rosa)}
   .hl-part.warn{box-shadow:8px 8px 0 #8d7bff}
-  .hl-lbl{font-weight:700; font-size:28px; color:var(--navy); display:flex; gap:12px; align-items:baseline; margin-bottom:16px; text-transform:none; letter-spacing:0}
-  .hl-lbl em{font-style:normal; font-size:14px; background:var(--sol); padding:1px 12px 3px; border-radius:999px; border:3px solid var(--navy); margin-left:auto; text-transform:uppercase; letter-spacing:.05em}
+  .hl-lbl{font-weight:400; font-size:31px; letter-spacing:.02em; color:var(--navy); display:flex; gap:12px; align-items:baseline; margin-bottom:16px; text-transform:none; letter-spacing:0}
+  .hl-lbl em{font-style:normal; font-size:15px; letter-spacing:.06em; background:var(--sol); padding:1px 12px 3px; border-radius:999px; border:3px solid var(--navy); margin-left:auto; text-transform:uppercase; letter-spacing:.05em}
   .hl-btn{display:inline-block; background:var(--sol); color:var(--navy); font-family:"Crayonest"; font-size:26px; text-transform:uppercase; letter-spacing:.03em; padding:10px 28px 12px; border:4px solid var(--navy); border-radius:999px; box-shadow:0 6px 0 var(--navy); transition:transform .15s, box-shadow .15s}
   .hl-btn:hover{transform:translateY(-3px); box-shadow:0 9px 0 var(--navy)}
   .hl-btn:active{transform:translateY(4px); box-shadow:0 2px 0 var(--navy)}
@@ -83,25 +83,25 @@
   .hl-alt{color:var(--muted); margin-top:12px; line-height:1.6; font-size:16px}
   .txt{color:var(--soft); font-size:17px; line-height:1.5}
   .txt + .txt{margin-top:10px}
-  .txt b{color:var(--navy); font-weight:700}
+  .txt b{color:var(--navy); font-weight:400; background:linear-gradient(transparent 62%, rgba(255,61,127,.28) 62%)}
   .txt a, .notes a, .hl-alt a{text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:3px; text-decoration-color:var(--rosa)}
   .age{display:inline-flex; align-items:center; justify-content:center; width:50px; height:50px; border-radius:50%; background:var(--sol); border:3px solid var(--navy); color:var(--navy); font-family:"Crayonest"; font-size:26px; float:left; margin:2px 14px 6px 0}
 
   /* ---------- seções ---------- */
   .group{margin-top:100px; scroll-margin-top:110px; display:grid; grid-template-columns:280px minmax(0,1fr); gap:48px}
-  .group h2{font-size:38px; font-weight:700; line-height:1.05; color:var(--navy); align-self:start; transform:rotate(-2deg)}
+  .group h2{font-size:42px; font-weight:400; letter-spacing:.03em; line-height:1.1; color:var(--navy); align-self:start; transform:rotate(-2deg)}
   .group h2 span, .group h2{background:linear-gradient(transparent 62%, rgba(255,61,127,.35) 62%, rgba(255,61,127,.35) 92%, transparent 92%); display:inline-block; padding:0 6px}
   .sub{color:var(--muted); margin:0 0 14px; font-size:15px}
   .rows{display:grid; gap:14px}
   .row{display:grid; grid-template-columns:1fr 40px 1fr; gap:12px; align-items:center; padding:12px 22px; background:var(--creme); border:3px solid var(--navy); border-radius:22px; box-shadow:5px 5px 0 var(--rosa2)}
   .row .en{color:var(--muted); font-size:clamp(18px,2vw,22px); text-decoration:line-through; text-decoration-color:var(--rosa); text-decoration-thickness:3px}
   .row .ar{color:var(--rosa); text-align:center; font-size:22px}
-  .row .pt{font-size:clamp(22px,2.4vw,30px); font-weight:700; color:var(--navy)}
+  .row .pt{font-size:clamp(24px,2.6vw,32px); font-weight:400; letter-spacing:.02em; color:var(--navy)}
   .specs{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin-top:34px}
   .spec{border:3px solid var(--navy); border-radius:22px; padding:14px 12px; background:var(--c); text-align:center; box-shadow:4px 4px 0 var(--navy)}
   .spec:nth-child(1){--c:#ffd3e4} .spec:nth-child(2){--c:#fff0a8} .spec:nth-child(3){--c:#c8f0d2} .spec:nth-child(4){--c:#cfe2ff} .spec:nth-child(5){--c:#e3d4ff}
   .spec b{display:block; font-family:"Crayonest"; font-weight:400; font-size:54px; line-height:1; color:var(--navy)}
-  .spec span{display:block; font-weight:700; margin-top:6px; font-size:17px}
+  .spec span{display:block; font-weight:400; margin-top:6px; font-size:18px; letter-spacing:.02em}
   .spec small{display:block; color:var(--muted); font-size:12px; margin-top:2px; text-decoration:line-through}
   .seals{display:flex; gap:14px; flex-wrap:wrap; margin-top:34px; align-items:center}
   .seal{font-family:Lobster, cursive; font-size:32px; padding:6px 24px 8px; border-radius:999px; border:4px solid; transform:rotate(-3deg); background:#fff}
@@ -112,7 +112,7 @@
   .notes li{min-width:0; position:relative; background:var(--creme); border:3px solid var(--navy); border-radius:22px; padding:14px 20px 14px 54px; color:var(--soft); font-size:17px; line-height:1.5; box-shadow:4px 4px 0 var(--rosa2); overflow-wrap:anywhere}
   .notes li::before{content:"♥"; position:absolute; left:18px; top:11px; font-size:24px; color:var(--rosa)}
   .notes li:nth-child(even)::before{color:#8d7bff}
-  .notes b{color:var(--navy); font-weight:700}
+  .notes b{color:var(--navy); font-weight:400; background:linear-gradient(transparent 62%, rgba(255,61,127,.28) 62%)}
   .credits{list-style:none; display:grid; gap:12px}
   .credits li{background:var(--creme); border:3px solid var(--navy); border-radius:22px; padding:12px 20px; color:var(--soft); display:grid; grid-template-columns:240px minmax(0,1fr); gap:16px; box-shadow:4px 4px 0 var(--rosa2)}
   .credits li span{color:var(--muted)}
@@ -123,7 +123,7 @@
   footer a:hover{color:var(--sol)}
 
   @media (max-width:900px){
-    header{padding:10px 12px} header nav{gap:12px; padding:4px 14px; font-size:11px} .voltar{font-size:17px; padding:3px 12px 5px}
+    header{padding:10px 10px; gap:8px} header nav{gap:10px; padding:4px 12px; font-size:10.5px; letter-spacing:.02em} header nav a:nth-child(2){display:none} .voltar{font-size:18px; padding:3px 11px 5px; letter-spacing:.01em}
     .wrap{padding:0 16px}
     .capa{grid-template-columns:minmax(0,1fr); grid-template-areas:"tit" "txt" "elenco"; padding-top:84px; gap:26px}
     /* no celular o elenco vira um carrossel: desliza para o lado e cada personagem encaixa no lugar */
@@ -165,10 +165,10 @@
         <span><b>102</b>personagens com nome BR</span>
       </div>
     </div>
-    <div class="elenco" aria-label="Quatro dos personagens: Mesias (Abel), Pedro Portelo (Dorian), Amara Abundante (Lucinda) e Ludo Estrela (Parker)">
+    <div class="elenco" aria-label="Quatro dos personagens: Mesias (Abel), Pedro Portelo (Dorian), Clara Specs (Skylar Specs) e Ludo Estrela (Parker)">
       <figure class="pers"><img src="date-everything/abel_n.webp" alt=""><img class="feliz" src="date-everything/abel_feliz.webp" alt=""><span class="cora">♥</span><figcaption class="nome"><b>Mesias</b><small>Abel</small></figcaption></figure>
       <figure class="pers"><img src="date-everything/dorian_n.webp" alt=""><img class="feliz" src="date-everything/dorian_feliz.webp" alt=""><span class="cora">♥</span><figcaption class="nome"><b>Pedro Portelo</b><small>Dorian</small></figcaption></figure>
-      <figure class="pers"><img src="date-everything/lucinda_n.webp" alt=""><img class="feliz" src="date-everything/lucinda_feliz.webp" alt=""><span class="cora">♥</span><figcaption class="nome"><b>Amara Abundante</b><small>Lucinda</small></figcaption></figure>
+      <figure class="pers"><img src="date-everything/skylar_n.webp" alt=""><img class="feliz" src="date-everything/skylar_feliz.webp" alt=""><span class="cora">♥</span><figcaption class="nome"><b>Clara Specs</b><small>Skylar Specs</small></figcaption></figure>
       <figure class="pers"><img src="date-everything/parker_n.webp" alt=""><img class="feliz" src="date-everything/parker_feliz.webp" alt=""><span class="cora">♥</span><figcaption class="nome"><b>Ludo Estrela</b><small>Parker</small></figcaption></figure>
     </div>
   </section>
@@ -201,7 +201,7 @@
         <div class="row"><span class="en">Abel</span><span class="ar mono">→</span><span class="pt">Mesias</span></div>
         <div class="row"><span class="en">Parker</span><span class="ar mono">→</span><span class="pt">Ludo Estrela</span></div>
         <div class="row"><span class="en">Dorian</span><span class="ar mono">→</span><span class="pt">Pedro Portelo</span></div>
-        <div class="row"><span class="en">Lucinda</span><span class="ar mono">→</span><span class="pt">Amara Abundante</span></div>
+        <div class="row"><span class="en">Skylar Specs</span><span class="ar mono">→</span><span class="pt">Clara Specs</span></div>
       </div>
 
       <div class="specs" aria-label="Atributos SPECS">
