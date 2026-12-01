@@ -8,58 +8,83 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
-  /* fonte das placas e artes dos personagens tiradas dos arquivos do jogo (pasta monster-prom/) */
+  /* fonte das placas, logo e artes dos personagens vêm do jogo (pasta monster-prom/) */
   @font-face{font-family:"Placa"; src:url("monster-prom/MARIeDAVID_biggest.ttf"); unicode-range:U+0020-007E}   /* versão demo: sem acentos */
-  :root{ --bg:#78a0c8; --ink:#151515; --cream:#e9e4d0; --red:#e8274b; --blue:#2f5aa0; --green:#3f9a4a; --yellow:#f2c230; --black:#1a1a1a; }
+  :root{ --sky:#78a0c8; --ink:#151515; --cream:#f3ead3; --red:#e8274b; --blue:#2f5aa0; --green:#3f9a4a; --yellow:#f2c230; --black:#1a1a1a;
+    --t1:#e7a9b8; --t2:#6fa79c; --t3:#f6ecd8; }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{background:var(--bg)}
+  html{background:var(--sky)}
   body{font-family:"Patrick Hand", "Trebuchet MS", sans-serif; color:var(--ink); overflow-x:hidden; font-size:19px}
   a{color:inherit}
 
+  /* fundo: parede azul com faixa de rodapé e o piso quadriculado do refeitório em perspectiva */
+  .room{position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 30%, rgba(255,255,255,.22), transparent 70%),
+      repeating-linear-gradient(90deg, rgba(21,21,21,.05) 0 2px, transparent 2px 120px),
+      linear-gradient(180deg, #5f8bbd 0%, var(--sky) 52%)}
+  .room::before{content:""; position:absolute; left:0; right:0; top:56%; height:18px; background:#2c3e66; border-top:4px solid var(--ink); border-bottom:4px solid var(--ink)}
+  .floor{position:absolute; left:-60%; right:-60%; top:calc(56% + 26px); height:120%; transform-origin:top center; transform:perspective(500px) rotateX(58deg);
+    background:conic-gradient(var(--t1) 25%, var(--t3) 0 50%, var(--t2) 0 75%, var(--t3) 0) 0 0/110px 110px}
+  .floor::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(21,21,21,.35), transparent 30%)}
+
   /* placa: o formato dos botões do jogo (borda escura, filete creme, ponta de seta) */
   .sign{--c:var(--black); position:relative; display:inline-flex; align-items:center; padding:12px 54px 12px 26px; font:44px/1 "Placa", "Patrick Hand", sans-serif; letter-spacing:.02em; color:var(--cream); text-decoration:none;
-    background:var(--c); clip-path:polygon(0 0, calc(100% - 34px) 0, 100% 50%, calc(100% - 34px) 100%, 0 100%); filter:drop-shadow(0 0 0 #000)}
+    background:var(--c); clip-path:polygon(0 0, calc(100% - 34px) 0, 100% 50%, calc(100% - 34px) 100%, 0 100%)}
   .sign::before{content:""; position:absolute; inset:7px; border:3px solid var(--cream); border-right:0; clip-path:inherit; opacity:.9}
   .sign.l{padding:12px 26px 12px 54px; clip-path:polygon(34px 0, 100% 0, 100% 100%, 34px 100%, 0 50%)}
   .sign.l::before{border-right:3px solid var(--cream); border-left:0}
   .s-red{--c:var(--red)} .s-blue{--c:var(--blue)} .s-green{--c:var(--green)} .s-yellow{--c:var(--yellow); color:var(--ink)} .s-yellow::before{border-color:var(--ink)}
-  .outline{filter:drop-shadow(3px 0 0 var(--ink)) drop-shadow(-3px 0 0 var(--ink)) drop-shadow(0 3px 0 var(--ink)) drop-shadow(0 -3px 0 var(--ink))}
 
-  header{display:flex; justify-content:space-between; align-items:center; padding:22px 36px; font:18px "Placa", sans-serif}
+  header{display:flex; justify-content:space-between; align-items:center; padding:22px 36px; font:20px "Placa", sans-serif; color:var(--cream); text-shadow:2px 2px 0 var(--ink)}
   header nav{display:flex; gap:22px}
   header a{text-decoration:none}
 
   .wrap{max-width:1120px; margin:0 auto; padding:0 36px}
-  .hero{padding:6vh 0 20px; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:40px; align-items:center}
-  h1{font:clamp(60px,9vw,128px)/.86 "Placa", "Patrick Hand", sans-serif; color:var(--cream); -webkit-text-stroke:4px var(--ink); paint-order:stroke fill; text-shadow:6px 6px 0 var(--ink)}
-  h1 small{display:block; font:clamp(30px,3.6vw,46px) "Patrick Hand", sans-serif; -webkit-text-stroke:0; text-shadow:none; color:var(--red); margin-top:10px}
-  .lead{margin-top:22px; font-size:21px; line-height:1.4; max-width:520px}
-  .facts{display:flex; gap:26px; margin-top:18px}
+  .hero{min-height:calc(100vh - 80px); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:30px; align-items:end; padding-bottom:6vh}
+  .hero .txt{align-self:center}
+  .logo{width:min(100%, 440px); display:block; filter:drop-shadow(8px 10px 0 rgba(21,21,21,.35))}
+  .pt{font:clamp(34px,4vw,54px)/1 "Patrick Hand", sans-serif; color:var(--cream); -webkit-text-stroke:2px var(--ink); paint-order:stroke fill; text-shadow:4px 4px 0 var(--ink); margin:6px 0 0 18px; transform:rotate(-3deg); display:inline-block}
+  .lead{margin-top:22px; font-size:21px; line-height:1.4; max-width:500px; background:var(--cream); border:4px solid var(--ink); border-radius:6px; padding:14px 18px; box-shadow:6px 6px 0 var(--ink); transform:rotate(-.6deg)}
+  .facts{display:flex; gap:26px; margin-top:22px}
+  .facts span{color:var(--cream); text-shadow:2px 2px 0 var(--ink)}
   .facts b{display:block; font:40px "Placa", sans-serif; color:var(--cream); -webkit-text-stroke:2px var(--ink); paint-order:stroke fill}
-  .ia-tag{display:inline-block; margin-bottom:12px; font-size:15px; border:2px dashed var(--ink); border-radius:6px; padding:0 8px}
+  .ia-tag{display:inline-block; margin-bottom:12px; font-size:15px; background:var(--cream); border:2px dashed var(--ink); border-radius:6px; padding:0 8px}
 
-  .cast{display:flex; justify-content:center; align-items:flex-end; height:min(70vh, 620px)}
-  .cast img{height:100%; width:auto; max-width:27%; object-fit:contain; margin:0 -3%; transform:rotate(var(--r)); filter:drop-shadow(6px 6px 0 rgba(21,21,21,.35)); transition:transform .2s}
+  .cast{display:flex; justify-content:center; align-items:flex-end; height:min(72vh, 640px)}
+  .cast img{height:100%; width:auto; max-width:27%; object-fit:contain; margin:0 -3%; transform:rotate(var(--r)); filter:drop-shadow(10px 8px 0 rgba(21,21,21,.3)); transition:transform .2s}
   .cast img:hover{transform:rotate(0) translateY(-10px)}
 
   section.blk{margin-top:90px}
   .blk .sign{margin-bottom:24px}
-  .paper{background:var(--cream); border:4px solid var(--ink); border-radius:6px; padding:22px 26px; box-shadow:8px 8px 0 var(--ink); line-height:1.45}
-  .paper li{margin:6px 0 6px 22px}
-  .soon{margin-top:16px; font-size:18px}
+  .paper{background:var(--cream); border:4px solid var(--ink); border-radius:6px; padding:22px 26px; box-shadow:8px 8px 0 var(--ink); line-height:1.45;
+    background-image:repeating-linear-gradient(180deg, transparent 0 31px, rgba(232,39,75,.16) 31px 33px)}
+  .paper p + p, .paper ol + p{margin-top:12px}
+  .paper ol, .paper ul{margin:6px 0 0 24px}
+  .paper li{margin:5px 0}
+  .paper code{font-family:Consolas, monospace; font-size:16px; background:rgba(21,21,21,.08); padding:0 5px; border-radius:3px}
+  .btn{display:inline-block; margin-bottom:14px; padding:12px 26px; font:34px "Placa", sans-serif; color:var(--cream); text-decoration:none; background:var(--black); border:4px solid var(--ink); border-radius:6px; box-shadow:6px 6px 0 var(--red); transition:transform .15s, box-shadow .15s}
+  .btn:hover{transform:translate(-2px,-2px); box-shadow:8px 8px 0 var(--red)}
+  .credits{display:grid; grid-template-columns:170px 1fr; gap:6px 16px}
+  .credits span:nth-child(odd){color:#555}
 
-  footer{margin-top:110px; padding:22px 36px 30px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:16px; border-top:3px solid var(--ink)}
+  footer{margin-top:110px; padding:22px 36px 30px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:17px; color:var(--cream); text-shadow:2px 2px 0 var(--ink); background:rgba(21,21,21,.35)}
 
   @media (max-width:900px){
     header{padding:16px}
     .wrap{padding:0 16px}
-    .hero{grid-template-columns:minmax(0,1fr)}
+    .hero{grid-template-columns:minmax(0,1fr); min-height:0; padding-top:10px}
+    .logo{width:min(80%, 340px)}
+    .cast{height:50vh}
     .sign{font-size:34px}
-    .cast{height:52vh}
+    .credits{grid-template-columns:1fr; gap:0}
+    .credits span:nth-child(even){margin-bottom:8px}
   }
 </style>
 </head>
 <body>
+<div class="room" aria-hidden="true"><div class="floor"></div></div>
+
 <header>
   <a href="index.html#projetos">&lt; KAUA</a>
   <nav><a href="#baixar">BAIXAR</a><a href="#traducao">TRADUCAO</a></nav>
@@ -67,13 +92,12 @@
 
 <main class="wrap">
   <section class="hero">
-    <div>
-      <span class="ia-tag">feita com Claude Code · em andamento</span>
-      <h1>MONSTER PROM<small>em português</small></h1>
-      <p class="lead">Faltam três semanas pro baile e você ainda não tem par. Escolha quem convidar e tente convencer essa pessoa entre aulas, festas e decisões duvidosas. A tradução do jogo inteiro está em andamento.</p>
-      <div class="facts"><span><b>33 MIL</b>linhas</span><span><b>4</b>jogadores</span></div>
+    <div class="txt">
+      <span class="ia-tag">feita com Claude Code</span>
+      <h1><img class="logo" src="monster-prom/logo.png" alt="Monster Prom"><span class="pt">em português</span></h1>
+      <p class="lead">Faltam três semanas pro baile e você ainda não tem par. Escolha quem convidar e tente convencer essa pessoa entre aulas, festas e decisões duvidosas, sozinho ou com até 4 amigos.</p>
+      <div class="facts"><span><b>33 MIL</b>falas</span><span><b>4</b>jogadores</span></div>
     </div>
-
     <div class="cast" aria-label="Os quatro personagens jogáveis">
       <img src="monster-prom/player_red.png" alt="" style="--r:-4deg">
       <img src="monster-prom/player_blue.png" alt="" style="--r:3deg">
@@ -85,8 +109,14 @@
   <section class="blk" id="baixar">
     <a class="sign s-red" href="#baixar">BAIXAR</a>
     <div class="paper">
-      <p>A tradução ainda está sendo terminada. O download aparece aqui quando sair.</p>
-      <p class="soon">Precisa do jogo original na Steam.</p>
+      <a class="btn" href="https://github.com/kaua0f0m/monster-prom-ptbr/releases/latest" target="_blank" rel="noopener">BAIXAR A TRADUCAO</a>
+      <ol>
+        <li>Extraia o <code>.zip</code> e feche o jogo.</li>
+        <li>Abra o <code>Instalar-MonsterProm-PTBR.exe</code> e escolha a opção <code>1</code> (Instalar).</li>
+        <li>Abra o jogo pela Steam.</li>
+      </ol>
+      <p>Você precisa do <a href="https://store.steampowered.com/app/743450/Monster_Prom/" target="_blank" rel="noopener">jogo original na Steam</a>. O instalador confere a versão do jogo, guarda os originais e só então aplica os patches. Para desfazer, rode de novo e escolha a opção <code>2</code> (Restaurar).</p>
+      <p>O <code>.exe</code> não é assinado e o Windows pode avisar. Clique em <b>Mais informações → Executar assim mesmo</b>, ou use o <a href="https://github.com/kaua0f0m/monster-prom-ptbr" target="_blank" rel="noopener">código-fonte em Python</a>, que faz a mesma coisa.</p>
     </div>
   </section>
 
@@ -94,10 +124,32 @@
     <a class="sign l s-blue" href="#traducao">O QUE MUDA</a>
     <div class="paper">
       <ul>
-        <li>Todas as falas, eventos, finais e a prova surpresa do começo.</li>
+        <li>Todas as falas, eventos, finais, epílogos e a prova surpresa do começo.</li>
         <li>Lugares, grupos, programas e trocadilhos foram adaptados. Os nomes dos personagens ficam em inglês.</li>
-        <li>Botões e placas do jogo foram redesenhados em português, no mesmo estilo.</li>
+        <li>Botões, placas dos lugares, horários, loja e atributos foram redesenhados em português, no mesmo estilo.</li>
+        <li>As fontes do jogo ganharam os acentos que faltavam.</li>
       </ul>
+    </div>
+  </section>
+
+  <section class="blk">
+    <a class="sign s-green" href="#problemas" id="problemas">AINDA EM INGLES</a>
+    <div class="paper">
+      <ul>
+        <li>Algumas figurinhas da prova surpresa e alguns botões soltos, onde a arte invade o texto.</li>
+        <li>Os nomes dos modos, FIRST TERM e SECOND TERM, de propósito.</li>
+        <li>Itens com texto dentro do desenho e os anúncios de outros jogos.</li>
+      </ul>
+      <p>Feita para a build 20786767 da Steam. Se o jogo for atualizado, o instalador avisa e não mexe em nada.</p>
+    </div>
+  </section>
+
+  <section class="blk">
+    <a class="sign l s-yellow" href="#creditos" id="creditos">CREDITOS</a>
+    <div class="paper credits">
+      <span>Criação</span><span>kaua0f0m</span>
+      <span>Tradução</span><span>Claude Code (Anthropic), com as escolhas de nomes e o estilo definidos pelo criador</span>
+      <span>Jogo original</span><span>Beautiful Glitch</span>
     </div>
   </section>
 </main>
@@ -106,6 +158,5 @@
   <span>Tradução de fãs, sem fins lucrativos e sem vínculo com a Beautiful Glitch · feito com IA (Claude Code)</span>
   <a href="index.html#projetos">voltar aos projetos</a>
 </footer>
-
 </body>
 </html>

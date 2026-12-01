@@ -37,7 +37,7 @@ const PROJETOS = [
       url:'huniepop-2.html' },
     { key:'emily', name:'Emily is Away', ai:'Claude Code', desc:'Uma amizade inteira contada por uma janela de bate-papo', tags:['Python'], color:'#1c5fe8', shape:'chat', live:'xp',
       url:'emily-is-away.html' },
-    { key:'monster', name:'Monster Prom', ai:'Claude Code', desc:'Três semanas até o baile e nenhum par à vista', tags:['Python','em andamento'], color:'#e8274b', shape:'sign',
+    { key:'monster', name:'Monster Prom', ai:'Claude Code', desc:'Três semanas até o baile e nenhum par à vista', tags:['Python'], color:'#e8274b', shape:'sign',
       url:'monster-prom.html' },
     { key:'niko', name:'Here Comes Niko!', ai:'Claude Code', desc:'Faça amizade com uma ilha inteira, um problema de cada vez', tags:['Python'], color:'#7cc4ff', shape:'cloud',
       url:'here-comes-niko.html' },
