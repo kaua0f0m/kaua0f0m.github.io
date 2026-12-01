@@ -6,7 +6,7 @@
 <title>HuniePop 2 — Kauã</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800;900&family=Lilita+One&family=Nunito:wght@400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{ --text:#fbf2f7; --muted:#a08c98; --soft:#c2adb9; --line:rgba(255,255,255,.1); --tint:#b8237a; --acc:#ff7ac0; }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -119,6 +119,31 @@
     footer{padding:20px 16px 26px}
   }
   .ia-tag{border:1px dashed currentColor; border-radius:4px; padding:0 6px; opacity:.85}
+
+  /* ---------- passada 2: festa na piscina ---------- */
+  :root{--tint:#0e8aa0; --acc:#ffd23f; --rosa:#ff5fa2; --titulo:"Lilita One","Nunito",sans-serif}
+  html{background:#06222b}
+  body{font-family:"Nunito",system-ui,sans-serif}
+  .fade{background:
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(24,190,210,.45), transparent 72%),
+      radial-gradient(ellipse 50% 45% at 100% 100%, rgba(255,95,162,.18), transparent 70%),
+      linear-gradient(180deg, #0b4a5a 0%, #082f3a 55%, #06222b 100%)}
+  header{background:linear-gradient(rgba(6,34,43,.7), transparent)}
+  h1,.group h2,.hl h3,.hl-btn,.gate-card h2,.num b{font-family:var(--titulo); font-weight:400; letter-spacing:0}
+  h1{font-size:clamp(44px,6.4vw,92px); line-height:1; color:#fff; text-shadow:0 4px 0 #b3195f}
+  .hl-btn{background:var(--rosa); color:#fff}
+  .hl-btn.ghost{background:transparent}
+  .hl{border-radius:22px; border-color:rgba(255,255,255,.22)}
+  .group h2{font-size:34px; color:#ffe27a}
+  .notes li::before{content:"♥"; color:var(--rosa); font-size:12px; top:20px}
+  .chips span{border-color:rgba(255,210,63,.5)}
+  .capa{position:relative; height:clamp(400px,48vw,640px); margin-top:0; display:grid; align-items:end; overflow:hidden;
+    background:url("huniepop-2/hero.jpg") 60% 30%/cover no-repeat}
+  .capa::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,34,43,.35) 0%, transparent 25%, transparent 55%, #082f3a 100%)}
+  .capa .logo2{position:absolute; left:clamp(16px,4vw,64px); bottom:clamp(20px,5vw,60px); z-index:2; width:clamp(210px,32vw,440px); height:auto; filter:drop-shadow(0 8px 22px rgba(0,0,0,.5))}
+  .stage{margin-top:0; height:clamp(340px,52vh,540px)}
+  .intro{padding-top:10px}
+  @media (max-width:900px){ .capa{height:62vw; min-height:300px; background-position:68% 30%} .capa .logo2{width:58vw} .stage{margin-top:0; height:clamp(300px,46vh,420px)} }
   .depot pre{font-family:"JetBrains Mono",monospace; font-size:13px; line-height:1.7; background:rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.1); border-radius:10px; padding:14px 16px; overflow-x:auto; margin:10px 0; white-space:pre}
   .depot code{word-break:break-all} .depot li{overflow-wrap:anywhere}
 </style>
@@ -142,6 +167,8 @@
   <nav class="mono"><a href="#instalar">Instalar</a><a href="#traducao">Tradução</a><a href="https://github.com/kaua0f0m/huniepop2-ptbr" target="_blank" rel="noopener">GitHub</a></nav>
 </header>
 
+<section class="capa" aria-label="HuniePop 2: Double Date"><img class="logo2" src="huniepop-2/logo.png" alt="HuniePop 2: Double Date"></section>
+
 <section class="stage" aria-hidden="true">
   <canvas id="stage"></canvas>
   <div class="hud mono"><span>Pontos <b id="score">0</b></span><span id="combo">combine 3 ou mais</span></div>
@@ -151,7 +178,7 @@
   <section class="intro">
     <div>
       <p class="kicker mono"><b>18+</b> <span class="ia-tag">feita com Gemini</span></p>
-      <h1>HuniePop 2<br><span class="dim">em português.</span></h1>
+      <h1>em português.</h1>
     </div>
     <div>
       <p class="lead">O puzzle de namoro em dupla, <b>localizado</b> em vez de traduzido ao pé da letra: gírias, trocadilhos, duplo sentido e a personalidade de cada personagem, com a sincronia labial intacta.</p>
@@ -189,11 +216,6 @@
   <section class="group" id="traducao">
     <h2>O que está traduzido</h2>
     <div>
-      <div class="nums">
-        <div class="num"><b>5.265</b><span>entradas revisadas em contexto</span></div>
-        <div class="num"><b>163</b><span>cutscenes, em ordem de roteiro</span></div>
-        <div class="num"><b>120</b><span>respostas das 20 perguntas favoritas</span></div>
-      </div>
       <ul class="notes">
         <li>Todos os diálogos de encontro, respostas de presentes, conversas e cenas pós-encontro, incluindo as <b>variações para protagonista masculino e feminino</b>.</li>
         <li>Perfis, trajes, penteados, comidas, vitaminas, sapatos, presentes e bagagens.</li>
