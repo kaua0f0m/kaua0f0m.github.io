@@ -5,81 +5,90 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Emily is Away — Kauã</title>
 <style>
-  /* Área de trabalho no estilo do Windows XP, desenhada do zero (papel de parede, janelas e barra de tarefas) */
-  :root{ --title1:#0a5ae0; --title2:#3d8bf5; --frame:#0831d9; --win:#f4f3ee; --text:#1b1b1b; --muted:#5a5a5a; --line:#d6d3c6;
-    --blue:#1c5fe8; --red:#c8302c; --task:#245edb; --start:#3c9a3c; }
+  /* A área de trabalho e as janelas usam as peças do próprio jogo: papel de parede, ícones, botões e a fonte FORCED SQUARE */
+  @font-face{font-family:"Forced"; src:url("emily-is-away/ForcedSquare.ttf"); font-weight:400 700}
+  :root{ --azul:#0a50e6; --azul2:#0838c4; --bege:#ece9d8; --cinza:#aca899; --tinta:#1b1b1b; --muted:#5a5a5a; --link:#0b3fd6; --task:#245edb; --start:#3c9a3c; }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{background:#5a9be8}
-  body{font-family:Tahoma, "Segoe UI", Verdana, sans-serif; color:var(--text); overflow-x:hidden; min-height:100vh; padding-bottom:56px}
-  a{color:var(--blue)}
+  html{background:#5a9be8; overflow-x:clip}
+  body{font-family:Tahoma, "Segoe UI", Verdana, sans-serif; color:var(--tinta); min-height:100vh; padding-bottom:56px; font-size:15px}
+  a{color:var(--link)}
+  img.px{image-rendering:pixelated}
+  code{font-family:"Lucida Console", Consolas, monospace; font-size:13px; background:#fff; border:1px solid var(--cinza); padding:0 4px; word-break:break-word}
 
-  .wall{position:fixed; inset:0; z-index:-1; overflow:hidden;
-    background:linear-gradient(180deg, #2f6fd8 0%, #5a9be8 30%, #9cc9f5 58%, #cfe6fb 70%)}
-  .wall::before{content:""; position:absolute; left:-20%; right:-20%; bottom:-38vh; height:80vh; border-radius:50% 50% 0 0 / 60% 60% 0 0;
-    background:radial-gradient(ellipse 60% 40% at 40% 20%, #8fd14f, transparent 70%), linear-gradient(180deg, #5cb531 0%, #3f9a22 45%, #2e7d18 100%)}
-  .wall::after{content:""; position:absolute; left:8%; top:12%; width:340px; height:90px; border-radius:50%; background:rgba(255,255,255,.75); filter:blur(18px);
-    box-shadow:520px 70px 0 -10px rgba(255,255,255,.6), 260px 160px 0 -24px rgba(255,255,255,.5)}
+  .fundo{position:fixed; inset:0; z-index:-1; background:url("emily-is-away/fundo.jpg") center/cover}
 
-  .desk{max-width:1180px; margin:0 auto; padding:36px 32px 40px; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:28px; align-items:start}
-  .win{background:var(--win); border:3px solid var(--frame); border-top:0; border-radius:9px 9px 4px 4px; box-shadow:0 18px 50px -18px rgba(0,20,80,.55); overflow:hidden}
-  .bar{display:flex; align-items:center; gap:8px; padding:6px 6px 6px 10px; color:#fff; font:700 14px "Trebuchet MS", Tahoma, sans-serif; text-shadow:1px 1px 0 rgba(0,0,0,.35);
-    background:linear-gradient(180deg, #2f7cf5 0%, var(--title1) 12%, #0a54d6 50%, #0c5ce8 88%, #0a46c4 100%); border-radius:7px 7px 0 0}
-  .bar .ico{width:16px; height:16px; border-radius:3px; background:linear-gradient(135deg, #fff, #9cc3ff); flex:none}
-  .bar .t{flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .bar .b{width:22px; height:22px; border-radius:4px; border:1px solid rgba(255,255,255,.75); background:linear-gradient(180deg, #4a8cf7, #1a5ce0); flex:none; position:relative}
-  .bar .b.x{background:linear-gradient(180deg, #e8735a, #c8302c)}
-  .bar .b.x::before, .bar .b.x::after{content:""; position:absolute; left:4px; right:4px; top:9px; height:2px; background:#fff; transform:rotate(45deg)}
-  .bar .b.x::after{transform:rotate(-45deg)}
-  .bar .b.min::before{content:""; position:absolute; left:5px; width:8px; bottom:5px; height:2px; background:#fff}
-  .body{padding:28px 30px 30px}
+  /* ---------- janelas (mesmas cores e proporções das texturas do jogo) ---------- */
+  .desk{max-width:1200px; margin:0 auto; padding:34px 28px 40px; display:grid; grid-template-columns:330px minmax(0,1fr); grid-template-areas:"entrar conversa" "leia leia"; gap:26px; align-items:start}
+  .win{background:var(--bege); border:6px solid var(--azul); border-top:0; box-shadow:0 18px 40px -16px rgba(0,20,80,.6); scroll-margin-top:20px}
+  .bar{height:38px; display:flex; align-items:center; gap:8px; padding:0 6px 0 8px; color:#fff; font:400 17px "Forced"; letter-spacing:.02em;
+    background:linear-gradient(180deg, #2a8cff 0%, #0f6af0 18%, #0a58e6 50%, #0a50e0 82%, #0838c4 100%); margin:0 -6px}
+  .bar img.ico{height:30px; width:auto}
+  .bar .t{flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-shadow:1px 1px 0 rgba(0,0,0,.35)}
+  .bar .btns{display:flex; height:28px}
+  .bar .btns img{height:100%; width:auto; display:block}
+  .bar a.btns{cursor:pointer}
+  .entrar{grid-area:entrar} .conversa{grid-area:conversa} .leia{grid-area:leia}
+  .corpo{padding:16px}
+  .poco{background:#fff; border:4px solid var(--cinza); border-right-color:#f2f1ea; border-bottom-color:#f2f1ea}   /* o campo afundado das texturas */
 
-  h1{font:800 clamp(40px,5.4vw,72px)/.95 "Trebuchet MS", Tahoma, sans-serif; letter-spacing:-.03em; color:#0b2d8a}
-  h1 span{color:#4b6fc9}
-  .ia-tag{display:inline-block; margin-bottom:16px; font-size:12px; border:1px dashed var(--muted); border-radius:4px; padding:1px 7px; color:var(--muted)}
-  .lead{margin-top:18px; font-size:17px; line-height:1.6; max-width:560px}
-  .facts{display:flex; gap:26px; margin-top:20px; flex-wrap:wrap; color:var(--muted); font-size:13px}
-  .facts b{display:block; color:#0b2d8a; font:800 26px "Trebuchet MS", Tahoma, sans-serif}
+  /* ---------- tela de entrar ---------- */
+  .logo-aim{display:block; width:100%; height:auto; border:0}
+  .entrar h1{font:400 30px/1 "Forced"; color:var(--azul2); text-align:center; margin:14px 0 4px}
+  .entrar .ia-tag{display:table; margin:0 auto 12px; font-size:12px; color:var(--muted); border:1px dashed var(--muted); padding:0 6px}
+  .campo{display:block; margin-top:12px; font:400 15px "Forced"; color:#333}
+  .campo input{display:block; width:100%; margin-top:4px; font:15px Tahoma, sans-serif; padding:7px 8px; outline:0; background:#fff; border:4px solid var(--cinza); border-right-color:#f2f1ea; border-bottom-color:#f2f1ea}
+  .campo input:focus{border-color:#7a9cd8 #dfe8fa #dfe8fa #7a9cd8}
+  .xp-btn{font:400 16px "Forced"; color:#111; padding:6px 20px; cursor:pointer; border:2px solid #003c74; border-radius:4px; background:linear-gradient(180deg, #fff, #ece9d8 85%, #d8d2bd)}
+  .xp-btn:hover{box-shadow:inset 0 0 0 2px #f8b636}
+  .linha-btn{display:flex; justify-content:flex-end; margin-top:14px}
+  .resultado{margin-top:14px; min-height:96px; display:flex; gap:12px; align-items:center; font-size:14px; line-height:1.4}
+  .resultado img{width:72px; height:72px; flex:none; border:3px solid var(--azul2); background:#fff}
+  .resultado b{font:400 16px "Forced"; color:var(--azul2); display:block}
+  .todos{display:grid; grid-template-columns:repeat(auto-fill, 40px); gap:4px; margin-top:10px}
+  .todos i{width:40px; height:40px; background:url("emily-is-away/icones.png") 0 0/400px auto; image-rendering:pixelated}
+  .dica{font-size:13px; color:var(--muted); margin-top:10px; line-height:1.45}
 
-  .box{margin-top:26px; border:1px solid var(--line); border-radius:6px; background:#fff; padding:18px 20px}
-  .box h2{font:700 16px "Trebuchet MS", Tahoma, sans-serif; color:#0b2d8a; margin-bottom:10px}
-  .btn{display:inline-flex; align-items:center; gap:10px; padding:9px 20px; border-radius:4px; border:1px solid #1b3fa0; font:700 15px Tahoma, sans-serif; color:#1b1b1b; text-decoration:none;
-    background:linear-gradient(180deg, #fff 0%, #ecebe6 85%, #d6d0c5 100%); box-shadow:inset 0 -1px 0 rgba(0,0,0,.1)}
-  .btn[aria-disabled="true"]{color:#8a8a8a; border-color:#a7a7a7; cursor:default}
-  .txt{font-size:14.5px; line-height:1.6; color:#333}
-  .txt + .txt{margin-top:10px}
-  .steps{margin:16px 0 12px 20px; font-size:14.5px; line-height:1.6; color:#333}
-  .steps li + li{margin-top:4px}
-  ul.list{list-style:none; margin-top:4px}
-  ul.list li{position:relative; padding:9px 0 9px 22px; border-top:1px solid #eeece4; font-size:14.5px; line-height:1.55; color:#333}
-  ul.list li:first-child{border-top:0}
-  ul.list li::before{content:""; position:absolute; left:4px; top:16px; width:8px; height:8px; border-radius:2px; background:linear-gradient(135deg, #6aaeff, #1c5fe8)}
-  code{font-family:Consolas, "Lucida Console", monospace; font-size:13px; background:#eef2fb; padding:1px 5px; border-radius:3px}
-  .credits{display:grid; grid-template-columns:150px 1fr; gap:8px 14px; font-size:14.5px}
-  .credits span{color:var(--muted)}
-
-  /* ---------- janela de conversa ---------- */
-  .chat{position:sticky; top:24px}
-  .chat .body{padding:0; display:grid; grid-template-rows:auto 1fr auto}
-  .who{display:flex; align-items:center; gap:10px; padding:10px 14px; border-bottom:1px solid var(--line); font-size:13px; color:var(--muted); background:#fbfaf6}
-  .who i{width:34px; height:34px; border-radius:4px; background:linear-gradient(135deg, #ffd8a8, #ff8a5c); border:1px solid #c9b79a}
-  .who b{color:var(--text)}
-  .log{height:330px; overflow-y:auto; padding:14px 16px; font:14px/1.55 Tahoma, sans-serif; background:#fff}
-  .log p{margin:2px 0; overflow-wrap:anywhere}
+  /* ---------- conversa ---------- */
+  .chat .corpo{display:grid; grid-template-columns:84px minmax(0,1fr); gap:14px 16px}
+  .icone{width:84px; height:84px; background:#82a8ff url("emily-is-away/icones.png") 0 0/840px auto no-repeat; image-rendering:pixelated}
+  .icone.eu{background-color:#0d7bcc; background-image:none}
+  .log{height:330px; overflow-y:auto; padding:10px 12px; font-size:15px; line-height:1.5}
+  .log p{margin:2px 0}
   .log .n{font-weight:700}
-  .log .them .n{color:var(--red)}
-  .log .me .n{color:var(--blue)}
-  .log .sys{color:#8a8a8a; font-style:italic; font-size:13px; margin-top:8px}
-  .typing{border-top:1px solid var(--line); background:#fbfaf6; padding:10px 12px}
-  .field{min-height:58px; border:1px solid #7f9db9; background:#fff; padding:6px 8px; font:14px Tahoma, sans-serif; white-space:pre-wrap; overflow-wrap:anywhere}
-  .field .caret{display:inline-block; width:1px; height:15px; background:#000; vertical-align:-2px; animation:blink 1s steps(1) infinite}
-  @keyframes blink{50%{opacity:0}}
+  .log .them .n{color:#c8302c} .log .me .n{color:#1c5fe8}
+  .log .sys{color:var(--muted); font-style:italic; text-align:center; margin-top:8px}
+  .digitar{display:flex; flex-direction:column}
+  .campo-chat{min-height:64px; padding:10px 12px; font-size:15px}
+  .caret{display:inline-block; width:1px; height:1.1em; background:#000; vertical-align:text-bottom; animation:pisca 1s steps(1) infinite}
+  @keyframes pisca{50%{opacity:0}}
   .opts{display:flex; flex-direction:column; gap:6px; margin-top:8px}
-  .opts button{font:13px Tahoma, sans-serif; text-align:left; padding:7px 10px; border:1px solid #7f9db9; border-radius:3px; background:linear-gradient(180deg, #fff, #eef2fb); cursor:pointer; color:var(--text)}
-  .opts button:hover, .opts button:focus-visible{border-color:var(--blue); background:#e5efff; outline:none}
-  .row{display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-size:12px; color:var(--muted)}
-  .send{font:700 13px Tahoma, sans-serif; padding:5px 16px; border:1px solid #1b3fa0; border-radius:3px; background:linear-gradient(180deg, #fff, #dcd8cc); color:#8a8a8a}
+  .opts button{text-align:left; font:15px Tahoma, sans-serif; padding:6px 10px; cursor:pointer; background:#fff; border:1px solid var(--cinza); border-left:4px solid var(--azul)}
+  .opts button:hover{background:#eef3ff}
+  .row{display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-size:13px; color:var(--muted); gap:12px}
 
-  /* ---------- barra de tarefas ---------- */
+  /* ---------- leia-me ---------- */
+  .leia .corpo{display:grid; grid-template-columns:1.1fr 1fr; gap:18px}
+  .caixa{background:#fff; border:1px solid var(--cinza); padding:18px 20px}
+  .caixa h2{font:400 22px "Forced"; color:var(--azul2); margin-bottom:10px; display:flex; align-items:center; gap:10px}
+  .caixa h2 img{height:26px}
+  .lead{font-size:16px; line-height:1.55; margin-bottom:14px}
+  .baixar{display:inline-flex; align-items:center; gap:10px; font:400 19px "Forced"; color:#fff; text-decoration:none; padding:10px 20px; border:2px solid #0b2a7a; border-radius:5px;
+    background:linear-gradient(180deg, #4b9bff, #1f63e6 55%, #1546b8); box-shadow:0 3px 0 #0b2a7a}
+  .baixar:hover{filter:brightness(1.08)}
+  .steps{margin:14px 0 4px 20px; line-height:1.6}
+  .steps li{margin:4px 0}
+  .txt{line-height:1.55; margin-top:10px; font-size:14px; color:#333}
+  .list{list-style:none}
+  .list li{position:relative; padding:8px 0 8px 34px; border-bottom:1px dotted var(--cinza); line-height:1.5}
+  .list li:last-child{border-bottom:0}
+  .list li::before{content:""; position:absolute; left:0; top:8px; width:24px; height:24px; background:url("emily-is-away/ico_boneco.png") center/contain no-repeat; image-rendering:pixelated}
+  .credits{display:grid; grid-template-columns:120px 1fr; gap:6px 12px; font-size:14px}
+  .credits span:nth-child(odd){color:var(--muted)}
+
+  footer{max-width:1200px; margin:0 auto; padding:0 28px 30px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:13px; color:#fff; text-shadow:0 1px 2px rgba(0,0,0,.6)}
+  footer a{color:#fff}
+
+  /* barra de tarefas */
   .taskbar{position:fixed; left:0; right:0; bottom:0; height:40px; z-index:20; display:flex; align-items:center; gap:8px;
     background:linear-gradient(180deg, #3b86f0 0%, var(--task) 12%, #1f55cf 90%, #1a46b0 100%); border-top:1px solid #6aa0ff}
   .start{height:100%; display:flex; align-items:center; gap:8px; padding:0 22px 0 12px; color:#fff; font:italic 700 18px "Trebuchet MS", Tahoma, sans-serif; text-decoration:none;
@@ -90,43 +99,65 @@
   .tasks{flex:1; display:flex; gap:6px; min-width:0}
   .tasks a{min-width:0; max-width:220px; flex:1; display:flex; align-items:center; gap:7px; height:30px; padding:0 10px; border-radius:3px; color:#fff; text-decoration:none; font-size:13px;
     background:linear-gradient(180deg, #4d93f5, #2a64de); border:1px solid #1941a5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .tasks a img{height:18px; image-rendering:pixelated}
   .tray{height:100%; display:flex; align-items:center; padding:0 14px; color:#fff; font-size:13px; background:linear-gradient(180deg, #19a6f5, #0f82e0); border-left:1px solid #0a5fb8}
 
-  footer{max-width:1180px; margin:0 auto; padding:0 32px 26px; display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; font-size:12.5px; color:#fff; text-shadow:0 1px 2px rgba(0,0,0,.5)}
-  footer a{color:#fff}
-
   @media (max-width:900px){
-    .desk{grid-template-columns:minmax(0,1fr); padding:16px 12px 28px; gap:18px}
-    .body{padding:22px 18px 22px}
-    .chat{position:static}
-    .log{height:280px}
-    .credits{grid-template-columns:1fr; gap:2px}
-    .tasks a:nth-child(2){display:none}
+    .desk{grid-template-columns:minmax(0,1fr); grid-template-areas:"entrar" "conversa" "leia"; padding:16px 12px 30px; gap:18px}
+    .leia .corpo{grid-template-columns:minmax(0,1fr)}
+    .chat .corpo{grid-template-columns:56px minmax(0,1fr); gap:10px}
+    .icone{width:56px; height:56px; background-size:560px auto}
+    .log{height:300px}
+    .corpo{padding:12px}
+    .caixa{padding:14px}
+    .tasks a:nth-child(n+2){display:none}
     .start{padding:0 14px 0 10px; font-size:16px}
-    footer{padding:0 14px 20px}
+    footer{padding:0 12px 24px}
   }
-  @media (prefers-reduced-motion:reduce){ .field .caret{animation:none} }
-
-  /* passada 2: logo do jogo (uma janela do XP em pixel art) */
-  .logo-jogo{display:block; width:min(400px,100%); height:auto; image-rendering:pixelated; margin:6px 0 10px; filter:drop-shadow(4px 5px 0 rgba(0,20,80,.25))}
-  h1 span{display:block}
+  @media (prefers-reduced-motion:reduce){ .caret{animation:none} }
 </style>
 </head>
 <body>
-<div class="wall" aria-hidden="true"></div>
+<div class="fundo" aria-hidden="true"></div>
 
 <main class="desk">
-  <section class="win" id="leia">
-    <div class="bar"><span class="ico" aria-hidden="true"></span><span class="t">Emily is Away em português</span><span class="b min" aria-hidden="true"></span><a class="b x" href="index.html#projetos" aria-label="Fechar e voltar aos projetos"></a></div>
-    <div class="body">
+  <section class="win entrar" id="entrar">
+    <div class="bar"><img class="ico px" src="emily-is-away/ico_boneco.png" alt=""><span class="t">Entrar</span><a class="btns" href="index.html#projetos" aria-label="Fechar e voltar aos projetos"><img class="px" src="emily-is-away/botoes.png" alt=""></a></div>
+    <div class="corpo">
+      <img class="logo-aim px" src="emily-is-away/aim_logo.png" alt="Emily is Away">
+      <h1>em português.</h1>
       <span class="ia-tag">feita com Claude Code</span>
-      <img class="logo-jogo" src="emily-is-away/logo.png" alt="Emily is Away">
-      <h1><span>em português.</span></h1>
-      <p class="lead">Uma história contada numa janela de bate-papo do começo dos anos 2000. Você conversa com a Emily do último ano do colégio até o fim da faculdade, de 2002 a 2006, e escolhe o que digitar.</p>
+      <form id="form-entrar" autocomplete="off">
+        <label class="campo">Nome de tela<input id="nome-tela" maxlength="24" spellcheck="false" placeholder="ex.: kappa"></label>
+        <label class="campo">Senha<input type="password" value="emily" disabled aria-disabled="true"></label>
+        <div class="linha-btn"><button class="xp-btn" type="submit">Entrar</button></div>
+      </form>
+      <div class="resultado" id="resultado" aria-live="polite"></div>
+      <p class="dica">No jogo, alguns nomes de tela desbloqueiam ícones secretos. As regras aqui são as mesmas do jogo, tiradas do código dele.</p>
+      <p class="dica"><a href="#leia">Quer só baixar a tradução? Vá para o Leia-me.</a></p>
+    </div>
+  </section>
 
-      <div class="box" id="baixar">
-        <h2>Baixar a tradução</h2>
-        <a class="btn" href="https://github.com/kaua0f0m/emily-is-away-ptbr/releases/latest" target="_blank" rel="noopener">Baixar a tradução</a>
+  <section class="win chat conversa" id="conversa" aria-label="Conversa de exemplo">
+    <div class="bar"><img class="ico px" src="emily-is-away/ico_pato.png" alt=""><span class="t">kaua0f0m — Conversa</span><span class="btns" aria-hidden="true"><img class="px" src="emily-is-away/botoes.png" alt=""></span></div>
+    <div class="corpo">
+      <div class="icone" id="icone-ele" aria-hidden="true"></div>
+      <div class="log poco" id="log" aria-live="polite"></div>
+      <div class="icone eu" id="icone-eu" aria-hidden="true"></div>
+      <div class="digitar">
+        <div class="campo-chat poco" id="field" aria-hidden="true"><span class="caret"></span></div>
+        <div class="opts" id="opts"></div>
+        <div class="row"><span id="status">&nbsp;</span><button class="xp-btn" type="button" tabindex="-1" aria-hidden="true">Enviar</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="win leia" id="leia">
+    <div class="bar"><img class="ico px" src="emily-is-away/ico_boneco.png" alt=""><span class="t">Leia-me — Emily is Away em português</span><span class="btns" aria-hidden="true"><img class="px" src="emily-is-away/botoes.png" alt=""></span></div>
+    <div class="corpo">
+      <div class="caixa" id="baixar">
+        <p class="lead">Uma história contada numa janela de bate-papo do começo dos anos 2000. Você conversa com a Emily do último ano do colégio até o fim da faculdade, de 2002 a 2006, e escolhe o que digitar.</p>
+        <a class="baixar" href="https://github.com/kaua0f0m/emily-is-away-ptbr/releases/latest" target="_blank" rel="noopener">Baixar a tradução</a>
         <ol class="steps">
           <li>Extraia o <code>.zip</code> e feche o jogo.</li>
           <li>Abra o <code>Instalar-EmilyIsAway-PTBR.exe</code> e escolha a opção <code>1</code> (Instalar). Leva poucos segundos.</li>
@@ -135,37 +166,20 @@
         <p class="txt">Você precisa do <a href="https://store.steampowered.com/app/417860/Emily_is_Away/" target="_blank" rel="noopener">jogo na Steam</a>, que é gratuito. O instalador não traz os arquivos do jogo: ele aplica patches na sua cópia e confere a versão antes. Para desfazer, rode de novo e escolha a opção <code>2</code> (Restaurar).</p>
         <p class="txt">O <code>.exe</code> não é assinado e o Windows pode avisar. Clique em <b>Mais informações → Executar assim mesmo</b>, ou use o <a href="https://github.com/kaua0f0m/emily-is-away-ptbr" target="_blank" rel="noopener">código-fonte em Python</a>, que faz a mesma coisa.</p>
       </div>
-
-      <div class="box">
-        <h2>O que está traduzido</h2>
+      <div class="caixa">
+        <h2><img class="px" src="emily-is-away/ico_pato.png" alt="">O que está traduzido</h2>
         <ul class="list">
           <li>Os 5 capítulos inteiros, as opções de resposta, os perfis e a interface.</li>
           <li>O jogo digita as suas respostas letra por letra, com erros de digitação e apagadas de propósito. Na tradução, os erros foram refeitos em português, com letras vizinhas no teclado.</li>
           <li>As citações de músicas e jogos dos ícones de perfil foram traduzidas, e as que rimam continuam rimando.</li>
           <li>O chat segue o jeito de escrever da época: minúsculas, "vc", "tb", "pq" e pouca pontuação. Os nomes ficam em inglês.</li>
         </ul>
-      </div>
-
-      <div class="box">
-        <h2>Créditos</h2>
+        <h2 style="margin-top:18px"><img class="px" src="emily-is-away/ico_boneco.png" alt="">Créditos</h2>
         <div class="credits">
-          <span>Criação</span><span style="color:inherit">kaua0f0m</span>
-          <span>Tradução</span><span style="color:inherit">Claude Code (Anthropic), com revisão do criador</span>
-          <span>Jogo original</span><span style="color:inherit">Kyle Seeley</span>
+          <span>Criação</span><span>kaua0f0m</span>
+          <span>Tradução</span><span>Claude Code (Anthropic), com revisão do criador</span>
+          <span>Jogo original</span><span>Kyle Seeley (janelas, ícones e fonte desta página vêm do jogo)</span>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="win chat" id="conversa" aria-label="Conversa de exemplo">
-    <div class="bar"><span class="ico" aria-hidden="true"></span><span class="t">kaua0f0m — Conversa</span><span class="b min" aria-hidden="true"></span><span class="b x" aria-hidden="true"></span></div>
-    <div class="body">
-      <div class="who"><i aria-hidden="true"></i><span><b>kaua0f0m</b><br>tradução nova, quem quiser testar</span></div>
-      <div class="log" id="log" aria-live="polite"></div>
-      <div class="typing">
-        <div class="field" id="field" aria-hidden="true"><span class="caret"></span></div>
-        <div class="opts" id="opts"></div>
-        <div class="row"><span id="status">&nbsp;</span><span class="send" aria-hidden="true">Enviar</span></div>
       </div>
     </div>
   </section>
@@ -178,7 +192,7 @@
 
 <nav class="taskbar" aria-label="Barra de tarefas">
   <a class="start" href="index.html#projetos"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i>iniciar</a>
-  <div class="tasks"><a href="#leia">Emily is Away em português</a><a href="#conversa">kaua0f0m — Conversa</a></div>
+  <div class="tasks"><a href="#entrar"><img src="emily-is-away/ico_boneco.png" alt="">Entrar</a><a href="#conversa"><img src="emily-is-away/ico_pato.png" alt="">kaua0f0m — Conversa</a><a href="#leia"><img src="emily-is-away/ico_boneco.png" alt="">Leia-me</a></div>
   <span class="tray" id="clock">--:--</span>
 </nav>
 
@@ -189,8 +203,36 @@
   const tick = () => clock.textContent = new Date().toLocaleTimeString('pt-BR', {timeZone:'America/Sao_Paulo', hour:'2-digit', minute:'2-digit'});
   tick(); setInterval(tick, 10000);
 
-  /* Conversa: as falas de "você" são digitadas como no jogo — "<" apaga uma letra, "~" envia.
-     Os erros usam letras vizinhas no teclado. Texto original, não são falas do jogo. */
+  /* ===== ícones: posição na folha (10 por linha, 100px cada) ===== */
+  const SEG = {"itens": [{"n": 66, "label": "emily's", "palavras": [["password123", "="], ["emerly35", "="]], "i": 0}, {"n": 67, "label": "julie's", "palavras": [["jules", "~"], ["julie", "~"]], "i": 1}, {"n": 68, "label": "travis's", "palavras": [["travis", "~"]], "i": 2}, {"n": 69, "label": "brad's", "palavras": [["brad", "~"]], "i": 3}, {"n": 70, "label": "robot loves kitty", "palavras": [["robot", "~"], ["kitty", "~"]], "i": 4}, {"n": 71, "label": "hjtenchi", "palavras": [["hjtenchi", "~"]], "i": 5}, {"n": 72, "label": "chilled chaos", "palavras": [["chilledchaos", "~"]], "i": 6}, {"n": 73, "label": "kappa", "palavras": [["kappa", "~"], ["twitch", "~"], ["unlock", "~"]], "i": 7}, {"n": 74, "label": "binding of isaac", "palavras": [["biblethump", "~"], ["isaac", "~"], ["binding", "~"]], "i": 8}, {"n": 75, "label": "zelda", "palavras": [["zelda", "~"], ["hyrule", "~"], ["triforce", "~"], ["game", "~"]], "i": 9}, {"n": 76, "label": "crafting", "palavras": [["notch", "~"], ["creeper", "~"], ["minecraft", "~"]], "i": 10}, {"n": 77, "label": "\nicon unlocked", "palavras": [["halflife", "~"], ["confirmed", "~"], ["lambda", "~"], ["gordan", "~"], ["freeman", "~"]], "i": 11}, {"n": 78, "label": "fallout", "palavras": [["fallout", "~"], ["vaultboy", "~"], ["wasteland", "~"]], "i": 12}, {"n": 79, "label": "borderlands", "palavras": [["borderlands", "~"], ["pandora", "~"], ["vaulthunter", "~"]], "i": 13}, {"n": 80, "label": "dota", "palavras": [["dota", "~"], ["valve", "~"], ["ancient", "~"]], "i": 14}, {"n": 81, "label": "bioshock", "palavras": [["daddy", "~"], ["bioshock", "~"], ["andrew", "~"], ["ryan", "~"]], "i": 15}, {"n": 82, "label": "cibele", "palavras": [["cibele", "~"], ["valtameri", "~"]], "i": 16}, {"n": 83, "label": "actual sunlight", "palavras": [["sunlight", "~"], ["willoneill", "~"], ["actual", "~"]], "i": 17}, {"n": 84, "label": "the walking dead", "palavras": [["walkingdead", "~"], ["telltale", "~"], ["zombie", "~"]], "i": 18}, {"n": 85, "label": "the stanley parable", "palavras": [["stanley", "~"], ["parable", "~"], ["story", "~"], ["cheat", "~"]], "i": 19}, {"n": 86, "label": "disco dodgeball", "palavras": [["disco", "~"], ["dodgeball", "~"], ["82apps", "~"]], "i": 20}, {"n": 87, "label": "elegy for a dead world", "palavras": [["elegy", "~"], ["popcannibal", "~"], ["deadworld", "~"]], "i": 21}, {"n": 88, "label": "job simulator", "palavras": [["jobbot", "~"], ["simulator", "~"], ["owlchemy", "~"]], "i": 22}, {"n": 89, "label": "mushroom 11", "palavras": [["shroom", "~"], ["untame", "~"]], "i": 23}, {"n": 90, "label": "coheed and cambria", "palavras": [["grimecraft", "~"], ["coheed", "~"], ["cambria", "~"]], "i": 24}, {"n": 91, "label": "radiohead", "palavras": [["radio", "~"], ["thief", "~"]], "i": 25}, {"n": 92, "label": "nine inch nails", "palavras": [["teeth", "~"], ["nineinch", "~"], ["nail", "~"]], "i": 26}, {"n": 93, "label": "death from above 1979", "palavras": [["fromabove", "~"], ["1979", "~"]], "i": 27}, {"n": 94, "label": "prodigy", "palavras": [["prodigy", "~"], ["outnumbered", "~"], ["outgunned", "~"]], "i": 28}, {"n": 95, "label": "daft punk", "palavras": [["daft", "~"], ["discovery", "~"], ["punk", "~"]], "i": 29}, {"n": 96, "label": "interpol", "palavras": [["interpol", "~"], ["brightlights", "~"]], "i": 30}, {"n": 97, "label": "the strokes", "palavras": [["stroke", "~"], ["isthisit", "~"]], "i": 31}, {"n": 98, "label": "modest mouse", "palavras": [["modest", "~"], ["mouse", "~"], ["antartica", "~"]], "i": 32}, {"n": 99, "label": "snow patrol", "palavras": [["snow", "~"], ["patrol", "~"], ["allover", "~"]], "i": 33}, {"n": 100, "label": "arcade fire", "palavras": [["arcade", "~"], ["fire", "~"], ["funeral", "~"]], "i": 34}, {"n": 101, "label": "sigur ros", "palavras": [["sigur", "~"], ["iceland", "~"], ["agaetis", "~"], ["byrjun", "~"]], "i": 35}, {"n": 102, "label": "freddy fazbear", "palavras": [["fivenights", "~"], ["freddy", "~"], ["fazbear", "~"], ["toonster", "~"], ["2mas", "~"]], "i": 36}, {"n": 103, "label": "elder scrolls: morrowind", "palavras": [["elder", "~"], ["scrolls", "~"], ["morrowind", "~"], ["cybarian", "~"]], "i": 37}, {"n": 104, "label": "hotline miami", "palavras": [["hotline", "~"], ["miami", "~"], ["minisvet", "~"], ["gr4ybyt3", "~"]], "i": 38}, {"n": 105, "label": "undertale", "palavras": [["under", "~"], ["flowey", "~"], ["bobbysmiles", "~"]], "i": 39}, {"n": 106, "label": "crash bandicoot", "palavras": [["crash", "~"], ["bandicoot", "~"], ["galco", "~"]], "i": 40}, {"n": 107, "label": "kingdom hearts", "palavras": [["kingdom", "~"], ["hearts", "~"], ["rogerxblake", "~"], ["bloodberry", "~"]], "i": 41}, {"n": 108, "label": "kinda funny videos", "palavras": [["kinda", "~"], ["funny", "~"]], "i": 42}, {"n": 109, "label": "jack septic eye", "palavras": [["septiceye", "~"], ["jackseptic", "~"]], "i": 43}, {"n": 110, "label": "\nicon unlocked", "palavras": [["doge", "~"], ["rogerxblake", "~"], ["much", "~"]], "i": 44}, {"n": 111, "label": "kreygasm", "palavras": [["kreygasm", "~"], ["orgasm", "~"], ["orgy", "~"]], "i": 45}, {"n": 112, "label": "pokemon", "palavras": [["pokemon", "~"], ["pokeball", "~"], ["ashketchum", "~"], ["furiousfox", "~"], ["squirtle", "~"]], "i": 46}, {"n": 113, "label": "death cab for cutie", "palavras": [["deathcab", "~"], ["cutie", "~"], ["atlantic", "~"], ["farias", "~"]], "i": 47}, {"n": 114, "label": "rust", "palavras": [["rust", "~"], ["survive", "~"]], "i": 48}, {"n": 115, "label": "team fortress 2", "palavras": [["team", "~"], ["fortress", "~"]], "i": 49}, {"n": 116, "label": "portal", "palavras": [["portal", "~"], ["glad0s", "~"], ["chell", "~"]], "i": 50}, {"n": 117, "label": "grand theft auto", "palavras": [["theft", "~"], ["auto", "~"], ["vice", "~"], ["city", "~"]], "i": 51}, {"n": 118, "label": "dodger", "palavras": [["dodger", "~"], ["dexbonus", "~"]], "i": 52}, {"n": 119, "label": "ssundee", "palavras": [["sundee", "~"], ["creeper", "~"]], "i": 53}, {"n": 120, "label": "pewdiepie", "palavras": [["pew", "~"], ["diepie", "~"]], "i": 54}, {"n": 121, "label": "squeezie", "palavras": [["squeezie", "~"]], "i": 55}, {"n": 122, "label": "\nicon unlocked", "palavras": [["clippy", "~"], ["word", "~"], ["paperclip", "~"]], "i": 56}, {"n": 123, "label": "nyan cat", "palavras": [["nyan", "~"], ["cat", "~"]], "i": 57}, {"n": 124, "label": "\nicon unlocked", "palavras": [["john", "~"], ["cena", "~"], ["mytime", "~"]], "i": 58}, {"n": 125, "label": "avenged sevenfold", "palavras": [["avenged", "~"], ["sevenfold", "~"], ["fallen", "~"]], "i": 59}], "gato": 60};
+  const pos = (i, tam) => `${-(i % 10) * tam}px ${-Math.floor(i / 10) * tam}px`;
+  const iconeEle = document.getElementById('icone-ele'), iconeEu = document.getElementById('icone-eu');
+  iconeEle.style.backgroundPosition = pos(SEG.gato, iconeEle.clientWidth);
+  addEventListener('resize', () => { iconeEle.style.backgroundPosition = pos(SEG.gato, iconeEle.clientWidth); if (meu !== null) iconeEu.style.backgroundPosition = pos(meu, iconeEu.clientWidth); });
+
+  /* ===== tela de entrar: as mesmas regras do jogo (minúsculas; "=" nome inteiro, "~" contém; vale o primeiro da lista) ===== */
+  let meu = null;
+  const res = document.getElementById('resultado'), campo = document.getElementById('nome-tela');
+  const ICO = i => `<img class="px" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" style="background:url(emily-is-away/icones.png) ${pos(i, 72)}/720px auto" alt="">`;
+  document.getElementById('form-entrar').addEventListener('submit', e => {
+    e.preventDefault();
+    const nome = campo.value.trim().toLowerCase();
+    if (!nome){ res.innerHTML = 'Digite um nome de tela.'; return; }
+    if (nome === 'password123'){
+      res.innerHTML = `<span><b>Todos os ícones liberados</b>Igual no jogo: essa senha libera todos de uma vez.<span class="todos">${SEG.itens.map(it => `<i style="background-position:${pos(it.i, 40)}" title="${it.label}"></i>`).join('')}</span></span>`;
+      return;
+    }
+    const achou = SEG.itens.find(it => it.palavras.some(([p, modo]) => modo === '=' ? nome === p : nome.includes(p)));
+    if (achou){
+      meu = achou.i; iconeEu.style.backgroundImage = ''; iconeEu.style.background = `#0d7bcc url(emily-is-away/icones.png) ${pos(achou.i, iconeEu.clientWidth)}/${iconeEu.clientWidth * 10}px auto no-repeat`;
+      res.innerHTML = `${ICO(achou.i)}<span><b>Ícone desbloqueado</b>${achou.label}<br><small>Ele aparece na conversa ao lado.</small></span>`;
+    } else {
+      res.innerHTML = '<span><b>Nenhum ícone secreto</b>Esse nome não desbloqueia nada. Tente o nome de um jogo ou de uma banda.</span>';
+    }
+  });
+
+  /* ===== conversa: as falas de "você" são digitadas como no jogo — "<" apaga uma letra, "~" envia.
+     Os erros usam letras vizinhas no teclado. Texto original, não são falas do jogo. ===== */
   const ME = 'você', THEM = 'kaua0f0m';
   const SCRIPT = [
     {them:['oi!', 'vc já jogou emily is away?']},
@@ -198,8 +240,8 @@
     {them:['traduzi ele todo pra pt-br', 'até os erros de digitação kkk']},
     {opts:[['até as rimas?', 'atr<é as rimas?~'], ['como assim os erros?', 'como asim<<sim os erros?~']]},
     {them:['tudo. quando a pessoa digita errado e apaga, em português também acontece', 'só que com letra vizinha no nosso teclado :p']},
-    {opts:[['quando sai?', 'qiab<<<uando sai?~'], ['tá, e eu baixo onde?', 'tá, e eu baico<<xo onde?~']]},
-    {them:['já saiu!', 'é só clicar em baixar aqui na página =]']},
+    {opts:[['e esse nome de tela aí do lado?', 'e esse nome de tela ai<í do lado?~'], ['tá, e eu baixo onde?', 'tá, e eu baico<<xo onde?~']]},
+    {them:['tenta um nome tipo kappa ou zelda lá na janela de entrar', 'o jogo tem ícone secreto pra um monte de nome', 'e pra baixar é só ir no leia-me =]']},
     {opts:[['vou baixar agora', 'vou baic<xar agpr<<ora~'], ['valeu!', 'vakl<<leu!~']]},
     {them:['boa jogatina']},
     {sys:'kaua0f0m saiu.'},
