@@ -47,6 +47,8 @@
   .btn[aria-disabled="true"]{color:#8a8a8a; border-color:#a7a7a7; cursor:default}
   .txt{font-size:14.5px; line-height:1.6; color:#333}
   .txt + .txt{margin-top:10px}
+  .steps{margin:16px 0 12px 20px; font-size:14.5px; line-height:1.6; color:#333}
+  .steps li + li{margin-top:4px}
   ul.list{list-style:none; margin-top:4px}
   ul.list li{position:relative; padding:9px 0 9px 22px; border-top:1px solid #eeece4; font-size:14.5px; line-height:1.55; color:#333}
   ul.list li:first-child{border-top:0}
@@ -123,9 +125,14 @@
 
       <div class="box" id="baixar">
         <h2>Baixar a tradução</h2>
-        <p class="txt" style="margin-bottom:14px">A tradução dos 5 capítulos está feita. O instalador ainda está sendo preparado e o download sai em breve.</p>
-        <a class="btn" aria-disabled="true" role="link">Download em breve</a>
-        <p class="txt" style="margin-top:14px">Você vai precisar do <a href="https://store.steampowered.com/app/417860/Emily_is_Away/" target="_blank" rel="noopener">jogo na Steam</a>, que é gratuito.</p>
+        <a class="btn" href="https://github.com/kaua0f0m/emily-is-away-ptbr/releases/latest" target="_blank" rel="noopener">Baixar a tradução</a>
+        <ol class="steps">
+          <li>Extraia o <code>.zip</code> e feche o jogo.</li>
+          <li>Abra o <code>Instalar-EmilyIsAway-PTBR.exe</code> e escolha a opção <code>1</code> (Instalar). Leva poucos segundos.</li>
+          <li>Abra o jogo pela Steam.</li>
+        </ol>
+        <p class="txt">Você precisa do <a href="https://store.steampowered.com/app/417860/Emily_is_Away/" target="_blank" rel="noopener">jogo na Steam</a>, que é gratuito. O instalador não traz os arquivos do jogo: ele aplica patches na sua cópia e confere a versão antes. Para desfazer, rode de novo e escolha a opção <code>2</code> (Restaurar).</p>
+        <p class="txt">O <code>.exe</code> não é assinado e o Windows pode avisar. Clique em <b>Mais informações → Executar assim mesmo</b>, ou use o <a href="https://github.com/kaua0f0m/emily-is-away-ptbr" target="_blank" rel="noopener">código-fonte em Python</a>, que faz a mesma coisa.</p>
       </div>
 
       <div class="box">
@@ -191,9 +198,9 @@
     {opts:[['até as rimas?', 'atr<é as rimas?~'], ['como assim os erros?', 'como asim<<sim os erros?~']]},
     {them:['tudo. quando a pessoa digita errado e apaga, em português também acontece', 'só que com letra vizinha no nosso teclado :p']},
     {opts:[['quando sai?', 'qiab<<<uando sai?~'], ['tá, e eu baixo onde?', 'tá, e eu baico<<xo onde?~']]},
-    {them:['o download sai em breve', 'vai ficar aqui na página =]']},
-    {opts:[['vou esperar então', 'vou esoe<<perar então~'], ['avisa quando sair', 'avisa qunad<<<ando sair~']]},
-    {them:['pode deixar']},
+    {them:['já saiu!', 'é só clicar em baixar aqui na página =]']},
+    {opts:[['vou baixar agora', 'vou baic<xar agpr<<ora~'], ['valeu!', 'vakl<<leu!~']]},
+    {them:['boa jogatina']},
     {sys:'kaua0f0m saiu.'},
   ];
   const log = document.getElementById('log'), field = document.getElementById('field'), opts = document.getElementById('opts'), status = document.getElementById('status');
