@@ -16,9 +16,10 @@
   body{background:transparent}
   .fade{position:fixed; inset:0; z-index:-1; pointer-events:none;
     background:
-      radial-gradient(ellipse 70% 60% at 78% 28%, color-mix(in srgb, var(--tint) 55%, transparent), transparent 70%),
-      radial-gradient(ellipse 60% 50% at 10% 95%, color-mix(in srgb, var(--tint) 28%, transparent), transparent 70%),
-      linear-gradient(160deg, color-mix(in srgb, var(--tint) 30%, #050505) 0%, color-mix(in srgb, var(--tint) 12%, #050505) 55%, #050505 100%)}
+      radial-gradient(ellipse 70% 60% at 78% 28%, color-mix(in srgb, var(--tint) 70%, #fff 6%), transparent 70%),
+      linear-gradient(160deg, color-mix(in srgb, var(--tint) 74%, #050505) 0%, color-mix(in srgb, var(--tint) 58%, #050505) 55%, color-mix(in srgb, var(--tint) 44%, #050505) 100%)}
+  /* textura: o papel de parede da arte do jogo, bem suave */
+  .fade::before{content:""; position:absolute; inset:0; opacity:.16; mix-blend-mode:soft-light; background:url("jackbox-8/papel.jpg") 0 0/360px 360px}
   .fade::after{content:""; position:absolute; inset:0; opacity:.18; mix-blend-mode:overlay;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
   html{scroll-behavior:smooth}
@@ -26,7 +27,7 @@
   .mono{font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.04em; text-transform:uppercase}
   a{color:inherit; text-decoration:none}
 
-  header{display:flex; justify-content:space-between; align-items:center; padding:28px 48px; position:fixed; inset:0 0 auto; z-index:10; background:linear-gradient(color-mix(in srgb, var(--tint) 22%, #050505) 30%, transparent)}
+  header{display:flex; justify-content:space-between; align-items:center; padding:28px 48px; position:fixed; inset:0 0 auto; z-index:10; background:linear-gradient(color-mix(in srgb, var(--tint) 70%, #050505) 30%, transparent)}
   .logo{font-weight:800; font-size:20px; letter-spacing:-.03em; display:flex; gap:10px; align-items:center}
   .logo span{color:var(--muted); font-weight:500; transition:transform .2s}
   .logo:hover span{transform:translateX(-3px); color:var(--text)}
@@ -39,7 +40,7 @@
   .left{padding:22vh 0 10vh}
   .kicker{color:var(--muted); margin-bottom:30px; display:flex; gap:10px; align-items:center}
   h1{font-size:clamp(48px,6.4vw,104px); line-height:.92; letter-spacing:-.05em; font-weight:800}
-  h1 .dim{color:rgba(255,255,255,.28); display:block; margin-top:-.1em}
+  h1 .dim{color:rgba(255,255,255,.55); display:block; margin-top:-.1em}
   h1 .logo{display:block; width:min(100%, 560px); margin-left:-2%; filter:drop-shadow(0 0 1.5px #fff8e8) drop-shadow(0 0 1.5px #fff8e8) drop-shadow(0 0 22px rgba(255,236,190,.45))}
   .lead{margin-top:30px; max-width:480px; font-size:18px; line-height:1.55; color:var(--soft)}
   .lead b{color:var(--text); font-weight:500}
@@ -139,8 +140,8 @@
   @media (max-width:900px){
     header{padding:18px 16px} header nav{gap:16px}
     main{grid-template-columns:minmax(0,1fr); padding:0 16px; gap:0}
-    .right{order:-1; position:sticky; top:0; height:auto; z-index:3; background:color-mix(in srgb, var(--tint) 24%, #070707); padding:68px 0 14px; gap:14px; margin:0 -16px; padding-left:16px; padding-right:16px}
-    .right::after{content:""; position:absolute; left:0; right:0; bottom:-36px; height:36px; background:linear-gradient(color-mix(in srgb, var(--tint) 24%, #070707),transparent); pointer-events:none}
+    .right{order:-1; position:sticky; top:0; height:auto; z-index:3; background:color-mix(in srgb, var(--tint) 70%, #070707); padding:68px 0 14px; gap:14px; margin:0 -16px; padding-left:16px; padding-right:16px}
+    .right::after{content:""; position:absolute; left:0; right:0; bottom:-36px; height:36px; background:linear-gradient(color-mix(in srgb, var(--tint) 70%, #070707),transparent); pointer-events:none}
     .flap span{font-size:clamp(26px,9vw,40px)}
     .code{max-width:210px; margin-top:8px}
     .join{margin-top:8px; font-size:10px}
