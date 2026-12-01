@@ -169,12 +169,14 @@
   .depot code{word-break:break-all} .depot li{overflow-wrap:anywhere}
 
   /* ===== passada 2: festa de aniversário (bolos, vela e papel de parede da arte do jogo) ===== */
-  :root{ --ink:#151515; --creme:#fff4d8; }
+  :root{ --ink:#151515; --creme:#fff4d8; --muted:rgba(255,255,255,.86); --soft:#ffffff; }
   body{font-family:"Fredoka","Inter Tight",system-ui,sans-serif; font-weight:500}
   .fade{background:
-      radial-gradient(ellipse 60% 50% at 80% 20%, color-mix(in srgb, var(--tint) 55%, #fff 12%), transparent 70%),
-      linear-gradient(170deg, color-mix(in srgb, var(--tint) 88%, #000) 0%, color-mix(in srgb, var(--tint) 70%, #000) 100%)}
-  .fade::before{opacity:.38; mix-blend-mode:overlay; background-size:420px 420px}
+      radial-gradient(ellipse 60% 50% at 80% 18%, color-mix(in srgb, var(--tint) 62%, #000) 0%, transparent 70%),
+      linear-gradient(170deg, color-mix(in srgb, var(--tint) 64%, #000) 0%, color-mix(in srgb, var(--tint) 46%, #000) 100%)}
+  .fade::before{opacity:.2; mix-blend-mode:overlay; background-size:420px 420px; animation:papel 70s linear infinite}
+  @keyframes papel{to{background-position:420px 420px}}
+  @media (prefers-reduced-motion:reduce){ .fade::before{animation:none} }
   /* confete */
   .fade::after{mix-blend-mode:normal; opacity:.7; background:
       radial-gradient(circle 5px at 12% 18%, #ffd23f 98%, transparent), radial-gradient(circle 4px at 28% 64%, #ff8fc7 98%, transparent),
@@ -183,7 +185,7 @@
       radial-gradient(circle 4px at 7% 82%, #7fb0ff 98%, transparent), radial-gradient(circle 5px at 54% 90%, #b69cff 98%, transparent)}
   .bunting{position:absolute; top:60px; left:0; right:0; height:84px; z-index:4; pointer-events:none;
     background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='84'%3E%3Cpath d='M0 6 Q150 34 300 6' fill='none' stroke='%23151515' stroke-width='3'/%3E%3Cpath d='M10 12 L54 20 L26 58Z' fill='%23ff5a5a' stroke='%23151515' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M66 22 L110 25 L84 62Z' fill='%23ffd23f' stroke='%23151515' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M122 26 L166 26 L144 64Z' fill='%23b69cff' stroke='%23151515' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M178 25 L222 22 L204 62Z' fill='%237fb0ff' stroke='%23151515' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M234 20 L278 12 L262 58Z' fill='%23ff8fc7' stroke='%23151515' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0/300px 84px repeat-x}
-  header{background:linear-gradient(color-mix(in srgb, var(--tint) 92%, #000) 55%, transparent)}
+  header{background:linear-gradient(color-mix(in srgb, var(--tint) 62%, #000) 55%, transparent)}
   h1 .logo{width:min(100%, 620px); transform:rotate(-3deg); filter:drop-shadow(0 0 1.5px #fff8e8) drop-shadow(0 0 1.5px #fff8e8) drop-shadow(6px 8px 0 rgba(21,21,21,.55))}
   h1 .dim{color:var(--creme); font-family:"Fredoka"; font-weight:700; font-size:.5em; display:inline-block; margin-top:.25em; padding:.05em .5em .12em;
     background:var(--ink); border-radius:999px; transform:rotate(2deg); letter-spacing:0}
