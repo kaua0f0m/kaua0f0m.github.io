@@ -6,151 +6,181 @@
 <title>HuniePop 2 — Kauã</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800;900&family=Lilita+One&family=Nunito:wght@400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{ --text:#fbf2f7; --muted:#a08c98; --soft:#c2adb9; --line:rgba(255,255,255,.1); --tint:#b8237a; --acc:#ff7ac0; }
+  /* fontes do próprio jogo: Teen no texto e Walibi Holland nos letreiros */
+  @font-face{font-family:"Teen"; src:url("huniepop-2/Teen.ttf"); font-weight:400}
+  @font-face{font-family:"Teen"; src:url("huniepop-2/Teen-Bold.ttf"); font-weight:700}
+  @font-face{font-family:"Walibi"; src:url("huniepop-2/WalibiHolland.ttf"); font-weight:400 900}
+
+  :root{ --fundo:#22103d; --fundo2:#3a1660; --text:#fff6fb; --muted:#c5a9dc; --soft:#ead9f6; --line:rgba(255,255,255,.12);
+    --rosa:#ff4fae; --ouro:#ffc93c; --agua:#34d6e3; --roxo:#8a3fd1; --card:rgba(255,255,255,.07); --S:62px; }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{background:#0a0509; scroll-behavior:smooth}
-  body{color:var(--text); font-family:"Inter Tight",system-ui,sans-serif; overflow-x:hidden}
+  html{background:var(--fundo); scroll-behavior:smooth}
+  body{color:var(--text); font-family:"Teen",system-ui,sans-serif; font-size:17px; overflow-x:hidden}
   .mono{font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.04em; text-transform:uppercase}
   a{color:inherit; text-decoration:none}
+  code{font-family:"JetBrains Mono"; font-size:13px; background:rgba(255,255,255,.1); padding:1px 6px; border-radius:4px; word-break:break-word}
 
-  .fade{position:fixed; inset:0; z-index:-1; pointer-events:none;
+  /* céu de fim de tarde na ilha, com brilhos */
+  .ceu{position:fixed; inset:0; z-index:-1; pointer-events:none;
     background:
-      radial-gradient(ellipse 75% 55% at 50% 0%, color-mix(in srgb, var(--tint) 58%, transparent), transparent 72%),
-      radial-gradient(ellipse 50% 45% at 100% 100%, rgba(120,80,255,.16), transparent 70%),
-      linear-gradient(180deg, color-mix(in srgb, var(--tint) 26%, #0a0509) 0%, #0e070c 65%, #0a0509 100%)}
-  .grain{position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.14; mix-blend-mode:overlay;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+      radial-gradient(ellipse 60% 45% at 85% 0%, rgba(255,79,174,.38), transparent 70%),
+      radial-gradient(ellipse 55% 50% at 0% 20%, rgba(52,214,227,.22), transparent 70%),
+      radial-gradient(ellipse 70% 40% at 50% 100%, rgba(255,201,60,.12), transparent 70%),
+      linear-gradient(180deg, var(--fundo2) 0%, var(--fundo) 60%)}
+  .ceu::after{content:""; position:absolute; inset:0; opacity:.5;
+    background-image:radial-gradient(1.5px 1.5px at 10% 20%, #fff, transparent), radial-gradient(1px 1px at 30% 65%, #fff, transparent), radial-gradient(1.5px 1.5px at 55% 15%, #fff, transparent),
+      radial-gradient(1px 1px at 75% 45%, #fff, transparent), radial-gradient(2px 2px at 90% 75%, #ffe7a8, transparent), radial-gradient(1px 1px at 42% 88%, #fff, transparent)}
 
-  header{display:flex; justify-content:space-between; align-items:center; padding:28px 48px; position:fixed; inset:0 0 auto; z-index:10; background:linear-gradient(color-mix(in srgb, var(--tint) 20%, #0a0509) 25%, transparent)}
-  .logo{font-weight:800; font-size:20px; letter-spacing:-.03em; display:flex; gap:10px; align-items:center}
-  .logo span{color:var(--muted); font-weight:500; transition:transform .2s}
-  .logo:hover span{transform:translateX(-3px); color:var(--text)}
-  .logo i{font-style:normal; color:var(--muted)}
-  header nav{display:flex; gap:28px}
-  header nav a{color:var(--muted); transition:color .2s}
-  header nav a:hover{color:var(--text)}
+  header{display:flex; justify-content:space-between; align-items:center; padding:22px 48px; position:fixed; inset:0 0 auto; z-index:10; transition:background .3s}
+  header.solido{background:rgba(34,16,61,.86); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); box-shadow:0 1px 0 var(--line)}
+  .voltar{font-weight:700; font-size:20px; display:flex; gap:10px; align-items:center}
+  .voltar span{color:var(--muted); transition:transform .2s}
+  .voltar:hover span{transform:translateX(-3px)}
+  header nav{display:flex; gap:26px}
+  header nav a{color:var(--muted)} header nav a:hover{color:var(--text)}
 
-  .stage{position:relative; height:clamp(420px,66vh,660px); margin-top:72px}
-  .stage canvas{position:absolute; inset:0; width:100%; height:100%}
-  .hud{position:absolute; left:48px; right:48px; bottom:18px; display:flex; justify-content:space-between; color:var(--muted); pointer-events:none}
-  .hud b{color:var(--acc); font-weight:500}
+  .wrap{max-width:1220px; margin:0 auto; padding:0 48px}
+  .letreiro{font-family:"Walibi"; font-weight:400; letter-spacing:.01em; color:var(--ouro);
+    -webkit-text-stroke:0; text-shadow:0 3px 0 #a3249a, 0 5px 0 #5b1777, 0 10px 20px rgba(0,0,0,.35)}
 
-  .wrap{max-width:1180px; margin:0 auto; padding:0 48px}
-  .intro{display:grid; gap:30px; padding:30px 0 10px}
-  .intro > div:last-child{display:grid; grid-template-columns:1.2fr 1fr; gap:48px; align-items:end}
-  .kicker{color:var(--muted); margin-bottom:22px; display:flex; gap:10px; align-items:center}
-  .kicker b{color:var(--acc); font-weight:500; border:1px solid currentColor; border-radius:4px; padding:0 5px}
-  h1{font-size:clamp(52px,8vw,124px); line-height:.86; letter-spacing:-.055em; font-weight:900}
-  h1 .dim{color:rgba(255,255,255,.3); font-weight:800}
-  .lead{font-size:19px; line-height:1.55; color:var(--soft)}
-  .lead b{color:var(--text); font-weight:500}
+  /* ---------- capa: logo + tabuleiro ---------- */
+  .capa{min-height:100vh; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:56px; align-items:center; padding:100px 0 40px}
+  .kicker{display:flex; gap:10px; align-items:center; color:var(--muted); margin-bottom:12px}
+  .kicker b{background:var(--rosa); color:#fff; border-radius:4px; padding:1px 6px; font-weight:500}
+  .ia-tag{border:1px dashed currentColor; border-radius:4px; padding:0 6px; opacity:.85}
+  .logo-jogo{display:block; width:min(440px,100%); height:auto; filter:drop-shadow(0 14px 26px rgba(0,0,0,.45)); animation:boia 5s ease-in-out infinite}
+  @keyframes boia{50%{transform:translateY(-6px) rotate(-.6deg)}}
+  h1{font-size:clamp(40px,4.6vw,62px); line-height:1; margin:14px 0 18px}
+  .lead{font-size:19px; line-height:1.55; color:var(--soft); max-width:520px}
+  .lead b{color:#fff}
+  .acoes{display:flex; gap:12px; flex-wrap:wrap; margin-top:26px}
+  .btn{display:inline-flex; align-items:center; background:linear-gradient(180deg, #ff74c0, #e8309a); color:#fff; font:700 18px "Teen"; padding:13px 24px; border-radius:999px; box-shadow:0 4px 0 #9c1a6c, 0 10px 24px -8px rgba(255,79,174,.7); transition:transform .15s, box-shadow .15s}
+  .btn:hover{transform:translateY(-2px)} .btn:active{transform:translateY(2px); box-shadow:0 2px 0 #9c1a6c}
+  .btn.claro{background:rgba(255,255,255,.1); box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
 
-  .hl{margin-top:56px; display:grid; grid-template-columns:1fr 1fr; border:1px solid rgba(255,255,255,.18); border-radius:16px; background:rgba(255,255,255,.06); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); overflow:hidden; scroll-margin-top:100px; box-shadow:0 30px 80px -30px color-mix(in srgb, var(--tint) 85%, transparent)}
-  .hl-part{padding:30px; display:flex; flex-direction:column}
-  .hl-part + .hl-part{border-left:1px solid rgba(255,255,255,.12)}
-  .hl-lbl{color:var(--text); display:flex; gap:12px; align-items:baseline; margin-bottom:8px}
-  .hl-lbl span{color:var(--muted)}
-  .hl-lbl em{font-style:normal; color:var(--acc); margin-left:auto}
-  .hl h3{font-size:28px; font-weight:800; letter-spacing:-.03em; margin-bottom:8px}
-  .hl-btn{align-self:flex-start; display:inline-flex; align-items:center; gap:14px; background:var(--text); color:#000; font-weight:700; font-size:19px; letter-spacing:-.02em; padding:13px 22px; border-radius:999px; transition:transform .2s, box-shadow .2s; margin-top:auto}
-  .hl-btn span{transition:transform .2s}
-  .hl-btn:hover{transform:translateY(-2px); box-shadow:0 10px 30px -8px var(--acc)}
-  .hl-btn:hover span{transform:translateX(4px)}
-  .hl-btn.ghost{background:transparent; color:var(--text); border:1px solid rgba(255,255,255,.3)}
-  .steps{list-style:none; counter-reset:s; margin:14px 0 22px}
-  .steps li{counter-increment:s; position:relative; padding:11px 0 11px 40px; border-bottom:1px solid var(--line); font-size:15px; line-height:1.6; color:#e4d6de}
+  /* o encontro (o tabuleiro de verdade, com as peças do jogo) */
+  .encontro{width:calc(var(--S)*7 + 36px); background:linear-gradient(180deg, rgba(138,63,209,.5), rgba(60,20,110,.7)); border:2px solid rgba(255,255,255,.22); border-radius:28px; padding:14px 18px 18px;
+    box-shadow:0 30px 70px -20px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.25)}
+  .par{display:flex; align-items:center; gap:10px; margin-bottom:10px}
+  .par img{width:52px; height:52px; filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+  .par img + img{margin-left:-18px}
+  .par p{line-height:1.15; font-size:14px; color:var(--muted)}
+  .par b{display:block; color:#fff; font-size:18px}
+  .par .mov{margin-left:auto; text-align:center; background:rgba(0,0,0,.25); border-radius:14px; padding:6px 12px}
+  .par .mov b{font-family:"Walibi"; font-size:26px; color:var(--ouro); line-height:1}
+  .par .mov span{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em}
+  .medidor{position:relative; height:22px; border-radius:999px; background:rgba(0,0,0,.35); overflow:hidden; margin-bottom:6px; box-shadow:inset 0 2px 4px rgba(0,0,0,.4)}
+  .medidor i{position:absolute; inset:0 auto 0 0; width:0; background:linear-gradient(90deg, #ff4fae, #ffc93c); border-radius:999px; transition:width .4s}
+  .medidor span{position:absolute; inset:0; display:grid; place-items:center; font:700 13px "Teen"; text-shadow:0 1px 2px rgba(0,0,0,.6)}
+  .paixao{display:flex; align-items:center; gap:6px; font-size:13px; color:var(--muted); margin-bottom:10px}
+  .paixao em{font-style:normal; display:flex; gap:2px}
+  .paixao em img{width:16px; height:16px; opacity:.25; transition:opacity .2s, transform .2s}
+  .paixao em img.on{opacity:1; transform:scale(1.15)}
+  .paixao strong{margin-left:auto; color:var(--ouro)}
+  .tab{position:relative; width:calc(var(--S)*7); height:calc(var(--S)*7); border-radius:16px; background:rgba(0,0,0,.28); overflow:hidden; touch-action:none; user-select:none; -webkit-user-select:none;
+    background-image:linear-gradient(rgba(255,255,255,.05) 50%, transparent 50%), linear-gradient(90deg, rgba(255,255,255,.05) 50%, transparent 50%); background-size:calc(var(--S)*2) calc(var(--S)*2)}
+  .tk{position:absolute; left:0; top:0; width:var(--S); height:var(--S); padding:4px; cursor:pointer; transition:transform .2s cubic-bezier(.3,.7,.4,1.1), opacity .2s, scale .2s; will-change:transform}
+  .tk img{width:100%; height:100%; display:block; pointer-events:none; transition:filter .15s, transform .15s}
+  .tk:hover img{filter:brightness(1.15)}
+  .tk.sel img{transform:scale(1.14); filter:brightness(1.2) drop-shadow(0 0 8px #fff)}
+  .tk.some{scale:0; opacity:0}
+  .tk.dica img{animation:dica .7s ease-in-out 3}
+  @keyframes dica{50%{transform:scale(1.18) rotate(-6deg)}}
+  .ponto{position:absolute; z-index:5; pointer-events:none; font:400 22px "Walibi"; color:#fff; text-shadow:0 2px 0 #a3249a; animation:sobe .9s ease-out forwards; transform:translate(-50%,-50%)}
+  .ponto.ruim{color:#d9a6ff; text-shadow:0 2px 0 #3d1466}
+  @keyframes sobe{to{opacity:0; margin-top:-46px}}
+  .fim{position:absolute; inset:0; z-index:8; display:none; place-items:center; align-content:center; gap:18px; background:rgba(34,16,61,.72); backdrop-filter:blur(3px); text-align:center}
+  .fim.on{display:grid}
+  .fim .letreiro{font-size:clamp(40px,8vw,58px); animation:pula .5s cubic-bezier(.3,1.6,.5,1)}
+  .fim.ruim .letreiro{color:#c78cff; text-shadow:0 3px 0 #4d1a7a, 0 5px 0 #2a0d45, 0 10px 20px rgba(0,0,0,.35)}
+  .fim p{color:var(--soft); font-size:15px; max-width:80%}
+  @keyframes pula{from{transform:scale(.3)}}
+  .legenda{display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:12px; font-size:13px; color:var(--soft)}
+  .legenda span{display:flex; align-items:center; gap:4px}
+  .legenda img{width:20px; height:20px}
+  .comojoga{font-size:13px; color:var(--muted); margin-top:8px; line-height:1.45}
+
+  /* desfile das garotas */
+  .desfile{margin:20px 0 0; overflow:hidden; -webkit-mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)}
+  .desfile div{display:flex; gap:22px; width:max-content; animation:desfila 50s linear infinite}
+  .desfile img{width:96px; height:96px; filter:drop-shadow(0 6px 8px rgba(0,0,0,.35)); animation:balanca 2.4s ease-in-out infinite}
+  .desfile img:nth-child(odd){animation-delay:-1.2s}
+  .desfile:hover div{animation-play-state:paused}
+  @keyframes desfila{to{transform:translateX(-50%)}}
+  @keyframes balanca{50%{transform:translateY(-8px) rotate(3deg)}}
+
+  /* ---------- instalar e o resto ---------- */
+  h2{font-family:"Walibi"; font-weight:400; font-size:36px; line-height:1.05; color:var(--ouro); text-shadow:0 3px 0 #a3249a, 0 5px 0 #5b1777}
+  .hl{margin-top:90px; display:grid; grid-template-columns:1fr 1fr; border-radius:28px; overflow:hidden; scroll-margin-top:90px; background:var(--card); border:2px solid rgba(255,255,255,.14)}
+  .hl-part{padding:32px; display:flex; flex-direction:column}
+  .hl-part + .hl-part{border-left:2px solid rgba(255,255,255,.1)}
+  .hl-lbl{display:flex; gap:12px; align-items:baseline; margin-bottom:8px; color:var(--muted)}
+  .hl-lbl em{font-style:normal; color:#22103d; background:var(--ouro); border-radius:4px; padding:0 6px; margin-left:auto}
+  .hl h3{font-size:26px; margin-bottom:6px}
+  .steps{list-style:none; counter-reset:s; margin:12px 0 24px}
+  .steps li{counter-increment:s; position:relative; padding:11px 0 11px 42px; border-bottom:1px solid var(--line); line-height:1.5; color:var(--soft)}
   .steps li:last-child{border-bottom:0}
-  .steps li::before{content:counter(s, decimal-leading-zero); position:absolute; left:0; top:14px; font-family:"JetBrains Mono"; font-size:12px; color:var(--muted)}
-  code{font-family:"JetBrains Mono"; font-size:13px; color:var(--text); background:rgba(255,255,255,.08); padding:1px 6px; border-radius:4px; word-break:break-word}
-  .hl-foot{grid-column:1 / -1; border-top:1px solid rgba(255,255,255,.12); padding:18px 30px; color:var(--muted); display:flex; gap:22px; flex-wrap:wrap; line-height:1.8}
-  .hl-foot a{color:var(--soft); text-decoration:underline; text-underline-offset:3px; text-decoration-color:rgba(255,255,255,.3)}
-  .txt{color:var(--soft); font-size:15px; line-height:1.6}
-  .txt b{color:var(--text); font-weight:500}
+  .steps li::before{content:counter(s); position:absolute; left:0; top:9px; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font:400 16px "Walibi"; color:#fff;
+    background:radial-gradient(circle at 35% 30%, #ff9bd2, #e8309a 70%); box-shadow:0 2px 0 #9c1a6c}
+  .hl .btn{align-self:flex-start; margin-top:auto}
+  .txt{color:var(--soft); line-height:1.55} .txt b{color:#fff}
+  .hl-foot{grid-column:1 / -1; border-top:2px solid rgba(255,255,255,.1); padding:16px 32px; color:var(--muted); display:flex; gap:22px; flex-wrap:wrap; line-height:1.8}
+  .hl-foot a{color:var(--soft); text-decoration:underline; text-underline-offset:3px}
 
-  .group{margin-top:110px; scroll-margin-top:110px; display:grid; grid-template-columns:280px minmax(0,1fr); gap:48px}
-  .group h2{font-size:30px; font-weight:800; letter-spacing:-.03em; line-height:1.05}
-  .nums{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:24px}
-  .num{border:1px solid var(--line); border-radius:12px; padding:16px; background:rgba(255,255,255,.03)}
-  .num b{display:block; font-size:34px; font-weight:900; letter-spacing:-.03em; color:var(--acc); line-height:1}
-  .num span{display:block; color:var(--soft); font-size:13px; margin-top:6px; line-height:1.4}
+  .group{margin-top:100px; scroll-margin-top:100px; display:grid; grid-template-columns:280px minmax(0,1fr); gap:48px}
   .notes{list-style:none; border-top:1px solid var(--line)}
-  .notes li{position:relative; padding:16px 0 16px 40px; border-bottom:1px solid var(--line); color:var(--soft); font-size:15px; line-height:1.6}
-  .notes li::before{content:"—"; position:absolute; left:0; color:var(--muted)}
-  .notes b{color:var(--text); font-weight:500}
+  .notes li{position:relative; padding:15px 0 15px 38px; border-bottom:1px solid var(--line); color:var(--soft); line-height:1.55; overflow-wrap:anywhere}
+  .notes li::before{content:""; position:absolute; left:0; top:15px; width:24px; height:24px; background:url("huniepop-2/t_passion.webp") center/contain no-repeat}
+  .notes b{color:#fff}
+  .notes a{text-decoration:underline; text-underline-offset:3px}
   .chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
-  .chips span{border:1px solid rgba(255,122,192,.4); color:var(--acc); border-radius:999px; padding:4px 12px; font-size:13px; font-weight:700}
+  .chips span{border:1.5px solid rgba(255,201,60,.5); color:var(--ouro); border-radius:999px; padding:3px 12px; font-size:14px; font-weight:700}
+  pre{font-family:"JetBrains Mono"; font-size:13px; line-height:1.7; background:rgba(0,0,0,.3); border:1px solid var(--line); border-radius:12px; padding:14px 16px; overflow-x:auto; margin:10px 0}
 
-  footer{margin-top:120px; display:flex; justify-content:space-between; padding:24px 48px 28px; color:var(--muted); gap:16px; flex-wrap:wrap; border-top:1px solid var(--line)}
+  footer{margin-top:110px; display:flex; justify-content:space-between; padding:24px 48px 28px; color:var(--muted); gap:16px; flex-wrap:wrap; border-top:1px solid var(--line)}
   footer a:hover{color:var(--text)}
   .foot-r{display:flex; gap:18px; align-items:center; flex-wrap:wrap}
-  .debug{font:inherit; text-transform:inherit; letter-spacing:inherit; color:var(--muted); background:none; border:1px dashed rgba(255,255,255,.2); border-radius:6px; padding:3px 8px; cursor:pointer}
+  .debug{font:inherit; text-transform:inherit; letter-spacing:inherit; color:var(--muted); background:none; border:1px dashed rgba(255,255,255,.25); border-radius:6px; padding:3px 8px; cursor:pointer}
   .debug:hover{color:var(--text); border-color:var(--text)}
 
   /* aviso de +18 */
-  .gate{display:none; position:fixed; inset:0; z-index:100; place-items:center; padding:16px; background:rgba(10,5,9,.55); backdrop-filter:blur(22px) saturate(.8); -webkit-backdrop-filter:blur(22px) saturate(.8)}
+  .gate{display:none; position:fixed; inset:0; z-index:100; place-items:center; padding:16px; background:rgba(20,8,36,.6); backdrop-filter:blur(22px) saturate(.8); -webkit-backdrop-filter:blur(22px) saturate(.8)}
   .gated .gate{display:grid}
   .gated body{overflow:hidden}
-  .gate-card{width:min(480px,100%); border:1px solid rgba(255,255,255,.18); border-radius:18px; background:color-mix(in srgb, var(--tint) 22%, #0e070c); padding:34px 30px 28px; box-shadow:0 40px 100px -20px rgba(0,0,0,.8), 0 0 80px -30px var(--acc)}
-  .gate-card .badge{display:inline-flex; align-items:center; justify-content:center; width:64px; height:64px; border-radius:14px; background:#ff3b5c; color:#000; font-weight:900; font-size:26px; margin-bottom:20px}
-  .gate-card h2{font-size:30px; font-weight:800; letter-spacing:-.03em; line-height:1.1; margin-bottom:12px}
-  .gate-card p{color:var(--soft); font-size:15px; line-height:1.6}
+  .gate-card{width:min(480px,100%); border:2px solid rgba(255,255,255,.18); border-radius:26px; background:#2b1350; padding:34px 30px 28px; box-shadow:0 40px 100px -20px rgba(0,0,0,.8), 0 0 80px -30px var(--rosa)}
+  .gate-card .badge{display:inline-flex; align-items:center; justify-content:center; width:64px; height:64px; border-radius:18px; background:var(--rosa); color:#fff; font:400 26px "Walibi"; margin-bottom:20px}
+  .gate-card h2{font-size:30px; margin-bottom:12px}
+  .gate-card p{color:var(--soft); line-height:1.6}
   .gate-card p + p{margin-top:10px}
   .gate-btns{display:flex; gap:12px; margin-top:26px; flex-wrap:wrap}
-  .gate-btns button, .gate-btns a{font:700 16px "Inter Tight"; padding:13px 20px; border-radius:999px; cursor:pointer; border:1px solid rgba(255,255,255,.25); background:transparent; color:var(--text)}
-  .gate-btns button{background:var(--text); color:#000; border-color:var(--text)}
-  .gate-btns :focus-visible{outline:2px solid var(--acc); outline-offset:3px}
+  .gate-btns button, .gate-btns a{font:700 16px "Teen"; padding:13px 20px; border-radius:999px; cursor:pointer; border:1.5px solid rgba(255,255,255,.3); background:transparent; color:var(--text)}
+  .gate-btns button{background:var(--text); color:#2b1350; border-color:var(--text)}
+  .gate-btns :focus-visible{outline:2px solid var(--rosa); outline-offset:3px}
 
-  @media (max-width:900px){
-    header{padding:18px 16px} header nav{gap:16px}
-    .stage{height:clamp(320px,50vh,460px); margin-top:58px}
-    .hud{left:16px; right:16px}
+  @media (max-width:1040px){
+    header{padding:16px} header nav{gap:16px}
     .wrap{padding:0 16px}
-    .intro > div:last-child{grid-template-columns:1fr; gap:22px}
-    .hl{grid-template-columns:1fr}
-    .hl-part{padding:22px 18px}
-    .hl-part + .hl-part{border-left:0; border-top:1px solid rgba(255,255,255,.12)}
-    .hl-btn{align-self:stretch; justify-content:space-between}
+    .capa{grid-template-columns:minmax(0,1fr); gap:30px; padding-top:84px; min-height:0; justify-items:center}
+    .capa > div:first-child{justify-self:stretch}
+    :root{--S:min(52px, calc((100vw - 32px - 28px) / 7))}
+    .encontro{padding:12px 14px 14px; border-radius:24px}
+    .hl{grid-template-columns:1fr; margin-top:70px}
+    .hl-part{padding:24px 18px}
+    .hl-part + .hl-part{border-left:0; border-top:2px solid rgba(255,255,255,.1)}
+    .hl .btn{align-self:stretch; justify-content:center}
     .hl-foot{padding:16px 18px}
     .group{grid-template-columns:minmax(0,1fr); gap:18px; margin-top:80px}
-    .nums{grid-template-columns:1fr 1fr 1fr; gap:6px} .num{padding:12px 10px} .num b{font-size:24px} .num span{font-size:11px}
+    .desfile img{width:72px; height:72px}
     .gate-btns > *{flex:1; display:inline-flex; align-items:center; justify-content:center; text-align:center}
     footer{padding:20px 16px 26px}
   }
-  .ia-tag{border:1px dashed currentColor; border-radius:4px; padding:0 6px; opacity:.85}
-
-  /* ---------- passada 2: festa na piscina ---------- */
-  :root{--tint:#0e8aa0; --acc:#ffd23f; --rosa:#ff5fa2; --titulo:"Lilita One","Nunito",sans-serif}
-  html{background:#06222b}
-  body{font-family:"Nunito",system-ui,sans-serif}
-  .fade{background:
-      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(24,190,210,.45), transparent 72%),
-      radial-gradient(ellipse 50% 45% at 100% 100%, rgba(255,95,162,.18), transparent 70%),
-      linear-gradient(180deg, #0b4a5a 0%, #082f3a 55%, #06222b 100%)}
-  header{background:linear-gradient(rgba(6,34,43,.7), transparent)}
-  h1,.group h2,.hl h3,.hl-btn,.gate-card h2,.num b{font-family:var(--titulo); font-weight:400; letter-spacing:0}
-  h1{font-size:clamp(44px,6.4vw,92px); line-height:1; color:#fff; text-shadow:0 4px 0 #b3195f}
-  .hl-btn{background:var(--rosa); color:#fff}
-  .hl-btn.ghost{background:transparent}
-  .hl{border-radius:22px; border-color:rgba(255,255,255,.22)}
-  .group h2{font-size:34px; color:#ffe27a}
-  .notes li::before{content:"♥"; color:var(--rosa); font-size:12px; top:20px}
-  .chips span{border-color:rgba(255,210,63,.5)}
-  .capa{position:relative; height:clamp(400px,48vw,640px); margin-top:0; display:grid; align-items:end; overflow:hidden;
-    background:url("huniepop-2/hero.jpg") 60% 30%/cover no-repeat}
-  .capa::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,34,43,.35) 0%, transparent 25%, transparent 55%, #082f3a 100%)}
-  .capa .logo2{position:absolute; left:clamp(16px,4vw,64px); bottom:clamp(20px,5vw,60px); z-index:2; width:clamp(210px,32vw,440px); height:auto; filter:drop-shadow(0 8px 22px rgba(0,0,0,.5))}
-  .stage{margin-top:0; height:clamp(340px,52vh,540px)}
-  .intro{padding-top:10px}
-  @media (max-width:900px){ .capa{height:62vw; min-height:300px; background-position:68% 30%} .capa .logo2{width:58vw} .stage{margin-top:0; height:clamp(300px,46vh,420px)} }
-  .depot pre{font-family:"JetBrains Mono",monospace; font-size:13px; line-height:1.7; background:rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.1); border-radius:10px; padding:14px 16px; overflow-x:auto; margin:10px 0; white-space:pre}
-  .depot code{word-break:break-all} .depot li{overflow-wrap:anywhere}
+  @media (prefers-reduced-motion:reduce){ .logo-jogo, .desfile div, .desfile img{animation:none} }
 </style>
 </head>
 <body>
-<div class="fade" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
+<div class="ceu" aria-hidden="true"></div>
 
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-t">
   <div class="gate-card">
@@ -162,28 +192,41 @@
   </div>
 </div>
 
-<header>
-  <a class="logo" href="index.html#projetos"><span>←</span> kauã<i>.</i></a>
+<header id="topo">
+  <a class="voltar" href="index.html#projetos"><span>←</span> kauã</a>
   <nav class="mono"><a href="#instalar">Instalar</a><a href="#traducao">Tradução</a><a href="https://github.com/kaua0f0m/huniepop2-ptbr" target="_blank" rel="noopener">GitHub</a></nav>
 </header>
 
-<section class="capa" aria-label="HuniePop 2: Double Date"><img class="logo2" src="huniepop-2/logo.png" alt="HuniePop 2: Double Date"></section>
-
-<section class="stage" aria-hidden="true">
-  <canvas id="stage"></canvas>
-  <div class="hud mono"><span>Pontos <b id="score">0</b></span><span id="combo">combine 3 ou mais</span></div>
-</section>
-
 <main class="wrap">
-  <section class="intro">
+  <section class="capa">
     <div>
       <p class="kicker mono"><b>18+</b> <span class="ia-tag">feita com Gemini</span></p>
-      <h1>em português.</h1>
-    </div>
-    <div>
+      <img class="logo-jogo" src="huniepop-2/logo.webp" alt="HuniePop 2: Double Date">
+      <h1 class="letreiro">em português!</h1>
       <p class="lead">O puzzle de namoro em dupla, <b>localizado</b> em vez de traduzido ao pé da letra: gírias, trocadilhos, duplo sentido e a personalidade de cada personagem, com a sincronia labial intacta.</p>
+      <div class="acoes">
+        <a class="btn" href="#instalar">Instalar a tradução</a>
+        <a class="btn claro" href="#traducao">O que foi traduzido</a>
+      </div>
+    </div>
+
+    <div class="encontro" id="encontro">
+      <div class="par">
+        <img id="g1" src="huniepop-2/h_lola.webp" alt=""><img id="g2" src="huniepop-2/h_jessie.webp" alt="">
+        <p>Encontro com<b id="nomes">Lola e Jessie</b></p>
+        <div class="mov"><b id="mov">20</b><span>Movimentos</span></div>
+      </div>
+      <div class="medidor" aria-label="Afeição"><i id="barra"></i><span id="afeicao">Afeição 0 / 1600</span></div>
+      <div class="paixao">Paixão <em id="paixao"></em><strong id="mult">×1</strong></div>
+      <div class="tab" id="tab">
+        <div class="fim" id="fim"><div class="letreiro" id="fim-t">Sucesso!</div><p id="fim-p"></p><button class="btn" id="denovo" type="button">Jogar de novo</button></div>
+      </div>
+      <div class="legenda" id="legenda"></div>
+      <p class="comojoga">Arraste uma peça para o lado (ou clique em duas vizinhas) para formar 3 iguais. Quatro ou mais viram uma peça turbinada, que limpa a linha inteira.</p>
     </div>
   </section>
+
+  <div class="desfile" aria-hidden="true"><div id="desfile"></div></div>
 
   <div class="hl" id="instalar">
     <div class="hl-part">
@@ -194,7 +237,7 @@
         <li>Extraia tudo na pasta do jogo, onde fica o <code>HuniePop 2 - Double Date.exe</code>.</li>
         <li>Abra o jogo pela Steam. A tradução carrega sozinha.</li>
       </ol>
-      <a class="hl-btn gate18" href="https://github.com/kaua0f0m/huniepop2-ptbr/releases/download/v1.2.0/HuniePop2-PTBR-Completo-v1.2.0.zip" target="_blank" rel="noopener">Baixar o completo</a>
+      <a class="btn gate18" href="https://github.com/kaua0f0m/huniepop2-ptbr/releases/download/v1.2.0/HuniePop2-PTBR-Completo-v1.2.0.zip" target="_blank" rel="noopener">Baixar o completo</a>
     </div>
     <div class="hl-part">
       <p class="hl-lbl mono">Só o plugin</p>
@@ -204,7 +247,7 @@
         <li>Extraia a pasta <code>BepInEx</code> dentro da pasta do jogo, juntando com a que você já tem.</li>
       </ol>
       <p class="txt" style="margin-bottom:22px">Precisa ser o <b>BepInEx 5 x64</b>.</p>
-      <a class="hl-btn ghost gate18" href="https://github.com/kaua0f0m/huniepop2-ptbr/releases/download/v1.2.0/HuniePop2-PTBR-ApenasPlugin-v1.2.0.zip" target="_blank" rel="noopener">Baixar só o plugin</a>
+      <a class="btn claro gate18" href="https://github.com/kaua0f0m/huniepop2-ptbr/releases/download/v1.2.0/HuniePop2-PTBR-ApenasPlugin-v1.2.0.zip" target="_blank" rel="noopener">Baixar só o plugin</a>
     </div>
     <div class="hl-foot mono">
       <span>Desinstalar: apague <code>BepInEx/plugins/HuniePop2PTBR</code></span>
@@ -215,16 +258,14 @@
 
   <section class="group" id="traducao">
     <h2>O que está traduzido</h2>
-    <div>
-      <ul class="notes">
-        <li>Todos os diálogos de encontro, respostas de presentes, conversas e cenas pós-encontro, incluindo as <b>variações para protagonista masculino e feminino</b>.</li>
-        <li>Perfis, trajes, penteados, comidas, vitaminas, sapatos, presentes e bagagens.</li>
-        <li>Narração do prólogo cósmico, conversas no quarto com a Kyu, códigos secretos e toda a interface do celular <b>HunieBee</b>:
-          <div class="chips"><span>Chad / Stacy</span><span>Cara / Garota Comum</span><span>Incel / Femcel</span><span>Modo Alfa</span><span>Pacote da Polly</span></div></li>
-        <li><b>Acentos em todo o jogo.</b> As fontes do TextMeshPro são reconstruídas a partir das fontes originais, mantendo contorno, sombra e cor.</li>
-        <li><b>Sincronia labial intacta.</b> Marcadores de fala, pausas dramáticas e ícones coloridos do texto continuam funcionando.</li>
-      </ul>
-    </div>
+    <ul class="notes">
+      <li>Todos os diálogos de encontro, respostas de presentes, conversas e cenas pós-encontro, incluindo as <b>variações para protagonista masculino e feminino</b>.</li>
+      <li>Perfis, trajes, penteados, comidas, vitaminas, sapatos, presentes e bagagens.</li>
+      <li>Narração do prólogo cósmico, conversas no quarto com a Kyu, códigos secretos e toda a interface do celular <b>HunieBee</b>:
+        <div class="chips"><span>Chad / Stacy</span><span>Cara / Garota Comum</span><span>Incel / Femcel</span><span>Modo Alfa</span><span>Pacote da Polly</span></div></li>
+      <li><b>Acentos em todo o jogo.</b> As fontes do TextMeshPro são reconstruídas a partir das fontes originais, mantendo contorno, sombra e cor.</li>
+      <li><b>Sincronia labial intacta.</b> Marcadores de fala, pausas dramáticas e ícones coloridos do texto continuam funcionando.</li>
+    </ul>
   </section>
 
   <section class="group">
@@ -232,23 +273,24 @@
     <ul class="notes">
       <li>O plugin é um <b>BepInEx 5 + Harmony</b> e compila com o <code>csc.exe</code> do próprio Windows, sem Visual Studio: <code>build.bat -GameDir "pasta do jogo"</code>.</li>
       <li>O <code>translations.tsv</code> é editável sem recompilar. O texto original do jogo <b>não é distribuído</b>: cada linha usa o hash da frase em inglês, que dá para calcular com <code>ferramentas/hash.py</code>.</li>
-      <li>Código sob licença MIT. Detalhes no <a href="https://github.com/kaua0f0m/huniepop2-ptbr" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">README</a>.</li>
+      <li>Código sob licença MIT. Detalhes no <a href="https://github.com/kaua0f0m/huniepop2-ptbr" target="_blank" rel="noopener">README</a>.</li>
     </ul>
   </section>
-  <section class="group depot">
+
+  <section class="group">
     <h2>Se o jogo atualizar</h2>
     <ul class="notes">
-        <li><b>Ache a versão certa no SteamDB:</b> abra <a href="https://steamdb.info/app/930210/depots/" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">steamdb.info/app/930210/depots</a>, entre no depot do Windows e, na aba <b>Manifests</b>, anote o número do manifest de por volta de 19/11/2026, quando a tradução v1.2.0 saiu.</li>
-        <li><b>Baixe pelo console da Steam:</b> cole <code>steam://open/console</code> na barra do navegador e digite (troque DEPOT e MANIFEST pelos números que você anotou):
-          <pre>download_depot 930210 DEPOT MANIFEST</pre></li>
-        <li><b>Copie por cima do jogo:</b> o download vai para <code>steamapps/content/app_930210/depot_DEPOT/</code>. Copie o conteúdo para a pasta do HuniePop 2 e instale a tradução de novo.</li>
-        <li><b>Para a Steam não atualizar sozinha:</b> Propriedades → Atualizações → “Atualizar este jogo somente quando eu o iniciar”.</li>
+      <li><b>Ache a versão certa no SteamDB:</b> abra <a href="https://steamdb.info/app/930210/depots/" target="_blank" rel="noopener">steamdb.info/app/930210/depots</a>, entre no depot do Windows e, na aba <b>Manifests</b>, anote o número do manifest de por volta de 19/11/2026, quando a tradução v1.2.0 saiu.</li>
+      <li><b>Baixe pelo console da Steam:</b> cole <code>steam://open/console</code> na barra do navegador e digite (troque DEPOT e MANIFEST pelos números que você anotou):
+        <pre>download_depot 930210 DEPOT MANIFEST</pre></li>
+      <li><b>Copie por cima do jogo:</b> o download vai para <code>steamapps/content/app_930210/depot_DEPOT/</code>. Copie o conteúdo para a pasta do HuniePop 2 e instale a tradução de novo.</li>
+      <li><b>Para a Steam não atualizar sozinha:</b> Propriedades → Atualizações → “Atualizar este jogo somente quando eu o iniciar”.</li>
     </ul>
   </section>
 </main>
 
 <footer class="mono">
-  <span>Mod não oficial, feito por fã, sem afiliação com a HuniePot · feito com IA (Gemini)</span>
+  <span>Mod não oficial, feito por fã, sem afiliação com a HuniePot · feito com IA (Gemini) · peças, cabeças e fontes vêm do jogo</span>
   <span class="foot-r"><button type="button" class="debug" id="debug18" title="Apaga a confirmação salva e mostra o aviso de novo">debug: aviso +18</button><a href="index.html#projetos">voltar aos projetos</a></span>
 </footer>
 
@@ -267,131 +309,177 @@
   document.getElementById('gate').addEventListener('click', e => { if (e.target.id === 'gate') close(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('gated')) close(); });
   document.getElementById('debug18').addEventListener('click', () => { try { localStorage.removeItem(KEY); } catch(e){} pending = null; root.classList.add('gated'); ok.focus(); });
+  const topo = document.getElementById('topo');
+  addEventListener('scroll', () => topo.classList.toggle('solido', scrollY > 40), {passive:true});
 })();
 
-/* ===== palco: tabuleiro de combinar 3 que joga sozinho (peças originais) ===== */
+/* ===== as garotas ===== */
+const GAROTAS = ['abia','ashley','brooke','candace','jessie','kyu','lailani','lillian','lola','nora','polly','sarah','zoey'];
+const nomeDe = g => g[0].toUpperCase() + g.slice(1);
+document.getElementById('desfile').innerHTML = [...GAROTAS, ...GAROTAS].map(g => `<img src="huniepop-2/h_${g}.webp" alt="">`).join('');
+
+/* ===== o encontro: match-3 jogável com as peças do jogo ===== */
 (() => {
-  const cv = document.getElementById('stage'), ctx = cv.getContext('2d');
-  const scoreEl = document.getElementById('score'), comboEl = document.getElementById('combo');
-  const KINDS = [
-    {c:'#ff5fa2', draw:'heart'}, {c:'#4dd9ff', draw:'drop'}, {c:'#7ae6c8', draw:'diamond'},
-    {c:'#ffd23f', draw:'star'},  {c:'#ff9a3d', draw:'flower'}, {c:'#b18cff', draw:'bell'} ];
-  let COLS = 9, ROWS = 5, W = 0, H = 0, cell = 50, bx = 0, by = 0;
-  let board = [], phase = 'idle', timer = 0, swapPair = null, score = 0, shown = 0, cascade = 0;
-  const parts = [], pops = [];
+  const N = 7, ALVO = 1600, MOVS = 20;
+  // nomes como estão na tradução do jogo
+  const TIPOS = {
+    talent:{nome:'Talento', af:true}, flirtation:{nome:'Flerte', af:true}, romance:{nome:'Romance', af:true}, sexuality:{nome:'Sexualidade', af:true},
+    passion:{nome:'Paixão'}, sentiment:{nome:'Sentimento'}, joy:{nome:'Alegria'}, broken:{nome:'Coração Partido'} };
+  const SORTEIO = [['talent',15],['flirtation',15],['romance',15],['sexuality',15],['passion',10],['sentiment',9],['joy',7],['broken',14]];
+  const TOTAL = SORTEIO.reduce((s, x) => s + x[1], 0);
+  const sortear = () => { let r = Math.random() * TOTAL; for (const [t, p] of SORTEIO){ if ((r -= p) < 0) return t; } return 'talent'; };
 
-  function size(){ const dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
-    const nc = W < 600 ? 6 : W < 900 ? 7 : 9; if (nc !== COLS){ COLS = nc; init(); }
-    cell = Math.min((W - 32)/COLS, (H - 70)/ROWS, 92); bx = (W - cell*COLS)/2; by = (H - 40 - cell*ROWS)/2 + 10; }
+  const tab = document.getElementById('tab'), fim = document.getElementById('fim');
+  const elMov = document.getElementById('mov'), elBarra = document.getElementById('barra'), elAf = document.getElementById('afeicao'),
+        elPai = document.getElementById('paixao'), elMult = document.getElementById('mult');
+  document.getElementById('legenda').innerHTML = Object.entries(TIPOS).map(([t, d]) => `<span><img src="huniepop-2/t_${t}.webp" alt="">${d.nome}</span>`).join('');
+  elPai.innerHTML = Array.from({length:5}, () => '<img src="huniepop-2/t_passion.webp" alt="">').join('');
 
-  const rnd = n => Math.random()*n | 0;
-  const tok = t => ({t, ox:0, oy:0, s:1, dying:false});
-  function init(){
-    board = [];
-    for (let r = 0; r < ROWS; r++){ board.push([]);
-      for (let c = 0; c < COLS; c++){ let t; do t = rnd(KINDS.length); while ((c > 1 && board[r][c-1].t === t && board[r][c-2].t === t) || (r > 1 && board[r-1][c].t === t && board[r-2][c].t === t)); board[r].push(tok(t)); } }
-    phase = 'idle'; timer = 0;
+  let S = 62, grade = [], sel = null, ocupado = false, movs, afeicao, paixao, acabou, timerDica;
+
+  const medir = () => { S = tab.clientWidth / N; grade.flat().forEach(p => p && pos(p)); };
+  const pos = p => { p.el.style.transform = `translate(${p.c * S}px, ${p.r * S}px)`; };
+  const img = p => `huniepop-2/t_${p.t}${p.power ? '_power' : ''}.webp`;
+  function nova(t, r, c, power = false){
+    const el = document.createElement('div'); el.className = 'tk';
+    const p = {t, r, c, power, el}; el.innerHTML = `<img src="${img(p)}" alt="">`; el._p = p; tab.appendChild(el); return p;
   }
-  function matches(){
-    const hit = new Set();
-    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS - 2; c++){ const t = board[r][c].t; if (board[r][c+1].t === t && board[r][c+2].t === t){ let k = c; while (k < COLS && board[r][k].t === t){ hit.add(r*COLS + k); k++; } } }
-    for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS - 2; r++){ const t = board[r][c].t; if (board[r+1][c].t === t && board[r+2][c].t === t){ let k = r; while (k < ROWS && board[k][c].t === t){ hit.add(k*COLS + c); k++; } } }
-    return hit;
+  const espera = ms => new Promise(r => setTimeout(r, ms));
+
+  function encaixes(){
+    const runs = [];
+    for (let r = 0; r < N; r++){ let c = 0; while (c < N){ let k = c + 1; while (k < N && grade[r][k].t === grade[r][c].t) k++; if (k - c >= 3) runs.push(Array.from({length:k-c}, (_, i) => grade[r][c+i])); c = k; } }
+    for (let c = 0; c < N; c++){ let r = 0; while (r < N){ let k = r + 1; while (k < N && grade[k][c].t === grade[r][c].t) k++; if (k - r >= 3) runs.push(Array.from({length:k-r}, (_, i) => grade[r+i][c])); r = k; } }
+    return runs;
   }
-  const swap = (a, b) => { const t = board[a[0]][a[1]]; board[a[0]][a[1]] = board[b[0]][b[1]]; board[b[0]][b[1]] = t; };
-  function findMoves(){
-    const moves = [];
-    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) for (const [dr, dc] of [[0,1],[1,0]]){
-      const r2 = r + dr, c2 = c + dc; if (r2 >= ROWS || c2 >= COLS) continue;
-      swap([r,c],[r2,c2]); const n = matches().size; swap([r,c],[r2,c2]); if (n) moves.push([[r,c],[r2,c2], n]); }
-    return moves;
+  function jogadas(){
+    const res = [];
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) for (const [dr, dc] of [[0,1],[1,0]]){
+      const r2 = r + dr, c2 = c + dc; if (r2 >= N || c2 >= N) continue;
+      trocaGrade(grade[r][c], grade[r2][c2]); const ok = encaixes().length; trocaGrade(grade[r][c], grade[r2][c2]);
+      if (ok) res.push([grade[r][c], grade[r2][c2]]); }
+    return res;
+  }
+  function trocaGrade(a, b){ const ar = a.r, ac = a.c; a.r = b.r; a.c = b.c; b.r = ar; b.c = ac; grade[a.r][a.c] = a; grade[b.r][b.c] = b; }
+
+  function montar(){
+    tab.querySelectorAll('.tk').forEach(e => e.remove());
+    do {
+      grade = [];
+      for (let r = 0; r < N; r++){ grade.push([]); for (let c = 0; c < N; c++){ let t;
+        do t = sortear(); while ((c > 1 && grade[r][c-1].t === t && grade[r][c-2].t === t) || (r > 1 && grade[r-1][c].t === t && grade[r-2][c].t === t));
+        grade[r].push({t, r, c}); } }
+    } while (!jogadas().length);
+    grade = grade.map(l => l.map(x => nova(x.t, x.r, x.c)));
+    medir();
   }
 
-  function shape(kind, x, y, s){
-    const k = KINDS[kind]; ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-    const g = ctx.createRadialGradient(-.15, -.2, .05, 0, 0, .5); g.addColorStop(0, '#fff'); g.addColorStop(.35, k.c); g.addColorStop(1, k.c);
-    ctx.fillStyle = g; ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = .05; ctx.beginPath();
-    if (k.draw === 'heart'){ ctx.moveTo(0, .34); ctx.bezierCurveTo(-.55, -.02, -.32, -.5, 0, -.2); ctx.bezierCurveTo(.32, -.5, .55, -.02, 0, .34); }
-    else if (k.draw === 'drop'){ ctx.moveTo(0, -.4); ctx.bezierCurveTo(.2, -.1, .32, .05, .32, .15); ctx.arc(0, .15, .32, 0, Math.PI); ctx.bezierCurveTo(-.32, .05, -.2, -.1, 0, -.4); }
-    else if (k.draw === 'diamond'){ ctx.moveTo(0, -.38); ctx.lineTo(.36, 0); ctx.lineTo(0, .38); ctx.lineTo(-.36, 0); }
-    else if (k.draw === 'star'){ for (let i = 0; i < 10; i++){ const a = -Math.PI/2 + i*Math.PI/5, r = i % 2 ? .17 : .4; ctx.lineTo(Math.cos(a)*r, Math.sin(a)*r); } }
-    else if (k.draw === 'flower'){ for (let i = 0; i < 5; i++){ const a = i/5*Math.PI*2 - Math.PI/2; ctx.moveTo(Math.cos(a)*.2 + .16, Math.sin(a)*.2); ctx.arc(Math.cos(a)*.2, Math.sin(a)*.2, .16, 0, Math.PI*2); } }
-    else { ctx.moveTo(-.3, .22); ctx.quadraticCurveTo(-.28, -.36, 0, -.36); ctx.quadraticCurveTo(.28, -.36, .3, .22); ctx.lineTo(.36, .26); ctx.lineTo(-.36, .26); ctx.closePath(); ctx.moveTo(.08, .32); ctx.arc(0, .32, .08, 0, Math.PI*2); }
-    ctx.closePath(); ctx.fill(); ctx.stroke();
-    if (k.draw === 'flower'){ ctx.fillStyle = '#fff3b0'; ctx.beginPath(); ctx.arc(0, 0, .11, 0, Math.PI*2); ctx.fill(); }
-    ctx.restore();
+  function hud(){
+    elMov.textContent = movs;
+    elBarra.style.width = Math.min(100, afeicao / ALVO * 100) + '%';
+    elAf.textContent = `Afeição ${Math.max(0, Math.round(afeicao))} / ${ALVO}`;
+    elPai.querySelectorAll('img').forEach((im, i) => im.classList.toggle('on', i < paixao));
+    elMult.textContent = '×' + (1 + paixao * .5).toString().replace('.', ',');
+  }
+  function flutua(txt, r, c, ruim){
+    const d = document.createElement('div'); d.className = 'ponto' + (ruim ? ' ruim' : ''); d.textContent = txt;
+    d.style.left = (c + .5) * S + 'px'; d.style.top = (r + .5) * S + 'px'; tab.appendChild(d); setTimeout(() => d.remove(), 950);
   }
 
-  function step(dt){
-    timer += dt;
-    for (const row of board) for (const t of row){ t.ox -= t.ox*Math.min(1, dt*14); t.oy -= t.oy*Math.min(1, dt*9); if (t.dying) t.s = Math.max(0, t.s - dt*4.5); }
-    if (phase === 'idle' && timer > .45){
-      const moves = findMoves();
-      if (!moves.length){ init(); return; }
-      moves.sort((a, b) => b[2] - a[2]); const m = moves[Math.random() < .5 ? 0 : rnd(moves.length)];
-      swapPair = m; const [a, b] = m; swap(a, b);
-      board[a[0]][a[1]].ox = (b[1] - a[1]); board[a[0]][a[1]].oy = (b[0] - a[0]);
-      board[b[0]][b[1]].ox = (a[1] - b[1]); board[b[0]][b[1]].oy = (a[0] - b[0]);
-      cascade = 0; phase = 'swap'; timer = 0;
-    } else if (phase === 'swap' && timer > .28){ swapPair = null; phase = 'check'; timer = 0; }
-    else if (phase === 'check'){
-      const hit = matches();
-      if (!hit.size){ phase = 'idle'; timer = 0; comboEl.textContent = 'combine 3 ou mais'; return; }
-      cascade++; const pts = hit.size*10*cascade; score += pts;
-      let sx = 0, sy = 0;
-      for (const id of hit){ const r = id/COLS | 0, c = id % COLS, t = board[r][c]; t.dying = true; sx += c; sy += r;
-        for (let i = 0; i < 5; i++) parts.push({x:c + .5, y:r + .5, vx:(Math.random() - .5)*4, vy:(Math.random() - .8)*4, life:.6, col:KINDS[t.t].c}); }
-      pops.push({x:sx/hit.size + .5, y:sy/hit.size + .5, txt:'+' + pts, life:1});
-      comboEl.textContent = cascade > 1 ? `combo x${cascade}!` : `${hit.size} peças`;
-      phase = 'clear'; timer = 0;
-    } else if (phase === 'clear' && timer > .26){
-      // gravidade + reposição
-      for (let c = 0; c < COLS; c++){
-        const keep = []; for (let r = ROWS - 1; r >= 0; r--) if (!board[r][c].dying) keep.push({t:board[r][c], from:r});
-        for (let r = ROWS - 1, i = 0; r >= 0; r--, i++){
-          if (i < keep.length){ const k = keep[i]; board[r][c] = k.t; k.t.oy = -(r - k.from); }
-          else { const n = tok(rnd(KINDS.length)); n.oy = -(r + 1 + (i - keep.length)); board[r][c] = n; }
-        }
+  async function resolver(origem){
+    let cascata = 0;
+    while (true){
+      const runs = encaixes(); if (!runs.length) break;
+      cascata++;
+      const sai = new Set(), turbo = [];
+      for (const run of runs){
+        run.forEach(p => sai.add(p));
+        const t = run[0].t, mult = 1 + paixao * .5, meio = run[run.length >> 1];
+        if (TIPOS[t].af){ const g = Math.round(run.length * 10 * mult * (1 + (cascata - 1) * .25)); afeicao += g; flutua('+' + g, meio.r, meio.c); }
+        else if (t === 'passion'){ paixao = Math.min(5, paixao + run.length - 2); flutua('Paixão!', meio.r, meio.c); }
+        else if (t === 'joy'){ movs += 1; flutua('+1 mov.', meio.r, meio.c); }
+        else if (t === 'sentiment'){ const g = Math.round(run.length * 6 * mult); afeicao += g; flutua('+' + g, meio.r, meio.c); }
+        else if (t === 'broken'){ const g = run.length * 15; afeicao -= g; paixao = Math.max(0, paixao - 1); flutua('−' + g, meio.r, meio.c, true); }
+        // 4 ou mais de afeição: nasce uma peça turbinada no lugar da troca (ou no meio)
+        if (run.length >= 4 && TIPOS[t].af){ const alvo = run.find(p => origem && origem.includes(p)) || meio; turbo.push([alvo, t]); }
       }
-      phase = 'fall'; timer = 0;
-    } else if (phase === 'fall' && timer > .38){ phase = 'check'; timer = 0; }
-  }
-
-  function frame(now, dt){
-    step(dt);
-    shown += (score - shown)*Math.min(1, dt*8); scoreEl.textContent = Math.round(shown).toLocaleString('pt-BR');
-    ctx.clearRect(0, 0, W, H);
-    // tabuleiro
-    ctx.fillStyle = 'rgba(255,255,255,.04)'; ctx.strokeStyle = 'rgba(255,255,255,.1)'; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.roundRect(bx - 8, by - 8, cell*COLS + 16, cell*ROWS + 16, 16); ctx.fill(); ctx.stroke();
-    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++){ if ((r + c) % 2) continue; ctx.fillStyle = 'rgba(255,255,255,.03)'; ctx.fillRect(bx + c*cell, by + r*cell, cell, cell); }
-    ctx.save(); ctx.beginPath(); ctx.rect(bx - 8, by - 8, cell*COLS + 16, cell*ROWS + 16); ctx.clip();
-    if (swapPair){ for (const p of swapPair.slice(0, 2)){ ctx.fillStyle = 'rgba(255,122,192,.18)'; ctx.beginPath(); ctx.roundRect(bx + p[1]*cell + 3, by + p[0]*cell + 3, cell - 6, cell - 6, 10); ctx.fill(); } }
-    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++){
-      const t = board[r][c]; if (t.s <= 0) continue;
-      const bob = Math.sin(now*2.2 + r*.7 + c*.5)*.03;
-      shape(t.t, bx + (c + .5 + t.ox)*cell, by + (r + .5 + t.oy + bob)*cell, cell*.92*t.s*(t.dying ? 1.15 : 1));
+      // peças turbinadas que saem levam a linha inteira junto
+      for (const p of [...sai]) if (p.power){ for (let c = 0; c < N; c++){ const q = grade[p.r][c]; if (!sai.has(q)){ sai.add(q); if (TIPOS[q.t].af){ afeicao += Math.round(10 * (1 + paixao * .5)); } else if (q.t === 'broken') afeicao -= 15; } } flutua('Linha!', p.r, 3); }
+      for (const [p, t] of turbo){ sai.delete(p); p.t = t; p.power = true; p.el.querySelector('img').src = img(p); }
+      afeicao = Math.max(0, afeicao); hud();
+      sai.forEach(p => p.el.classList.add('some'));
+      await espera(220);
+      sai.forEach(p => { p.el.remove(); grade[p.r][p.c] = null; });
+      // gravidade + reposição por cima
+      for (let c = 0; c < N; c++){
+        let vazio = 0;
+        for (let r = N - 1; r >= 0; r--){ const p = grade[r][c]; if (!p){ vazio++; continue; } if (vazio){ grade[r][c] = null; p.r = r + vazio; grade[p.r][c] = p; } }
+        for (let i = 0; i < vazio; i++){ const p = nova(sortear(), i - vazio, c); p.el.style.transition = 'none'; pos(p); grade[i][c] = p; p.r = i; }
+      }
+      await espera(20);
+      grade.flat().forEach(p => { p.el.style.transition = ''; pos(p); });
+      await espera(240);
+      origem = null;
     }
-    ctx.restore();
-    // partículas e pontos
-    for (let i = parts.length - 1; i >= 0; i--){ const p = parts[i]; p.life -= dt; if (p.life <= 0){ parts.splice(i, 1); continue; }
-      p.x += p.vx*dt; p.y += p.vy*dt; p.vy += 6*dt; ctx.globalAlpha = p.life/.6; ctx.fillStyle = p.col;
-      ctx.beginPath(); ctx.arc(bx + p.x*cell, by + p.y*cell, cell*.06, 0, Math.PI*2); ctx.fill(); }
-    ctx.globalAlpha = 1;
-    for (let i = pops.length - 1; i >= 0; i--){ const p = pops[i]; p.life -= dt*1.1; if (p.life <= 0){ pops.splice(i, 1); continue; }
-      ctx.globalAlpha = Math.min(1, p.life*2); ctx.fillStyle = '#fff'; ctx.font = `900 ${cell*.42}px "Inter Tight"`; ctx.textAlign = 'center';
-      ctx.shadowColor = '#ff7ac0'; ctx.shadowBlur = 12; ctx.fillText(p.txt, bx + p.x*cell, by + (p.y - (1 - p.life)*.8)*cell); ctx.shadowBlur = 0; }
-    ctx.globalAlpha = 1;
+    if (!jogadas().length){ flutua('Embaralhando…', 3, 3); await espera(500); montar(); }
   }
 
-  init(); size(); addEventListener('resize', size);
-  let running = false, last = 0, clock = 0;
-  function loop(ms){ if (!running) return; const dt = Math.min((ms - last)/1000, .05); last = ms; clock += dt; frame(clock, dt); requestAnimationFrame(loop); }
-  new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting && !running){ running = true; last = performance.now(); requestAnimationFrame(loop); }
-    else if (!e.isIntersecting) running = false;
-  })).observe(cv);
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(size);
+  async function trocar(a, b){
+    if (ocupado || acabou) return;
+    ocupado = true; limpaDica();
+    trocaGrade(a, b); pos(a); pos(b); await espera(200);
+    if (!encaixes().length){ trocaGrade(a, b); pos(a); pos(b); await espera(200); ocupado = false; agendaDica(); return; }
+    movs--; hud();
+    await resolver([a, b]);
+    ocupado = false;
+    if (afeicao >= ALVO) terminar(true); else if (movs <= 0) terminar(false); else agendaDica();
+  }
+
+  function terminar(ganhou){
+    acabou = true; limpaDica();
+    fim.classList.toggle('ruim', !ganhou); fim.classList.add('on');
+    document.getElementById('fim-t').textContent = ganhou ? 'Sucesso!' : 'Fracasso';
+    document.getElementById('fim-p').textContent = ganhou ? `Encontro concluído com ${movs} movimento${movs === 1 ? '' : 's'} de sobra.` : 'Acabaram os movimentos. Elas foram embora sem um beijo de despedida.';
+  }
+
+  function comecar(){
+    const [a, b] = [...GAROTAS].sort(() => Math.random() - .5);
+    document.getElementById('g1').src = `huniepop-2/h_${a}.webp`; document.getElementById('g2').src = `huniepop-2/h_${b}.webp`;
+    document.getElementById('nomes').textContent = `${nomeDe(a)} e ${nomeDe(b)}`;
+    movs = MOVS; afeicao = 0; paixao = 0; acabou = false; sel = null; fim.classList.remove('on');
+    montar(); hud(); agendaDica();
+  }
+  document.getElementById('denovo').addEventListener('click', comecar);
+
+  // dica: depois de um tempo parado, uma jogada possível balança
+  function limpaDica(){ clearTimeout(timerDica); tab.querySelectorAll('.dica').forEach(e => e.classList.remove('dica')); }
+  function agendaDica(){ limpaDica(); timerDica = setTimeout(() => { const j = jogadas(); if (j.length && !acabou){ const [a, b] = j[Math.random() * j.length | 0]; a.el.classList.add('dica'); b.el.classList.add('dica'); } }, 7000); }
+
+  // entrada: arrastar ou clicar em duas vizinhas
+  let ini = null;
+  tab.addEventListener('pointerdown', e => {
+    const el = e.target.closest('.tk'); if (!el || ocupado || acabou) return;
+    ini = {p: el._p, x: e.clientX, y: e.clientY, moveu: false};
+  });
+  addEventListener('pointermove', e => {
+    if (!ini || ini.moveu) return;
+    const dx = e.clientX - ini.x, dy = e.clientY - ini.y;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < S * .35) return;
+    ini.moveu = true;
+    const [dr, dc] = Math.abs(dx) > Math.abs(dy) ? [0, Math.sign(dx)] : [Math.sign(dy), 0];
+    const r2 = ini.p.r + dr, c2 = ini.p.c + dc;
+    if (sel){ sel.el.classList.remove('sel'); sel = null; }
+    if (r2 >= 0 && r2 < N && c2 >= 0 && c2 < N) trocar(ini.p, grade[r2][c2]);
+  });
+  addEventListener('pointerup', () => {
+    if (!ini) return; const p = ini.p, moveu = ini.moveu; ini = null; if (moveu || ocupado || acabou) return;
+    if (sel === p){ p.el.classList.remove('sel'); sel = null; return; }
+    if (sel && Math.abs(sel.r - p.r) + Math.abs(sel.c - p.c) === 1){ const a = sel; a.el.classList.remove('sel'); sel = null; trocar(a, p); return; }
+    if (sel) sel.el.classList.remove('sel');
+    sel = p; p.el.classList.add('sel');
+  });
+  addEventListener('resize', medir);
+  comecar();
 })();
 </script>
 </body>
