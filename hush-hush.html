@@ -6,7 +6,7 @@
 <title>Hush Hush — Kauã</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Bagel+Fat+One&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
   :root{ --text:#f8f1f2; --muted:#9a8b8f; --soft:#bdaeb2; --line:rgba(255,255,255,.1); --tint:#8a1530; --acc:#ff6b8a; }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -123,11 +123,45 @@
     footer{padding:20px 16px 26px}
   }
   .ia-tag{border:1px dashed currentColor; border-radius:4px; padding:0 6px; opacity:.85}
+
+  /* ---------- passada 2: praia ensolarada por fora, relógio vermelho por dentro ---------- */
+  :root{--titulo:"Bagel Fat One","Nunito",sans-serif}
+  body{font-family:"Nunito",system-ui,sans-serif}
+  h1,.group h2,.gate-card h2,.hl-btn,.facts b{font-family:var(--titulo); font-weight:400; letter-spacing:0}
+  h1{line-height:.95; font-size:clamp(40px,5.4vw,76px); white-space:nowrap; text-shadow:0 3px 0 #5a0f22, 0 10px 40px rgba(0,0,0,.45)}
+  h1 .dim{color:#ffd7df}
+  .tag{font-family:"Instrument Serif"}
+  .praia{position:absolute; inset:0 0 auto; height:clamp(380px,50vw,700px); z-index:-1; pointer-events:none;
+    background:url("hush-hush/hero.jpg") right top/auto 100% no-repeat;
+    -webkit-mask-image:linear-gradient(#000 70%, transparent); mask-image:linear-gradient(#000 70%, transparent)}
+  .praia::after{content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(40,6,16,.25) 0%, transparent 40%)}
+  header{background:linear-gradient(rgba(40,6,16,.55), transparent)}
+  .relogio{display:block; width:min(250px,56vw); height:auto; margin-bottom:18px; filter:drop-shadow(0 6px 18px rgba(0,0,0,.55))}
+  .intro{padding-top:15vh}
+  .intro > div:first-child{max-width:480px; min-height:clamp(260px,34vw,460px)}
+  .kicker{color:#fff}
+  .lead{color:#f1e4e7}
+  .intro > div:last-child{background:rgba(13,6,8,.55); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,.14); border-radius:20px; padding:26px 28px}
+  .hl{border-radius:22px}
+  .hl-btn{background:#ff3b5c; color:#fff; font-size:22px}
+  .hl-btn:hover{box-shadow:0 10px 30px -8px #ff3b5c}
+  .group h2{font-size:32px; color:#ffd7df}
+  .notes li::before{content:"♥"; color:var(--acc); font-size:12px; top:20px}
+  .gate-btns button,.gate-btns a{font-family:"Nunito"}
+  @media (min-width:901px){
+    .praia::after{background:linear-gradient(90deg, rgba(40,6,16,.5) 0%, rgba(40,6,16,.18) 38%, transparent 55%)}
+  }
+  @media (max-width:900px){
+    .praia{height:62vh; background-size:auto 100%; background-position:78% top}
+    .praia::after{background:linear-gradient(rgba(40,6,16,.55), rgba(40,6,16,.2))}
+    .intro > div:last-child{padding:20px 18px}
+  }
 </style>
 </head>
 <body>
 <div class="fade" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
+<div class="praia" aria-hidden="true"></div>
 
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-t">
   <div class="gate-card">
@@ -148,7 +182,8 @@
   <section class="intro">
     <div>
       <p class="kicker mono"><b>18+</b> <span class="ia-tag">feita com Claude Code</span></p>
-      <h1>Hush Hush<br><span class="dim">em português.</span></h1>
+      <img class="relogio" src="hush-hush/logo.png" alt="Hush Hush">
+      <h1>em português.</h1>
       <p class="tag">Only your love can save them.</p>
     </div>
     <div>
