@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Caveat:wght@600&family=Special+Elite&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   /* --tint: cor do fundo, muda suavemente com o jogo ativo */
   @property --tint{ syntax:'<color>'; inherits:true; initial-value:#1fa89a; }
@@ -166,10 +167,76 @@
   .online-alert b{color:#ffcc33; display:block; margin-bottom:4px}
   .online-alert a{color:var(--text); text-decoration:underline; text-underline-offset:3px}
   .depot code{word-break:break-all} .depot li{overflow-wrap:anywhere}
+
+  /* ===== passada 2: festa de aniversário (bolos, vela e papel de parede da arte do jogo) ===== */
+  :root{ --ink:#151515; --creme:#fff4d8; }
+  body{font-family:"Fredoka","Inter Tight",system-ui,sans-serif; font-weight:500}
+  .fade{background:
+      radial-gradient(ellipse 60% 50% at 80% 20%, color-mix(in srgb, var(--tint) 55%, #fff 12%), transparent 70%),
+      linear-gradient(170deg, color-mix(in srgb, var(--tint) 88%, #000) 0%, color-mix(in srgb, var(--tint) 70%, #000) 100%)}
+  .fade::before{opacity:.38; mix-blend-mode:overlay; background-size:420px 420px}
+  /* confete */
+  .fade::after{mix-blend-mode:normal; opacity:.7; background:
+      radial-gradient(circle 5px at 12% 18%, #ffd23f 98%, transparent), radial-gradient(circle 4px at 28% 64%, #ff8fc7 98%, transparent),
+      radial-gradient(circle 5px at 46% 12%, #fff 98%, transparent), radial-gradient(circle 4px at 63% 42%, #ffd23f 98%, transparent),
+      radial-gradient(circle 5px at 78% 78%, #ff8fc7 98%, transparent), radial-gradient(circle 4px at 91% 30%, #fff 98%, transparent),
+      radial-gradient(circle 4px at 7% 82%, #7fb0ff 98%, transparent), radial-gradient(circle 5px at 54% 90%, #b69cff 98%, transparent)}
+  .bunting{position:absolute; top:60px; left:0; right:0; height:84px; z-index:4; pointer-events:none;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='84'%3E%3Cpath d='M0 6 Q150 34 300 6' fill='none' stroke='%23151515' stroke-width='3'/%3E%3Cpath d='M10 12 L54 20 L26 58Z' fill='%23ff5a5a' stroke='%23151515' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M66 22 L110 25 L84 62Z' fill='%23ffd23f' stroke='%23151515' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M122 26 L166 26 L144 64Z' fill='%23b69cff' stroke='%23151515' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M178 25 L222 22 L204 62Z' fill='%237fb0ff' stroke='%23151515' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M234 20 L278 12 L262 58Z' fill='%23ff8fc7' stroke='%23151515' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0/300px 84px repeat-x}
+  header{background:linear-gradient(color-mix(in srgb, var(--tint) 92%, #000) 55%, transparent)}
+  h1 .logo{width:min(100%, 620px); transform:rotate(-3deg); filter:drop-shadow(0 0 1.5px #fff8e8) drop-shadow(0 0 1.5px #fff8e8) drop-shadow(6px 8px 0 rgba(21,21,21,.55))}
+  h1 .dim{color:var(--creme); font-family:"Fredoka"; font-weight:700; font-size:.5em; display:inline-block; margin-top:.25em; padding:.05em .5em .12em;
+    background:var(--ink); border-radius:999px; transform:rotate(2deg); letter-spacing:0}
+  .lead{color:#fff; font-size:20px; line-height:1.45}
+  .lead b{background:linear-gradient(transparent 58%, rgba(255,210,63,.65) 58%); color:#fff}
+  .facts b{font-family:"Fredoka"; font-weight:700; font-size:34px}
+  .ia-tag{background:var(--creme); color:var(--ink); border:2px solid var(--ink); border-radius:999px; opacity:1; padding:1px 10px}
+  /* painéis de instalar */
+  .hl{background:rgba(8,44,44,.62); border:3px solid var(--creme); border-radius:22px; box-shadow:8px 8px 0 var(--ink)}
+  .hl-btn{background:var(--creme); color:var(--ink); border:3px solid var(--ink); box-shadow:5px 5px 0 var(--ink); font-family:"Fredoka"; font-weight:700}
+  .hl-btn:hover{box-shadow:7px 7px 0 var(--ink); transform:translate(-2px,-2px)}
+  /* cartões dos jogos */
+  .game{background:var(--creme); color:var(--ink); border:3px solid var(--ink); border-radius:20px; padding:16px 18px; margin:0 0 18px; box-shadow:6px 6px 0 var(--ink);
+    transform:rotate(-.8deg); transition:transform .25s, box-shadow .25s, background .25s}
+  .game:nth-of-type(even){transform:rotate(.9deg)}
+  .game::before{display:none}
+  .game h3{color:var(--ink); font-family:"Fredoka"; font-weight:700; letter-spacing:-.01em}
+  .game p{color:#3a3a3a; font-size:16px}
+  .game .tr{color:#5a5a5a}
+  .game.on{padding-left:18px; transform:rotate(0) translate(-3px,-3px); box-shadow:10px 10px 0 var(--ink); background:color-mix(in srgb, var(--c) 34%, var(--creme))}
+  .game.on h3{color:var(--ink)}
+  .game .bolo{filter:drop-shadow(0 4px 0 rgba(21,21,21,.35))}
+  .group h2 b{font-family:"Fredoka"; font-weight:700; font-size:26px; color:var(--creme); text-shadow:3px 3px 0 var(--ink)}
+  .notes li{color:#fff}
+  /* código da sala: placas de bolo */
+  .flap{background:var(--creme); border:3px solid var(--ink); border-radius:14px; box-shadow:6px 6px 0 var(--ink)}
+  .flap::after{background:rgba(21,21,21,.18); box-shadow:none}
+  .flap span{font-family:"Fredoka"; font-weight:700; color:var(--tint); letter-spacing:0}
+  .lbl{color:rgba(255,255,255,.85)}
+  .join{color:rgba(255,255,255,.85)} .join a{border-bottom-color:rgba(255,255,255,.6)}
+  /* trechos da tradução: balão de fala */
+  .sample{border-top:0; padding-top:0}
+  .say{position:relative; background:var(--creme); color:var(--ink); border:3px solid var(--ink); border-radius:22px; padding:18px 20px; box-shadow:6px 6px 0 var(--ink)}
+  .say::before{content:""; position:absolute; left:34px; top:-17px; width:26px; height:26px; background:var(--creme); border-left:3px solid var(--ink); border-top:3px solid var(--ink); transform:rotate(45deg); border-radius:4px 0 0 0}
+  .say .cat{color:#666}
+  .s-default{color:#2b2b2b} .s-poll ol{color:#3a3a3a} .s-poll ol li{border-bottom-color:rgba(21,21,21,.25)} .s-poll ol li span{color:#777}
+  .s-job .q{color:#777} .s-weap small{color:#666} .s-weap em{color:var(--tint)}
+  .online-alert{background:var(--creme); color:var(--ink); border:3px solid var(--ink); box-shadow:6px 6px 0 var(--ink)}
+  .online-alert b{color:#b0123f} .online-alert a{color:var(--ink)}
+  footer{border-top:4px solid var(--creme); background:rgba(8,44,44,.35)}
+  @media (max-width:900px){
+    .bunting{display:none}
+    .say{background:transparent; color:var(--text); border:0; box-shadow:none; padding:0}
+    .say::before{display:none}
+    .say .cat, .s-job .q, .s-weap small{color:rgba(255,255,255,.7)} .s-default, .s-poll ol{color:#fff} .s-weap em{color:#ffd23f}
+    .flap{box-shadow:3px 3px 0 var(--ink); border-width:2px; border-radius:8px}
+    .game{margin-bottom:14px}
+  }
 </style>
 </head>
 <body>
 <div class="fade" aria-hidden="true"></div>
+<div class="bunting" aria-hidden="true"></div>
 <header>
   <a class="logo" href="index.html#projetos"><span>←</span> kauã<i>.</i></a>
   <nav class="mono"><a href="#jogos">Jogos</a><a href="#instalar">Instalar</a><a href="https://github.com/kaua0f0m/jackbox-party-pack-8-ptbr" target="_blank" rel="noopener">GitHub</a></nav>
