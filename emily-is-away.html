@@ -106,6 +106,10 @@
     footer{padding:0 14px 20px}
   }
   @media (prefers-reduced-motion:reduce){ .field .caret{animation:none} }
+
+  /* passada 2: logo do jogo (uma janela do XP em pixel art) */
+  .logo-jogo{display:block; width:min(400px,100%); height:auto; image-rendering:pixelated; margin:6px 0 10px; filter:drop-shadow(4px 5px 0 rgba(0,20,80,.25))}
+  h1 span{display:block}
 </style>
 </head>
 <body>
@@ -116,7 +120,8 @@
     <div class="bar"><span class="ico" aria-hidden="true"></span><span class="t">Emily is Away em português</span><span class="b min" aria-hidden="true"></span><a class="b x" href="index.html#projetos" aria-label="Fechar e voltar aos projetos"></a></div>
     <div class="body">
       <span class="ia-tag">feita com Claude Code</span>
-      <h1>Emily is Away <span>em português.</span></h1>
+      <img class="logo-jogo" src="emily-is-away/logo.png" alt="Emily is Away">
+      <h1><span>em português.</span></h1>
       <p class="lead">Uma história contada numa janela de bate-papo do começo dos anos 2000. Você conversa com a Emily do último ano do colégio até o fim da faculdade, de 2002 a 2006, e escolhe o que digitar.</p>
 
       <div class="box" id="baixar">
