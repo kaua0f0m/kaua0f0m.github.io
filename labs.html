@@ -29,8 +29,6 @@
 
   main{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); padding:0 48px; gap:24px}
   .left{padding:16vh 0 10vh}
-  .kicker{color:var(--muted); margin-bottom:22px; display:flex; gap:10px; align-items:center}
-  .kicker b{color:#000; background:#d4fb69; padding:2px 7px; border-radius:4px; font-weight:500}
   h1{font-size:clamp(46px,6vw,96px); line-height:.92; letter-spacing:-.05em; font-weight:800}
   .lead{margin-top:22px; max-width:520px; font-size:17px; line-height:1.55; color:#9a9a9a}
   .lead b{color:var(--text); font-weight:500}
@@ -95,9 +93,8 @@
 
 <main>
   <section class="left">
-    <p class="kicker mono"><b>Labs</b> configurações das bolinhas</p>
     <h1>Monte a sua<br>rotação.</h1>
-    <p class="lead">Tudo o que você escolher aqui <b>vale para a página inicial</b> também (neste navegador). Estão aqui todas as formas que já passaram pelas bolinhas, inclusive as que <b>ficaram de fora</b>, e os <b>desenhos 8-bit</b> das traduções legado. Dá para ver tudo como bolinhas ou no <b>monitor 8-bit</b>.</p>
+    <p class="lead">Tudo o que você escolher aqui também <b>vale para a página inicial</b>, neste navegador. Estão aqui todas as formas que já passaram pelas bolinhas, inclusive as que <b>ficaram de fora</b>, e os <b>desenhos 8-bit</b> das traduções legado.</p>
 
     <div class="bar mono">
       <button class="btn on" id="play">❚❚ Pausar</button>
@@ -122,7 +119,7 @@
 
 <footer class="mono">
   <span>© 2026 Kauã — Labs</span>
-  <span><a href="index.html">← voltar para o início</a></span>
+  <span><a href="index.html">voltar para o início</a></span>
 </footer>
 
 <script src="bolinhas.js?v=202611261539"></script>
