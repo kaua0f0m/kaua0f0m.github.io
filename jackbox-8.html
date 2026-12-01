@@ -39,7 +39,8 @@
   .left{padding:22vh 0 10vh}
   .kicker{color:var(--muted); margin-bottom:30px; display:flex; gap:10px; align-items:center}
   h1{font-size:clamp(48px,6.4vw,104px); line-height:.92; letter-spacing:-.05em; font-weight:800}
-  h1 .dim{color:rgba(255,255,255,.28)}
+  h1 .dim{color:rgba(255,255,255,.28); display:block; margin-top:-.1em}
+  h1 .logo{display:block; width:min(100%, 560px); margin-left:-2%; filter:drop-shadow(0 0 1.5px #fff8e8) drop-shadow(0 0 1.5px #fff8e8) drop-shadow(0 0 22px rgba(255,236,190,.45))}
   .lead{margin-top:30px; max-width:480px; font-size:18px; line-height:1.55; color:var(--soft)}
   .lead b{color:var(--text); font-weight:500}
   .facts{display:flex; gap:28px; margin-top:36px; color:var(--muted); flex-wrap:wrap}
@@ -71,11 +72,13 @@
   .group h2{display:flex; justify-content:space-between; color:var(--muted); padding-bottom:14px; border-bottom:1px solid var(--line)}
   .group h2 b{color:var(--text); font-weight:500}
 
-  .game{--c:#fff; display:grid; gap:4px; padding:22px 0 22px; border-bottom:1px solid var(--line); cursor:default; position:relative; transition:padding .35s cubic-bezier(.2,.8,.2,1)}
+  .game{--c:#fff; display:grid; grid-template-columns:96px minmax(0,1fr); column-gap:20px; row-gap:4px; align-items:start; padding:22px 0 22px; border-bottom:1px solid var(--line); cursor:default; position:relative; transition:padding .35s cubic-bezier(.2,.8,.2,1)}
   .game::before{content:""; position:absolute; left:-48px; top:0; bottom:0; width:2px; background:var(--c); transform:scaleY(0); transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-  .game h3{font-size:clamp(22px,2.2vw,28px); font-weight:700; letter-spacing:-.025em; line-height:1.1; transition:color .3s}
-  .game p{color:#8a8a8a; font-size:15px; line-height:1.5; max-width:520px}
-  .game .tr{color:var(--muted); margin-top:8px; line-height:1.6}
+  .game .bolo{grid-row:1 / span 3; width:96px; height:96px; object-fit:cover; border-radius:14px; border:2px solid rgba(255,255,255,.14); transition:transform .3s, border-color .3s}
+  .game.on .bolo{transform:rotate(-4deg) scale(1.06); border-color:var(--c)}
+  .game h3{grid-column:2; font-size:clamp(22px,2.2vw,28px); font-weight:700; letter-spacing:-.025em; line-height:1.1; transition:color .3s}
+  .game p{grid-column:2; color:#8a8a8a; font-size:15px; line-height:1.5; max-width:520px}
+  .game .tr{grid-column:2; color:var(--muted); margin-top:8px; line-height:1.6}
   .game.on{padding-left:14px}
   .game.on::before{transform:scaleY(1)}
   .game.on h3{color:var(--c)}
@@ -150,6 +153,9 @@
     .hl-lbl em{display:none}
     .hl-btn{width:100%; justify-content:space-between}
     .game::before{left:-16px}
+    .game{grid-template-columns:68px minmax(0,1fr); column-gap:14px}
+    .game .bolo{width:68px; height:68px; border-radius:10px}
+    h1 .logo{width:min(100%, 420px)}
     footer{padding:20px 16px 26px}
   }
   @media (prefers-reduced-motion:reduce){ .fa,.fb{animation:none} .fb{display:none} }
@@ -171,7 +177,7 @@
 <main>
   <section class="left">
     <p class="kicker mono"><span class="ia-tag">feita com Claude Code</span></p>
-    <h1>The Jackbox<br>Party Pack 8 <span class="dim">em português.</span></h1>
+    <h1><img class="logo" src="jackbox-8/logo.png" alt="The Jackbox Party Pack 8"><span class="dim">em português.</span></h1>
     <p class="lead">Os cinco jogos do pacote traduzidos e <b>abrasileirados</b>. Onde a piada dependia de trocadilho em inglês ou de referência americana demais, entrou uma nova, daqui: novela, futebol, padaria, festa junina.</p>
     <div class="facts mono">
       <span><b>7.623</b>textos</span>
@@ -201,27 +207,27 @@
     <div class="group" id="jogos" style="margin-top:72px">
       <h2 class="mono"><b>Os jogos</b></h2>
       <div class="game" data-g="wheel" style="--c:#b69cff">
-        <h3>The Wheel of Enormous Proportions</h3>
+        <img class="bolo" src="jackbox-8/bolo_wheel.jpg" alt=""><h3>The Wheel of Enormous Proportions</h3>
         <p>Trivia em que uma roda mística faz as perguntas e quem acerta ganha fatias dela para girar no final.</p>
         <span class="tr mono">2–8 jogadores · perguntas, respostas, dicas, legendas da roda</span>
       </div>
       <div class="game" data-g="drawful" style="--c:#7fb0ff">
-        <h3>Drawful Animate</h3>
+        <img class="bolo" src="jackbox-8/bolo_drawful.jpg" alt=""><h3>Drawful Animate</h3>
         <p>Cada um desenha uma animação de dois quadros para um tema esquisito. Os outros inventam títulos falsos.</p>
         <span class="tr mono">3–10 jogadores · temas, respostas-isca</span>
       </div>
       <div class="game" data-g="job" style="--c:#7dd3c0">
-        <h3>Job Job</h3>
+        <img class="bolo" src="jackbox-8/bolo_job.jpg" alt=""><h3>Job Job</h3>
         <p>Entrevista de emprego em que você só pode responder com palavras que os outros escreveram.</p>
         <span class="tr mono">3–10 jogadores · quebra-gelos, entrevistas, pôsteres</span>
       </div>
       <div class="game" data-g="poll" style="--c:#ffb35c">
-        <h3>The Poll Mine</h3>
+        <img class="bolo" src="jackbox-8/bolo_poll.jpg" alt=""><h3>The Poll Mine</h3>
         <p>Times presos numa mina tentam adivinhar como o grupo ranqueou cada pesquisa. Errou, apaga uma tocha.</p>
         <span class="tr mono">2–10 jogadores · 600 pesquisas, nomes de time</span>
       </div>
       <div class="game" data-g="weap" style="--c:#ff5a5a">
-        <h3>Weapons Drawn</h3>
+        <img class="bolo" src="jackbox-8/bolo_weap.jpg" alt=""><h3>Weapons Drawn</h3>
         <p>Mistério de assassinato: você desenha a arma do crime escondendo nela uma letra do seu nome.</p>
         <span class="tr mono">4–8 jogadores · convidados, armas</span>
       </div>
