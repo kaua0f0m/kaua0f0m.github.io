@@ -8,188 +8,192 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{ --text:#f4f1f5; --muted:#8f8a94; --soft:#b3adb8; --line:rgba(255,255,255,.1); --pink:#ff5fa2; --cyan:#4dd9ff; --tint:#c21f66; }
+  /* UNBEATABLE em estilo zine de xerox: papel preto fotocopiado, retícula rosa, fita, papel creme rasgado e letreiro */
+  @font-face{font-family:"Mostwasted"; src:url("unbeatable/Mostwasted.ttf") format("truetype"); font-display:swap}   /* fonte de pichação, tirada dos arquivos do jogo */
+  @font-face{font-family:"Archivo Black"; src:url("unbeatable/ArchivoBlack.ttf") format("truetype"); font-display:swap}   /* também do jogo: para o que precisa ser lido */
+  :root{ --titulo:"Mostwasted", "Inter Tight", sans-serif; --forte:"Archivo Black", "Inter Tight", sans-serif; }
+  .forte{font-family:var(--forte); font-weight:400}
+  :root{ --ink:#0d0b0d; --paper:#f6f2d2; --text:#f4f1f5; --muted:#9a93a0; --soft:#c9c2cd; --pink:#ff4d8d; --pink2:#ff9cc2; --cyan:#4dd9ff; --line:rgba(255,255,255,.12); }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{background:#050505; scroll-behavior:smooth}
+  html{background:var(--ink); scroll-behavior:smooth}
   body{color:var(--text); font-family:"Inter Tight",system-ui,sans-serif; overflow-x:hidden}
   .mono{font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.04em; text-transform:uppercase}
+  .marker{font-family:var(--titulo); font-weight:400; letter-spacing:.01em}
   a{color:inherit; text-decoration:none}
 
-  /* fundo: degradê rosa + luzes de sirene bem discretas */
-  .fade{position:fixed; inset:0; z-index:-1; pointer-events:none;
-    background:
-      radial-gradient(ellipse 70% 55% at 50% 0%, color-mix(in srgb, var(--tint) 55%, transparent), transparent 70%),
-      radial-gradient(ellipse 60% 50% at 100% 100%, color-mix(in srgb, #4a1a8a 40%, transparent), transparent 70%),
-      linear-gradient(180deg, color-mix(in srgb, var(--tint) 26%, #050505) 0%, #0a0508 70%, #050505 100%)}
-  .fade::before, .fade::after{content:""; position:absolute; top:-10vh; width:50vw; height:60vh; filter:blur(60px); opacity:0; animation:siren 4s infinite}
-  .fade::before{left:-15vw; background:radial-gradient(circle, rgba(255,40,60,.55), transparent 65%)}
-  .fade::after{right:-15vw; background:radial-gradient(circle, rgba(40,110,255,.55), transparent 65%); animation-delay:-2s}
-  @keyframes siren{0%,40%,100%{opacity:0}10%,25%{opacity:.5}}
-  .grain{position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.14; mix-blend-mode:overlay;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  /* papel preto: retícula rosa nos cantos, riscos de xerox e granulado */
+  .xerox{position:fixed; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(180deg, #161216, #0d0b0d 60%)}
+  .xerox::before{content:""; position:absolute; inset:0;
+    background:radial-gradient(circle, rgba(255,77,141,.55) 0 1.4px, transparent 1.9px) 0 0/10px 10px;
+    -webkit-mask-image:radial-gradient(ellipse 55% 45% at 100% 0%, #000 10%, transparent 70%), radial-gradient(ellipse 45% 35% at 0% 100%, #000 10%, transparent 70%);
+    mask-image:radial-gradient(ellipse 55% 45% at 100% 0%, #000 10%, transparent 70%), radial-gradient(ellipse 45% 35% at 0% 100%, #000 10%, transparent 70%)}
+  .xerox::after{content:""; position:absolute; inset:0; opacity:.2; mix-blend-mode:screen;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      repeating-linear-gradient(97deg, transparent 0 140px, rgba(255,255,255,.035) 140px 141px, transparent 141px 330px)}
 
-  header{display:flex; justify-content:space-between; align-items:center; padding:28px 48px; position:fixed; inset:0 0 auto; z-index:10; background:linear-gradient(color-mix(in srgb, var(--tint) 20%, #050505) 25%, transparent)}
-  .logo{font-weight:800; font-size:20px; letter-spacing:-.03em; display:flex; gap:10px; align-items:center}
-  .logo span{color:var(--muted); font-weight:500; transition:transform .2s}
-  .logo:hover span{transform:translateX(-3px); color:var(--text)}
-  .logo i{font-style:normal; color:var(--muted)}
+  header{display:flex; justify-content:space-between; align-items:center; padding:24px 48px; position:fixed; inset:0 0 auto; z-index:10; background:linear-gradient(#0d0b0d 30%, transparent)}
+  .back{font-weight:800; font-size:20px; letter-spacing:-.03em; display:flex; gap:10px; align-items:center}
+  .back span{color:var(--muted); font-weight:500; transition:transform .2s}
+  .back:hover span{transform:translateX(-3px); color:var(--text)}
+  .back i{font-style:normal; color:var(--muted)}
   header nav{display:flex; gap:28px}
   header nav a{color:var(--muted); transition:color .2s}
-  header nav a:hover{color:var(--text)}
-
-  /* ---------- palco (topo, decorativo) ---------- */
-  .stage{position:relative; height:clamp(440px,68vh,700px); margin-top:0}
-  .stage canvas{position:absolute; inset:0; width:100%; height:100%}
-  .hud{position:absolute; left:48px; right:48px; bottom:22px; display:flex; justify-content:space-between; color:var(--muted); pointer-events:none}
-  .hud b{color:var(--text); font-weight:500}
+  header nav a:hover{color:var(--pink2)}
 
   .wrap{max-width:1180px; margin:0 auto; padding:0 48px}
-  .intro{display:grid; grid-template-columns:1fr; gap:30px; padding:30px 0 10px}
-  .intro > div:last-child{display:grid; grid-template-columns:1.2fr 1fr; gap:48px; align-items:end}
-  .intro .facts{margin-top:0}
-  .kicker{color:var(--muted); margin-bottom:22px; display:flex; gap:10px; align-items:center}
-  h1{font-size:clamp(54px,8vw,124px); line-height:.86; letter-spacing:-.055em; font-weight:900}
-  h1 .dim{color:rgba(255,255,255,.6); font-weight:800; display:block; margin-top:.1em; font-size:.55em; letter-spacing:-.02em; word-spacing:.08em}
-  h1 .logo{display:block; width:min(100%, 600px); margin-left:-3%; filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 0 26px rgba(255,120,150,.45))}
-  .topo{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:40px; align-items:center}
-  /* pôster da Beat colado com fita (arte oficial da Steam) */
-  .poster{position:relative; margin:0; transform:rotate(3deg); background:#f6f2d2; padding:10px 10px 26px; box-shadow:0 24px 50px -16px rgba(0,0,0,.7)}
-  .poster img{display:block; width:100%; height:auto}
-  .poster::before, .poster::after{content:""; position:absolute; top:-14px; width:96px; height:28px; background:rgba(255,77,109,.75); transform:rotate(-8deg)}
-  .poster::before{left:18%} .poster::after{right:14%; transform:rotate(7deg); background:rgba(242,194,48,.75)}
-  .lead{font-size:19px; line-height:1.55; color:var(--soft)}
-  .lead b{color:var(--text); font-weight:500}
-  .facts{display:flex; gap:28px; margin-top:26px; color:var(--muted); flex-wrap:wrap}
-  .facts b{display:block; color:var(--text); font-family:"Inter Tight"; font-size:26px; font-weight:700; letter-spacing:-.02em; text-transform:none; margin-bottom:2px}
 
-  /* ---------- bloco em destaque ---------- */
-  .hl{margin-top:56px; display:grid; grid-template-columns:1.2fr 1fr; border:1px solid rgba(255,255,255,.18); border-radius:16px; background:rgba(255,255,255,.06); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); overflow:hidden; scroll-margin-top:100px; box-shadow:0 30px 80px -30px color-mix(in srgb, var(--tint) 70%, transparent)}
-  .hl-part{padding:30px}
-  .hl-part + .hl-part{border-left:1px solid rgba(255,255,255,.12)}
-  .hl-lbl{color:var(--text); display:flex; gap:12px; align-items:baseline; margin-bottom:18px}
-  .hl-lbl span{color:var(--muted)}
-  .hl-lbl em{font-style:normal; color:var(--muted); margin-left:auto}
-  .hl-btn{display:inline-flex; align-items:center; gap:14px; background:var(--text); color:#000; font-weight:700; font-size:20px; letter-spacing:-.02em; padding:14px 22px; border-radius:999px; transition:transform .2s, box-shadow .2s}
-  .hl-btn span{transition:transform .2s}
-  .hl-btn:hover{transform:translateY(-2px); box-shadow:0 10px 30px -8px var(--pink)}
-  .hl-btn:hover span{transform:translateX(4px)}
-  .steps{list-style:none; counter-reset:s; margin-top:18px}
-  .steps li{counter-increment:s; position:relative; padding:12px 0 12px 40px; border-bottom:1px solid var(--line); font-size:15px; line-height:1.6; color:#d6d1da}
+  /* ---------- capa: logo + pôster da Beat + adesivo ---------- */
+  .capa{min-height:100vh; display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:40px; align-items:center; padding:110px 0 40px}
+  .capa .logo{display:block; width:min(100%, 620px); transform:rotate(-4deg); filter:drop-shadow(6px 6px 0 #000)}
+  .sticker{display:inline-block; margin:18px 0 0 6%; padding:8px 18px 10px; background:var(--pink); color:var(--ink); font-size:clamp(28px,3.4vw,46px); transform:rotate(3deg); box-shadow:5px 5px 0 #000}
+  .ia-tag{display:inline-block; margin-bottom:22px; padding:3px 10px; background:var(--paper); color:var(--ink); transform:rotate(-2deg); box-shadow:3px 3px 0 #000}
+  .lead{margin-top:28px; font-size:20px; line-height:1.5; color:var(--soft); max-width:520px}
+  .lead b{color:var(--text); background:linear-gradient(transparent 55%, rgba(255,77,141,.55) 55%); font-weight:600}
+  .facts{display:flex; gap:30px; margin-top:24px; color:var(--muted); flex-wrap:wrap}
+  .facts b{display:block; color:var(--text); font-size:26px; text-transform:none; letter-spacing:0; margin-bottom:2px}
+  .poster{position:relative; margin:0; transform:rotate(3deg); background:var(--paper); padding:12px 12px 38px; box-shadow:10px 12px 0 #000}
+  .poster img{display:block; width:100%; height:auto}
+  .poster figcaption{position:absolute; left:16px; bottom:8px; color:var(--ink); font-size:19px}
+  .tape{position:absolute; width:110px; height:30px; background:rgba(255,77,141,.78)}
+  .tape.t1{top:-15px; left:12%; transform:rotate(-9deg)} .tape.t2{top:-12px; right:10%; transform:rotate(8deg); background:rgba(242,194,48,.8)}
+  .tape.t3{bottom:-10px; right:-22px; transform:rotate(-40deg)}
+
+  /* ---------- faixa da animação de ritmo ---------- */
+  .ao-vivo{position:relative; margin-top:20px; border-top:4px solid var(--pink); border-bottom:4px solid var(--pink); background:rgba(0,0,0,.35)}
+  .ao-vivo .tag{position:absolute; top:-20px; left:48px; z-index:2; background:var(--pink); color:var(--ink); padding:4px 14px; font-size:22px; transform:rotate(-2deg)}
+  .stage{position:relative; height:clamp(360px,56vh,560px)}
+  .stage canvas{position:absolute; inset:0; width:100%; height:100%}
+  .hud{position:absolute; left:48px; right:48px; bottom:18px; display:flex; justify-content:space-between; color:var(--muted); pointer-events:none}
+  .hud b{color:var(--text); font-weight:500}
+
+  /* ---------- papéis creme rasgados (instalar e aviso) ---------- */
+  .papeis{margin-top:90px; display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:34px; align-items:start; scroll-margin-top:100px}
+  .papel-wrap{position:relative; filter:drop-shadow(8px 10px 0 #000)}
+  .papel-wrap:nth-child(1){transform:rotate(-1deg)} .papel-wrap:nth-child(2){transform:rotate(1.4deg); margin-top:26px}
+  .papel{background:var(--paper); color:var(--ink); padding:30px 30px 42px; clip-path:polygon(0 0, 100% 0, 100% calc(100% - 5px), 95.5% calc(100% - 2px), 90.9% calc(100% - 6px), 86.4% 100%, 81.8% calc(100% - 1px), 77.3% calc(100% - 8px), 72.7% calc(100% - 1px), 68.2% calc(100% - 5px), 63.6% calc(100% - 9px), 59.1% 100%, 54.5% calc(100% - 8px), 50% calc(100% - 3px), 45.5% 100%, 40.9% calc(100% - 1px), 36.4% calc(100% - 6px), 31.8% calc(100% - 6px), 27.3% calc(100% - 1px), 22.7% calc(100% - 3px), 18.2% calc(100% - 1px), 13.6% calc(100% - 8px), 9.1% calc(100% - 6px), 4.5% 100%, 0 calc(100% - 9px))}
+  .papel h2{font-size:32px; line-height:1.05; margin-bottom:16px}
+  .papel h2 em{font-style:normal; background:linear-gradient(transparent 50%, rgba(255,77,141,.5) 50%)}
+  .papel .btn{display:inline-block; background:var(--ink); color:var(--paper); font-size:18px; text-transform:uppercase; letter-spacing:.02em; padding:12px 22px 14px; box-shadow:6px 6px 0 var(--pink); transform:rotate(-1.5deg); transition:transform .15s, box-shadow .15s}
+  .papel .btn:hover{transform:rotate(-1.5deg) translate(-2px,-2px); box-shadow:8px 8px 0 var(--pink)}
+  .steps{list-style:none; counter-reset:s; margin-top:20px}
+  .steps li{counter-increment:s; position:relative; padding:10px 0 10px 42px; border-bottom:2px dashed rgba(13,11,13,.18); font-size:15.5px; line-height:1.55}
   .steps li:last-child{border-bottom:0}
-  .steps li::before{content:counter(s, decimal-leading-zero); position:absolute; left:0; top:15px; font-family:"JetBrains Mono"; font-size:12px; color:var(--muted)}
-  code{font-family:"JetBrains Mono"; font-size:13px; color:var(--text); background:rgba(255,255,255,.08); padding:1px 6px; border-radius:4px; word-break:break-word}
-  .steps a, .txt a{text-decoration:underline; text-underline-offset:3px; text-decoration-color:rgba(255,255,255,.35)}
-  .steps a:hover, .txt a:hover{text-decoration-color:var(--text)}
-  .hl-alt{color:var(--muted); margin-top:10px; line-height:1.8}
-  .hl-alt a{color:var(--soft); text-decoration:underline; text-underline-offset:3px; text-decoration-color:rgba(255,255,255,.3)}
-  .warn .hl-lbl{color:#ffd23f}
-  .txt{color:var(--soft); font-size:15px; line-height:1.6}
-  .txt + .txt{margin-top:12px}
-  .txt b{color:var(--text); font-weight:500}
+  .steps li::before{content:counter(s); position:absolute; left:2px; top:6px; font-family:var(--forte); font-size:28px; color:var(--pink)}
+  .papel code{font-family:"JetBrains Mono"; font-size:13px; background:rgba(13,11,13,.08); padding:1px 5px; border-radius:3px; word-break:break-word}
+  .papel a{text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:2px; text-decoration-color:var(--pink)}
+  .papel .alt{margin-top:14px; font-size:14px; color:#4a4450; line-height:1.6}
+  .papel .txt{font-size:15.5px; line-height:1.6; color:var(--ink)}
+  .papel .txt b{color:var(--ink); font-weight:700}
+  .papel .txt + .txt{margin-top:12px}
+  .aviso h2{color:#b0123f}
 
   /* ---------- seções ---------- */
   .group{margin-top:110px; scroll-margin-top:110px; display:grid; grid-template-columns:280px minmax(0,1fr); gap:48px}
-  .group h2{font-size:30px; font-weight:800; letter-spacing:-.03em; line-height:1.05}
+  .group h2{font-size:36px; line-height:1.05; transform:rotate(-2deg); align-self:start}
+  .group h2 span{background:linear-gradient(transparent 45%, rgba(255,77,141,.65) 45%, rgba(255,77,141,.65) 88%, transparent 88%); padding:0 4px}
   .rows{border-top:1px solid var(--line)}
   .row{display:grid; grid-template-columns:1fr 40px 1fr; gap:12px; align-items:center; padding:20px 0; border-bottom:1px solid var(--line)}
-  .row .en{color:var(--muted); font-size:clamp(20px,2.2vw,28px); font-weight:500; letter-spacing:-.02em; text-decoration:line-through; text-decoration-color:rgba(255,95,162,.6); text-decoration-thickness:2px}
+  .row .en{color:var(--muted); font-size:clamp(20px,2.2vw,28px); font-weight:500; letter-spacing:-.02em; text-decoration:line-through; text-decoration-color:var(--pink); text-decoration-thickness:3px}
   .row .ar{color:var(--pink); text-align:center}
-  .row .pt{font-size:clamp(20px,2.2vw,28px); font-weight:800; letter-spacing:-.02em}
-  .row .pt small{display:block; color:var(--muted); font-weight:400; font-size:13px; letter-spacing:0; margin-top:2px}
+  .row .pt{font-family:var(--forte); font-size:clamp(20px,2.2vw,28px); color:var(--pink2)}
+  .row .pt small{display:block; font-family:"Inter Tight"; color:var(--muted); font-size:13px; margin-top:2px}
   .ratings{display:flex; gap:10px; flex-wrap:wrap; padding:22px 0; border-bottom:1px solid var(--line); align-items:center}
   .ratings span{font-weight:900; font-style:italic; letter-spacing:.02em; font-size:22px; padding:2px 4px; transform:skewX(-8deg)}
   .r1{color:#ffd23f; text-shadow:0 0 18px rgba(255,210,63,.5)} .r2{color:var(--cyan)} .r3{color:#b18cff} .r4{color:#ff4d5e}
   .ratings em{font-style:normal; color:var(--muted); margin-right:8px}
   .notes{list-style:none}
   .notes li{position:relative; padding:16px 0 16px 40px; border-bottom:1px solid var(--line); color:var(--soft); font-size:15px; line-height:1.6}
-  .notes li::before{content:"—"; position:absolute; left:0; color:var(--muted)}
-  .notes b{color:var(--text); font-weight:500}
+  .notes li::before{content:"✗"; position:absolute; left:4px; color:var(--pink); font-weight:900}
+  .notes b{color:var(--text); font-weight:600}
+  .notes a, .txt a{text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--pink)}
+  .txt{color:var(--soft); font-size:15px; line-height:1.6}
+  .txt + .txt{margin-top:12px}
+  .group code{font-family:"JetBrains Mono"; font-size:13px; color:var(--text); background:rgba(255,255,255,.08); padding:1px 6px; border-radius:4px; word-break:break-word}
   .tech{list-style:none; border-top:1px solid var(--line)}
   .tech li{padding:14px 0; border-bottom:1px solid var(--line); color:var(--soft); font-size:15px; display:grid; grid-template-columns:200px 1fr; gap:16px}
   .tech li span{color:var(--muted)}
+  .depot pre{font-family:"JetBrains Mono",monospace; font-size:13px; line-height:1.7; background:rgba(0,0,0,.45); border:1px solid rgba(255,77,141,.35); padding:14px 16px; overflow-x:auto; margin:10px 0; white-space:pre}
+  .depot code{word-break:break-all} .depot li{overflow-wrap:anywhere}
 
-  footer{margin-top:120px; display:flex; justify-content:space-between; padding:24px 48px 28px; color:var(--muted); gap:16px; flex-wrap:wrap; border-top:1px solid var(--line)}
-  footer a:hover{color:var(--text)}
+  footer{margin-top:120px; display:flex; justify-content:space-between; padding:24px 48px 28px; color:var(--muted); gap:16px; flex-wrap:wrap; border-top:4px solid var(--pink)}
+  footer a:hover{color:var(--pink2)}
 
   @media (max-width:900px){
-    header{padding:18px 16px} header nav{gap:16px}
-    .stage{height:clamp(360px,58vh,520px)}
-    .hud{left:16px; right:16px}
+    header{padding:16px} header nav{gap:16px}
     .wrap{padding:0 16px}
-    .intro{gap:22px}
-    .topo{grid-template-columns:minmax(0,1fr); gap:28px}
-    .poster{width:88%; margin:0 auto}
-    .intro > div:last-child{grid-template-columns:1fr; gap:22px}
-    .hl{grid-template-columns:1fr}
-    .hl-part{padding:22px 18px}
-    .hl-part + .hl-part{border-left:0; border-top:1px solid rgba(255,255,255,.12)}
-    .hl-lbl em{display:none}
-    .hl-btn{width:100%; justify-content:space-between}
+    .capa{grid-template-columns:minmax(0,1fr); min-height:0; padding-top:84px; gap:34px}
+    .poster{width:92%; margin:0 auto}
+    .ao-vivo .tag{left:16px}
+    .stage{height:clamp(320px,52vh,460px)}
+    .hud{left:16px; right:16px}
+    .papeis{grid-template-columns:minmax(0,1fr); margin-top:70px}
+    .papel-wrap:nth-child(2){margin-top:0}
+    .papel{padding:24px 20px 36px}
     .group{grid-template-columns:minmax(0,1fr); gap:18px; margin-top:80px}
     .row{grid-template-columns:1fr 24px 1fr}
     .tech li{grid-template-columns:1fr; gap:2px}
     footer{padding:20px 16px 26px}
   }
-  @media (prefers-reduced-motion:reduce){ .fade::before,.fade::after{animation:none} }
-  .ia-tag{border:1px dashed currentColor; border-radius:4px; padding:0 6px; opacity:.85}
-  .depot pre{font-family:"JetBrains Mono",monospace; font-size:13px; line-height:1.7; background:rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.1); border-radius:10px; padding:14px 16px; overflow-x:auto; margin:10px 0; white-space:pre}
-  .depot code{word-break:break-all} .depot li{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
-<div class="fade" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
+<div class="xerox" aria-hidden="true"></div>
 
 <header>
-  <a class="logo" href="index.html#projetos"><span>←</span> kauã<i>.</i></a>
+  <a class="back" href="index.html#projetos"><span>←</span> kauã<i>.</i></a>
   <nav class="mono"><a href="#instalar">Instalar</a><a href="#escolhas">Tradução</a><a href="https://github.com/kaua0f0m/unbeatable-ptbr" target="_blank" rel="noopener">GitHub</a></nav>
 </header>
 
-<section class="stage" aria-hidden="true">
-  <canvas id="stage"></canvas>
-  <div class="hud mono"><span>UNBEATABLE · PT-BR</span><span><b>140</b> BPM</span></div>
+<main class="wrap">
+  <section class="capa">
+    <div>
+      <span class="ia-tag mono">feita com Claude Code</span>
+      <h1><img class="logo" src="unbeatable/logo.png" alt="UNBEATABLE"><span class="sticker marker">em português!</span></h1>
+      <p class="lead">Um jogo de ritmo em que <b>música é proibida</b> e você comete crimes. Agora com todas as falas da história, menus, tutoriais e desafios do Arcade em português.</p>
+      <div class="facts mono">
+        <span><b class="forte">17.745</b>linhas de diálogo</span>
+        <span><b class="forte">BepInEx 5</b>mod, sem mexer no jogo</span>
+      </div>
+    </div>
+    <figure class="poster" aria-hidden="true">
+      <span class="tape t1"></span><span class="tape t2"></span><span class="tape t3"></span>
+      <img src="unbeatable/beat.jpg" alt="">
+      <figcaption class="marker">procura-se: quem tocou música</figcaption>
+    </figure>
+  </section>
+</main>
+
+<section class="ao-vivo" aria-hidden="true">
+  <span class="tag marker">ao vivo</span>
+  <div class="stage">
+    <canvas id="stage"></canvas>
+    <div class="hud mono"><span>UNBEATABLE · PT-BR</span><span><b>140</b> BPM</span></div>
+  </div>
 </section>
 
 <main class="wrap">
-  <section class="intro">
-    <div class="topo">
-      <div>
-        <p class="kicker mono"><span class="ia-tag">feita com Claude Code</span></p>
-        <h1><img class="logo" src="unbeatable/logo.png" alt="UNBEATABLE"><span class="dim">em português.</span></h1>
-      </div>
-      <figure class="poster" aria-hidden="true"><img src="unbeatable/beat.jpg" alt=""></figure>
-    </div>
-    <div>
-      <p class="lead">Um jogo de ritmo em que <b>música é proibida</b> e você comete crimes. Agora com todas as falas da história, menus, tutoriais e desafios do Arcade em português.</p>
-      <div class="facts mono">
-        <span><b>17.745</b>linhas de diálogo</span>
-        <span><b>BepInEx 5</b>mod, sem mexer no jogo</span>
-      </div>
-    </div>
-  </section>
-
-  <div class="hl" id="instalar">
-    <div class="hl-part">
-      <p class="hl-lbl mono">Instalar o mod <em>Steam / PC</em></p>
-      <a class="hl-btn" href="https://github.com/kaua0f0m/unbeatable-ptbr/releases/latest" target="_blank" rel="noopener">Baixar a última versão</a>
+  <div class="papeis" id="instalar">
+    <div class="papel-wrap"><div class="papel">
+      <h2 class="marker"><em>Instalar o mod</em></h2>
+      <a class="btn forte" href="https://github.com/kaua0f0m/unbeatable-ptbr/releases/latest" target="_blank" rel="noopener">Baixar a última versão</a>
       <ol class="steps">
         <li>Instale o <a href="https://github.com/BepInEx/BepInEx/releases" target="_blank" rel="noopener">BepInEx 5</a> (<code>win_x64</code>) na pasta do jogo. Na Steam: botão direito no jogo → Gerenciar → Procurar arquivos locais.</li>
         <li>Abra o jogo uma vez, para o BepInEx criar as pastas, e feche.</li>
         <li>Extraia o <code>.zip</code> dentro da pasta do jogo. Deve ficar em <code>BepInEx/plugins/UnbeatablePTBR</code>.</li>
         <li>No jogo, deixe o idioma em <b>English</b>. O mod troca o inglês pelo português.</li>
       </ol>
-      <p class="hl-alt mono">Para desinstalar, apague a pasta <code>UnbeatablePTBR</code>. Você precisa do <a href="https://store.steampowered.com/app/2240620/UNBEATABLE/" target="_blank" rel="noopener">jogo original na Steam</a>.</p>
-    </div>
-    <div class="hl-part warn">
-      <p class="hl-lbl mono">Aviso sobre testes</p>
+      <p class="alt">Para desinstalar, apague a pasta <code>UnbeatablePTBR</code>. Você precisa do <a href="https://store.steampowered.com/app/2240620/UNBEATABLE/" target="_blank" rel="noopener">jogo original na Steam</a>.</p>
+    </div></div>
+    <div class="papel-wrap"><div class="papel aviso">
+      <h2 class="marker">Aviso sobre testes</h2>
       <p class="txt">Até agora só foram testados no jogo <b>os acentos</b> e <b>o começo do capítulo 1</b> (o pseudo tutorial, as configurações e a calibração).</p>
       <p class="txt">O jogo espalha texto por tudo quanto é canto e em caixas de tamanho fixo, então outras partes podem aparecer mal colocadas: palavras grandes demais, texto estourando a borda, encavalando ou cortado.</p>
       <p class="txt">Achou um caso? Abra uma <a href="https://github.com/kaua0f0m/unbeatable-ptbr/issues" target="_blank" rel="noopener">issue</a> com print e o lugar do jogo onde aconteceu.</p>
-    </div>
+    </div></div>
   </div>
 
   <section class="group" id="escolhas">
-    <h2>Escolhas de tradução</h2>
+    <h2 class="marker"><span>Escolhas de tradução</span></h2>
     <div>
       <div class="rows">
         <div class="row"><span class="en">HARM</span><span class="ar mono">→</span><span class="pt">DANO<small>a sigla também foi traduzida, mas não vou estragar aqui</small></span></div>
@@ -206,7 +210,7 @@
   </section>
 
   <section class="group">
-    <h2>Quer ajudar?</h2>
+    <h2 class="marker"><span>Quer ajudar?</span></h2>
     <div>
       <p class="txt">Os arquivos <code>traducao/dialogos.csv</code> e <code>traducao/interface.csv</code> têm só o texto traduzido. O texto original não é distribuído.</p>
       <p class="txt">Para ver o inglês ao lado, rode o extrator, que tira os textos da sua própria cópia do jogo em menos de um minuto: <code>pip install UnityPy</code> e depois <code>python extrator/extrair_textos.py</code>.</p>
@@ -215,7 +219,7 @@
   </section>
 
   <section class="group">
-    <h2>Como funciona</h2>
+    <h2 class="marker"><span>Como funciona</span></h2>
     <ul class="tech">
       <li><span class="mono">Plugin</span>BepInEx 5 com patches Harmony (Unity 6, Mono)</li>
       <li><span class="mono">Diálogos</span>Yarn Spinner</li>
@@ -224,7 +228,7 @@
     </ul>
   </section>
   <section class="group depot">
-    <h2>Se o jogo atualizar</h2>
+    <h2 class="marker"><span>Se o jogo atualizar</span></h2>
     <ul class="notes">
         <li><b>Ache a versão certa no SteamDB:</b> abra <a href="https://steamdb.info/app/2240620/depots/" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">steamdb.info/app/2240620/depots</a>, entre no depot do Windows e, na aba <b>Manifests</b>, anote o número do manifest de por volta de 18/11/2026, quando a tradução v0.2.0 saiu.</li>
         <li><b>Baixe pelo console da Steam:</b> cole <code>steam://open/console</code> na barra do navegador e digite (troque DEPOT e MANIFEST pelos números que você anotou):
