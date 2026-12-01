@@ -9,8 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Caveat:wght@600&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
   /* --tint: cor do fundo, muda suavemente com o jogo ativo */
-  @property --tint{ syntax:'<color>'; inherits:true; initial-value:#b8326e; }
-  :root{ --bg:#000; --text:#f2f2f2; --muted:#8a8a8a; --soft:#a8a8a8; --line:rgba(255,255,255,.1); --acc:#f2f2f2; --tint:#b8326e; transition:--tint 1.1s ease; }
+  @property --tint{ syntax:'<color>'; inherits:true; initial-value:#1fa89a; }
+  :root{ --bg:#000; --text:#f2f2f2; --muted:#8a8a8a; --soft:#a8a8a8; --line:rgba(255,255,255,.1); --acc:#f2f2f2; --tint:#1fa89a; transition:--tint 1.1s ease; }
   *{box-sizing:border-box;margin:0;padding:0}
   html{background:var(--bg)}
   body{background:transparent}
@@ -284,7 +284,7 @@ const DOODLE = `<svg viewBox="0 0 140 70" fill="none" stroke="currentColor" stro
   <g class="fa"><path d="M40 34l14-14"/></g><g class="fb"><path d="M40 34l16-2"/></g>
   <g class="fa"><path d="M90 30q8-10 16 0q8-8 14 2"/></g><g class="fb"><path d="M88 36q8-10 16 0q8-8 14 2"/></g></svg>`;
 const G = {
-  intro:{ name:'—', code:'PTBR', color:'#f2f2f2', tint:'#b8326e', items:[
+  intro:{ name:'—', code:'PTBR', color:'#f2f2f2', tint:'#1fa89a', items:[
     ['','Mais de 7.600 textos traduzidos, com a voz original e legendas em português.'],
     ['','Passe o mouse num jogo para ver trechos reais da tradução.'] ], render:([c,t]) => `<p class="s-default">${t}</p>` },
   wheel:{ tint:'#5b2bd6', name:'The Wheel', code:'RODA', color:'#b69cff', items:[
