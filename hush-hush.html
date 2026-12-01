@@ -1,167 +1,219 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="dia">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hush Hush — Kauã</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Bagel+Fat+One&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<!-- Jost: a parente livre da Futura, que é a fonte da interface do jogo -->
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+  // lembra se a pessoa deixou a página de noite
+  try { if (localStorage.getItem('hush-hora') === 'noite') document.documentElement.className = 'noite'; } catch(e){}
+</script>
 <style>
-  :root{ --text:#f8f1f2; --muted:#9a8b8f; --soft:#bdaeb2; --line:rgba(255,255,255,.1); --tint:#8a1530; --acc:#ff6b8a; }
+  /* ---------- duas horas do dia: de dia tudo é praia; de noite aparece o outro lado ---------- */
+  :root{ --t:.9s;
+    --fundo:#fff6f8; --text:#2c1830; --muted:#7c6679; --soft:#4f3a4f; --line:rgba(44,24,48,.12);
+    --card:rgba(255,255,255,.82); --cardline:rgba(255,255,255,.95); --acc:#e2457a; --acc2:#3aa7d8; --lilas:#b796dc;
+    --tela:#f6effc; --bolha:#ffffff; --minha:#e2457a; --minhatxt:#fff; --code:rgba(44,24,48,.07); }
+  .noite{
+    --fundo:#0c0509; --text:#f6e9ee; --muted:#a98e99; --soft:#d9c4cc; --line:rgba(255,255,255,.12);
+    --card:rgba(22,8,14,.78); --cardline:rgba(255,60,90,.22); --acc:#ff2d4d; --acc2:#ff2d4d; --lilas:#6b2338;
+    --tela:#170a10; --bolha:#2a1119; --minha:#8e1027; --minhatxt:#ffe9ee; --code:rgba(255,255,255,.08); }
+
   *{box-sizing:border-box;margin:0;padding:0}
-  html{background:#080406; scroll-behavior:smooth}
-  body{color:var(--text); font-family:"Inter Tight",system-ui,sans-serif; overflow-x:hidden}
+  html{background:var(--fundo); scroll-behavior:smooth; transition:background var(--t)}
+  body{color:var(--text); font-family:"Jost",system-ui,sans-serif; font-size:17px; overflow-x:hidden; transition:color var(--t)}
   .mono{font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.04em; text-transform:uppercase}
   a{color:inherit; text-decoration:none}
+  code{font-family:"JetBrains Mono"; font-size:13px; background:var(--code); padding:1px 6px; border-radius:4px; word-break:break-word}
 
-  .fade{position:fixed; inset:0; z-index:-1; pointer-events:none;
-    background:
-      radial-gradient(ellipse 70% 55% at 75% 0%, color-mix(in srgb, var(--tint) 60%, transparent), transparent 72%),
-      radial-gradient(ellipse 50% 45% at 0% 60%, rgba(255,107,138,.10), transparent 70%),
-      linear-gradient(180deg, color-mix(in srgb, var(--tint) 24%, #080406) 0%, #0d0608 65%, #080406 100%)}
-  .grain{position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.15; mix-blend-mode:overlay;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  /* ---------- cenário: a praia do jogo, de dia e de noite ---------- */
+  .cena{position:absolute; inset:0 0 auto; height:min(100vh,940px); z-index:-1; pointer-events:none; overflow:hidden;
+    -webkit-mask-image:linear-gradient(#000 62%, transparent); mask-image:linear-gradient(#000 62%, transparent)}
+  .cena i{position:absolute; inset:0; background:center 40%/cover no-repeat; transition:opacity var(--t)}
+  .cena .d{background-image:url("hush-hush/praia_dia.jpg")}
+  .cena .n{background-image:url("hush-hush/praia_noite.jpg"); opacity:0}
+  .noite .cena .d{opacity:0} .noite .cena .n{opacity:1}
+  .cena::after{content:""; position:absolute; inset:0; transition:background var(--t);
+    background:linear-gradient(90deg, rgba(255,246,248,.88) 0%, rgba(255,246,248,.55) 34%, transparent 58%)}
+  .noite .cena::after{background:linear-gradient(90deg, rgba(12,5,9,.86) 0%, rgba(12,5,9,.5) 34%, rgba(60,0,15,.25) 70%), radial-gradient(ellipse at 70% 100%, rgba(255,30,60,.25), transparent 60%)}
 
-  header{display:flex; justify-content:space-between; align-items:center; padding:28px 48px; position:fixed; inset:0 0 auto; z-index:10; background:linear-gradient(color-mix(in srgb, var(--tint) 20%, #080406) 25%, transparent)}
-  .logo{font-weight:800; font-size:20px; letter-spacing:-.03em; display:flex; gap:10px; align-items:center}
-  .logo span{color:var(--muted); font-weight:500; transition:transform .2s}
-  .logo:hover span{transform:translateX(-3px); color:var(--text)}
-  .logo i{font-style:normal; color:var(--muted)}
-  header nav{display:flex; gap:28px}
+  header{display:flex; justify-content:space-between; align-items:center; padding:24px 48px; position:fixed; inset:0 0 auto; z-index:10; transition:background .3s}
+  header.solido{background:color-mix(in srgb, var(--fundo) 88%, transparent); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); box-shadow:0 1px 0 var(--line)}
+  .voltar{font-weight:700; font-size:20px; display:flex; gap:10px; align-items:center}
+  .voltar span{color:var(--muted); transition:transform .2s}
+  .voltar:hover span{transform:translateX(-3px)}
+  header nav{display:flex; gap:26px}
   header nav a{color:var(--muted); transition:color .2s}
   header nav a:hover{color:var(--text)}
 
-  .wrap{max-width:1180px; margin:0 auto; padding:0 48px}
-  .intro{padding:22vh 0 10px; display:grid; gap:34px}
-  .intro > div:last-child{display:grid; grid-template-columns:1.2fr 1fr; gap:48px; align-items:end}
-  .kicker{color:var(--muted); margin-bottom:22px; display:flex; gap:10px; align-items:center}
-  .kicker b{color:var(--acc); font-weight:500; border:1px solid currentColor; border-radius:4px; padding:0 5px}
-  h1{font-size:clamp(64px,10vw,150px); line-height:.84; letter-spacing:-.06em; font-weight:900}
-  h1 .dim{color:rgba(255,255,255,.3); font-weight:800}
-  .tag{font-family:"Instrument Serif"; font-style:italic; font-size:clamp(24px,2.8vw,38px); color:var(--acc); margin-top:14px; letter-spacing:-.01em}
-  .lead{font-size:19px; line-height:1.55; color:var(--soft)}
-  .lead b{color:var(--text); font-weight:500}
-  .facts{display:flex; gap:28px; color:var(--muted); flex-wrap:wrap}
-  .facts b{display:block; color:var(--text); font-family:"Inter Tight"; font-size:26px; font-weight:700; letter-spacing:-.02em; text-transform:none; margin-bottom:2px}
+  .wrap{max-width:1240px; margin:0 auto; padding:0 48px}
 
-  .hl{margin-top:56px; display:grid; grid-template-columns:1.2fr 1fr; border:1px solid rgba(255,255,255,.18); border-radius:16px; background:rgba(255,255,255,.06); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); overflow:hidden; scroll-margin-top:100px; box-shadow:0 30px 80px -30px color-mix(in srgb, var(--tint) 85%, transparent)}
-  .hl-part{padding:30px}
-  .hl-part + .hl-part{border-left:1px solid rgba(255,255,255,.12)}
-  .hl-lbl{color:var(--text); display:flex; gap:12px; align-items:baseline; margin-bottom:18px}
-  .hl-lbl span{color:var(--muted)}
+  /* ---------- capa ---------- */
+  .capa{min-height:min(100vh,940px); display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr); align-items:end; gap:20px; padding-top:96px}
+  .tit{padding-bottom:12vh; max-width:470px}
+  .kicker{display:flex; gap:10px; align-items:center; margin-bottom:10px; color:var(--muted)}
+  .kicker b{color:#fff; background:var(--acc); border-radius:4px; padding:1px 6px; font-weight:500; transition:background var(--t)}
+  .ia-tag{border:1px dashed currentColor; border-radius:4px; padding:0 6px; opacity:.85}
+  .relogio{display:block; width:min(250px,58vw); aspect-ratio:354/357; border:0; padding:0; cursor:pointer; background:url("hush-hush/logo.webp") center/contain no-repeat;
+    filter:drop-shadow(0 3px 0 rgba(44,24,48,.55)) drop-shadow(0 10px 18px rgba(44,24,48,.28)); transition:filter var(--t), transform .9s cubic-bezier(.5,0,.2,1)}
+  .relogio:hover{transform:rotate(-6deg)}
+  .relogio.gira{transform:rotate(360deg)}
+  .noite .relogio{filter:drop-shadow(0 0 1px #ff2d4d) drop-shadow(0 0 24px rgba(255,45,77,.6))}
+  .relogio:focus-visible{outline:2px solid var(--acc); outline-offset:6px; border-radius:50%}
+  h1{font-weight:600; font-size:clamp(40px,5vw,64px); line-height:1; letter-spacing:-.01em; margin:14px 0 16px; text-transform:lowercase}
+  h1 em{font-style:normal; color:var(--acc); transition:color var(--t)}
+  .noite h1{text-shadow:0 0 22px rgba(255,45,77,.35)}
+  .lead{font-size:19px; line-height:1.55; color:var(--soft); transition:color var(--t)}
+  .lead b{color:var(--text); font-weight:600}
+  .acoes{display:flex; gap:12px; flex-wrap:wrap; margin-top:26px; align-items:center}
+  .btn{display:inline-flex; align-items:center; gap:12px; background:var(--acc); color:#fff; font:600 18px "Jost"; padding:13px 24px; border-radius:999px; border:0; cursor:pointer; transition:transform .2s, box-shadow .2s, background var(--t)}
+  .btn:hover{transform:translateY(-2px); box-shadow:0 12px 28px -10px var(--acc)}
+  .virar{display:inline-flex; align-items:center; gap:10px; background:transparent; color:var(--text); border:1.5px solid color-mix(in srgb, var(--text) 30%, transparent); font:500 16px "Jost"; padding:12px 18px; border-radius:999px; cursor:pointer; transition:border-color .2s, color var(--t)}
+  .virar:hover{border-color:var(--text)}
+  .virar .sol, .virar .lua{width:18px; height:18px; border-radius:50%; display:block}
+  .virar .sol{background:radial-gradient(circle, #ffd25a 45%, #ffb43c 46% 60%, transparent 62%)}
+  .virar .lua{display:none; background:radial-gradient(circle at 65% 35%, transparent 38%, #ff2d4d 40%)}
+  .noite .virar .sol{display:none} .noite .virar .lua{display:block}
+
+  /* as cinco garotas */
+  .elenco{position:relative; display:flex; justify-content:center; align-items:flex-end; container-type:inline-size; margin-right:-24px; --h:min(60cqw,80vh); overflow-x:clip}
+  .moca:first-child{margin-left:0} .moca:last-child{margin-right:0}
+  .moca{position:relative; height:var(--h); margin:0 -6%; flex:none; transition:transform .35s cubic-bezier(.3,.7,.3,1.3)}
+  .moca img{display:block; height:100%; width:auto; transition:opacity var(--t), filter var(--t)}
+  .moca .n{position:absolute; inset:0; opacity:0}
+  .noite .moca .d{opacity:0} .noite .moca .n{opacity:1}
+  .noite .moca img{filter:brightness(.78) saturate(.85) drop-shadow(0 0 18px rgba(255,30,60,.35))}
+  .moca:nth-child(1){height:calc(var(--h)*.93); z-index:1} .moca:nth-child(2){height:calc(var(--h)*.97); z-index:2} .moca:nth-child(3){z-index:5}
+  .moca:nth-child(4){height:calc(var(--h)*.99); z-index:3} .moca:nth-child(5){height:calc(var(--h)*.9); z-index:2}
+  .moca:hover{transform:translateY(-10px); z-index:6}
+  .moca figcaption{position:absolute; left:50%; bottom:12%; transform:translate(-50%,6px); opacity:0; font:600 15px "Jost"; letter-spacing:.06em; text-transform:uppercase;
+    background:var(--card); color:var(--text); border:1px solid var(--cardline); padding:4px 12px; border-radius:999px; white-space:nowrap; transition:opacity .2s, transform .2s; backdrop-filter:blur(6px)}
+  .moca:hover figcaption{opacity:1; transform:translate(-50%,0)}
+
+  /* ---------- o celular (as mensagens do jogo, já traduzidas) ---------- */
+  .msg{display:grid; grid-template-columns:auto minmax(0,1fr); gap:64px; align-items:center; margin-top:40px; scroll-margin-top:90px}
+  .cel{width:330px; border-radius:42px; padding:12px; background:#2c1830; box-shadow:0 30px 70px -25px rgba(44,24,48,.55), inset 0 0 0 2px rgba(255,255,255,.12); transition:background var(--t), box-shadow var(--t)}
+  .noite .cel{background:#000; box-shadow:0 30px 80px -20px rgba(255,30,60,.35), inset 0 0 0 2px rgba(255,45,77,.25)}
+  .tela{border-radius:32px; overflow:hidden; background:var(--tela); height:560px; display:flex; flex-direction:column; transition:background var(--t)}
+  .barra{display:flex; justify-content:space-between; padding:12px 22px 4px; font:600 13px "Jost"; color:var(--muted)}
+  .contatos{display:flex; gap:8px; padding:8px 12px 12px; border-bottom:1px solid var(--line); overflow-x:auto; scrollbar-width:none}
+  .contatos button{flex:none; width:50px; height:50px; border-radius:50%; border:0; padding:0; cursor:pointer; background:none; opacity:.55; transition:opacity .2s, transform .2s, box-shadow .2s}
+  .contatos button img{width:100%; height:100%; display:block}
+  .contatos button:hover{opacity:.9}
+  .contatos button[aria-selected="true"]{opacity:1; transform:scale(1.06); box-shadow:0 0 0 3px var(--acc)}
+  .quem{display:flex; align-items:center; gap:10px; padding:10px 16px; font-weight:600}
+  .quem small{display:block; font-weight:400; font-size:12px; color:var(--muted)}
+  .conversa{flex:1; overflow-y:auto; padding:6px 14px 16px; display:flex; flex-direction:column; gap:8px; scrollbar-width:thin}
+  .b{max-width:84%; padding:9px 13px; border-radius:18px 18px 18px 6px; background:var(--bolha); font-size:15px; line-height:1.4; box-shadow:0 1px 2px rgba(0,0,0,.08); animation:entra .3s ease-out both; transition:background var(--t)}
+  .b.eu{align-self:flex-end; background:var(--minha); color:var(--minhatxt); border-radius:18px 18px 6px 18px}
+  .b.digita{display:flex; gap:4px; padding:12px 14px}
+  .b.digita i{width:7px; height:7px; border-radius:50%; background:var(--muted); animation:ponto 1s infinite}
+  .b.digita i:nth-child(2){animation-delay:.15s} .b.digita i:nth-child(3){animation-delay:.3s}
+  @keyframes entra{from{opacity:0; transform:translateY(6px)}}
+  @keyframes ponto{50%{opacity:.25; transform:translateY(-2px)}}
+
+  h2{font-weight:600; font-size:34px; line-height:1.08; letter-spacing:-.01em}
+  .msg h2{margin-bottom:18px}
+  .notes{list-style:none; border-top:1px solid var(--line)}
+  .notes li{position:relative; padding:15px 0 15px 34px; border-bottom:1px solid var(--line); color:var(--soft); line-height:1.55; transition:color var(--t)}
+  .notes li::before{content:""; position:absolute; left:4px; top:23px; width:12px; height:12px; border-radius:50%; border:2px solid var(--acc); transition:border-color var(--t)}
+  .notes b{color:var(--text); font-weight:600}
+  .notes a{text-decoration:underline; text-underline-offset:3px}
+  .dica{color:var(--muted); margin-top:16px}
+
+  /* ---------- instalar ---------- */
+  .hl{margin-top:110px; display:grid; grid-template-columns:1.15fr 1fr; border:1px solid var(--cardline); border-radius:26px; background:var(--card); overflow:hidden; scroll-margin-top:90px;
+    box-shadow:0 30px 70px -40px rgba(44,24,48,.45); transition:background var(--t), border-color var(--t)}
+  .hl-part{padding:32px}
+  .hl-part + .hl-part{border-left:1px solid var(--line)}
+  .hl-lbl{display:flex; gap:12px; align-items:baseline; margin-bottom:18px}
   .hl-lbl em{font-style:normal; color:var(--muted); margin-left:auto}
-  .hl-btn{display:inline-flex; align-items:center; gap:14px; background:var(--text); color:#000; font-weight:700; font-size:20px; letter-spacing:-.02em; padding:14px 22px; border-radius:999px; transition:transform .2s, box-shadow .2s}
-  .hl-btn span{transition:transform .2s}
-  .hl-btn:hover{transform:translateY(-2px); box-shadow:0 10px 30px -8px var(--acc)}
-  .hl-btn:hover span{transform:translateX(4px)}
+  .hl-btn{display:inline-flex; background:var(--acc); color:#fff; font:600 20px "Jost"; padding:14px 26px; border-radius:999px; transition:transform .2s, box-shadow .2s, background var(--t)}
+  .hl-btn:hover{transform:translateY(-2px); box-shadow:0 12px 28px -10px var(--acc)}
   .steps{list-style:none; counter-reset:s; margin-top:18px}
-  .steps li{counter-increment:s; position:relative; padding:12px 0 12px 40px; border-bottom:1px solid var(--line); font-size:15px; line-height:1.6; color:#e0d6d8}
+  .steps li{counter-increment:s; position:relative; padding:12px 0 12px 42px; border-bottom:1px solid var(--line); font-size:16px; line-height:1.55}
   .steps li:last-child{border-bottom:0}
-  .steps li::before{content:counter(s, decimal-leading-zero); position:absolute; left:0; top:15px; font-family:"JetBrains Mono"; font-size:12px; color:var(--muted)}
-  code{font-family:"JetBrains Mono"; font-size:13px; color:var(--text); background:rgba(255,255,255,.08); padding:1px 6px; border-radius:4px; word-break:break-word}
+  .steps li::before{content:counter(s); position:absolute; left:0; top:10px; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; background:var(--lilas); color:#fff; font:600 14px "Jost"; transition:background var(--t)}
   .hl-alt{color:var(--muted); margin-top:10px; line-height:1.8}
-  .hl-alt a{color:var(--soft); text-decoration:underline; text-underline-offset:3px; text-decoration-color:rgba(255,255,255,.3)}
-  .warn .hl-lbl{color:#ffd23f}
-  .txt{color:var(--soft); font-size:15px; line-height:1.6}
+  .txt{color:var(--soft); font-size:16px; line-height:1.6}
   .txt + .txt{margin-top:12px}
-  .txt b{color:var(--text); font-weight:500}
-  .txt a{text-decoration:underline; text-underline-offset:3px; text-decoration-color:rgba(255,255,255,.35)}
+  .txt b{color:var(--text); font-weight:600}
+  .txt a{text-decoration:underline; text-underline-offset:3px}
   .ages{display:flex; gap:10px; margin-bottom:16px}
-  .ages span{display:inline-flex; align-items:center; justify-content:center; min-width:46px; height:46px; padding:0 8px; border-radius:10px; font-weight:900; font-size:19px; color:#000}
-  .a16{background:#ff8a3d} .a18{background:#ff3b5c}
+  .ages span{display:inline-flex; align-items:center; justify-content:center; min-width:46px; height:46px; padding:0 8px; border-radius:12px; font-weight:700; font-size:19px; color:#fff}
+  .a16{background:#f08a3c} .a18{background:#e8264b}
   .ages small{align-self:center; color:var(--muted); font-size:13px; line-height:1.35}
 
   .group{margin-top:110px; scroll-margin-top:110px; display:grid; grid-template-columns:280px minmax(0,1fr); gap:48px}
-  .group h2{font-size:30px; font-weight:800; letter-spacing:-.03em; line-height:1.05}
-  .notes{list-style:none; border-top:1px solid var(--line)}
-  .notes li{position:relative; padding:16px 0 16px 40px; border-bottom:1px solid var(--line); color:var(--soft); font-size:15px; line-height:1.6}
-  .notes li::before{content:"—"; position:absolute; left:0; color:var(--muted)}
-  .notes b{color:var(--text); font-weight:500}
-  .big{font-family:"Instrument Serif"; font-style:italic; font-size:clamp(26px,2.8vw,36px); line-height:1.15; color:#fff; margin-bottom:22px}
-  .big em{color:var(--acc)}
-  pre{font-family:"JetBrains Mono"; font-size:13px; line-height:1.7; background:rgba(0,0,0,.35); border:1px solid var(--line); border-radius:10px; padding:16px 18px; overflow-x:auto; color:#e8dfe1; margin:14px 0}
+  .big{font-size:clamp(24px,2.6vw,32px); line-height:1.2; margin-bottom:22px; font-weight:500}
+  .big em{font-style:italic; color:var(--acc)}
+  pre{font-family:"JetBrains Mono"; font-size:13px; line-height:1.7; background:var(--code); border:1px solid var(--line); border-radius:12px; padding:14px 16px; overflow-x:auto; margin:12px 0; white-space:pre}
   .credits{list-style:none; border-top:1px solid var(--line)}
-  .credits li{padding:14px 0; border-bottom:1px solid var(--line); color:var(--soft); font-size:15px; display:grid; grid-template-columns:200px 1fr; gap:16px}
+  .credits li{padding:14px 0; border-bottom:1px solid var(--line); color:var(--soft); display:grid; grid-template-columns:200px 1fr; gap:16px}
   .credits li span{color:var(--muted)}
 
   footer{margin-top:120px; display:flex; justify-content:space-between; padding:24px 48px 28px; color:var(--muted); gap:16px; flex-wrap:wrap; border-top:1px solid var(--line)}
   footer a:hover{color:var(--text)}
   .foot-r{display:flex; gap:18px; align-items:center; flex-wrap:wrap}
-  .debug{font:inherit; text-transform:inherit; letter-spacing:inherit; color:var(--muted); background:none; border:1px dashed rgba(255,255,255,.2); border-radius:6px; padding:3px 8px; cursor:pointer}
+  .debug{font:inherit; text-transform:inherit; letter-spacing:inherit; color:var(--muted); background:none; border:1px dashed color-mix(in srgb, var(--text) 25%, transparent); border-radius:6px; padding:3px 8px; cursor:pointer}
   .debug:hover{color:var(--text); border-color:var(--text)}
 
   /* ---------- aviso de +18 ---------- */
-  .gate{display:none; position:fixed; inset:0; z-index:100; place-items:center; padding:16px; background:rgba(8,4,6,.55); backdrop-filter:blur(22px) saturate(.8); -webkit-backdrop-filter:blur(22px) saturate(.8)}
+  .gate{display:none; position:fixed; inset:0; z-index:100; place-items:center; padding:16px; background:rgba(12,5,9,.55); backdrop-filter:blur(22px) saturate(.8); -webkit-backdrop-filter:blur(22px) saturate(.8)}
   .gated .gate{display:grid}
   .gated body{overflow:hidden}
-  .gate-card{width:min(480px,100%); border:1px solid rgba(255,255,255,.18); border-radius:18px; background:color-mix(in srgb, var(--tint) 22%, #0d0608); padding:34px 30px 28px; box-shadow:0 40px 100px -20px rgba(0,0,0,.8), 0 0 80px -30px var(--acc); text-align:left}
-  .gate-card .badge{display:inline-flex; align-items:center; justify-content:center; width:64px; height:64px; border-radius:14px; background:#ff3b5c; color:#000; font-weight:900; font-size:26px; margin-bottom:20px}
-  .gate-card h2{font-size:30px; font-weight:800; letter-spacing:-.03em; line-height:1.1; margin-bottom:12px}
-  .gate-card p{color:var(--soft); font-size:15px; line-height:1.6}
+  .gate-card{width:min(480px,100%); border:1px solid rgba(255,255,255,.18); border-radius:24px; background:#1a0a12; color:#f6e9ee; padding:34px 30px 28px; box-shadow:0 40px 100px -20px rgba(0,0,0,.8), 0 0 80px -30px #ff2d4d}
+  .gate-card .badge{display:inline-flex; align-items:center; justify-content:center; width:64px; height:64px; border-radius:16px; background:#e8264b; color:#fff; font-weight:700; font-size:26px; margin-bottom:20px}
+  .gate-card h2{font-size:30px; margin-bottom:12px}
+  .gate-card p{color:#d9c4cc; font-size:16px; line-height:1.6}
   .gate-card p + p{margin-top:10px}
   .gate-btns{display:flex; gap:12px; margin-top:26px; flex-wrap:wrap}
-  .gate-btns button, .gate-btns a{font:700 16px "Inter Tight"; padding:13px 20px; border-radius:999px; cursor:pointer; border:1px solid rgba(255,255,255,.25); background:transparent; color:var(--text)}
-  .gate-btns button{background:var(--text); color:#000; border-color:var(--text)}
-  .gate-btns button:hover{box-shadow:0 10px 30px -8px var(--acc)}
-  .gate-btns a:hover{border-color:var(--text)}
-  .gate-btns :focus-visible{outline:2px solid var(--acc); outline-offset:3px}
+  .gate-btns button, .gate-btns a{font:600 16px "Jost"; padding:13px 20px; border-radius:999px; cursor:pointer; border:1px solid rgba(255,255,255,.25); background:transparent; color:#f6e9ee}
+  .gate-btns button{background:#f6e9ee; color:#1a0a12; border-color:#f6e9ee}
+  .gate-btns a:hover{border-color:#f6e9ee}
+  .gate-btns :focus-visible{outline:2px solid #ff2d4d; outline-offset:3px}
 
-  @media (max-width:900px){
-    header{padding:18px 16px} header nav{gap:16px}
+  @media (max-width:980px){
+    header{padding:16px} header nav{gap:16px}
+    header nav a:nth-child(2){display:none}
     .wrap{padding:0 16px}
-    .intro{padding-top:16vh}
-    .intro > div:last-child{grid-template-columns:1fr; gap:22px}
-    .hl{grid-template-columns:1fr}
-    .hl-part{padding:22px 18px}
-    .hl-part + .hl-part{border-left:0; border-top:1px solid rgba(255,255,255,.12)}
+    .cena{height:100svh}
+    .cena::after{background:linear-gradient(180deg, rgba(255,246,248,.15) 0%, rgba(255,246,248,.75) 55%)}
+    .noite .cena::after{background:linear-gradient(180deg, rgba(12,5,9,.25) 0%, rgba(12,5,9,.8) 55%)}
+    .capa{grid-template-columns:minmax(0,1fr); min-height:0; padding-top:76px; gap:0}
+    .tit{padding-bottom:0; max-width:none; order:2}
+    .elenco{order:1; margin:0 -16px; --h:min(108cqw,58vh); justify-content:flex-start; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scrollbar-width:none; padding:0 8%;
+      -webkit-mask-image:linear-gradient(#000 78%, transparent); mask-image:linear-gradient(#000 78%, transparent)}
+    .moca, .moca:first-child, .moca:last-child{margin:0 -9%; scroll-snap-align:center}
+    .moca:hover{transform:none}
+    .moca figcaption{display:none}
+    .relogio{width:150px; margin-top:-70px; position:relative; z-index:7}
+    .kicker{margin:14px 0 0}
+    .tit{display:flex; flex-direction:column}
+    .tit .relogio{order:-1}
+    .msg{grid-template-columns:minmax(0,1fr); gap:30px; justify-items:center; margin-top:70px}
+    .msg > div:last-child{justify-self:stretch}
+    .cel{width:min(330px,100%)}
+    .tela{height:500px}
+    .hl{grid-template-columns:1fr; margin-top:80px}
+    .hl-part{padding:24px 18px}
+    .hl-part + .hl-part{border-left:0; border-top:1px solid var(--line)}
     .hl-lbl em{display:none}
-    .hl-btn{width:100%; justify-content:space-between}
+    .hl-btn{width:100%; justify-content:center}
     .group{grid-template-columns:minmax(0,1fr); gap:18px; margin-top:80px}
     .credits li{grid-template-columns:1fr; gap:2px}
     .gate-btns > *{flex:1; text-align:center; display:inline-flex; align-items:center; justify-content:center}
     footer{padding:20px 16px 26px}
   }
-  .ia-tag{border:1px dashed currentColor; border-radius:4px; padding:0 6px; opacity:.85}
-
-  /* ---------- passada 2: praia ensolarada por fora, relógio vermelho por dentro ---------- */
-  :root{--titulo:"Bagel Fat One","Nunito",sans-serif}
-  body{font-family:"Nunito",system-ui,sans-serif}
-  h1,.group h2,.gate-card h2,.hl-btn,.facts b{font-family:var(--titulo); font-weight:400; letter-spacing:0}
-  h1{line-height:.95; font-size:clamp(40px,5.4vw,76px); white-space:nowrap; text-shadow:0 3px 0 #5a0f22, 0 10px 40px rgba(0,0,0,.45)}
-  h1 .dim{color:#ffd7df}
-  .tag{font-family:"Instrument Serif"}
-  .praia{position:absolute; inset:0 0 auto; height:clamp(380px,50vw,700px); z-index:-1; pointer-events:none;
-    background:url("hush-hush/hero.jpg") right top/auto 100% no-repeat;
-    -webkit-mask-image:linear-gradient(#000 70%, transparent); mask-image:linear-gradient(#000 70%, transparent)}
-  .praia::after{content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(40,6,16,.25) 0%, transparent 40%)}
-  header{background:linear-gradient(rgba(40,6,16,.55), transparent)}
-  .relogio{display:block; width:min(250px,56vw); height:auto; margin-bottom:18px; filter:drop-shadow(0 6px 18px rgba(0,0,0,.55))}
-  .intro{padding-top:15vh}
-  .intro > div:first-child{max-width:480px; min-height:clamp(260px,34vw,460px)}
-  .kicker{color:#fff}
-  .lead{color:#f1e4e7}
-  .intro > div:last-child{background:rgba(13,6,8,.55); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,.14); border-radius:20px; padding:26px 28px}
-  .hl{border-radius:22px}
-  .hl-btn{background:#ff3b5c; color:#fff; font-size:22px}
-  .hl-btn:hover{box-shadow:0 10px 30px -8px #ff3b5c}
-  .group h2{font-size:32px; color:#ffd7df}
-  .notes li::before{content:"♥"; color:var(--acc); font-size:12px; top:20px}
-  .gate-btns button,.gate-btns a{font-family:"Nunito"}
-  @media (min-width:901px){
-    .praia::after{background:linear-gradient(90deg, rgba(40,6,16,.5) 0%, rgba(40,6,16,.18) 38%, transparent 55%)}
-  }
-  @media (max-width:900px){
-    .praia{height:62vh; background-size:auto 100%; background-position:78% top}
-    .praia::after{background:linear-gradient(rgba(40,6,16,.55), rgba(40,6,16,.2))}
-    .intro > div:last-child{padding:20px 18px}
-  }
+  @media (prefers-reduced-motion:reduce){ *{transition:none !important; animation:none !important} }
 </style>
 </head>
 <body>
-<div class="fade" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
-<div class="praia" aria-hidden="true"></div>
+<div class="cena" aria-hidden="true"><i class="d"></i><i class="n"></i></div>
 
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-t">
   <div class="gate-card">
@@ -173,20 +225,50 @@
   </div>
 </div>
 
-<header>
-  <a class="logo" href="index.html#projetos"><span>←</span> kauã<i>.</i></a>
+<header id="topo">
+  <a class="voltar" href="index.html#projetos"><span>←</span> kauã</a>
   <nav class="mono"><a href="#instalar">Instalar</a><a href="#traducao">Tradução</a><a href="https://github.com/kaua0f0m/hushhush-ptbr" target="_blank" rel="noopener">GitHub</a></nav>
 </header>
 
 <main class="wrap">
-  <section class="intro">
-    <div>
+  <section class="capa">
+    <div class="tit">
       <p class="kicker mono"><b>18+</b> <span class="ia-tag">feita com Claude Code</span></p>
-      <img class="relogio" src="hush-hush/logo.png" alt="Hush Hush">
-      <h1>em português.</h1>
+      <button class="relogio" id="relogio" type="button" aria-label="Hush Hush. Clique para trocar entre dia e noite"></button>
+      <h1>em <em>português</em>.</h1>
+      <p class="lead">Uma visual novel com uma reviravolta. Você melhora suas habilidades, conquista cinco garotas e descobre <b>segredos perigosos</b>. Agora com todos os diálogos, mensagens e menus em português.</p>
+      <div class="acoes">
+        <a class="btn" href="#instalar">Instalar a tradução</a>
+        <button class="virar" id="virar" type="button"><span class="sol"></span><span class="lua"></span><span id="virar-t">Anoitecer</span></button>
+      </div>
+    </div>
+    <div class="elenco" aria-label="As cinco garotas: Cassie, Iro, Mio, Quill e Elle">
+      <figure class="moca"><img class="d" src="hush-hush/cassie_dia.webp" alt=""><img class="n" src="hush-hush/cassie_noite.webp" alt=""><figcaption>Cassie</figcaption></figure>
+      <figure class="moca"><img class="d" src="hush-hush/iro_dia.webp" alt=""><img class="n" src="hush-hush/iro_noite.webp" alt=""><figcaption>Iro</figcaption></figure>
+      <figure class="moca"><img class="d" src="hush-hush/mio_dia.webp" alt=""><img class="n" src="hush-hush/mio_noite.webp" alt=""><figcaption>Mio</figcaption></figure>
+      <figure class="moca"><img class="d" src="hush-hush/quill_dia.webp" alt=""><img class="n" src="hush-hush/quill_noite.webp" alt=""><figcaption>Quill</figcaption></figure>
+      <figure class="moca"><img class="d" src="hush-hush/elle_dia.webp" alt=""><img class="n" src="hush-hush/elle_noite.webp" alt=""><figcaption>Elle</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="msg" id="traducao">
+    <div class="cel">
+      <div class="tela">
+        <div class="barra"><span id="hora">10:24</span><span>▲ ▮▮▮</span></div>
+        <div class="contatos" role="tablist" aria-label="Conversas" id="contatos"></div>
+        <div class="quem" id="quem"></div>
+        <div class="conversa" id="conversa" aria-live="polite"></div>
+      </div>
     </div>
     <div>
-      <p class="lead">Uma visual novel com uma reviravolta. Você melhora suas habilidades, conquista cinco garotas e descobre <b>segredos perigosos</b>. Agora com todos os diálogos, mensagens e menus em português.</p>
+      <h2>O que está traduzido</h2>
+      <ul class="notes">
+        <li>Todos os <b>diálogos, opções de resposta, mensagens de celular, dicas e conquistas</b>, em todas as variantes do jogo.</li>
+        <li>Menus e interface: menu principal, configurações, save/load, agenda, habilidades, trabalhos, mapa, galeria e créditos.</li>
+        <li>Textos fixos do código, como a estação do ano no relógio e nos slots de save.</li>
+        <li><b>Acentos funcionando.</b> As fontes do jogo não tinham <code>ã õ ê í ó ú ç</code>, então o instalador gera esses caracteres nelas.</li>
+      </ul>
+      <p class="dica mono">No celular: as primeiras mensagens de cada uma, como aparecem no jogo traduzido.</p>
     </div>
   </section>
 
@@ -202,7 +284,7 @@
       </ol>
       <p class="hl-alt mono">Para desfazer, rode de novo e escolha a opção <code>2</code> (Restaurar).</p>
     </div>
-    <div class="hl-part warn">
+    <div class="hl-part">
       <p class="hl-lbl mono">Antes de instalar</p>
       <div class="ages"><span class="a16">16</span><span class="a18">18+</span><small>jogo base para 16 anos ou mais;<br>cenas adultas na DLC 18+</small></div>
       <p class="txt">Você precisa do <a class="gate18" href="https://store.steampowered.com/app/782250/Hush_Hush_Only_Your_Love_Can_Save_Them/" target="_blank" rel="noopener">jogo original na Steam</a>. A tradução cobre as duas variantes do jogo, a normal e a 18+.</p>
@@ -211,22 +293,12 @@
     </div>
   </div>
 
-  <section class="group" id="traducao">
-    <h2>O que está traduzido</h2>
-    <ul class="notes">
-      <li>Todos os <b>diálogos, opções de resposta, mensagens de celular, dicas e conquistas</b>, em todas as variantes do jogo.</li>
-      <li>Menus e interface: menu principal, configurações, save/load, agenda, habilidades, trabalhos, mapa, galeria e créditos.</li>
-      <li>Textos fixos do código, como a estação do ano no relógio e nos slots de save.</li>
-      <li><b>Acentos funcionando.</b> As fontes do jogo não tinham <code>ã õ ê í ó ú ç</code>, então o instalador gera esses caracteres nelas.</li>
-    </ul>
-  </section>
-
   <section class="group">
     <h2>Problemas conhecidos</h2>
     <ul class="notes">
       <li>Os nomes dos meses e dos dias da semana vêm do sistema e continuam em inglês.</li>
       <li>Algumas imagens com texto desenhado não dá para traduzir por este método.</li>
-      <li>Os rótulos do mapa foram traduzidos. Se algum lugar não abrir, <a href="https://github.com/kaua0f0m/hushhush-ptbr/issues" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">abra uma issue</a> dizendo qual.</li>
+      <li>Os rótulos do mapa foram traduzidos. Se algum lugar não abrir, <a href="https://github.com/kaua0f0m/hushhush-ptbr/issues" target="_blank" rel="noopener">abra uma issue</a> dizendo qual.</li>
     </ul>
   </section>
 
@@ -239,7 +311,7 @@
         <li><b>Ou baixe a versão compatível do jogo pelos depots da Steam</b> (precisa ter o jogo na sua conta). No console da Steam, que abre com <code>steam://open/console</code> no navegador:
           <pre>download_depot 782250 782251 5155249699670900129
 download_depot 2070760 2070763 6224966165265546425</pre>
-          A primeira linha é o <b>jogo base</b> e a segunda, a <b>DLC 18+ Uncensored</b>. Se você tiver a <b>Peanut DLC</b>, pegue o manifest dela em <a href="https://steamdb.info/app/2564190/depots/" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">steamdb.info/app/2564190/depots</a>, de por volta de 17/11/2026 (build <code>26470028</code>), e baixe do mesmo jeito: <code>download_depot 2564190 DEPOT MANIFEST</code>. O Artbook e a trilha sonora não precisam: a tradução não mexe neles.
+          A primeira linha é o <b>jogo base</b> e a segunda, a <b>DLC 18+ Uncensored</b>. Se você tiver a <b>Peanut DLC</b>, pegue o manifest dela em <a href="https://steamdb.info/app/2564190/depots/" target="_blank" rel="noopener">steamdb.info/app/2564190/depots</a>, de por volta de 17/11/2026 (build <code>26470028</code>), e baixe do mesmo jeito: <code>download_depot 2564190 DEPOT MANIFEST</code>. O Artbook e a trilha sonora não precisam: a tradução não mexe neles.
           Copie o que baixar por cima da pasta do jogo e rode o instalador.</li>
         <li>Para a Steam não atualizar sozinha: <b>Propriedades → Atualizações</b> → “Atualizar este jogo somente quando eu o iniciar”.</li>
       </ul>
@@ -251,7 +323,7 @@ download_depot 2070760 2070763 6224966165265546425</pre>
     <ul class="credits">
       <li><span class="mono">Criação</span>kaua0f0m</li>
       <li><span class="mono">Tradução</span>Claude Code (Sonnet), da Anthropic, com curadoria do criador em certas linhas, onde a IA se recusou a localizar</li>
-      <li><span class="mono">Jogo original</span>Sad Panda Studios</li>
+      <li><span class="mono">Jogo original</span>Sad Panda Studios (arte, cenários e avatares desta página vêm do jogo)</li>
     </ul>
   </section>
 </main>
@@ -262,7 +334,7 @@ download_depot 2070760 2070763 6224966165265546425</pre>
 </footer>
 
 <script>
-  // aviso de +18 aparece ao clicar em baixar ou no link da Steam (o navegador lembra a resposta)
+  /* ===== aviso de +18 ao clicar em baixar ou no link da Steam (o navegador lembra a resposta) ===== */
   const root = document.documentElement, ok = document.getElementById('gate-ok'), no = document.getElementById('gate-no');
   let pending = null;
   const confirmed = () => { try { return localStorage.getItem('hush-18') === 'ok'; } catch(e){ return false; } };
@@ -274,11 +346,86 @@ download_depot 2070760 2070763 6224966165265546425</pre>
   no.addEventListener('click', e => { e.preventDefault(); close(); });
   document.getElementById('gate').addEventListener('click', e => { if (e.target.id === 'gate') close(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('gated')) close(); });
-  // debug: esquece a confirmação e abre o aviso de novo
   document.getElementById('debug18').addEventListener('click', () => {
     try { localStorage.removeItem('hush-18'); } catch(e){}
     root.classList.add('gated'); ok.focus();
   });
+
+  /* ===== cabeçalho ganha fundo depois da capa ===== */
+  const topo = document.getElementById('topo');
+  addEventListener('scroll', () => topo.classList.toggle('solido', scrollY > 60), {passive:true});
+
+  /* ===== dia e noite ===== */
+  const relogio = document.getElementById('relogio'), virar = document.getElementById('virar'), virarT = document.getElementById('virar-t'), hora = document.getElementById('hora');
+  const ehNoite = () => root.classList.contains('noite');
+  function marcar(){ virarT.textContent = ehNoite() ? 'Amanhecer' : 'Anoitecer'; hora.textContent = ehNoite() ? '03:12' : '10:24'; }
+  function trocar(){
+    root.classList.toggle('noite', !ehNoite()); root.classList.toggle('dia', !ehNoite());
+    try { localStorage.setItem('hush-hora', ehNoite() ? 'noite' : 'dia'); } catch(e){}
+    relogio.classList.remove('gira'); void relogio.offsetWidth; relogio.classList.add('gira');
+    marcar();
+  }
+  relogio.addEventListener('click', trocar); virar.addEventListener('click', trocar);
+  relogio.addEventListener('transitionend', () => relogio.classList.remove('gira'));
+  marcar();
+
+  /* ===== celular: as primeiras mensagens de cada uma, tiradas da tradução ===== */
+  const CONVERSAS = {
+    mio: {nome:'Mio', sub:'do fliperama', msgs:[
+      'Oi, desconhecido! Lembra de mim? Sou a garota esquisita que trabalha no fliperama e que ficou flertando sem jeito com você.',
+      'Nem sei se você está interessado ou disponível, mas pensei em arriscar. Quer sair um dia desses? Hoje à noite?',
+      'Prometo falar bem menos de videogames. Ou bem mais. Sou versátil. Entãããão…?',
+      ['eu', 'Eu adoraria sair um dia. Quando? Onde? Como?'],
+      'Fantástico! <3',
+      'Depois que saio do trabalho geralmente é o melhor horário. Por que você não passa aqui hoje à noite?']},
+    iro: {nome:'Iro', sub:'da corrida', msgs:[
+      'Valeu pela corrida! Foi bom ter companhia para variar. =)',
+      'Espero que a gente consiga fazer o percurso completo qualquer dia. Você é muito mais divertido de conversar do que eu mesma.',
+      '...Será que deixei isso estranho? Espero que não. Enfim, valeu!',
+      'Mensagem aleatória é aleatória. Vi uma pinha hoje que parecia EXATAMENTE com você.',
+      'Por favor, não leve isso a mal. Pinhas são o máximo.']},
+    elle: {nome:'Elle', sub:'da padaria', msgs:[
+      'Hmm, olá? Encontrei esse número no meu celular, mas não tenho certeza de quem é. Você sabe?',
+      ['eu', 'É a Elle?'],
+      'Oh, olá. Sim, é Elle Reed.',
+      ['eu', 'Oi, menina. O que você está fazendo?'],
+      'Estava pensando em lavar a louça. Mas está tudo limpo agora, então teria que sujá-la primeiro.']},
+    cassie: {nome:'Cassie', sub:'nada contente', msgs:[
+      'ENTÃO! Você é o tarado espião que tentou dar uma espiada na mercadoria!',
+      'Eu sei que foi você! Meu amigo Eli te dedurou, e agora você está em GRANDES apuros por mexer comigo!',
+      ['eu', 'Não é nada disso. Eu queria te chamar pra sair. Eu escorreguei. Juro.'],
+      'Tá de brincadeira? Você está flertando comigo? Enquanto eu estou te dando essa bronca?',
+      'Você tem coragem, isso eu admito.']},
+    quill: {nome:'Quill', sub:'miau', msgs:[
+      'A tempestade está passando. O que é bom. Porque água caindo do céu não é natural.',
+      'Venha me dar um oi, quando puder.',
+      'Tá, tenho a sensação engraçada de que vou perder meu celular, então é melhor eu ir.']},
+  };
+  const contatos = document.getElementById('contatos'), quem = document.getElementById('quem'), conversa = document.getElementById('conversa');
+  let fila = [];
+  const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  function abrir(id){
+    fila.forEach(clearTimeout); fila = [];
+    contatos.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.id === id));
+    const c = CONVERSAS[id];
+    quem.innerHTML = `<span>${c.nome}<small>${c.sub}</small></span>`;
+    conversa.innerHTML = '';
+    let t = 250;
+    c.msgs.forEach(m => {
+      const eu = Array.isArray(m), txt = eu ? m[1] : m;
+      if (!eu) fila.push(setTimeout(() => { conversa.insertAdjacentHTML('beforeend', '<div class="b digita"><i></i><i></i><i></i></div>'); conversa.scrollTop = 1e6; }, t));
+      t += eu ? 500 : 700;
+      fila.push(setTimeout(() => { conversa.querySelector('.digita')?.remove(); conversa.insertAdjacentHTML('beforeend', `<div class="b${eu ? ' eu' : ''}">${esc(txt)}</div>`); conversa.scrollTop = 1e6; }, t));
+      t += 350;
+    });
+  }
+  Object.entries(CONVERSAS).forEach(([id, c]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.id = id; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', c.nome);
+    b.innerHTML = `<img src="hush-hush/av_${id}.webp" alt="">`; b.addEventListener('click', () => abrir(id)); contatos.appendChild(b);
+  });
+  // a conversa só começa quando o celular aparece na tela
+  let aberto = false;
+  new IntersectionObserver((es, ob) => { if (es[0].isIntersecting && !aberto){ aberto = true; abrir('mio'); ob.disconnect(); } }, {threshold:.35}).observe(document.querySelector('.cel'));
 </script>
 </body>
 </html>
