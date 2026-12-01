@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emily is Away — Kauã</title>
+<style>
+  /* Área de trabalho no estilo do Windows XP, desenhada do zero (papel de parede, janelas e barra de tarefas) */
+  :root{ --title1:#0a5ae0; --title2:#3d8bf5; --frame:#0831d9; --win:#f4f3ee; --text:#1b1b1b; --muted:#5a5a5a; --line:#d6d3c6;
+    --blue:#1c5fe8; --red:#c8302c; --task:#245edb; --start:#3c9a3c; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:#5a9be8}
+  body{font-family:Tahoma, "Segoe UI", Verdana, sans-serif; color:var(--text); overflow-x:hidden; min-height:100vh; padding-bottom:56px}
+  a{color:var(--blue)}
+
+  .wall{position:fixed; inset:0; z-index:-1; overflow:hidden;
+    background:linear-gradient(180deg, #2f6fd8 0%, #5a9be8 30%, #9cc9f5 58%, #cfe6fb 70%)}
+  .wall::before{content:""; position:absolute; left:-20%; right:-20%; bottom:-38vh; height:80vh; border-radius:50% 50% 0 0 / 60% 60% 0 0;
+    background:radial-gradient(ellipse 60% 40% at 40% 20%, #8fd14f, transparent 70%), linear-gradient(180deg, #5cb531 0%, #3f9a22 45%, #2e7d18 100%)}
+  .wall::after{content:""; position:absolute; left:8%; top:12%; width:340px; height:90px; border-radius:50%; background:rgba(255,255,255,.75); filter:blur(18px);
+    box-shadow:520px 70px 0 -10px rgba(255,255,255,.6), 260px 160px 0 -24px rgba(255,255,255,.5)}
+
+  .desk{max-width:1180px; margin:0 auto; padding:36px 32px 40px; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:28px; align-items:start}
+  .win{background:var(--win); border:3px solid var(--frame); border-top:0; border-radius:9px 9px 4px 4px; box-shadow:0 18px 50px -18px rgba(0,20,80,.55); overflow:hidden}
+  .bar{display:flex; align-items:center; gap:8px; padding:6px 6px 6px 10px; color:#fff; font:700 14px "Trebuchet MS", Tahoma, sans-serif; text-shadow:1px 1px 0 rgba(0,0,0,.35);
+    background:linear-gradient(180deg, #2f7cf5 0%, var(--title1) 12%, #0a54d6 50%, #0c5ce8 88%, #0a46c4 100%); border-radius:7px 7px 0 0}
+  .bar .ico{width:16px; height:16px; border-radius:3px; background:linear-gradient(135deg, #fff, #9cc3ff); flex:none}
+  .bar .t{flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .bar .b{width:22px; height:22px; border-radius:4px; border:1px solid rgba(255,255,255,.75); background:linear-gradient(180deg, #4a8cf7, #1a5ce0); flex:none; position:relative}
+  .bar .b.x{background:linear-gradient(180deg, #e8735a, #c8302c)}
+  .bar .b.x::before, .bar .b.x::after{content:""; position:absolute; left:4px; right:4px; top:9px; height:2px; background:#fff; transform:rotate(45deg)}
+  .bar .b.x::after{transform:rotate(-45deg)}
+  .bar .b.min::before{content:""; position:absolute; left:5px; width:8px; bottom:5px; height:2px; background:#fff}
+  .body{padding:28px 30px 30px}
+
+  h1{font:800 clamp(40px,5.4vw,72px)/.95 "Trebuchet MS", Tahoma, sans-serif; letter-spacing:-.03em; color:#0b2d8a}
+  h1 span{color:#4b6fc9}
+  .ia-tag{display:inline-block; margin-bottom:16px; font-size:12px; border:1px dashed var(--muted); border-radius:4px; padding:1px 7px; color:var(--muted)}
+  .lead{margin-top:18px; font-size:17px; line-height:1.6; max-width:560px}
+  .facts{display:flex; gap:26px; margin-top:20px; flex-wrap:wrap; color:var(--muted); font-size:13px}
+  .facts b{display:block; color:#0b2d8a; font:800 26px "Trebuchet MS", Tahoma, sans-serif}
+
+  .box{margin-top:26px; border:1px solid var(--line); border-radius:6px; background:#fff; padding:18px 20px}
+  .box h2{font:700 16px "Trebuchet MS", Tahoma, sans-serif; color:#0b2d8a; margin-bottom:10px}
+  .btn{display:inline-flex; align-items:center; gap:10px; padding:9px 20px; border-radius:4px; border:1px solid #1b3fa0; font:700 15px Tahoma, sans-serif; color:#1b1b1b; text-decoration:none;
+    background:linear-gradient(180deg, #fff 0%, #ecebe6 85%, #d6d0c5 100%); box-shadow:inset 0 -1px 0 rgba(0,0,0,.1)}
+  .btn[aria-disabled="true"]{color:#8a8a8a; border-color:#a7a7a7; cursor:default}
+  .txt{font-size:14.5px; line-height:1.6; color:#333}
+  .txt + .txt{margin-top:10px}
+  ul.list{list-style:none; margin-top:4px}
+  ul.list li{position:relative; padding:9px 0 9px 22px; border-top:1px solid #eeece4; font-size:14.5px; line-height:1.55; color:#333}
+  ul.list li:first-child{border-top:0}
+  ul.list li::before{content:""; position:absolute; left:4px; top:16px; width:8px; height:8px; border-radius:2px; background:linear-gradient(135deg, #6aaeff, #1c5fe8)}
+  code{font-family:Consolas, "Lucida Console", monospace; font-size:13px; background:#eef2fb; padding:1px 5px; border-radius:3px}
+  .credits{display:grid; grid-template-columns:150px 1fr; gap:8px 14px; font-size:14.5px}
+  .credits span{color:var(--muted)}
+
+  /* ---------- janela de conversa ---------- */
+  .chat{position:sticky; top:24px}
+  .chat .body{padding:0; display:grid; grid-template-rows:auto 1fr auto}
+  .who{display:flex; align-items:center; gap:10px; padding:10px 14px; border-bottom:1px solid var(--line); font-size:13px; color:var(--muted); background:#fbfaf6}
+  .who i{width:34px; height:34px; border-radius:4px; background:linear-gradient(135deg, #ffd8a8, #ff8a5c); border:1px solid #c9b79a}
+  .who b{color:var(--text)}
+  .log{height:330px; overflow-y:auto; padding:14px 16px; font:14px/1.55 Tahoma, sans-serif; background:#fff}
+  .log p{margin:2px 0; overflow-wrap:anywhere}
+  .log .n{font-weight:700}
+  .log .them .n{color:var(--red)}
+  .log .me .n{color:var(--blue)}
+  .log .sys{color:#8a8a8a; font-style:italic; font-size:13px; margin-top:8px}
+  .typing{border-top:1px solid var(--line); background:#fbfaf6; padding:10px 12px}
+  .field{min-height:58px; border:1px solid #7f9db9; background:#fff; padding:6px 8px; font:14px Tahoma, sans-serif; white-space:pre-wrap; overflow-wrap:anywhere}
+  .field .caret{display:inline-block; width:1px; height:15px; background:#000; vertical-align:-2px; animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .opts{display:flex; flex-direction:column; gap:6px; margin-top:8px}
+  .opts button{font:13px Tahoma, sans-serif; text-align:left; padding:7px 10px; border:1px solid #7f9db9; border-radius:3px; background:linear-gradient(180deg, #fff, #eef2fb); cursor:pointer; color:var(--text)}
+  .opts button:hover, .opts button:focus-visible{border-color:var(--blue); background:#e5efff; outline:none}
+  .row{display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-size:12px; color:var(--muted)}
+  .send{font:700 13px Tahoma, sans-serif; padding:5px 16px; border:1px solid #1b3fa0; border-radius:3px; background:linear-gradient(180deg, #fff, #dcd8cc); color:#8a8a8a}
+
+  /* ---------- barra de tarefas ---------- */
+  .taskbar{position:fixed; left:0; right:0; bottom:0; height:40px; z-index:20; display:flex; align-items:center; gap:8px;
+    background:linear-gradient(180deg, #3b86f0 0%, var(--task) 12%, #1f55cf 90%, #1a46b0 100%); border-top:1px solid #6aa0ff}
+  .start{height:100%; display:flex; align-items:center; gap:8px; padding:0 22px 0 12px; color:#fff; font:italic 700 18px "Trebuchet MS", Tahoma, sans-serif; text-decoration:none;
+    text-shadow:1px 1px 1px rgba(0,0,0,.4); border-radius:0 12px 12px 0; background:linear-gradient(180deg, #5fbf5f 0%, var(--start) 25%, #2f8a2f 80%, #2a7a2a 100%)}
+  .start i{width:18px; height:18px; display:grid; grid-template-columns:1fr 1fr; gap:2px; transform:skewY(-6deg)}
+  .start i b{border-radius:2px}
+  .start i b:nth-child(1){background:#f35325} .start i b:nth-child(2){background:#81bc06} .start i b:nth-child(3){background:#05a6f0} .start i b:nth-child(4){background:#ffba08}
+  .tasks{flex:1; display:flex; gap:6px; min-width:0}
+  .tasks a{min-width:0; max-width:220px; flex:1; display:flex; align-items:center; gap:7px; height:30px; padding:0 10px; border-radius:3px; color:#fff; text-decoration:none; font-size:13px;
+    background:linear-gradient(180deg, #4d93f5, #2a64de); border:1px solid #1941a5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .tray{height:100%; display:flex; align-items:center; padding:0 14px; color:#fff; font-size:13px; background:linear-gradient(180deg, #19a6f5, #0f82e0); border-left:1px solid #0a5fb8}
+
+  footer{max-width:1180px; margin:0 auto; padding:0 32px 26px; display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; font-size:12.5px; color:#fff; text-shadow:0 1px 2px rgba(0,0,0,.5)}
+  footer a{color:#fff}
+
+  @media (max-width:900px){
+    .desk{grid-template-columns:minmax(0,1fr); padding:16px 12px 28px; gap:18px}
+    .body{padding:22px 18px 22px}
+    .chat{position:static}
+    .log{height:280px}
+    .credits{grid-template-columns:1fr; gap:2px}
+    .tasks a:nth-child(2){display:none}
+    .start{padding:0 14px 0 10px; font-size:16px}
+    footer{padding:0 14px 20px}
+  }
+  @media (prefers-reduced-motion:reduce){ .field .caret{animation:none} }
+</style>
+</head>
+<body>
+<div class="wall" aria-hidden="true"></div>
+
+<main class="desk">
+  <section class="win" id="leia">
+    <div class="bar"><span class="ico" aria-hidden="true"></span><span class="t">Emily is Away em português</span><span class="b min" aria-hidden="true"></span><a class="b x" href="index.html#projetos" aria-label="Fechar e voltar aos projetos"></a></div>
+    <div class="body">
+      <span class="ia-tag">feita com Claude Code</span>
+      <h1>Emily is Away <span>em português.</span></h1>
+      <p class="lead">Uma história contada numa janela de bate-papo do começo dos anos 2000. Você conversa com a Emily do último ano do colégio até o fim da faculdade, de 2002 a 2006, e escolhe o que digitar.</p>
+      <div class="facts">
+        <span><b>1.610</b>linhas</span>
+        <span><b>5</b>capítulos</span>
+      </div>
+
+      <div class="box" id="baixar">
+        <h2>Baixar a tradução</h2>
+        <p class="txt" style="margin-bottom:14px">A tradução dos 5 capítulos está feita. O instalador ainda está sendo preparado e o download sai em breve.</p>
+        <a class="btn" aria-disabled="true" role="link">Download em breve</a>
+        <p class="txt" style="margin-top:14px">Você vai precisar do <a href="https://store.steampowered.com/app/417860/Emily_is_Away/" target="_blank" rel="noopener">jogo na Steam</a>, que é gratuito.</p>
+      </div>
+
+      <div class="box">
+        <h2>O que está traduzido</h2>
+        <ul class="list">
+          <li>Os 5 capítulos inteiros, as opções de resposta, os perfis e a interface.</li>
+          <li>O jogo digita as suas respostas letra por letra, com erros de digitação e apagadas de propósito. Na tradução, os erros foram refeitos em português, com letras vizinhas no teclado.</li>
+          <li>As citações de músicas e jogos dos ícones de perfil foram traduzidas, e as que rimam continuam rimando.</li>
+          <li>O chat segue o jeito de escrever da época: minúsculas, "vc", "tb", "pq" e pouca pontuação. Os nomes ficam em inglês.</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h2>Créditos</h2>
+        <div class="credits">
+          <span>Criação</span><span style="color:inherit">kaua0f0m</span>
+          <span>Tradução</span><span style="color:inherit">Claude Code (Anthropic), com revisão do criador</span>
+          <span>Jogo original</span><span style="color:inherit">Kyle Seeley</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="win chat" id="conversa" aria-label="Conversa de exemplo">
+    <div class="bar"><span class="ico" aria-hidden="true"></span><span class="t">kaua0f0m — Conversa</span><span class="b min" aria-hidden="true"></span><span class="b x" aria-hidden="true"></span></div>
+    <div class="body">
+      <div class="who"><i aria-hidden="true"></i><span><b>kaua0f0m</b><br>tradução nova, quem quiser testar</span></div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="typing">
+        <div class="field" id="field" aria-hidden="true"><span class="caret"></span></div>
+        <div class="opts" id="opts"></div>
+        <div class="row"><span id="status">&nbsp;</span><span class="send" aria-hidden="true">Enviar</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Tradução de fãs, sem fins lucrativos e sem vínculo com Kyle Seeley · feito com IA (Claude Code)</span>
+  <a href="index.html#projetos">voltar aos projetos</a>
+</footer>
+
+<nav class="taskbar" aria-label="Barra de tarefas">
+  <a class="start" href="index.html#projetos"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i>iniciar</a>
+  <div class="tasks"><a href="#leia">Emily is Away em português</a><a href="#conversa">kaua0f0m — Conversa</a></div>
+  <span class="tray" id="clock">--:--</span>
+</nav>
+
+<script>
+(() => {
+  // relógio da barra de tarefas, no horário do Brasil
+  const clock = document.getElementById('clock');
+  const tick = () => clock.textContent = new Date().toLocaleTimeString('pt-BR', {timeZone:'America/Sao_Paulo', hour:'2-digit', minute:'2-digit'});
+  tick(); setInterval(tick, 10000);
+
+  /* Conversa: as falas de "você" são digitadas como no jogo — "<" apaga uma letra, "~" envia.
+     Os erros usam letras vizinhas no teclado. Texto original, não são falas do jogo. */
+  const ME = 'você', THEM = 'kaua0f0m';
+  const SCRIPT = [
+    {them:['oi!', 'vc já jogou emily is away?']},
+    {opts:[['joguei sim, faz tempo', 'joguei d<sim, faz rmp<<<tempo~'], ['ainda não', 'aibd<<nda nao<<ão~']]},
+    {them:['traduzi ele todo pra pt-br', 'até os erros de digitação kkk']},
+    {opts:[['até as rimas?', 'atr<é as rimas?~'], ['como assim os erros?', 'como asim<<sim os erros?~']]},
+    {them:['tudo. quando a pessoa digita errado e apaga, em português também acontece', 'só que com letra vizinha no nosso teclado :p']},
+    {opts:[['quando sai?', 'qiab<<<uando sai?~'], ['tá, e eu baixo onde?', 'tá, e eu baico<<xo onde?~']]},
+    {them:['o download sai em breve', 'vai ficar aqui na página =]']},
+    {opts:[['vou esperar então', 'vou esoe<<perar então~'], ['avisa quando sair', 'avisa qunad<<<ando sair~']]},
+    {them:['pode deixar']},
+    {sys:'kaua0f0m saiu.'},
+  ];
+  const log = document.getElementById('log'), field = document.getElementById('field'), opts = document.getElementById('opts'), status = document.getElementById('status');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+  function line(who, text){
+    const p = document.createElement('p');
+    if (who === 'sys'){ p.className = 'sys'; p.textContent = text; }
+    else { p.className = who === ME ? 'me' : 'them'; const n = document.createElement('span'); n.className = 'n'; n.textContent = who + ': '; p.append(n, text); }
+    log.appendChild(p); log.scrollTop = log.scrollHeight;
+  }
+  const caret = '<span class="caret"></span>';
+  const setField = t => { field.textContent = t; field.insertAdjacentHTML('beforeend', caret); };
+  async function type(code){
+    let t = '';
+    for (const ch of code){
+      if (ch === '~') break;
+      if (ch === '<'){ t = t.slice(0, -1); await wait(70); }
+      else { t += ch; await wait(55 + Math.random()*70); }
+      setField(t);
+    }
+    await wait(350); setField(''); return t;
+  }
+  async function run(){
+    for (const step of SCRIPT){
+      if (step.them){ for (const t of step.them){ status.textContent = THEM + ' está digitando...'; await wait(900 + t.length*25); status.innerHTML = '&nbsp;'; line(THEM, t); await wait(300); } }
+      else if (step.sys){ await wait(600); line('sys', step.sys); }
+      else if (step.opts){
+        const pick = await new Promise(res => { opts.innerHTML = '';
+          step.opts.forEach(([label, code]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+            b.onclick = () => { opts.innerHTML = ''; res(code); }; opts.appendChild(b); }); });
+        line(ME, await type(pick));
+      }
+    }
+  }
+  run();
+})();
+</script>
+</body>
+</html>
