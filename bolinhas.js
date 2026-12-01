@@ -35,7 +35,7 @@ const PROJETOS = [
       url:'hush-hush.html' },
     { key:'hunie2', name:'HuniePop 2', ai:'Gemini', desc:'Combine peças no tabuleiro e ganhe um encontro duplo', tags:['C#','+18'], color:'#ffd23f', shape:'bell',
       url:'huniepop-2.html' },
-    { key:'emily', name:'Emily is Away', ai:'Claude Code', desc:'Uma amizade inteira contada por uma janela de bate-papo', tags:['Python'], color:'#1c5fe8', art:'emily', live:'xp',
+    { key:'emily', name:'Emily is Away', ai:'Claude Code', desc:'Uma amizade inteira contada por uma janela de bate-papo', tags:['Python'], color:'#1c5fe8', shape:'chat', live:'xp',
       url:'emily-is-away.html' },
     { key:'monster', name:'Monster Prom', ai:'Claude Code', desc:'Três semanas até o baile e nenhum par à vista', tags:['Python','em andamento'], color:'#e8274b', shape:'sign',
       url:'monster-prom.html' },
@@ -203,6 +203,16 @@ const SHAPES = {
     g.lineWidth = .08; g.beginPath(); g.moveTo(-.5,.36); g.lineTo(.5,.36); g.moveTo(-.5,.62); g.lineTo(.28,.62); g.stroke();
     g.globalCompositeOperation = 'destination-out'; g.fillRect(.1,-.88,.2,.4); // fenda
   }, n, .14),
+  chat: n => {   // janela de bate-papo: moldura e barra de título azuis, falas alternando vermelho e azul, caixa de digitar
+    const tint = (pts, c) => pts.map(p => ({...p, c}));
+    const frame = fromDrawing(g => { g.lineWidth = .07; g.beginPath(); g.roundRect(-1.12, -.86, 2.24, 1.72, .08); g.stroke();
+      g.beginPath(); g.roundRect(-1.12, -.86, 2.24, .3, [.08, .08, 0, 0]); g.fill();                    // barra de título
+      g.lineWidth = .05; g.beginPath(); g.roundRect(-.98, .42, 1.48, .3, .04); g.stroke();             // caixa de digitar
+      g.beginPath(); g.roundRect(.6, .42, .38, .3, .04); g.fill(); }, Math.floor(n*.55), .12);          // botão enviar
+    const red = fromDrawing(g => { g.lineWidth = .09; g.beginPath(); g.moveTo(-.95, -.38); g.lineTo(.2, -.38); g.moveTo(-.95, .06); g.lineTo(-.1, .06); g.stroke(); }, Math.floor(n*.22), .08);
+    const blue = fromDrawing(g => { g.lineWidth = .09; g.beginPath(); g.moveTo(-.95, -.16); g.lineTo(.62, -.16); g.moveTo(-.95, .26); g.lineTo(.4, .26); g.stroke(); }, n - Math.floor(n*.55) - Math.floor(n*.22), .08);
+    return [...tint(frame, '#1c5fe8'), ...tint(red, '#e2463a'), ...tint(blue, '#7fb2ff')];
+  },
   sign: n => fromDrawing(g => {   // placa em forma de seta, como os botões do Monster Prom
     const P = [[-1.1,-.5],[.62,-.5],[1.1,0],[.62,.5],[-1.1,.5]];
     g.beginPath(); P.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); g.fill();
@@ -381,12 +391,6 @@ function xpColor(u, v){
   if (Math.abs(u) > XP_K + .06 && Math.abs(u) < .86 && row % 2 === 0) return u < 0 ? '#e2463a' : '#1c5fe8';  // nomes na conversa
   return '#f7f7f2';
 }
-ART.emily = (() => { const W = 34, H = 24, pal = {}, rows = []; let k = 0; const L = 'ABCDEFGHIJ';
-  for (let y = 0; y < H; y++){ let r = '';
-    for (let x = 0; x < W; x++){ const c = xpColor((x + .5 - W/2)/(W/2), (y + .5 - H/2)/(H/2));
-      let ch = Object.keys(pal).find(q => pal[q] === c); if (!ch){ ch = L[k++]; pal[ch] = c; } r += ch; }
-    rows.push(r); }
-  return {pal, rows}; })();
 const LIVE = {
   // zoom infinito: a cada 3,2 s a janelinha de dentro vira a janela inteira
   xp: s => { const g = new Array(GW*GH).fill(null), z = Math.pow(XP_K, (s/3.2) % 1), h = GH - 6;
@@ -436,7 +440,7 @@ const add = (id, name, sub, cat, color, make, opt = {}) => ITEMS.push({id, name,
 // projetos: cada linha da lista (sem os menus) vira uma forma
 const LEAVES = [];
 PROJETOS.forEach(g => g.items.forEach(p => (p.children || [p]).forEach(c => LEAVES.push(c))));
-const SUBS = {phone:'celular com o 8', proibido:'placa de proibido música', katamari:'bola com tralhas', heart:'coração', clock:'relógio', bell:'sino', cloud:'nuvem', sign:'placa de seta', emily:'janela de chat do XP, sem fim', vx:'logo VX com o pontinho', floppy:'disquete', gear:'engrenagem'};
+const SUBS = {phone:'celular com o 8', proibido:'placa de proibido música', katamari:'bola com tralhas', heart:'coração', clock:'relógio', bell:'sino', cloud:'nuvem', sign:'placa de seta', chat:'janela de bate-papo', vx:'logo VX com o pontinho', floppy:'disquete', gear:'engrenagem'};
 LEAVES.forEach(p => add('p-' + p.key, p.name, SUBS[p.art || p.shape] || '', 'proj', p.color,
   p.art ? n => pixelPoints(ART[p.art], n) : n => SHAPES[p.shape](n), {art:p.art, live:p.live && LIVE[p.live], front:!p.spin, spin:!!p.spin, project:p}));
 
