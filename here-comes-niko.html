@@ -6,31 +6,33 @@
 <title>Here Comes Niko! — Kauã</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800;900&family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;800&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<!-- Sniglet é uma das fontes do próprio jogo -->
+<link href="https://fonts.googleapis.com/css2?family=Sniglet:wght@400;800&family=Nunito:wght@400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>
-  // o céu acompanha a hora no Brasil: dia, pôr do sol e noite
+  // o céu começa na hora do Brasil: dia, pôr do sol e noite (dá para trocar clicando)
   (() => { const h = +new Date().toLocaleString('en-US', {timeZone:'America/Sao_Paulo', hour:'numeric', hour12:false}) % 24;
     document.documentElement.className = h >= 6 && h < 17 ? 'dia' : h >= 17 && h < 19 ? 'tarde' : 'noite'; })();
 </script>
 <style>
-  /* ---------- céu: dia (padrão), tarde (pôr do sol) e noite ---------- */
-  :root{ --sky1:#3d8fe0; --sky2:#7cc4ff; --sky3:#cdeaff; --sky4:#fff3dc;
-    --text:#0f2a4a; --muted:#4d6f93; --soft:#24476f; --line:rgba(15,42,74,.14); --acc:#1f6fd1; --card:rgba(255,255,255,.62); --cardline:rgba(255,255,255,.9);
-    --cloud:#ffffff; --sun:rgba(255,236,170,.9); --btn:#0f2a4a; --btntext:#fff; --code:rgba(15,42,74,.08); --pre:rgba(255,255,255,.55); }
+  :root{ --sky1:#2fb6f0; --sky2:#7fd9ff; --sky3:#cff1ff; --sky4:#fff6e6;
+    --text:#3b2560; --muted:#6c5a8f; --soft:#4b3772; --line:rgba(59,37,96,.14); --card:rgba(255,255,255,.78); --cardline:#fff;
+    --cloud:#ffffff; --sun:rgba(255,240,180,.95); --code:rgba(59,37,96,.08); --tinta:#3f2a63; --rosa:#ffb3d1; --ciano:#6fe0f5; }
   .tarde{ --sky1:#2a3f86; --sky2:#7b5fb5; --sky3:#ff9a76; --sky4:#ffd08a;
-    --text:#fff8f0; --muted:#ffd9c2; --soft:#ffe9dc; --line:rgba(255,255,255,.2); --acc:#ffd08a; --card:rgba(40,30,80,.38); --cardline:rgba(255,255,255,.28);
-    --cloud:#ffc6a8; --sun:rgba(255,190,110,.95); --btn:#fff8f0; --btntext:#2a1f4f; --code:rgba(255,255,255,.14); --pre:rgba(20,15,50,.35); }
+    --text:#fff8f0; --muted:#ffd9c2; --soft:#ffe9dc; --line:rgba(255,255,255,.22); --card:rgba(52,32,92,.5); --cardline:rgba(255,255,255,.3);
+    --cloud:#ffc6a8; --sun:rgba(255,190,110,.95); --code:rgba(255,255,255,.14); }
   .noite{ --sky1:#060c24; --sky2:#0d1d4a; --sky3:#1c3a7a; --sky4:#2f5aa0;
-    --text:#eef4ff; --muted:#9fb4dc; --soft:#cddaf5; --line:rgba(255,255,255,.14); --acc:#9fd0ff; --card:rgba(10,20,55,.5); --cardline:rgba(255,255,255,.18);
-    --cloud:#3a5694; --sun:rgba(220,235,255,.55); --btn:#eef4ff; --btntext:#0d1d4a; --code:rgba(255,255,255,.1); --pre:rgba(0,0,0,.3); }
+    --text:#eef4ff; --muted:#9fb4dc; --soft:#cddaf5; --line:rgba(255,255,255,.14); --card:rgba(12,22,58,.6); --cardline:rgba(255,255,255,.2);
+    --cloud:#3a5694; --sun:rgba(220,235,255,.55); --code:rgba(255,255,255,.1); }
 
   *{box-sizing:border-box;margin:0;padding:0}
-  html{background:var(--sky2); scroll-behavior:smooth}
-  body{color:var(--text); font-family:"Inter Tight",system-ui,sans-serif; overflow-x:hidden}
+  html{background:var(--sky2); scroll-behavior:smooth; overflow-x:clip}
+  body{color:var(--text); font-family:"Nunito",system-ui,sans-serif; font-size:17px; overflow-x:hidden; transition:color .8s}
   .mono{font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.04em; text-transform:uppercase}
   a{color:inherit; text-decoration:none}
+  code{font-family:"JetBrains Mono"; font-size:13px; background:var(--code); padding:1px 6px; border-radius:5px; word-break:break-word}
 
-  .sky{position:fixed; inset:0; z-index:-2; pointer-events:none; overflow:hidden;
+  /* ---------- céu ---------- */
+  .sky{position:fixed; inset:0; z-index:-2; pointer-events:none; overflow:hidden; transition:opacity .8s;
     background:linear-gradient(180deg, var(--sky1) 0%, var(--sky2) 38%, var(--sky3) 78%, var(--sky4) 100%)}
   .sun{position:absolute; width:46vmax; height:46vmax; right:-12vmax; top:-14vmax; border-radius:50%; background:radial-gradient(circle, var(--sun) 0%, transparent 62%)}
   .noite .sun{width:9vmax; height:9vmax; right:12vw; top:12vh; background:radial-gradient(circle at 38% 38%, #fbfdff 0 52%, rgba(220,235,255,.25) 56%, transparent 70%)}
@@ -40,152 +42,189 @@
       radial-gradient(1px 1px at 7% 64%, #fff, transparent), radial-gradient(1.3px 1.3px at 36% 72%, #fff, transparent), radial-gradient(1px 1px at 58% 58%, #fff, transparent), radial-gradient(1px 1px at 74% 80%, #fff, transparent)}
   .noite .stars{opacity:.85}
   .cloud{position:absolute; left:0; width:var(--w); height:calc(var(--w)*.32); top:var(--y); opacity:var(--o,.9); animation:drift var(--t) linear infinite; animation-delay:var(--d)}
-  .cloud i{position:absolute; border-radius:50%; background:var(--cloud); filter:blur(.5px)}
+  .cloud i{position:absolute; border-radius:50%; background:var(--cloud); transition:background .8s}
   .cloud i:nth-child(1){left:0; bottom:0; width:100%; height:48%; border-radius:999px}
   .cloud i:nth-child(2){left:14%; bottom:18%; width:38%; height:78%}
   .cloud i:nth-child(3){left:40%; bottom:22%; width:46%; height:100%}
   .cloud i:nth-child(4){left:68%; bottom:14%; width:26%; height:60%}
   @keyframes drift{from{transform:translateX(-40vw)} to{transform:translateX(130vw)}}
 
-  header{display:flex; justify-content:space-between; align-items:center; padding:28px 48px; position:fixed; inset:0 0 auto; z-index:10;
-    background:linear-gradient(color-mix(in srgb, var(--sky1) 85%, transparent) 30%, transparent)}
-  .dia header{color:#fff} .dia header nav a{color:rgba(255,255,255,.8)} .dia header nav a:hover{color:#fff} .dia .logo span, .dia .logo i{color:rgba(255,255,255,.75)}
-  .logo{font-weight:800; font-size:20px; letter-spacing:-.03em; display:flex; gap:10px; align-items:center}
-  .logo span{color:var(--muted); font-weight:500; transition:transform .2s}
-  .logo:hover span{transform:translateX(-3px)}
-  .logo i{font-style:normal; color:var(--muted)}
-  header nav{display:flex; gap:28px}
-  header nav a{color:var(--muted); transition:color .2s}
-  header nav a:hover{color:var(--text)}
+  header{display:flex; justify-content:space-between; align-items:center; padding:22px 48px; position:fixed; inset:0 0 auto; z-index:10; transition:background .3s}
+  header.solido{background:color-mix(in srgb, var(--sky1) 80%, transparent); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px)}
+  .voltar{font:800 20px "Sniglet"; display:flex; gap:10px; align-items:center; color:#fff; text-shadow:0 2px 0 var(--tinta)}
+  .voltar span{transition:transform .2s}
+  .voltar:hover span{transform:translateX(-3px)}
+  header nav{display:flex; gap:24px}
+  header nav a{color:#fff; opacity:.9; text-shadow:0 1px 0 rgba(63,42,99,.6)} header nav a:hover{opacity:1}
 
   .wrap{max-width:1180px; margin:0 auto; padding:0 48px}
-  .intro{padding:22vh 0 10px; display:grid; gap:34px}
-  .intro > div:last-child{display:grid; grid-template-columns:1.2fr 1fr; gap:48px; align-items:end}
-  .kicker{color:var(--muted); margin-bottom:22px; display:flex; gap:10px; align-items:center; flex-wrap:wrap}
-  .dia .kicker{color:#fff; text-shadow:0 1px 10px rgba(20,70,140,.55), 0 0 2px rgba(20,70,140,.5)}
-  h1{font-size:clamp(60px,9.6vw,146px); line-height:.86; letter-spacing:-.06em; font-weight:900}
-  .dia h1{color:#fff; text-shadow:0 6px 40px rgba(20,70,140,.25)}
-  h1 .dim{opacity:.55; font-weight:800}
-  .lead{font-size:19px; line-height:1.55; color:var(--soft)}
-  .lead b{color:var(--text); font-weight:600}
-  .facts{display:flex; gap:28px; color:var(--muted); flex-wrap:wrap}
-  .facts b{display:block; color:var(--text); font-family:"Inter Tight"; font-size:26px; font-weight:700; letter-spacing:-.02em; text-transform:none; margin-bottom:2px}
 
-  .hl{margin-top:56px; display:grid; grid-template-columns:1.2fr 1fr; border:1px solid var(--cardline); border-radius:18px; background:var(--card); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); overflow:hidden; scroll-margin-top:100px; box-shadow:0 30px 80px -30px rgba(15,42,74,.45)}
-  .hl-part{padding:30px}
-  .hl-part + .hl-part{border-left:1px solid var(--line)}
-  .hl-lbl{color:var(--text); display:flex; gap:12px; align-items:baseline; margin-bottom:18px}
-  .hl-lbl em{color:var(--muted)}
-  .hl-lbl em{font-style:normal; margin-left:auto}
-  .hl-btn{display:inline-flex; align-items:center; gap:14px; background:var(--btn); color:var(--btntext); font-weight:700; font-size:20px; letter-spacing:-.02em; padding:14px 22px; border-radius:999px; transition:transform .2s, box-shadow .2s}
-  .hl-btn:hover{transform:translateY(-2px); box-shadow:0 12px 30px -8px rgba(15,42,74,.5)}
-  .steps{list-style:none; counter-reset:s; margin-top:18px}
-  .steps li{counter-increment:s; position:relative; padding:12px 0 12px 40px; border-bottom:1px solid var(--line); font-size:15px; line-height:1.6; color:var(--soft)}
-  .steps li:last-child{border-bottom:0}
-  .steps li::before{content:counter(s, decimal-leading-zero); position:absolute; left:0; top:15px; font-family:"JetBrains Mono"; font-size:12px; color:var(--muted)}
-  code{font-family:"JetBrains Mono"; font-size:13px; color:var(--text); background:var(--code); padding:1px 6px; border-radius:4px; word-break:break-word}
-  .hl-alt{color:var(--muted); margin-top:10px; line-height:1.8}
-  .hl-alt a, .txt a, .notes a{text-decoration:underline; text-underline-offset:3px}
-  .txt{color:var(--soft); font-size:15px; line-height:1.6}
+  /* ---------- capa ---------- */
+  .capa{min-height:92vh; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:40px; align-items:center; padding-top:90px}
+  .ia-tag{display:inline-block; border:1.5px dashed currentColor; border-radius:6px; padding:1px 8px; color:#fff; opacity:.95; text-shadow:0 1px 0 rgba(63,42,99,.6)}
+  .logo-jogo{display:block; width:min(470px,100%); height:auto; margin:16px 0 4px; filter:drop-shadow(0 8px 0 rgba(63,42,99,.18)); animation:boia 4s ease-in-out infinite}
+  @keyframes boia{50%{transform:translateY(-6px) rotate(-1deg)}}
+  h1{font:800 clamp(42px,5.4vw,72px)/1 "Sniglet"; color:#fff; -webkit-text-stroke:8px var(--tinta); paint-order:stroke fill; letter-spacing:.01em; margin:6px 0 22px; filter:drop-shadow(0 5px 0 rgba(63,42,99,.25))}
+  .lead{font-size:19px; line-height:1.55; color:var(--soft); max-width:520px; margin-bottom:22px; font-weight:600}
+  .lead b{color:var(--text); font-weight:800}
+  .horas{display:inline-flex; padding:5px; border-radius:999px; background:#fff; box-shadow:0 4px 0 var(--tinta); border:3px solid var(--tinta)}
+  .horas button{font:800 15px "Sniglet"; color:var(--tinta); background:none; border:0; padding:8px 14px; border-radius:999px; cursor:pointer; transition:background .2s}
+  .horas button:hover{background:#e9f9ff}
+  .horas button[aria-checked="true"]{background:var(--rosa)}
+  .horas-dica{display:block; margin-top:10px; font-size:14px; color:var(--muted); font-weight:600}
+  .palco{position:relative; display:grid; place-items:center; min-height:440px}
+  .niko{width:min(380px,80%); aspect-ratio:280/360; background:url("here-comes-niko/niko_cel.webp") 0 0/200% 100% no-repeat; animation:tremido .5s steps(1) infinite; filter:drop-shadow(0 12px 0 rgba(63,42,99,.18))}
+  @keyframes tremido{50%{background-position:100% 0}}
+  .fala{position:absolute; width:74px; top:6%; right:14%; animation:boia 2.6s ease-in-out infinite}
+  .sapo{position:absolute; width:120px; left:2%; bottom:4%; transform:rotate(-8deg); animation:espia 6s ease-in-out infinite}
+  @keyframes espia{0%,100%{transform:rotate(-8deg) translateY(0)} 50%{transform:rotate(-4deg) translateY(-10px)}}
+  .ilha{position:absolute; left:8%; right:8%; bottom:0; height:60px; border-radius:50%; background:radial-gradient(ellipse at 50% 40%, #b8f0a8, #6fcf7d 60%, transparent 62%); z-index:-1}
+
+  /* ---------- caixa de diálogo (com o balão e o nome iguais aos do jogo) ---------- */
+  .dialogo{position:relative; margin:30px auto 0; max-width:980px; cursor:pointer; user-select:none; -webkit-user-select:none; scroll-margin-top:100px}
+  .balao{position:relative; min-height:150px; background:linear-gradient(180deg, #fff 62%, #d3f6ff); border:4px solid var(--tinta); border-radius:42px; padding:30px 44px 34px 44px;
+    box-shadow:0 8px 0 rgba(63,42,99,.25); color:var(--tinta); font:400 clamp(20px,2.3vw,28px)/1.35 "Sniglet"}
+  .balao::after{content:""; position:absolute; left:120px; bottom:-26px; width:40px; height:30px; background:#d6f7ff; border:4px solid var(--tinta); border-top:0; border-left:0; transform:skewX(-30deg) rotate(18deg); border-radius:0 0 12px 0}
+  .com-retrato .balao{padding-left:170px}
+  .retrato{position:absolute; left:18px; bottom:16px; width:132px; height:auto; z-index:2; pointer-events:none; transition:transform .2s}
+  .nome{position:absolute; left:34px; top:-22px; z-index:3; background:var(--rosa); color:var(--tinta); border:4px solid var(--tinta); border-radius:999px; padding:2px 18px 4px; font:800 20px "Sniglet"; transform:rotate(-3deg)}
+  .com-retrato .nome{left:150px}
+  .seta{position:absolute; right:30px; bottom:18px; width:26px; animation:quica .7s ease-in-out infinite alternate; opacity:0; transition:opacity .2s}
+  .pronto .seta{opacity:1}
+  @keyframes quica{to{transform:translateY(5px)}}
+  .dialogo-dica{display:flex; justify-content:space-between; gap:12px; margin-top:22px; padding:0 10px; font-size:14px; color:var(--text); font-weight:600}
+  .dialogo-dica kbd{font:800 13px "Sniglet"; background:#fff; color:var(--tinta); border:2px solid var(--tinta); border-bottom-width:4px; border-radius:7px; padding:0 6px}
+
+  /* ---------- instalar (como uma missão do jogo) ---------- */
+  .missao{margin-top:110px; display:grid; grid-template-columns:1.15fr 1fr; gap:22px; scroll-margin-top:100px}
+  .cartao{background:var(--card); border:3px solid var(--cardline); border-radius:32px; padding:30px; backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); box-shadow:0 8px 0 rgba(63,42,99,.12); transition:background .8s}
+  .cartao h2{display:flex; align-items:center; gap:12px; margin-bottom:16px}
+  .cartao h2 img{width:44px}
+  .tecla-btn{display:inline-flex; align-items:center; gap:12px; background:#fff; color:var(--tinta); font:800 22px "Sniglet"; padding:10px 22px 12px 12px; border-radius:20px; border:4px solid var(--tinta); box-shadow:0 5px 0 var(--tinta); transition:transform .12s, box-shadow .12s}
+  .tecla-btn kbd{display:grid; place-items:center; width:40px; height:40px; background:#e8e4f0; border:3px solid var(--tinta); border-bottom-width:6px; border-radius:10px; font:800 18px "Sniglet"}
+  .tecla-btn:hover{transform:translateY(-2px); box-shadow:0 7px 0 var(--tinta)}
+  .tecla-btn:active{transform:translateY(4px); box-shadow:0 1px 0 var(--tinta)}
+  .passos{list-style:none; counter-reset:p; margin-top:20px}
+  .passos li{counter-increment:p; position:relative; padding:12px 0 12px 50px; border-bottom:2px dashed var(--line); line-height:1.5}
+  .passos li:last-child{border-bottom:0}
+  .passos li::before{content:counter(p); position:absolute; left:0; top:8px; width:36px; height:36px; display:grid; place-items:center; font:800 16px "Sniglet"; color:#5a4b7a;
+    background:url("here-comes-niko/c_moeda.webp") center/contain no-repeat}
+  .alt{margin-top:12px; color:var(--muted); line-height:1.7}
+  .txt{color:var(--soft); line-height:1.6}
   .txt + .txt{margin-top:12px}
-  .txt b{color:var(--text); font-weight:600}
+  .txt b{color:var(--text)}
+  .txt a{text-decoration:underline; text-underline-offset:3px}
 
-  .group{margin-top:110px; scroll-margin-top:110px; display:grid; grid-template-columns:280px minmax(0,1fr); gap:48px}
-  .group h2{font-size:30px; font-weight:800; letter-spacing:-.03em; line-height:1.05}
-  .notes{list-style:none; border-top:1px solid var(--line)}
-  .notes li{position:relative; padding:16px 0 16px 40px; border-bottom:1px solid var(--line); color:var(--soft); font-size:15px; line-height:1.6; overflow-wrap:anywhere}
-  .notes li::before{content:"—"; position:absolute; left:0; color:var(--muted)}
-  .notes b{color:var(--text); font-weight:600}
-  .big{font-family:"Instrument Serif"; font-style:italic; font-size:clamp(26px,2.8vw,36px); line-height:1.15; margin-bottom:22px}
-  .big em{color:var(--acc)}
-  pre{font-family:"JetBrains Mono"; font-size:13px; line-height:1.7; background:var(--pre); border:1px solid var(--line); border-radius:10px; padding:14px 16px; overflow-x:auto; margin:10px 0; white-space:pre}
-  .credits{list-style:none; border-top:1px solid var(--line)}
-  .credits li{padding:14px 0; border-bottom:1px solid var(--line); color:var(--soft); font-size:15px; display:grid; grid-template-columns:200px 1fr; gap:16px}
+  h2{font:800 30px/1.1 "Sniglet"; letter-spacing:.005em}
+  .group{margin-top:90px; scroll-margin-top:100px; display:grid; grid-template-columns:290px minmax(0,1fr); gap:44px; background:var(--card); border:3px solid var(--cardline); border-radius:32px; padding:34px; backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); transition:background .8s}
+  .group h2{display:flex; flex-direction:column; gap:10px}
+  .group h2 img{width:48px}
+  .notes{list-style:none}
+  .notes li{position:relative; padding:14px 0 14px 52px; border-bottom:2px dashed var(--line); color:var(--soft); line-height:1.6; overflow-wrap:anywhere}
+  .notes li:last-child{border-bottom:0}
+  .notes li::before{content:""; position:absolute; left:0; top:12px; width:38px; height:32px; background:var(--ic) center/contain no-repeat}
+  .notes li:nth-child(4n+1){--ic:url("here-comes-niko/c_cassete.webp")}
+  .notes li:nth-child(4n+2){--ic:url("here-comes-niko/c_peixe.webp")}
+  .notes li:nth-child(4n+3){--ic:url("here-comes-niko/c_inseto.webp")}
+  .notes li:nth-child(4n+4){--ic:url("here-comes-niko/c_carta.webp")}
+  .notes b{color:var(--text)}
+  .notes a{text-decoration:underline; text-underline-offset:3px}
+  .big{font:400 clamp(22px,2.4vw,28px)/1.3 "Sniglet"; margin-bottom:16px}
+  .big em{font-style:normal; color:#ff6fa8}
+  pre{font-family:"JetBrains Mono"; font-size:13px; line-height:1.7; background:var(--code); border-radius:14px; padding:14px 16px; overflow-x:auto; margin:12px 0}
+  .credits{list-style:none}
+  .credits li{padding:14px 0; border-bottom:2px dashed var(--line); color:var(--soft); display:grid; grid-template-columns:200px 1fr; gap:16px}
+  .credits li:last-child{border-bottom:0}
   .credits li span{color:var(--muted)}
 
-  /* ---------- passada 2: figurinhas e logo do jogo ---------- */
-  :root{--titulo:"Baloo 2","Nunito",sans-serif}
-  body{font-family:"Nunito",system-ui,sans-serif}
-  h1,.group h2,.hl-btn{font-family:var(--titulo); letter-spacing:0}
-  h1{font-weight:800; line-height:1; font-size:clamp(40px,6vw,86px)}
-  .group h2{font-weight:800}
-  .capa{position:absolute; inset:0 0 auto; height:clamp(340px,46vw,620px); z-index:-1; pointer-events:none;
-    background:url("here-comes-niko/hero.jpg") center 30%/cover no-repeat;
-    -webkit-mask-image:linear-gradient(#000 55%, transparent); mask-image:linear-gradient(#000 55%, transparent)}
-  .tarde .capa{filter:saturate(.9) brightness(.75) hue-rotate(-18deg)}
-  .noite .capa{filter:saturate(.7) brightness(.42)}
-  .capa::after{content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(255,255,255,.0), rgba(255,255,255,0))}
-  .relogio{display:block; width:min(330px,70vw); height:auto; margin-bottom:12px; filter:drop-shadow(0 6px 0 rgba(63,36,110,.25))}
-  .intro > div:first-child{max-width:520px}
-  .intro{padding-top:20vh}
-  .intro > div:last-child{background:var(--card); border:1px solid var(--cardline); border-radius:22px; padding:22px 26px; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px)}
-  .hl{border-radius:24px}
-  @media (max-width:900px){ .capa{height:60vw; min-height:300px; background-position:48% 30%} .intro > div:last-child{padding:18px} }
-
-  .ia-tag{border:1px dashed currentColor; border-radius:4px; padding:0 6px; opacity:.9}
-
-  footer{margin-top:120px; display:flex; justify-content:space-between; padding:24px 48px 28px; color:var(--muted); gap:16px; flex-wrap:wrap; border-top:1px solid var(--line)}
-  footer a:hover{color:var(--text)}
+  footer{position:relative; overflow-x:clip; margin-top:140px; padding:90px 48px 30px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; color:#fff;
+    background:linear-gradient(#4fd0f2, #2a9fe0); text-shadow:0 1px 0 rgba(20,60,110,.5)}
+  footer::before{content:""; position:absolute; left:0; right:0; top:-60px; height:120px; background:url("here-comes-niko/onda.webp") center top/auto 220px repeat-x; pointer-events:none}
+  footer .trem{position:absolute; right:6%; top:-58px; width:220px; animation:trem 16s linear infinite}
+  @keyframes trem{from{transform:translateX(30vw)} to{transform:translateX(-120vw)}}
+  footer a{text-decoration:underline; text-underline-offset:3px}
 
   @media (max-width:900px){
-    header{padding:18px 16px} header nav{gap:16px}
+    header{padding:14px 16px} header nav{gap:14px}
+    header nav a:nth-child(2){display:none}
     .wrap{padding:0 16px}
-    .intro{padding-top:16vh}
-    .intro > div:last-child{grid-template-columns:minmax(0,1fr); gap:22px}
-    .hl{grid-template-columns:minmax(0,1fr)}
-    .hl-part{padding:22px 18px}
-    .hl-part + .hl-part{border-left:0; border-top:1px solid var(--line)}
-    .hl-lbl em{display:none}
-    .hl-btn{width:100%; justify-content:center}
-    .group{grid-template-columns:minmax(0,1fr); gap:18px; margin-top:80px}
+    .capa{grid-template-columns:minmax(0,1fr); gap:0; min-height:0; padding-top:74px}
+    .palco{min-height:300px; order:-1}
+    .niko{width:min(250px,64%)}
+    .sapo{width:84px} .fala{width:56px; right:10%}
+    .dialogo{margin-top:84px}
+    .balao{padding:26px 22px 30px; min-height:170px}
+    .com-retrato .balao{padding-left:22px; padding-top:44px}
+    .retrato{width:84px; left:auto; right:-6px; top:-70px; bottom:auto}
+    .com-retrato .nome{left:24px}
+    .balao::after{left:60px}
+    .missao{grid-template-columns:minmax(0,1fr); margin-top:80px}
+    .cartao{padding:22px 18px}
+    .tecla-btn{width:100%; font-size:20px}
+    .group{grid-template-columns:minmax(0,1fr); gap:16px; padding:24px 18px; margin-top:60px}
+    .group h2{flex-direction:row; align-items:center}
+    .group h2 img{width:40px}
     .credits li{grid-template-columns:1fr; gap:2px}
-    footer{padding:20px 16px 26px}
+    .dialogo-dica{flex-direction:column; gap:4px}
+    footer{padding:80px 16px 26px}
   }
-  @media (prefers-reduced-motion:reduce){ .cloud{animation:none; transform:translateX(calc(var(--x, 20) * 1vw))} }
+  @media (prefers-reduced-motion:reduce){ .cloud, .logo-jogo, .niko, .fala, .sapo, .seta, footer .trem{animation:none} }
 </style>
 </head>
 <body>
 <div class="sky" aria-hidden="true">
   <div class="stars"></div>
   <div class="sun"></div>
-  <div class="cloud" style="--w:280px; --y:16vh; --t:140s; --d:-30s; --x:10"><i></i><i></i><i></i><i></i></div>
-  <div class="cloud" style="--w:180px; --y:34vh; --t:110s; --d:-80s; --o:.75; --x:62"><i></i><i></i><i></i><i></i></div>
-  <div class="cloud" style="--w:360px; --y:58vh; --t:170s; --d:-120s; --o:.8; --x:30"><i></i><i></i><i></i><i></i></div>
-  <div class="cloud" style="--w:220px; --y:78vh; --t:125s; --d:-15s; --o:.7; --x:78"><i></i><i></i><i></i><i></i></div>
+  <div class="cloud" style="--w:280px; --y:16vh; --t:140s; --d:-30s"><i></i><i></i><i></i><i></i></div>
+  <div class="cloud" style="--w:180px; --y:34vh; --t:110s; --d:-80s; --o:.75"><i></i><i></i><i></i><i></i></div>
+  <div class="cloud" style="--w:360px; --y:58vh; --t:170s; --d:-120s; --o:.8"><i></i><i></i><i></i><i></i></div>
+  <div class="cloud" style="--w:220px; --y:78vh; --t:125s; --d:-15s; --o:.7"><i></i><i></i><i></i><i></i></div>
 </div>
 
-<header>
-  <a class="logo" href="index.html#projetos"><span>←</span> kauã<i>.</i></a>
+<header id="topo">
+  <a class="voltar" href="index.html#projetos"><span>←</span> kauã</a>
   <nav class="mono"><a href="#instalar">Instalar</a><a href="#traducao">Tradução</a><a href="https://github.com/kaua0f0m/here-comes-niko-ptbr" target="_blank" rel="noopener">GitHub</a></nav>
 </header>
 
-<div class="capa" aria-hidden="true"></div>
 <main class="wrap">
-  <section class="intro">
+  <section class="capa">
     <div>
-      <p class="kicker mono"><span class="ia-tag">feita com Claude Code</span></p>
-      <img class="relogio" src="here-comes-niko/logo.png" alt="Here Comes Niko!">
-      <h1>em português.</h1>
-    </div>
-    <div>
+      <span class="ia-tag mono">feita com Claude Code</span>
+      <img class="logo-jogo" src="here-comes-niko/logo.webp" alt="Here Comes Niko!">
+      <h1>em português!</h1>
       <p class="lead">Um jogo de plataforma 3D tranquilo. Você explora ilhas, conversa com todo mundo e ajuda cada um com o seu problema. Agora com <b>todos os diálogos em português</b> e os acentos nas fontes do próprio jogo.</p>
+      <div class="horas" role="radiogroup" aria-label="Hora do céu"><button type="button" data-h="dia" role="radio">Dia</button><button type="button" data-h="tarde" role="radio">Pôr do sol</button><button type="button" data-h="noite" role="radio">Noite</button></div>
+      <small class="horas-dica">O céu segue a hora do Brasil. Clique para trocar.</small>
+    </div>
+    <div class="palco" aria-hidden="true">
+      <div class="ilha"></div>
+      <div class="niko"></div>
+      <img class="fala" src="here-comes-niko/i_fala.webp" alt="">
+      <img class="sapo" src="here-comes-niko/sapo.webp" alt="">
     </div>
   </section>
 
-  <div class="hl" id="instalar">
-    <div class="hl-part">
-      <p class="hl-lbl mono">Instalar a tradução <em>Windows</em></p>
-      <a class="hl-btn" href="https://github.com/kaua0f0m/here-comes-niko-ptbr/releases/latest" target="_blank" rel="noopener">Baixar a tradução</a>
-      <ol class="steps">
+  <div class="dialogo" id="dialogo" role="button" tabindex="0" aria-label="Caixa de diálogo com falas do jogo traduzido. Clique para continuar.">
+    <img class="retrato" id="retrato" src="here-comes-niko/pepper.webp" alt="">
+    <span class="nome" id="nome">Niko</span>
+    <div class="balao"><span id="texto" aria-live="polite"></span><img class="seta" src="here-comes-niko/seta.webp" alt=""></div>
+  </div>
+  <p class="dialogo-dica"><span>Falas de verdade do jogo, já traduzidas. Clique na caixa ou aperte <kbd>E</kbd> para continuar.</span><span id="contador"></span></p>
+
+  <div class="missao" id="instalar">
+    <div class="cartao">
+      <h2><img src="here-comes-niko/i_missao.webp" alt="">Instalar a tradução</h2>
+      <a class="tecla-btn" href="https://github.com/kaua0f0m/here-comes-niko-ptbr/releases/latest" target="_blank" rel="noopener"><kbd>E</kbd>Baixar a tradução</a>
+      <ol class="passos">
         <li>Baixe o <code>.zip</code> da última versão e extraia.</li>
         <li>Feche o jogo.</li>
         <li>Abra o <code>Instalar-HereComesNiko-PTBR.exe</code> e escolha a opção <code>1</code> (Instalar). Leva de 1 a 2 minutos.</li>
         <li>Abra o jogo pela Steam com o idioma em <b>English</b>. A tradução fica no lugar do inglês.</li>
       </ol>
-      <p class="hl-alt mono">Para desfazer, rode de novo e escolha a opção <code>2</code> (Restaurar).</p>
+      <p class="alt mono">Para desfazer, rode de novo e escolha a opção <code>2</code> (Restaurar).</p>
     </div>
-    <div class="hl-part">
-      <p class="hl-lbl mono">Antes de instalar</p>
+    <div class="cartao">
+      <h2><img src="here-comes-niko/i_alerta.webp" alt="">Antes de instalar</h2>
       <p class="txt">Você precisa do <a href="https://store.steampowered.com/app/925950/Here_Comes_Niko/" target="_blank" rel="noopener">jogo original na Steam</a>. O instalador <b>não traz nenhum arquivo do jogo</b>. Ele altera a sua cópia e guarda os originais em <code>_backup_ptbr</code>, dentro da pasta do jogo (cerca de 1 GB).</p>
       <p class="txt">O <code>.exe</code> não é assinado e o Windows pode avisar. Clique em <b>Mais informações → Executar assim mesmo</b>, ou use o código-fonte em Python, que faz a mesma coisa.</p>
       <p class="txt">Testada na <b>build 12160917</b> da Steam.</p>
@@ -193,16 +232,16 @@
   </div>
 
   <section class="group" id="traducao">
-    <h2>O que está traduzido</h2>
+    <h2><img src="here-comes-niko/i_ok.webp" alt="">O que está traduzido</h2>
     <ul class="notes">
-      <li>Todas as <b>722 falas</b>: as conversas de cada ilha, a casa, o trem e os textos gerais.</li>
+      <li><b>Todas as falas</b>: as conversas de cada ilha, a casa, o trem e os textos gerais.</li>
       <li><b>Acentos funcionando:</b> as fontes do jogo só tinham letras sem acento, então o instalador monta <code>á à â ã é ê í ó ô õ ú ç</code> com o traço de cada fonte (Frog Scribble, Sniglet, Milkshake, Vanilla, Pixel e Bubblegum).</li>
       <li>Os nomes de personagens e lugares ficam em inglês, como no original. Os palavrões têm a mesma força do inglês.</li>
     </ul>
   </section>
 
   <section class="group">
-    <h2>Problemas conhecidos</h2>
+    <h2><img src="here-comes-niko/i_alerta.webp" alt="">Problemas conhecidos</h2>
     <ul class="notes">
       <li>Textos desenhados dentro de imagens, como o logo do jogo, continuam em inglês.</li>
       <li>Se uma atualização trouxer falas novas, elas aparecem em inglês até sair uma versão nova da tradução.</li>
@@ -211,7 +250,7 @@
   </section>
 
   <section class="group">
-    <h2>Se o jogo atualizar</h2>
+    <h2><img src="here-comes-niko/i_missao.webp" alt="">Se o jogo atualizar</h2>
     <div>
       <p class="big">Eu <em>não vou conseguir</em> manter a tradução a cada atualização. Mas dá para resolver sem mim.</p>
       <ul class="notes">
@@ -226,7 +265,7 @@
   </section>
 
   <section class="group">
-    <h2>Créditos</h2>
+    <h2><img src="here-comes-niko/i_premio.webp" alt="">Créditos</h2>
     <ul class="credits">
       <li><span class="mono">Criação</span>kaua0f0m</li>
       <li><span class="mono">Tradução</span>Claude Code (Sonnet), da Anthropic, com testes no jogo feitos pelo criador</li>
@@ -236,8 +275,48 @@
 </main>
 
 <footer class="mono">
-  <span>Tradução de fãs, sem fins lucrativos e sem vínculo com a Frog Vibes · feito com IA (Claude Code)</span>
+  <img class="trem" src="here-comes-niko/trem.webp" alt="">
+  <span>Tradução de fãs, sem fins lucrativos e sem vínculo com a Frog Vibes · feito com IA (Claude Code) · arte e ícones vêm do jogo</span>
   <span><a href="index.html#projetos">voltar aos projetos</a></span>
 </footer>
+
+<script>
+  const root = document.documentElement;
+  /* ===== céu: começa na hora do Brasil, troca clicando ===== */
+  const HORAS = ['dia', 'tarde', 'noite'], botoes = document.querySelectorAll('.horas button');
+  function pintar(h){ root.classList.remove(...HORAS); root.classList.add(h); botoes.forEach(b => b.setAttribute('aria-checked', b.dataset.h === h)); }
+  botoes.forEach(b => b.addEventListener('click', () => pintar(b.dataset.h)));
+  pintar(HORAS.find(h => root.classList.contains(h)) || 'dia');
+  const topo = document.getElementById('topo');
+  addEventListener('scroll', () => topo.classList.toggle('solido', scrollY > 40), {passive:true});
+
+  /* ===== caixa de diálogo: as falas aparecem letra por letra, como no jogo ===== */
+  const CONVERSAS = [{"nome": "Pepper", "falas": ["Bom dia!", "Eu sou a Pepper.", "Sou a gerente executiva da Tadpole Incorporated.", "Vou cuidar da sua candidatura.", "Antes de começar, precisamos ir até Hairball City.", "Pode falar com o despachante sobre como chegar lá?"]}, {"nome": "Low Frog", "falas": ["Ei!", "O High Frog subiu naquela torre ali para almoçar.", "Mas deixou a marmita aqui. Pode levar para ele?", "Para carregar a marmita, é só esbarrar nela."]}, {"nome": "High Frog", "falas": ["Iupii! Você me achou!", "Essa é a minha marmita?", "Valeu por trazer ela para mim.", "Pega esta moeda!"]}, {"nome": "Train frog", "falas": ["Aaah!", "Eu amo trens!", "Sabia que alguns trens têm uma segunda locomotiva que empurra o trem lá de trás?"]}, {"nome": "Kappa", "falas": ["kappa bom", "cachorro mau"]}, {"nome": "Salty frog", "falas": ["Essa água é salgada demais.", "Eu devia ter ido na piscina pública, umas ilhas pra lá.", "Eles têm uma piscininha infantil bacana também.", "Não que eu não saiba nadar.", "Eu nado muito bem.", "Para de me interrogar!"]}, {"nome": "Britney", "falas": ["Tá vendo aquela turbina eólica enorme no horizonte?", "É lá que fica Turbine Town.", "Aqueles pássaros têm os melhores petiscos, pode crer."]}, {"nome": "Game Kid", "falas": ["Tá olhando o quê?", "Tô no meio de uma jogatina SÉRIA.", "Você não entenderia. Um verdadeiro gamer nunca descansa até vencer o desafio!", "Topa um desafio?", "Pule do arranha-céu direto na água. Sem tocar o chão.", "Hahaha", "Você não tem o que é preciso."]}];
+  const caixa = document.getElementById('dialogo'), nome = document.getElementById('nome'), texto = document.getElementById('texto'),
+        retrato = document.getElementById('retrato'), contador = document.getElementById('contador');
+  let c = 0, f = 0, timer = null, cheia = '';
+  function retratoDe(n){ if (n === 'Pepper') return 'here-comes-niko/pepper.webp'; if (/frog/i.test(n)) return 'here-comes-niko/sapo.webp'; return null; }
+  function mostrar(){
+    const conv = CONVERSAS[c]; cheia = conv.falas[f];
+    nome.textContent = conv.nome;
+    const r = retratoDe(conv.nome); caixa.classList.toggle('com-retrato', !!r); retrato.style.display = r ? '' : 'none'; if (r) retrato.src = r;
+    contador.textContent = `conversa ${c + 1} de ${CONVERSAS.length}`;
+    caixa.classList.remove('pronto'); clearInterval(timer);
+    let i = 0; texto.textContent = '';
+    timer = setInterval(() => { i += 1; texto.textContent = cheia.slice(0, i); if (i >= cheia.length){ clearInterval(timer); timer = null; caixa.classList.add('pronto'); } }, 28);
+  }
+  function avancar(){
+    if (timer){ clearInterval(timer); timer = null; texto.textContent = cheia; caixa.classList.add('pronto'); return; }
+    f++; if (f >= CONVERSAS[c].falas.length){ f = 0; c = (c + 1) % CONVERSAS.length; }
+    mostrar();
+  }
+  caixa.addEventListener('click', avancar);
+  addEventListener('keydown', e => {
+    if ((e.key === 'e' || e.key === 'E') && !e.target.closest('input,textarea')) avancar();
+    else if ((e.key === 'Enter' || e.key === ' ') && e.target === caixa){ e.preventDefault(); avancar(); }
+  });
+  // começa quando a caixa aparece na tela
+  new IntersectionObserver((es, ob) => { if (es[0].isIntersecting){ mostrar(); ob.disconnect(); } }, {threshold:.5}).observe(caixa);
+</script>
 </body>
 </html>
