@@ -6,7 +6,7 @@
 <title>Here Comes Niko! — Kauã</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800;900&family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;800&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <script>
   // o céu acompanha a hora no Brasil: dia, pôr do sol e noite
   (() => { const h = +new Date().toLocaleString('en-US', {timeZone:'America/Sao_Paulo', hour:'numeric', hour12:false}) % 24;
@@ -102,6 +102,26 @@
   .credits{list-style:none; border-top:1px solid var(--line)}
   .credits li{padding:14px 0; border-bottom:1px solid var(--line); color:var(--soft); font-size:15px; display:grid; grid-template-columns:200px 1fr; gap:16px}
   .credits li span{color:var(--muted)}
+
+  /* ---------- passada 2: figurinhas e logo do jogo ---------- */
+  :root{--titulo:"Baloo 2","Nunito",sans-serif}
+  body{font-family:"Nunito",system-ui,sans-serif}
+  h1,.group h2,.hl-btn{font-family:var(--titulo); letter-spacing:0}
+  h1{font-weight:800; line-height:1; font-size:clamp(40px,6vw,86px)}
+  .group h2{font-weight:800}
+  .capa{position:absolute; inset:0 0 auto; height:clamp(340px,46vw,620px); z-index:-1; pointer-events:none;
+    background:url("here-comes-niko/hero.jpg") center 30%/cover no-repeat;
+    -webkit-mask-image:linear-gradient(#000 55%, transparent); mask-image:linear-gradient(#000 55%, transparent)}
+  .tarde .capa{filter:saturate(.9) brightness(.75) hue-rotate(-18deg)}
+  .noite .capa{filter:saturate(.7) brightness(.42)}
+  .capa::after{content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(255,255,255,.0), rgba(255,255,255,0))}
+  .relogio{display:block; width:min(330px,70vw); height:auto; margin-bottom:12px; filter:drop-shadow(0 6px 0 rgba(63,36,110,.25))}
+  .intro > div:first-child{max-width:520px}
+  .intro{padding-top:20vh}
+  .intro > div:last-child{background:var(--card); border:1px solid var(--cardline); border-radius:22px; padding:22px 26px; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px)}
+  .hl{border-radius:24px}
+  @media (max-width:900px){ .capa{height:60vw; min-height:300px; background-position:48% 30%} .intro > div:last-child{padding:18px} }
+
   .ia-tag{border:1px dashed currentColor; border-radius:4px; padding:0 6px; opacity:.9}
 
   footer{margin-top:120px; display:flex; justify-content:space-between; padding:24px 48px 28px; color:var(--muted); gap:16px; flex-wrap:wrap; border-top:1px solid var(--line)}
@@ -139,11 +159,13 @@
   <nav class="mono"><a href="#instalar">Instalar</a><a href="#traducao">Tradução</a><a href="https://github.com/kaua0f0m/here-comes-niko-ptbr" target="_blank" rel="noopener">GitHub</a></nav>
 </header>
 
+<div class="capa" aria-hidden="true"></div>
 <main class="wrap">
   <section class="intro">
     <div>
       <p class="kicker mono"><span class="ia-tag">feita com Claude Code</span></p>
-      <h1>Here Comes<br>Niko! <span class="dim">em português.</span></h1>
+      <img class="relogio" src="here-comes-niko/logo.png" alt="Here Comes Niko!">
+      <h1>em português.</h1>
     </div>
     <div>
       <p class="lead">Um jogo de plataforma 3D tranquilo. Você explora ilhas, conversa com todo mundo e ajuda cada um com o seu problema. Agora com <b>todos os diálogos em português</b> e os acentos nas fontes do próprio jogo.</p>
