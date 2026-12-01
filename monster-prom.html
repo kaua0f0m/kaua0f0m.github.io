@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monster Prom — Kauã</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  /* fonte das placas e artes dos personagens tiradas dos arquivos do jogo (pasta monster-prom/) */
+  @font-face{font-family:"Placa"; src:url("monster-prom/MARIeDAVID_biggest.ttf"); unicode-range:U+0020-007E}   /* versão demo: sem acentos */
+  :root{ --bg:#78a0c8; --ink:#151515; --cream:#e9e4d0; --red:#e8274b; --blue:#2f5aa0; --green:#3f9a4a; --yellow:#f2c230; --black:#1a1a1a; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--bg)}
+  body{font-family:"Patrick Hand", "Trebuchet MS", sans-serif; color:var(--ink); overflow-x:hidden; font-size:19px}
+  a{color:inherit}
+
+  /* placa: o formato dos botões do jogo (borda escura, filete creme, ponta de seta) */
+  .sign{--c:var(--black); position:relative; display:inline-flex; align-items:center; padding:12px 54px 12px 26px; font:44px/1 "Placa", "Patrick Hand", sans-serif; letter-spacing:.02em; color:var(--cream); text-decoration:none;
+    background:var(--c); clip-path:polygon(0 0, calc(100% - 34px) 0, 100% 50%, calc(100% - 34px) 100%, 0 100%); filter:drop-shadow(0 0 0 #000)}
+  .sign::before{content:""; position:absolute; inset:7px; border:3px solid var(--cream); border-right:0; clip-path:inherit; opacity:.9}
+  .sign.l{padding:12px 26px 12px 54px; clip-path:polygon(34px 0, 100% 0, 100% 100%, 34px 100%, 0 50%)}
+  .sign.l::before{border-right:3px solid var(--cream); border-left:0}
+  .s-red{--c:var(--red)} .s-blue{--c:var(--blue)} .s-green{--c:var(--green)} .s-yellow{--c:var(--yellow); color:var(--ink)} .s-yellow::before{border-color:var(--ink)}
+  .outline{filter:drop-shadow(3px 0 0 var(--ink)) drop-shadow(-3px 0 0 var(--ink)) drop-shadow(0 3px 0 var(--ink)) drop-shadow(0 -3px 0 var(--ink))}
+
+  header{display:flex; justify-content:space-between; align-items:center; padding:22px 36px; font:18px "Placa", sans-serif}
+  header nav{display:flex; gap:22px}
+  header a{text-decoration:none}
+
+  .wrap{max-width:1120px; margin:0 auto; padding:0 36px}
+  .hero{padding:6vh 0 20px; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:40px; align-items:center}
+  h1{font:clamp(60px,9vw,128px)/.86 "Placa", "Patrick Hand", sans-serif; color:var(--cream); -webkit-text-stroke:4px var(--ink); paint-order:stroke fill; text-shadow:6px 6px 0 var(--ink)}
+  h1 small{display:block; font:clamp(30px,3.6vw,46px) "Patrick Hand", sans-serif; -webkit-text-stroke:0; text-shadow:none; color:var(--red); margin-top:10px}
+  .lead{margin-top:22px; font-size:21px; line-height:1.4; max-width:520px}
+  .facts{display:flex; gap:26px; margin-top:18px}
+  .facts b{display:block; font:40px "Placa", sans-serif; color:var(--cream); -webkit-text-stroke:2px var(--ink); paint-order:stroke fill}
+  .ia-tag{display:inline-block; margin-bottom:12px; font-size:15px; border:2px dashed var(--ink); border-radius:6px; padding:0 8px}
+
+  .cast{display:flex; justify-content:center; align-items:flex-end; height:min(70vh, 620px)}
+  .cast img{height:100%; width:auto; max-width:27%; object-fit:contain; margin:0 -3%; transform:rotate(var(--r)); filter:drop-shadow(6px 6px 0 rgba(21,21,21,.35)); transition:transform .2s}
+  .cast img:hover{transform:rotate(0) translateY(-10px)}
+
+  section.blk{margin-top:90px}
+  .blk .sign{margin-bottom:24px}
+  .paper{background:var(--cream); border:4px solid var(--ink); border-radius:6px; padding:22px 26px; box-shadow:8px 8px 0 var(--ink); line-height:1.45}
+  .paper li{margin:6px 0 6px 22px}
+  .soon{margin-top:16px; font-size:18px}
+
+  footer{margin-top:110px; padding:22px 36px 30px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:16px; border-top:3px solid var(--ink)}
+
+  @media (max-width:900px){
+    header{padding:16px}
+    .wrap{padding:0 16px}
+    .hero{grid-template-columns:minmax(0,1fr)}
+    .sign{font-size:34px}
+    .cast{height:52vh}
+  }
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html#projetos">&lt; KAUA</a>
+  <nav><a href="#baixar">BAIXAR</a><a href="#traducao">TRADUCAO</a></nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="ia-tag">feita com Claude Code · em andamento</span>
+      <h1>MONSTER PROM<small>em português</small></h1>
+      <p class="lead">Faltam três semanas pro baile e você ainda não tem par. Escolha quem convidar e tente convencer essa pessoa entre aulas, festas e decisões duvidosas. A tradução do jogo inteiro está em andamento.</p>
+      <div class="facts"><span><b>33 MIL</b>linhas</span><span><b>4</b>jogadores</span></div>
+    </div>
+
+    <div class="cast" aria-label="Os quatro personagens jogáveis">
+      <img src="monster-prom/player_red.png" alt="" style="--r:-4deg">
+      <img src="monster-prom/player_blue.png" alt="" style="--r:3deg">
+      <img src="monster-prom/player_green.png" alt="" style="--r:-2deg">
+      <img src="monster-prom/player_yellow.png" alt="" style="--r:4deg">
+    </div>
+  </section>
+
+  <section class="blk" id="baixar">
+    <a class="sign s-red" href="#baixar">BAIXAR</a>
+    <div class="paper">
+      <p>A tradução ainda está sendo terminada. O download aparece aqui quando sair.</p>
+      <p class="soon">Precisa do jogo original na Steam.</p>
+    </div>
+  </section>
+
+  <section class="blk" id="traducao">
+    <a class="sign l s-blue" href="#traducao">O QUE MUDA</a>
+    <div class="paper">
+      <ul>
+        <li>Todas as falas, eventos, finais e a prova surpresa do começo.</li>
+        <li>Lugares, grupos, programas e trocadilhos foram adaptados. Os nomes dos personagens ficam em inglês.</li>
+        <li>Botões e placas do jogo foram redesenhados em português, no mesmo estilo.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Tradução de fãs, sem fins lucrativos e sem vínculo com a Beautiful Glitch · feito com IA (Claude Code)</span>
+  <a href="index.html#projetos">voltar aos projetos</a>
+</footer>
+
+</body>
+</html>

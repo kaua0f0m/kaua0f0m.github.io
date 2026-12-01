@@ -31,6 +31,8 @@ const PROJETOS = [
       url:'huniepop-2.html' },
     { key:'emily', name:'Emily is Away', ai:'Claude Code', desc:'Tradução PT-BR com os erros de digitação refeitos em português', tags:['Python'], color:'#1c5fe8', art:'emily', live:'xp',
       url:'emily-is-away.html' },
+    { key:'monster', name:'Monster Prom', ai:'Claude Code', desc:'Tradução PT-BR com placas e botões redesenhados, em andamento', tags:['Python'], color:'#e8274b', shape:'sign',
+      url:'monster-prom.html' },
     { key:'niko', name:'Here Comes Niko!', ai:'Claude Code', desc:'Tradução PT-BR com instalador e acentos nas fontes do jogo', tags:['Python'], color:'#7cc4ff', shape:'cloud',
       url:'here-comes-niko.html' },
   ]},
@@ -195,6 +197,12 @@ const SHAPES = {
     g.lineWidth = .08; g.beginPath(); g.moveTo(-.5,.36); g.lineTo(.5,.36); g.moveTo(-.5,.62); g.lineTo(.28,.62); g.stroke();
     g.globalCompositeOperation = 'destination-out'; g.fillRect(.1,-.88,.2,.4); // fenda
   }, n, .14),
+  sign: n => fromDrawing(g => {   // placa em forma de seta, como os botões do Monster Prom
+    const P = [[-1.1,-.5],[.62,-.5],[1.1,0],[.62,.5],[-1.1,.5]];
+    g.beginPath(); P.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); g.fill();
+    g.globalCompositeOperation = 'destination-out'; g.lineWidth = .06; g.beginPath();
+    [[-.98,-.38],[.56,-.38],[.94,0],[.56,.38],[-.98,.38]].forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); g.stroke();
+  }, n, .18),
   cloud: n => fromDrawing(g => {   // nuvem fofinha: três bolas e a base reta
     g.beginPath(); g.arc(-.55, .12, .42, 0, Math.PI*2); g.arc(-.02, -.12, .6, 0, Math.PI*2); g.arc(.58, .12, .44, 0, Math.PI*2); g.fill();
     g.beginPath(); g.roundRect(-1.0, .05, 2.0, .5, .25); g.fill();
@@ -422,7 +430,7 @@ const add = (id, name, sub, cat, color, make, opt = {}) => ITEMS.push({id, name,
 // projetos: cada linha da lista (sem os menus) vira uma forma
 const LEAVES = [];
 PROJETOS.forEach(g => g.items.forEach(p => (p.children || [p]).forEach(c => LEAVES.push(c))));
-const SUBS = {phone:'celular com o 8', proibido:'placa de proibido música', katamari:'bola com tralhas', heart:'coração', clock:'relógio', bell:'sino', cloud:'nuvem', emily:'janela de chat do XP, sem fim', vx:'logo VX com o pontinho', floppy:'disquete', gear:'engrenagem'};
+const SUBS = {phone:'celular com o 8', proibido:'placa de proibido música', katamari:'bola com tralhas', heart:'coração', clock:'relógio', bell:'sino', cloud:'nuvem', sign:'placa de seta', emily:'janela de chat do XP, sem fim', vx:'logo VX com o pontinho', floppy:'disquete', gear:'engrenagem'};
 LEAVES.forEach(p => add('p-' + p.key, p.name, SUBS[p.art || p.shape] || '', 'proj', p.color,
   p.art ? n => pixelPoints(ART[p.art], n) : n => SHAPES[p.shape](n), {art:p.art, live:p.live && LIVE[p.live], front:!p.spin, spin:!!p.spin, project:p}));
 
@@ -462,7 +470,7 @@ const ptsOf = it => { if (!ptsCache.has(it.id)) ptsCache.set(it.id, Promise.reso
 /* ---------- configurações (escolhidas no Labs, valem para a inicial também) ---------- */
 // rotação padrão: saudação/forma, projeto, saudação/forma, projeto...
 const DEF = ['say-oi','p-jackbox8','geo-cubo','p-unbeatable','geo-toro','p-katamari','geo-pirâmide','p-date','geo-hélice dupla','p-hush',
-             'geo-planeta','p-hunie2','p-niko','geo-estrela','p-emily','p-voxstage','geo-galáxia','p-legado','p-labs'];
+             'geo-planeta','p-hunie2','p-niko','geo-estrela','p-emily','p-monster','p-voxstage','geo-galáxia','p-legado','p-labs'];
 const KEY = 'bolinhas-config-v2';
 const STYLES = {esferas:'Esferas', pixels:'Pixels', neon:'Neon'};
 const VIEWS = {bolinhas:'Bolinhas', monitor:'Monitor 8-bit'};
@@ -731,6 +739,10 @@ const PIX = {
       return d < 5.5 ? T.dk : s > .55 ? T.lt : s < -.55 ? T.dk : T.md; });
     return b.outline(T.ol).done(); },
   floppy(){ return artCells(ART.floppy); },
+  sign(){ const T = tones('#e8274b'), b = pixBuf(38, 20), cream = '#e9e4d0', P = [[1,1],[29,1],[37,10],[29,19],[1,19]];
+    b.poly(P, T.md); b.poly([[1,1],[29,1],[33,5.5],[1,5.5]], T.lt); b.poly([[1,14],[33,14],[29,19],[1,19]], T.dk);
+    b.line(3,3,28,3,cream); b.line(28,3,34,10,cream); b.line(34,10,28,17,cream); b.line(28,17,3,17,cream); b.line(3,3,3,17,cream);
+    return b.outline('#151515').done(); },
   cloud(){ const b = pixBuf(36, 22), C = {hi:'#ffffff', lt:'#f3f9ff', md:'#dcecff', dk:'#aacdf2', ol:'#3f72aa'};
     const bolas = [[10, 12, 6.5], [18, 8.5, 8.5], [27, 12, 6.2]];
     b.each((x, y) => { const X = x + .5, Y = y + .5, dentro = bolas.some(([cx, cy, r]) => Math.hypot(X - cx, Y - cy) <= r) || (Y >= 12 && Y <= 19 && X >= 4 && X <= 33);
@@ -806,7 +818,7 @@ const PIX = {
     return b.outline(T.ol).done(); },
 };
 // qual desenho cada item usa no monitor (as saudações viram balões com o texto em fonte de pixel)
-const PIXOF = {'p-jackbox8':'phone', 'p-katamari':'katamari', 'p-date':'heart', 'p-hush':'clock', 'p-hunie2':'bell', 'p-voxstage':'vx', 'p-niko':'cloud', 'p-legado':'floppy', 'p-labs':'gear',
+const PIXOF = {'p-jackbox8':'phone', 'p-katamari':'katamari', 'p-date':'heart', 'p-hush':'clock', 'p-hunie2':'bell', 'p-voxstage':'vx', 'p-niko':'cloud', 'p-monster':'sign', 'p-legado':'floppy', 'p-labs':'gear',
   'old-cassette':'cassette', 'old-notes':'notes', 'old-shh':'shh', 'old-gem':'gem', 'old-mic':'mic',
   'geo-cubo':'cube', 'geo-toro':'torus', 'geo-pirâmide':'pyramid', 'geo-hélice dupla':'helix', 'geo-planeta':'planet', 'geo-estrela':'star', 'geo-galáxia':'galaxy',
   'new-esfera':'sphere', 'new-mobius':'mobius', 'new-onda':'wave', 'new-dado':'dice'};
