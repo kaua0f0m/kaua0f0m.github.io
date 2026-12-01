@@ -9,8 +9,9 @@
 <!-- Jost: a parente livre da Futura, que é a fonte da interface do jogo -->
 <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>
-  // lembra se a pessoa deixou a página de noite
-  try { if (localStorage.getItem('hush-hora') === 'noite') document.documentElement.className = 'noite'; } catch(e){}
+  // a praia acompanha a hora no Brasil: dia, pôr do sol e noite
+  (() => { const h = +new Date().toLocaleString('en-US', {timeZone:'America/Sao_Paulo', hour:'numeric', hour12:false}) % 24;
+    document.documentElement.className = h >= 6 && h < 17 ? 'dia' : h >= 17 && h < 19 ? 'tarde' : 'noite'; })();
 </script>
 <style>
   /* ---------- duas horas do dia: de dia tudo é praia; de noite aparece o outro lado ---------- */
@@ -18,6 +19,9 @@
     --fundo:#fff6f8; --text:#2c1830; --muted:#7c6679; --soft:#4f3a4f; --line:rgba(44,24,48,.12);
     --card:rgba(255,255,255,.82); --cardline:rgba(255,255,255,.95); --acc:#e2457a; --acc2:#3aa7d8; --lilas:#b796dc;
     --tela:#f6effc; --bolha:#ffffff; --minha:#e2457a; --minhatxt:#fff; --code:rgba(44,24,48,.07); }
+  .tarde{
+    --fundo:#fff1ea; --text:#2e1622; --muted:#8a5f68; --soft:#56323d; --line:rgba(46,22,34,.13);
+    --card:rgba(255,248,243,.82); --acc:#e5503f; --acc2:#f08a3c; --lilas:#d9776a; --tela:#fff4ee; --minha:#e5503f; }
   .noite{
     --fundo:#0c0509; --text:#f6e9ee; --muted:#a98e99; --soft:#d9c4cc; --line:rgba(255,255,255,.12);
     --card:rgba(22,8,14,.78); --cardline:rgba(255,60,90,.22); --acc:#ff2d4d; --acc2:#ff2d4d; --lilas:#6b2338;
@@ -35,8 +39,11 @@
     -webkit-mask-image:linear-gradient(#000 62%, transparent); mask-image:linear-gradient(#000 62%, transparent)}
   .cena i{position:absolute; inset:0; background:center 40%/cover no-repeat; transition:opacity var(--t)}
   .cena .d{background-image:url("hush-hush/praia_dia.jpg")}
+  .cena .t{background-image:url("hush-hush/praia_tarde.jpg"); opacity:0}
   .cena .n{background-image:url("hush-hush/praia_noite.jpg"); opacity:0}
-  .noite .cena .d{opacity:0} .noite .cena .n{opacity:1}
+  .tarde .cena .d, .noite .cena .d{opacity:0} .tarde .cena .t{opacity:1} .noite .cena .n{opacity:1}
+  .tarde .cena::after{background:linear-gradient(90deg, rgba(255,241,234,.88) 0%, rgba(255,241,234,.5) 34%, transparent 58%)}
+  .tarde .moca img{filter:sepia(.12) saturate(1.05)}
   .cena::after{content:""; position:absolute; inset:0; transition:background var(--t);
     background:linear-gradient(90deg, rgba(255,246,248,.88) 0%, rgba(255,246,248,.55) 34%, transparent 58%)}
   .noite .cena::after{background:linear-gradient(90deg, rgba(12,5,9,.86) 0%, rgba(12,5,9,.5) 34%, rgba(60,0,15,.25) 70%), radial-gradient(ellipse at 70% 100%, rgba(255,30,60,.25), transparent 60%)}
@@ -58,12 +65,17 @@
   .kicker{display:flex; gap:10px; align-items:center; margin-bottom:10px; color:var(--muted)}
   .kicker b{color:#fff; background:var(--acc); border-radius:4px; padding:1px 6px; font-weight:500; transition:background var(--t)}
   .ia-tag{border:1px dashed currentColor; border-radius:4px; padding:0 6px; opacity:.85}
-  .relogio{display:block; width:min(250px,58vw); aspect-ratio:354/357; border:0; padding:0; cursor:pointer; background:url("hush-hush/logo.webp") center/contain no-repeat;
+  .relogio{display:block; width:min(250px,58vw); aspect-ratio:354/357; border:0; padding:0; background:url("hush-hush/logo.webp") center/contain no-repeat;
     filter:drop-shadow(0 3px 0 rgba(44,24,48,.55)) drop-shadow(0 10px 18px rgba(44,24,48,.28)); transition:filter var(--t), transform .9s cubic-bezier(.5,0,.2,1)}
+  .relogio{cursor:pointer; transition:filter var(--t), transform .9s cubic-bezier(.5,0,.2,1)}
   .relogio:hover{transform:rotate(-6deg)}
   .relogio.gira{transform:rotate(360deg)}
-  .noite .relogio{filter:drop-shadow(0 0 1px #ff2d4d) drop-shadow(0 0 24px rgba(255,45,77,.6))}
   .relogio:focus-visible{outline:2px solid var(--acc); outline-offset:6px; border-radius:50%}
+  .horas{display:inline-flex; padding:4px; border-radius:999px; background:color-mix(in srgb, var(--text) 8%, transparent); border:1px solid var(--line)}
+  .horas button{font:500 15px "Jost"; color:var(--muted); background:none; border:0; padding:9px 14px; border-radius:999px; cursor:pointer; transition:background .2s, color .2s}
+  .horas button:hover{color:var(--text)}
+  .horas button[aria-checked="true"]{background:var(--acc); color:#fff}
+  .noite .relogio{filter:drop-shadow(0 0 1px #ff2d4d) drop-shadow(0 0 24px rgba(255,45,77,.6))}
   h1{font-weight:600; font-size:clamp(40px,5vw,64px); line-height:1; letter-spacing:-.01em; margin:14px 0 16px; text-transform:lowercase}
   h1 em{font-style:normal; color:var(--acc); transition:color var(--t)}
   .noite h1{text-shadow:0 0 22px rgba(255,45,77,.35)}
@@ -72,15 +84,9 @@
   .acoes{display:flex; gap:12px; flex-wrap:wrap; margin-top:26px; align-items:center}
   .btn{display:inline-flex; align-items:center; gap:12px; background:var(--acc); color:#fff; font:600 18px "Jost"; padding:13px 24px; border-radius:999px; border:0; cursor:pointer; transition:transform .2s, box-shadow .2s, background var(--t)}
   .btn:hover{transform:translateY(-2px); box-shadow:0 12px 28px -10px var(--acc)}
-  .virar{display:inline-flex; align-items:center; gap:10px; background:transparent; color:var(--text); border:1.5px solid color-mix(in srgb, var(--text) 30%, transparent); font:500 16px "Jost"; padding:12px 18px; border-radius:999px; cursor:pointer; transition:border-color .2s, color var(--t)}
-  .virar:hover{border-color:var(--text)}
-  .virar .sol, .virar .lua{width:18px; height:18px; border-radius:50%; display:block}
-  .virar .sol{background:radial-gradient(circle, #ffd25a 45%, #ffb43c 46% 60%, transparent 62%)}
-  .virar .lua{display:none; background:radial-gradient(circle at 65% 35%, transparent 38%, #ff2d4d 40%)}
-  .noite .virar .sol{display:none} .noite .virar .lua{display:block}
 
   /* as cinco garotas */
-  .elenco{position:relative; display:flex; justify-content:center; align-items:flex-end; container-type:inline-size; margin-right:-24px; --h:min(60cqw,80vh); overflow-x:clip}
+  .elenco{position:relative; display:flex; justify-content:center; align-items:flex-end; container-type:inline-size; margin-right:-24px; --h:min(55cqw,78vh); overflow-x:clip}
   .moca:first-child{margin-left:0} .moca:last-child{margin-right:0}
   .moca{position:relative; height:var(--h); margin:0 -6%; flex:none; transition:transform .35s cubic-bezier(.3,.7,.3,1.3)}
   .moca img{display:block; height:100%; width:auto; transition:opacity var(--t), filter var(--t)}
@@ -88,7 +94,9 @@
   .noite .moca .d{opacity:0} .noite .moca .n{opacity:1}
   .noite .moca img{filter:brightness(.78) saturate(.85) drop-shadow(0 0 18px rgba(255,30,60,.35))}
   .moca:nth-child(1){height:calc(var(--h)*.93); z-index:1} .moca:nth-child(2){height:calc(var(--h)*.97); z-index:2} .moca:nth-child(3){z-index:5}
-  .moca:nth-child(4){height:calc(var(--h)*.99); z-index:3} .moca:nth-child(5){height:calc(var(--h)*.9); z-index:2}
+  .moca:nth-child(4){height:calc(var(--h)*.99); z-index:3} .moca:nth-child(5){height:calc(var(--h)*.9); z-index:2} .moca:nth-child(6){height:calc(var(--h)*.92); z-index:1}
+  .moca figcaption small{display:block; font-size:11px; letter-spacing:.04em; color:var(--acc); text-align:center}
+  .moca.dlc figcaption{bottom:18%}
   .moca:hover{transform:translateY(-10px); z-index:6}
   .moca figcaption{position:absolute; left:50%; bottom:12%; transform:translate(-50%,6px); opacity:0; font:600 15px "Jost"; letter-spacing:.06em; text-transform:uppercase;
     background:var(--card); color:var(--text); border:1px solid var(--cardline); padding:4px 12px; border-radius:999px; white-space:nowrap; transition:opacity .2s, transform .2s; backdrop-filter:blur(6px)}
@@ -102,7 +110,9 @@
   .barra{display:flex; justify-content:space-between; padding:12px 22px 4px; font:600 13px "Jost"; color:var(--muted)}
   .contatos{display:flex; gap:8px; padding:8px 12px 12px; border-bottom:1px solid var(--line); overflow-x:auto; scrollbar-width:none}
   .contatos button{flex:none; width:50px; height:50px; border-radius:50%; border:0; padding:0; cursor:pointer; background:none; opacity:.55; transition:opacity .2s, transform .2s, box-shadow .2s}
+  .contatos button{position:relative}
   .contatos button img{width:100%; height:100%; display:block}
+  .contatos button em{position:absolute; right:-3px; bottom:-2px; font:600 9px "Jost"; font-style:normal; background:var(--acc); color:#fff; border-radius:6px; padding:1px 4px}
   .contatos button:hover{opacity:.9}
   .contatos button[aria-selected="true"]{opacity:1; transform:scale(1.06); box-shadow:0 0 0 3px var(--acc)}
   .quem{display:flex; align-items:center; gap:10px; padding:10px 16px; font-weight:600}
@@ -186,11 +196,14 @@
     .noite .cena::after{background:linear-gradient(180deg, rgba(12,5,9,.25) 0%, rgba(12,5,9,.8) 55%)}
     .capa{grid-template-columns:minmax(0,1fr); min-height:0; padding-top:76px; gap:0}
     .tit{padding-bottom:0; max-width:none; order:2}
-    .elenco{order:1; margin:0 -16px; --h:min(108cqw,58vh); justify-content:flex-start; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scrollbar-width:none; padding:0 8%;
+    .elenco{order:1; margin:0 -16px; --h:min(108cqw,58vh); justify-content:flex-start; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scrollbar-width:none; padding:0 4%;
       -webkit-mask-image:linear-gradient(#000 78%, transparent); mask-image:linear-gradient(#000 78%, transparent)}
-    .moca, .moca:first-child, .moca:last-child{margin:0 -9%; scroll-snap-align:center}
+    .moca{margin:0 -9%; scroll-snap-align:center}
+    .moca:first-child{margin-left:0} .moca:last-child{margin-right:0}
     .moca:hover{transform:none}
     .moca figcaption{display:none}
+    .moca.dlc{z-index:6}
+    .moca.dlc figcaption{display:block; opacity:1; transform:translate(-50%,0); bottom:30%; font-size:13px}
     .relogio{width:150px; margin-top:-70px; position:relative; z-index:7}
     .kicker{margin:14px 0 0}
     .tit{display:flex; flex-direction:column}
@@ -213,7 +226,7 @@
 </style>
 </head>
 <body>
-<div class="cena" aria-hidden="true"><i class="d"></i><i class="n"></i></div>
+<div class="cena" aria-hidden="true"><i class="d"></i><i class="t"></i><i class="n"></i></div>
 
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-t">
   <div class="gate-card">
@@ -234,20 +247,21 @@
   <section class="capa">
     <div class="tit">
       <p class="kicker mono"><b>18+</b> <span class="ia-tag">feita com Claude Code</span></p>
-      <button class="relogio" id="relogio" type="button" aria-label="Hush Hush. Clique para trocar entre dia e noite"></button>
+      <button class="relogio" id="relogio" type="button" aria-label="Hush Hush. Clique para passar para o próximo horário"></button>
       <h1>em <em>português</em>.</h1>
       <p class="lead">Uma visual novel com uma reviravolta. Você melhora suas habilidades, conquista cinco garotas e descobre <b>segredos perigosos</b>. Agora com todos os diálogos, mensagens e menus em português.</p>
       <div class="acoes">
         <a class="btn" href="#instalar">Instalar a tradução</a>
-        <button class="virar" id="virar" type="button"><span class="sol"></span><span class="lua"></span><span id="virar-t">Anoitecer</span></button>
+        <div class="horas" role="radiogroup" aria-label="Horário da praia"><button type="button" data-h="dia" role="radio">Dia</button><button type="button" data-h="tarde" role="radio">Pôr do sol</button><button type="button" data-h="noite" role="radio">Noite</button></div>
       </div>
     </div>
-    <div class="elenco" aria-label="As cinco garotas: Cassie, Iro, Mio, Quill e Elle">
+    <div class="elenco" aria-label="As cinco garotas, Cassie, Iro, Mio, Quill e Elle, e a Peanut, da DLC">
       <figure class="moca"><img class="d" src="hush-hush/cassie_dia.webp" alt=""><img class="n" src="hush-hush/cassie_noite.webp" alt=""><figcaption>Cassie</figcaption></figure>
       <figure class="moca"><img class="d" src="hush-hush/iro_dia.webp" alt=""><img class="n" src="hush-hush/iro_noite.webp" alt=""><figcaption>Iro</figcaption></figure>
       <figure class="moca"><img class="d" src="hush-hush/mio_dia.webp" alt=""><img class="n" src="hush-hush/mio_noite.webp" alt=""><figcaption>Mio</figcaption></figure>
       <figure class="moca"><img class="d" src="hush-hush/quill_dia.webp" alt=""><img class="n" src="hush-hush/quill_noite.webp" alt=""><figcaption>Quill</figcaption></figure>
       <figure class="moca"><img class="d" src="hush-hush/elle_dia.webp" alt=""><img class="n" src="hush-hush/elle_noite.webp" alt=""><figcaption>Elle</figcaption></figure>
+      <figure class="moca dlc"><img class="d" src="hush-hush/peanut_dia.webp" alt=""><img class="n" src="hush-hush/peanut_noite.webp" alt=""><figcaption>Peanut <small>disponível via DLC</small></figcaption></figure>
     </div>
   </section>
 
@@ -268,7 +282,7 @@
         <li>Textos fixos do código, como a estação do ano no relógio e nos slots de save.</li>
         <li><b>Acentos funcionando.</b> As fontes do jogo não tinham <code>ã õ ê í ó ú ç</code>, então o instalador gera esses caracteres nelas.</li>
       </ul>
-      <p class="dica mono">No celular: as primeiras mensagens de cada uma, como aparecem no jogo traduzido.</p>
+      <p class="dica mono">No celular: as primeiras mensagens de cada uma, como aparecem no jogo traduzido. A página segue a hora do Brasil: de dia, ao pôr do sol e de noite.</p>
     </div>
   </section>
 
@@ -355,19 +369,18 @@ download_depot 2070760 2070763 6224966165265546425</pre>
   const topo = document.getElementById('topo');
   addEventListener('scroll', () => topo.classList.toggle('solido', scrollY > 60), {passive:true});
 
-  /* ===== dia e noite ===== */
-  const relogio = document.getElementById('relogio'), virar = document.getElementById('virar'), virarT = document.getElementById('virar-t'), hora = document.getElementById('hora');
-  const ehNoite = () => root.classList.contains('noite');
-  function marcar(){ virarT.textContent = ehNoite() ? 'Amanhecer' : 'Anoitecer'; hora.textContent = ehNoite() ? '03:12' : '10:24'; }
-  function trocar(){
-    root.classList.toggle('noite', !ehNoite()); root.classList.toggle('dia', !ehNoite());
-    try { localStorage.setItem('hush-hora', ehNoite() ? 'noite' : 'dia'); } catch(e){}
-    relogio.classList.remove('gira'); void relogio.offsetWidth; relogio.classList.add('gira');
-    marcar();
-  }
-  relogio.addEventListener('click', trocar); virar.addEventListener('click', trocar);
-  relogio.addEventListener('transitionend', () => relogio.classList.remove('gira'));
-  marcar();
+  /* ===== horário: começa pelo do Brasil e dá para escolher clicando ===== */
+  const relogio = document.getElementById('relogio'), HORAS = ['dia', 'tarde', 'noite'];
+  const botoes = document.querySelectorAll('.horas button');
+  function pintar(h){ root.classList.remove(...HORAS); root.classList.add(h); botoes.forEach(b => b.setAttribute('aria-checked', b.dataset.h === h)); }
+  const atual = () => HORAS.find(h => root.classList.contains(h)) || 'dia';
+  botoes.forEach(b => b.addEventListener('click', () => pintar(b.dataset.h)));
+  relogio.addEventListener('click', () => { pintar(HORAS[(HORAS.indexOf(atual()) + 1) % 3]); relogio.classList.remove('gira'); void relogio.offsetWidth; relogio.classList.add('gira'); });
+  relogio.addEventListener('transitionend', e => { if (e.propertyName === 'transform') relogio.classList.remove('gira'); });
+  pintar(atual());
+
+  /* ===== hora do celular acompanha a da página ===== */
+  document.getElementById('hora').textContent = new Date().toLocaleTimeString('pt-BR', {timeZone:'America/Sao_Paulo', hour:'2-digit', minute:'2-digit'});
 
   /* ===== celular: as primeiras mensagens de cada uma, tiradas da tradução ===== */
   const CONVERSAS = {
@@ -396,6 +409,13 @@ download_depot 2070760 2070763 6224966165265546425</pre>
       ['eu', 'Não é nada disso. Eu queria te chamar pra sair. Eu escorreguei. Juro.'],
       'Tá de brincadeira? Você está flertando comigo? Enquanto eu estou te dando essa bronca?',
       'Você tem coragem, isso eu admito.']},
+    peanut: {nome:'Peanut', sub:'DLC Peanut', msgs:[
+      'Oi! Aqui é a Peanut.',
+      'Ah, isso pode confundir. Peanut, a pessoa. Tipo... a garota.',
+      'Desculpa, é que eu não quero que você ache que isso é spam, ou um golpe ou algo assim. Um dos perigos de ter um substantivo como nome!',
+      'Nossa, já escrevi tanta coisa. Desculpa! É só dizer, e eu paro. Não faço ideia se estou te incomodando.',
+      ['eu', 'Pode falar. Você tem a minha atenção total.'],
+      'Ah! Isso... de alguma forma me deixou ainda mais nervosa. Mas enfim!']},
     quill: {nome:'Quill', sub:'miau', msgs:[
       'A tempestade está passando. O que é bom. Porque água caindo do céu não é natural.',
       'Venha me dar um oi, quando puder.',
@@ -421,7 +441,7 @@ download_depot 2070760 2070763 6224966165265546425</pre>
   }
   Object.entries(CONVERSAS).forEach(([id, c]) => {
     const b = document.createElement('button'); b.type = 'button'; b.dataset.id = id; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', c.nome);
-    b.innerHTML = `<img src="hush-hush/av_${id}.webp" alt="">`; b.addEventListener('click', () => abrir(id)); contatos.appendChild(b);
+    b.innerHTML = `<img src="hush-hush/av_${id}.webp" alt="">` + (id === 'peanut' ? '<em>DLC</em>' : ''); b.title = id === 'peanut' ? 'Peanut, disponível via DLC' : c.nome; b.addEventListener('click', () => abrir(id)); contatos.appendChild(b);
   });
   // a conversa só começa quando o celular aparece na tela
   let aberto = false;
