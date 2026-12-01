@@ -41,14 +41,11 @@
   .intro{display:grid; gap:30px; padding:30px 0 10px}
   .intro > div:last-child{display:grid; grid-template-columns:1.2fr 1fr; gap:48px; align-items:end}
   .kicker{color:var(--muted); margin-bottom:22px; display:flex; gap:10px; align-items:center}
-  .kicker::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--acc); box-shadow:0 0 10px var(--acc)}
   .kicker b{color:var(--acc); font-weight:500; border:1px solid currentColor; border-radius:4px; padding:0 5px}
   h1{font-size:clamp(52px,8vw,124px); line-height:.86; letter-spacing:-.055em; font-weight:900}
   h1 .dim{color:rgba(255,255,255,.3); font-weight:800}
   .lead{font-size:19px; line-height:1.55; color:var(--soft)}
   .lead b{color:var(--text); font-weight:500}
-  .facts{display:flex; gap:28px; color:var(--muted); flex-wrap:wrap}
-  .facts b{display:block; color:var(--text); font-family:"Inter Tight"; font-size:26px; font-weight:700; letter-spacing:-.02em; text-transform:none; margin-bottom:2px}
 
   .hl{margin-top:56px; display:grid; grid-template-columns:1fr 1fr; border:1px solid rgba(255,255,255,.18); border-radius:16px; background:rgba(255,255,255,.06); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); overflow:hidden; scroll-margin-top:100px; box-shadow:0 30px 80px -30px color-mix(in srgb, var(--tint) 85%, transparent)}
   .hl-part{padding:30px; display:flex; flex-direction:column}
@@ -74,7 +71,6 @@
 
   .group{margin-top:110px; scroll-margin-top:110px; display:grid; grid-template-columns:280px minmax(0,1fr); gap:48px}
   .group h2{font-size:30px; font-weight:800; letter-spacing:-.03em; line-height:1.05}
-  .group h2 small{display:block; margin-top:10px; color:var(--muted); font-family:"JetBrains Mono"; font-size:12px; font-weight:400; letter-spacing:.04em; text-transform:uppercase}
   .nums{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:24px}
   .num{border:1px solid var(--line); border-radius:12px; padding:16px; background:rgba(255,255,255,.03)}
   .num b{display:block; font-size:34px; font-weight:900; letter-spacing:-.03em; color:var(--acc); line-height:1}
@@ -154,38 +150,34 @@
 <main class="wrap">
   <section class="intro">
     <div>
-      <p class="kicker mono">Tradução PT-BR — PC / Steam <b>18+</b> <span class="ia-tag">feita com Gemini</span></p>
+      <p class="kicker mono"><b>18+</b> <span class="ia-tag">feita com Gemini</span></p>
       <h1>HuniePop 2<br><span class="dim">em português.</span></h1>
     </div>
     <div>
       <p class="lead">O puzzle de namoro em dupla, <b>localizado</b> em vez de traduzido ao pé da letra: gírias, trocadilhos, duplo sentido e a personalidade de cada personagem, com a sincronia labial intacta.</p>
-      <div class="facts mono">
-        <span><b>5.265</b>falas revisadas</span>
-        <span><b>163</b>cutscenes</span>
-      </div>
     </div>
   </section>
 
   <div class="hl" id="instalar">
     <div class="hl-part">
-      <p class="hl-lbl mono"><span>A</span> Pacote completo <em>recomendado</em></p>
+      <p class="hl-lbl mono">Pacote completo <em>recomendado</em></p>
       <h3>Já vem com o BepInEx</h3>
       <ol class="steps">
         <li>Baixe o <code>HuniePop2-PTBR-Completo</code>.</li>
         <li>Extraia tudo na pasta do jogo, onde fica o <code>HuniePop 2 - Double Date.exe</code>.</li>
         <li>Abra o jogo pela Steam. A tradução carrega sozinha.</li>
       </ol>
-      <a class="hl-btn gate18" href="https://github.com/kaua0f0m/huniepop2-ptbr/releases/download/v1.2.0/HuniePop2-PTBR-Completo-v1.2.0.zip" target="_blank" rel="noopener">Baixar o completo <span>→</span></a>
+      <a class="hl-btn gate18" href="https://github.com/kaua0f0m/huniepop2-ptbr/releases/download/v1.2.0/HuniePop2-PTBR-Completo-v1.2.0.zip" target="_blank" rel="noopener">Baixar o completo</a>
     </div>
     <div class="hl-part">
-      <p class="hl-lbl mono"><span>B</span> Só o plugin <em>v1.2.0</em></p>
+      <p class="hl-lbl mono">Só o plugin</p>
       <h3>Já usa o BepInEx 5?</h3>
       <ol class="steps">
         <li>Baixe o <code>HuniePop2-PTBR-ApenasPlugin</code>.</li>
         <li>Extraia a pasta <code>BepInEx</code> dentro da pasta do jogo, juntando com a que você já tem.</li>
       </ol>
       <p class="txt" style="margin-bottom:22px">Precisa ser o <b>BepInEx 5 x64</b>.</p>
-      <a class="hl-btn ghost gate18" href="https://github.com/kaua0f0m/huniepop2-ptbr/releases/download/v1.2.0/HuniePop2-PTBR-ApenasPlugin-v1.2.0.zip" target="_blank" rel="noopener">Baixar só o plugin <span>→</span></a>
+      <a class="hl-btn ghost gate18" href="https://github.com/kaua0f0m/huniepop2-ptbr/releases/download/v1.2.0/HuniePop2-PTBR-ApenasPlugin-v1.2.0.zip" target="_blank" rel="noopener">Baixar só o plugin</a>
     </div>
     <div class="hl-foot mono">
       <span>Desinstalar: apague <code>BepInEx/plugins/HuniePop2PTBR</code></span>
@@ -195,7 +187,7 @@
   </div>
 
   <section class="group" id="traducao">
-    <h2>O que está traduzido<small>tudo, mesmo</small></h2>
+    <h2>O que está traduzido</h2>
     <div>
       <div class="nums">
         <div class="num"><b>5.265</b><span>entradas revisadas em contexto</span></div>
@@ -207,14 +199,14 @@
         <li>Perfis, trajes, penteados, comidas, vitaminas, sapatos, presentes e bagagens.</li>
         <li>Narração do prólogo cósmico, conversas no quarto com a Kyu, códigos secretos e toda a interface do celular <b>HunieBee</b>:
           <div class="chips"><span>Chad / Stacy</span><span>Cara / Garota Comum</span><span>Incel / Femcel</span><span>Modo Alfa</span><span>Pacote da Polly</span></div></li>
-        <li><b>Acentos em todo o jogo:</b> as fontes do TextMeshPro são reconstruídas a partir das fontes originais, mantendo contorno, sombra e cor.</li>
-        <li><b>Sincronia labial intacta:</b> marcadores de fala, pausas dramáticas e ícones coloridos do texto continuam funcionando.</li>
+        <li><b>Acentos em todo o jogo.</b> As fontes do TextMeshPro são reconstruídas a partir das fontes originais, mantendo contorno, sombra e cor.</li>
+        <li><b>Sincronia labial intacta.</b> Marcadores de fala, pausas dramáticas e ícones coloridos do texto continuam funcionando.</li>
       </ul>
     </div>
   </section>
 
   <section class="group">
-    <h2>Para quem mexe<small>código aberto</small></h2>
+    <h2>Para quem mexe</h2>
     <ul class="notes">
       <li>O plugin é um <b>BepInEx 5 + Harmony</b> e compila com o <code>csc.exe</code> do próprio Windows, sem Visual Studio: <code>build.bat -GameDir "pasta do jogo"</code>.</li>
       <li>O <code>translations.tsv</code> é editável sem recompilar. O texto original do jogo <b>não é distribuído</b>: cada linha usa o hash da frase em inglês, que dá para calcular com <code>ferramentas/hash.py</code>.</li>
@@ -222,7 +214,7 @@
     </ul>
   </section>
   <section class="group depot">
-    <h2>Se o jogo atualizar<small>e a tradução quebrar</small></h2>
+    <h2>Se o jogo atualizar</h2>
     <ul class="notes">
         <li><b>Ache a versão certa no SteamDB:</b> abra <a href="https://steamdb.info/app/930210/depots/" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">steamdb.info/app/930210/depots</a>, entre no depot do Windows e, na aba <b>Manifests</b>, anote o número do manifest de por volta de 19/11/2026, quando a tradução v1.2.0 saiu.</li>
         <li><b>Baixe pelo console da Steam:</b> cole <code>steam://open/console</code> na barra do navegador e digite (troque DEPOT e MANIFEST pelos números que você anotou):
@@ -235,7 +227,7 @@
 
 <footer class="mono">
   <span>Mod não oficial, feito por fã, sem afiliação com a HuniePot · feito com IA (Gemini)</span>
-  <span class="foot-r"><button type="button" class="debug" id="debug18" title="Apaga a confirmação salva e mostra o aviso de novo">debug: aviso +18</button><a href="index.html#projetos">← voltar aos projetos</a></span>
+  <span class="foot-r"><button type="button" class="debug" id="debug18" title="Apaga a confirmação salva e mostra o aviso de novo">debug: aviso +18</button><a href="index.html#projetos">voltar aos projetos</a></span>
 </footer>
 
 <script>
