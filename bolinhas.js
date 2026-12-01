@@ -16,14 +16,20 @@ const PROJETOS = [
   { title:'Traduções & mods', items:[
     { key:'jackbox', name:'Jackbox Games', desc:'A festa é na TV, e a briga, no celular de todo mundo', tags:['Python'], color:'#ffcc33', shape:'phone',
       soon:'mais jogos em breve', children:[
-      { key:'jackbox8', name:'The Jackbox Party Pack 8', ai:'Claude Code', desc:'Cinco jogos de festa pra perder amizade pelo celular', tags:['Python'], color:'#ffcc33', shape:'phone',
+      { key:'jackbox8', name:'The Jackbox Party Pack 8', ai:'Claude Code', desc:[
+        'The Wheel of Enormous Proportions: acerte a trivia e uma roda mística responde qualquer pergunta sua',
+        'Drawful Animate: anime um desenho horrível e veja todo mundo errar o que era',
+        'Job Job: consiga um emprego usando só as palavras dos seus amigos',
+        'The Poll Mine: adivinhe o que o grupo pensa ou fique preso na mina',
+        'Weapons Drawn: cometa um crime perfeito desenhando a arma e esconda a sua inicial nela',
+      ], tags:['Python'], color:'#ffcc33', shape:'phone',
         url:'jackbox-8.html' },
     ]},
     { key:'unbeatable', name:'UNBEATABLE', ai:'Claude Code', desc:'Música é ilegal e você comete crimes', tags:['C#'], color:'#ff4d6d', art:'proibido',
       url:'unbeatable.html' },
     { key:'katamari', name:'Katamari Damacy REROLL', ai:'Codex', desc:'Role uma bola, grude o mundo nela e devolva as estrelas pro céu', tags:['C#','mod'], color:'#7ddc5a', shape:'katamari', spin:true,
       url:'katamari.html' },
-    { key:'date', name:'Date Everything!', ai:'Codex', desc:'Todo objeto da casa quer sair com você', tags:['Python'], color:'#ff7eb6', shape:'heart',
+    { key:'date', name:'Date Everything!', ai:'Codex', desc:'Uns óculos transformam cada objeto da sua casa em gente. Onde isso vai parar?', tags:['Python'], color:'#ff7eb6', shape:'heart',
       url:'date-everything.html' },
     { key:'hush', name:'Hush Hush', ai:'Claude Code', desc:'Um romance de visual novel com segredos bem mais sombrios do que parece', tags:['Python','+18'], color:'#d0193a', shape:'clock',
       url:'hush-hush.html' },
