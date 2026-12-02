@@ -45,6 +45,8 @@ const PROJETOS = [
       url:'monster-prom.html' },
     { key:'niko', name:'Here Comes Niko!', ai:'Claude Code', desc:'Faça amizade com uma ilha inteira, um problema de cada vez', tags:['Python'], color:'#7cc4ff', shape:'cloud',
       url:'here-comes-niko.html' },
+    { key:'murder', name:'Murder by Numbers', ai:'Claude Code', desc:'Uma atriz que faz detetive na TV, um robô sem memória e um assassinato de verdade', tags:['Python','em breve'], color:'#ff3d8b', art:'maca',
+      url:'murder-by-numbers.html' },
   ]},
   { title:'Standalone', items:[
     { key:'voxstage', name:'VoxStage', ai:'Codex', desc:'Karaokê local para Windows, Android e Google TV', tags:['JavaScript','app'], color:'#d4fb69', shape:'vx',
@@ -368,6 +370,8 @@ ART.letter = (() => {
     } rows.push(r); }
   return { pal:{W:'#f3ead7', w:'#a8977a', s:'#d6c8ad', R:'#e3262f', P:'#ff8a8a'}, rows };
 })();
+// Murder by Numbers: a maçã do picross do caso 1, com as cores da própria evidência
+ART.maca = { pal:{A:'#769f27',B:'#628320',C:'#423627',D:'#c52633',E:'#9e1e27',F:'#8b1b26',G:'#28ddc8',H:'#1bac9a',I:'#8b301b',J:'#cbbf9f',K:'#8b511b',L:'#8b721b'}, rows:['..AB......','....C.....','.DDDEEFG..','DD.EEF.FH.','E.EEF...G.','EEEI...F..','FEFII..J..','FFIKIK..F.','.FFIKLKI..','..FILKI...'] };
 // UNBEATABLE: placa de "proibido música" — no jogo, a música é proibida
 ART.proibido = (() => {
   const S = 21, c = 10, rows = [];
@@ -444,7 +448,7 @@ const add = (id, name, sub, cat, color, make, opt = {}) => ITEMS.push({id, name,
 // projetos: cada linha da lista (sem os menus) vira uma forma
 const LEAVES = [];
 PROJETOS.forEach(g => g.items.forEach(p => (p.children || [p]).forEach(c => LEAVES.push(c))));
-const SUBS = {phone:'celular com o 8', proibido:'placa de proibido música', katamari:'bola com tralhas', heart:'coração', clock:'relógio', bell:'sino', cloud:'nuvem', sign:'placa de seta', chat:'janela de bate-papo', vx:'logo VX com o pontinho', floppy:'disquete', gear:'engrenagem'};
+const SUBS = {phone:'celular com o 8', proibido:'placa de proibido música', maca:'maçã do picross', katamari:'bola com tralhas', heart:'coração', clock:'relógio', bell:'sino', cloud:'nuvem', sign:'placa de seta', chat:'janela de bate-papo', vx:'logo VX com o pontinho', floppy:'disquete', gear:'engrenagem'};
 LEAVES.forEach(p => add('p-' + p.key, p.name, SUBS[p.art || p.shape] || '', 'proj', p.color,
   p.art ? n => pixelPoints(ART[p.art], n) : n => SHAPES[p.shape](n), {art:p.art, live:p.live && LIVE[p.live], front:!p.spin, spin:!!p.spin, project:p}));
 
@@ -484,7 +488,7 @@ const ptsOf = it => { if (!ptsCache.has(it.id)) ptsCache.set(it.id, Promise.reso
 /* ---------- configurações (escolhidas no Labs, valem para a inicial também) ---------- */
 // rotação padrão: saudação/forma, projeto, saudação/forma, projeto...
 const DEF = ['say-oi','p-jackbox8','geo-cubo','p-unbeatable','geo-toro','p-katamari','p-wlk','geo-pirâmide','p-date','geo-hélice dupla','p-hush',
-             'geo-planeta','p-hunie2','p-niko','geo-estrela','p-emily','p-monster','p-voxstage','geo-galáxia','p-legado','p-labs'];
+             'geo-planeta','p-hunie2','p-niko','geo-estrela','p-emily','p-monster','p-murder','p-voxstage','geo-galáxia','p-legado','p-labs'];
 const KEY = 'bolinhas-config-v2';
 const STYLES = {esferas:'Esferas', pixels:'Pixels', neon:'Neon'};
 const VIEWS = {bolinhas:'Bolinhas', monitor:'Monitor 8-bit'};

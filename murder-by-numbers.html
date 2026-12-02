@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murder by Numbers — Kauã</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Rubik, Hind Siliguri e Bangers são fontes do próprio jogo -->
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Hind+Siliguri:wght@400;500;700&family=Bangers&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{ --rosa:#ff3d8b; --ciano:#2fd6c8; --roxo:#5b2a86; --amarelo:#ffd23f; --tinta:#1d1430; --papel:#fdf7ff; --muted:#6c5e84; --line:rgba(29,20,48,.12); }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--papel); scroll-behavior:smooth; overflow-x:clip}
+  body{color:var(--tinta); font-family:"Hind Siliguri",system-ui,sans-serif; font-size:18px; line-height:1.55}
+  .mono{font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.04em; text-transform:uppercase}
+  a{color:inherit}
+  /* papel de parede noventista: confete de formas geométricas */
+  .confete{position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.13;
+    background:
+      radial-gradient(circle, var(--rosa) 0 4px, transparent 5px) 30px 50px/140px 140px,
+      conic-gradient(from 30deg at 50% 50%, var(--amarelo) 0 60deg, transparent 0) 80px 20px/140px 140px}
+
+  header{display:flex; justify-content:space-between; align-items:center; padding:20px 44px; position:fixed; inset:0 0 auto; z-index:10; transition:background .3s}
+  header.solido{background:rgba(253,247,255,.92); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); box-shadow:0 1px 0 var(--line)}
+  .voltar{font:800 20px "Rubik"; text-decoration:none; display:flex; gap:10px; color:#fff; text-shadow:0 2px 0 var(--tinta)}
+  header.solido .voltar{color:var(--tinta); text-shadow:none}
+  header nav{display:flex; gap:24px} header nav a{text-decoration:none; color:#fff; opacity:.9; text-shadow:0 1px 0 var(--tinta)}
+  header.solido nav a{color:var(--muted); text-shadow:none}
+
+  /* ---------- capa = tela de título do jogo ---------- */
+  .capa{position:relative; min-height:min(100vh,860px); overflow:hidden; display:grid; place-items:center; background:url("murder-by-numbers/fundo.jpg") center/cover}
+  .capa::after{content:""; position:absolute; inset:auto 0 0; height:100px; background:linear-gradient(transparent, var(--papel))}
+  .capa .honor{position:absolute; left:max(-60px, calc(50% - 720px)); bottom:-30px; height:min(96%,820px); width:auto; z-index:1; filter:drop-shadow(0 18px 30px rgba(29,20,48,.35))}
+  .capa .scout{position:absolute; right:max(-40px, calc(50% - 680px)); bottom:6%; height:min(70%,560px); width:auto; z-index:1; animation:flutua 3.6s ease-in-out infinite; filter:drop-shadow(0 18px 30px rgba(29,20,48,.35))}
+  @keyframes flutua{50%{transform:translateY(-14px) rotate(2deg)}}
+  .titulo{position:relative; z-index:2; text-align:center; padding:110px 16px 120px; max-width:560px}
+  .titulo .logo{width:min(520px,90vw); height:auto; filter:drop-shadow(0 8px 0 rgba(29,20,48,.25))}
+  .selos{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-bottom:14px}
+  .selos span{background:#fff; color:var(--tinta); border:2px solid var(--tinta); border-radius:999px; padding:2px 10px; box-shadow:0 3px 0 var(--tinta)}
+  .selos .breve{background:var(--rosa); color:#fff}
+  h1{font:400 clamp(44px,6vw,76px)/1 "Bangers"; letter-spacing:.03em; color:var(--amarelo); -webkit-text-stroke:3px var(--tinta); paint-order:stroke fill; text-shadow:5px 5px 0 var(--rosa); margin:10px 0 16px}
+  .titulo .lead{background:rgba(255,255,255,.9); border:3px solid var(--tinta); border-radius:18px; padding:14px 18px; box-shadow:6px 6px 0 var(--ciano); font-size:17px; text-align:left}
+
+  .wrap{max-width:1180px; margin:0 auto; padding:0 44px}
+  h2{font:800 34px/1.1 "Rubik"; margin-bottom:18px}
+  h2 em{font-style:normal; color:var(--rosa)}
+
+  /* ---------- a conversa (caixa de diálogo com etiqueta de nome) ---------- */
+  .cena{position:relative; margin-top:40px; display:grid; grid-template-columns:1fr; min-height:520px; border-radius:30px; overflow:hidden; border:4px solid var(--tinta);
+    background:linear-gradient(180deg, rgba(91,42,134,.08), rgba(29,20,48,.12)), url("murder-by-numbers/ferro_velho.jpg") center/cover; box-shadow:10px 10px 0 var(--rosa)}
+  .cena .rosto{position:absolute; bottom:0; height:92%; width:auto; transition:opacity .2s, transform .25s}
+  .cena .rosto.honor-r{left:6%} .cena .rosto.scout-r{right:8%; height:66%; bottom:18%}
+  .cena .rosto.apaga{opacity:.45; transform:scale(.97)}
+  .caixa-dlg{position:absolute; left:4%; right:4%; bottom:5%; z-index:3; background:rgba(255,255,255,.96); border:4px solid var(--tinta); border-radius:22px; padding:28px 28px 26px; min-height:140px; cursor:pointer; user-select:none; -webkit-user-select:none}
+  .caixa-dlg .nome{position:absolute; top:-22px; left:24px; font:800 18px "Rubik"; background:var(--roxo); color:#fff; padding:4px 16px; border-radius:10px; border:3px solid var(--tinta); text-transform:uppercase; letter-spacing:.04em}
+  .caixa-dlg.scout .nome{background:var(--ciano); color:var(--tinta)}
+  .caixa-dlg p{font:500 clamp(18px,2vw,22px)/1.45 "Hind Siliguri"}
+  .caixa-dlg .seta{position:absolute; right:20px; bottom:12px; width:0; height:0; border:9px solid transparent; border-top:12px solid var(--rosa); opacity:0; animation:quica .6s ease-in-out infinite alternate}
+  .caixa-dlg.pronto .seta{opacity:1}
+  @keyframes quica{to{transform:translateY(4px)}}
+  .dica-dlg{margin-top:14px; color:var(--muted); font-size:15px}
+
+  /* ---------- picross ---------- */
+  .picross-sec{margin-top:110px; scroll-margin-top:90px}
+  .picross-sec > p{color:var(--muted); max-width:720px; margin:-8px 0 18px}
+  .abas{display:flex; gap:10px; margin-bottom:18px; flex-wrap:wrap}
+  .abas button{font:700 16px "Rubik"; padding:10px 18px; border-radius:14px; border:3px solid var(--tinta); background:#fff; cursor:pointer; box-shadow:0 4px 0 var(--tinta)}
+  .abas button[aria-pressed="true"]{background:var(--amarelo)}
+  .modo{display:inline-flex; margin-left:auto; border:3px solid var(--tinta); border-radius:14px; overflow:hidden}
+  .modo button{font:700 15px "Rubik"; padding:8px 14px; border:0; background:#fff; cursor:pointer; box-shadow:none; border-radius:0}
+  .modo button[aria-pressed="true"]{background:var(--tinta); color:#fff}
+  .mesa{display:grid; grid-template-columns:auto minmax(0,1fr); gap:34px; align-items:start}
+  .tab{display:grid; background:#fff; border:4px solid var(--tinta); border-radius:16px; padding:10px; box-shadow:8px 8px 0 var(--ciano); user-select:none; -webkit-user-select:none; touch-action:none}
+  .pista{display:flex; gap:7px; align-items:center; justify-content:flex-end; font:700 15px "Rubik"; color:var(--roxo); padding:0 6px}
+  .pista.col{flex-direction:column; justify-content:flex-end; padding:6px 0; line-height:1.05}
+  .pista.ok{color:#b7aac8; text-decoration:line-through}
+  .cel{width:var(--c); height:var(--c); border:1px solid #d6cce4; background:#fff; position:relative; cursor:pointer}
+  .cel.b5r{border-right:2px solid var(--tinta)} .cel.b5b{border-bottom:2px solid var(--tinta)}
+  .cel.on{background:var(--tinta)}
+  .cel.x::before, .cel.x::after{content:""; position:absolute; left:20%; right:20%; top:48%; height:2px; background:var(--rosa); transform:rotate(45deg)}
+  .cel.x::after{transform:rotate(-45deg)}
+  .resolvido .cel{border-color:transparent; transition:background .5s}
+  .resolvido .cel.x::before, .resolvido .cel.x::after{display:none}
+  .painel{background:#fff; border:4px solid var(--tinta); border-radius:22px; padding:22px; box-shadow:8px 8px 0 var(--amarelo)}
+  .painel .ev{display:flex; gap:16px; align-items:center}
+  .painel .ev img{width:96px; height:96px; image-rendering:pixelated; border:3px solid var(--tinta); border-radius:10px; background:#eee}
+  .painel .ev img.escondido{filter:brightness(0) opacity(.25)}
+  .painel h3{font:800 24px "Rubik"}
+  .painel .desc{margin-top:12px; white-space:pre-line}
+  .encerrado{font:400 34px "Bangers"; letter-spacing:.05em; color:var(--rosa); -webkit-text-stroke:1.5px var(--tinta); paint-order:stroke fill; margin-top:14px; display:none}
+  .feito .encerrado{display:block; animation:carimbo .35s cubic-bezier(.3,1.6,.5,1)}
+  @keyframes carimbo{from{transform:scale(2.2) rotate(-12deg); opacity:0}}
+  .como{margin-top:14px; font-size:15px; color:var(--muted)}
+
+  /* ---------- em breve ---------- */
+  .caixas{margin-top:110px; display:grid; grid-template-columns:1fr 1fr; gap:24px; scroll-margin-top:90px}
+  .cx{background:#fff; border:4px solid var(--tinta); border-radius:26px; padding:28px; box-shadow:8px 8px 0 var(--roxo)}
+  .cx.status{box-shadow:8px 8px 0 var(--rosa)}
+  .btn-breve{display:inline-block; margin:2px 0 14px; font:800 19px "Rubik"; color:#fff; background:#b6a9c9; border:3px solid var(--tinta); border-radius:14px; padding:10px 22px; cursor:not-allowed}
+  .p + .p{margin-top:10px}
+  .lista{list-style:none}
+  .lista li{position:relative; padding:9px 0 9px 32px; border-bottom:2px dashed var(--line)}
+  .lista li:last-child{border-bottom:0}
+  .lista li::before{content:""; position:absolute; left:0; top:15px; width:16px; height:16px; background:var(--tinta); box-shadow:4px 4px 0 var(--ciano)}
+  .credits{list-style:none; margin-top:6px}
+  .credits li{display:grid; grid-template-columns:140px 1fr; gap:12px; padding:8px 0; border-bottom:2px dashed var(--line)}
+  .credits li:last-child{border-bottom:0}
+  .credits span{color:var(--muted)}
+  footer{margin-top:110px; padding:24px 44px 30px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; color:var(--muted); border-top:1px solid var(--line)}
+
+  @media (max-width:980px){
+    header{padding:14px 16px} header nav{gap:14px} header nav a:nth-child(2){display:none}
+    .capa{min-height:0; place-items:end center}
+    .capa .honor{height:44%; left:-24px; bottom:auto; top:64px}
+    .capa .scout{height:21%; right:-18px; bottom:auto; top:150px}
+    .titulo{padding:44vh 16px 90px}
+    .wrap{padding:0 16px}
+    .cena{min-height:480px}
+    .cena .rosto.honor-r{left:-6%; height:72%; bottom:22%} .cena .rosto.scout-r{right:-2%; height:46%; bottom:34%}
+    .caixa-dlg{padding:26px 18px 24px}
+    .mesa{grid-template-columns:minmax(0,1fr); justify-items:center}
+    .painel{justify-self:stretch}
+    .modo{margin-left:0}
+    .caixas{grid-template-columns:minmax(0,1fr)}
+    .cx{padding:22px 18px}
+    .credits li{grid-template-columns:1fr; gap:0}
+    footer{padding:20px 16px 26px}
+  }
+  @media (prefers-reduced-motion:reduce){ .capa .scout, .caixa-dlg .seta{animation:none} }
+</style>
+</head>
+<body>
+<div class="confete" aria-hidden="true"></div>
+
+<header id="topo">
+  <a class="voltar" href="index.html#projetos"><span>←</span> kauã</a>
+  <nav class="mono"><a href="#picross">Picross</a><a href="#status">Status</a></nav>
+</header>
+
+<section class="capa">
+  <img class="honor" src="murder-by-numbers/honor_titulo.webp" alt="">
+  <img class="scout" src="murder-by-numbers/scout_titulo.webp" alt="">
+  <div class="titulo">
+    <div class="selos mono"><span class="breve">em breve</span><span>feita com Claude Code</span></div>
+    <img class="logo" src="murder-by-numbers/logo.webp" alt="Murder by Numbers">
+    <h1>em português!</h1>
+    <p class="lead">Los Angeles, 1996. Honor Mizrahi faz a detetive de uma série policial, é demitida e, quando o chefe do programa é assassinado, vira suspeita. Para limpar o nome, ela se junta ao SCOUT, um robô sem memória que resolve picross. A tradução cobre os quatro casos, os puzzles e a interface.</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <section aria-label="Honor e SCOUT conversando">
+    <div class="cena">
+      <img class="rosto honor-r" id="r-honor" src="murder-by-numbers/h_normal.webp" alt="">
+      <img class="rosto scout-r" id="r-scout" src="murder-by-numbers/s_normal.webp" alt="">
+      <div class="caixa-dlg" id="dlg" role="button" tabindex="0" aria-label="Diálogo do jogo traduzido. Clique para continuar.">
+        <span class="nome" id="dlg-nome">Honor</span>
+        <p id="dlg-txt" aria-live="polite"></p>
+        <span class="seta" aria-hidden="true"></span>
+      </div>
+    </div>
+    <p class="dica-dlg">O primeiro encontro dos dois, no ferro-velho, como aparece no jogo traduzido. Clique na caixa para continuar.</p>
+  </section>
+
+  <section class="picross-sec" id="picross">
+    <h2>Resolva uma <em>evidência</em></h2>
+    <p>No jogo, cada evidência é um picross: os números dizem quantos quadrados seguidos pintar em cada linha e coluna. Estes dois são do começo do jogo, o cachorro do tutorial e a maçã do primeiro caso.</p>
+    <div class="abas">
+      <button type="button" data-p="0" aria-pressed="true">5×5 · tutorial</button>
+      <button type="button" data-p="1" aria-pressed="false">10×10 · caso 1</button>
+      <div class="modo" role="group" aria-label="O que o clique faz"><button type="button" data-m="pinta" aria-pressed="true">Pintar</button><button type="button" data-m="x" aria-pressed="false">Marcar ✕</button></div>
+    </div>
+    <div class="mesa">
+      <div class="tab" id="tab"></div>
+      <div class="painel" id="painel">
+        <div class="ev"><img id="ev-img" class="escondido" src="" alt=""><div><span class="mono" style="color:var(--muted)">evidência</span><h3 id="ev-nome">???</h3></div></div>
+        <p class="desc" id="ev-desc">Resolva o picross para descobrir o que é.</p>
+        <div class="encerrado">Evidência encontrada!</div>
+        <p class="como">Clique ou arraste para pintar. Botão direito (ou o modo ✕) marca o que com certeza fica vazio.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="caixas" id="status">
+    <div class="cx status">
+      <h2>Em breve</h2>
+      <span class="btn-breve" aria-disabled="true">Download em breve</span>
+      <p class="p">Os quatro casos já estão traduzidos e passam por revisão. Depois vem o teste dentro do jogo: acentos nas fontes, texto cabendo nas caixas e os cartões soletrados letra por letra.</p>
+      <p class="p">A tradução vai substituir o texto em inglês do jogo. O japonês continua intacto.</p>
+    </div>
+    <div class="cx">
+      <h2>O que está traduzido</h2>
+      <ul class="lista">
+        <li>Os diálogos dos quatro casos e as memórias do SCOUT.</li>
+        <li>Nomes e descrições das evidências, tutoriais e menus.</li>
+        <li>Localização no estilo Ace Attorney: trocadilhos, bordões ("Pera aí!", "Toma essa!") e referências dos anos 90 adaptados.</li>
+        <li>As vozes de cada um: o SCOUT fala como um dicionário, o K.C. é puro drama, o Cross é seco.</li>
+      </ul>
+      <h2 style="margin-top:24px">Créditos</h2>
+      <ul class="credits">
+        <li><span>Criação</span>kaua0f0m</li>
+        <li><span>Tradução</span>Claude Code (Anthropic), com revisão do criador</li>
+        <li><span>Jogo original</span>Mediatonic (arte, picross e diálogos desta página vêm do jogo)</li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<footer class="mono">
+  <span>Tradução de fãs, sem fins lucrativos e sem vínculo com a Mediatonic · feito com IA (Claude Code)</span>
+  <a href="index.html#projetos">voltar aos projetos</a>
+</footer>
+
+<script>
+(() => {
+  const topo = document.getElementById('topo');
+  addEventListener('scroll', () => topo.classList.toggle('solido', scrollY > 40), {passive:true});
+
+  /* ===== conversa: as pausas do jogo (| || |||) viram pausas na digitação; ^ abre outra caixa ===== */
+  const FALAS = [{"quem": "Honor", "rosto": "h_pensa", "texto": "Primeiro o primeiro| --| o que você É?"}, {"quem": "SCOUT", "rosto": "s_sorri", "texto": "Boa pergunta!"}, {"quem": "SCOUT", "rosto": "s_duvida", "texto": ".||.||.||Infelizmente não tenho a resposta.||| É por isso que preciso de uma detetive!"}, {"quem": "Honor", "rosto": "h_susto", "texto": "Você não sabe <i>nada</i> sobre si mesmo?"}, {"quem": "SCOUT", "rosto": "s_normal", "texto": "Sei que sou um robô.|| Sou equipado com radar, uma câmera de imagem e mais de 200 MB de armazenamento."}, {"quem": "Honor", "rosto": "h_pensa", "texto": "Então você é tipo uma|.|.|.|| câmera voadora?"}, {"quem": "SCOUT", "rosto": "s_normal", "texto": "Indefinido.|| A maioria das minhas sub-rotinas está corrompida,| mas muitas servem para buscar dados ópticos e compará-los com objetos conhecidos."}, {"quem": "SCOUT", "rosto": "s_duvida", "texto": "No entanto, a maior parte do meu banco de dados de objetos foi perdida."}, {"quem": "Honor", "rosto": "h_feliz", "texto": "Hum.||| Você é um verdadeiro mistério, SCOUT|.|.|."}];
+  const dlg = document.getElementById('dlg'), nome = document.getElementById('dlg-nome'), txt = document.getElementById('dlg-txt'),
+        rh = document.getElementById('r-honor'), rs = document.getElementById('r-scout');
+  let i = 0, partes = [], pag = 0, timer = null, alvo = '';
+  function tokens(s){ // transforma a fala em uma lista de [texto, pausa]
+    const out = []; const re = /(\|\|\||\|\||\||<\/?i>)/g; let last = 0, m;
+    while ((m = re.exec(s))){ if (m.index > last) out.push(['t', s.slice(last, m.index)]); const k = m[1];
+      out.push(k.startsWith('<') ? ['h', k] : ['p', k.length === 3 ? 520 : k.length === 2 ? 300 : 120]); last = re.lastIndex; }
+    if (last < s.length) out.push(['t', s.slice(last)]); return out;
+  }
+  function mostrar(){
+    const f = FALAS[i];
+    partes = f.texto.replace(/--/g, '—').split('^'); pag = 0;
+    nome.textContent = f.quem; dlg.classList.toggle('scout', f.quem === 'SCOUT');
+    if (f.quem === 'SCOUT'){ rs.src = `murder-by-numbers/${f.rosto}.webp`; } else { rh.src = `murder-by-numbers/${f.rosto}.webp`; }
+    rh.classList.toggle('apaga', f.quem === 'SCOUT'); rs.classList.toggle('apaga', f.quem !== 'SCOUT');
+    digitar();
+  }
+  function digitar(){
+    const toks = tokens(partes[pag].trim()); alvo = toks.filter(t => t[0] !== 'p').map(t => t[1]).join('');
+    dlg.classList.remove('pronto'); txt.innerHTML = ''; let html = '', k = 0, c = 0;
+    const passo = () => {
+      if (k >= toks.length){ timer = null; dlg.classList.add('pronto'); return; }
+      const [tipo, v] = toks[k];
+      if (tipo === 'p'){ k++; timer = setTimeout(passo, v); return; }
+      if (tipo === 'h'){ html += v; k++; timer = setTimeout(passo, 0); return; }
+      html += v[c]; c++; txt.innerHTML = html; if (c >= v.length){ c = 0; k++; } timer = setTimeout(passo, 22);
+    };
+    passo();
+  }
+  function seguir(){
+    if (timer){ clearTimeout(timer); timer = null; txt.innerHTML = alvo; dlg.classList.add('pronto'); return; }
+    if (pag < partes.length - 1){ pag++; digitar(); return; }
+    i = (i + 1) % FALAS.length; mostrar();
+  }
+  dlg.addEventListener('click', seguir);
+  dlg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); seguir(); } });
+  new IntersectionObserver((es, ob) => { if (es[0].isIntersecting){ mostrar(); ob.disconnect(); } }, {threshold:.4}).observe(dlg);
+
+  /* ===== picross: dois puzzles do jogo (as soluções e as cores vêm dos arquivos dele) ===== */
+  const PUZ = [{"n": 5, "sol": "1010011101111100111001010", "cores": [["#e7e3e3", "#5e2b8e", "#e7e3e3", "#813ac0", "#813ac0"], ["#d2caca", "#ece9e9", "#d2caca", "#5e2b8e", "#e7e3e3"], ["#e7e3e3", "#e390a2", "#e7e3e3", "#bfb4b4", "#5e2b8e"], ["#5e2b8e", "#bfb4b4", "#d2caca", "#d2caca", "#5e2b8e"], ["#813ac0", "#e7e3e3", "#5e2b8e", "#e7e3e3", "#813ac0"]], "nome": "Cachorro", "desc": "É um cachorro! Au au!", "img": "ev_cachorro.png"}, {"n": 10, "sol": "0011000000000010000001111111001101110110101110001011110001001111100100111111001001111111000011111000", "cores": [["#28ddc8", "#28ddc8", "#769f27", "#628320", "#28ddc8", "#28ddc8", "#28ddc8", "#28ddc8", "#28ddc8", "#28ddc8"], ["#28ddc8", "#28ddc8", "#28ddc8", "#28ddc8", "#423627", "#28ddc8", "#28ddc8", "#28ddc8", "#28ddc8", "#28ddc8"], ["#28ddc8", "#c52633", "#c52633", "#c52633", "#9e1e27", "#9e1e27", "#8b1b26", "#28ddc8", "#28ddc8", "#1bac9a"], ["#c52633", "#c52633", "#e3b8b9", "#9e1e27", "#9e1e27", "#8b1b26", "#fcf1b4", "#8b1b26", "#1bac9a", "#28ddc8"], ["#9e1e27", "#e3b8b9", "#9e1e27", "#9e1e27", "#8b1b26", "#fef8d9", "#8b1b26", "#1bac9a", "#28ddc8", "#1bac9a"], ["#9e1e27", "#9e1e27", "#9e1e27", "#8b301b", "#8b1b26", "#fef8d9", "#fef8d9", "#8b1b26", "#1bac9a", "#1bac9a"], ["#8b1b26", "#9e1e27", "#8b1b26", "#8b301b", "#8b301b", "#8b1b26", "#fcf1b4", "#cbbf9f", "#8b1b26", "#1bac9a"], ["#8b1b26", "#8b1b26", "#8b301b", "#8b511b", "#8b301b", "#8b511b", "#8b301b", "#8b1b26", "#8b1b26", "#1bac9a"], ["#1bac9a", "#8b1b26", "#8b1b26", "#8b301b", "#8b511b", "#8b721b", "#8b511b", "#8b301b", "#1bac9a", "#1bac9a"], ["#28ddc8", "#1bac9a", "#8b1b26", "#8b301b", "#8b721b", "#8b511b", "#8b301b", "#1bac9a", "#1bac9a", "#1bac9a"]], "nome": "Maçã", "desc": "Uma maçã por dia mantém o médico longe!\\n...Mas o legista, pelo visto, não.", "img": "ev_maca.png"}];
+  const tab = document.getElementById('tab'), painel = document.getElementById('painel'), evImg = document.getElementById('ev-img'),
+        evNome = document.getElementById('ev-nome'), evDesc = document.getElementById('ev-desc');
+  let P, est, modo = 'pinta', arrasto = null, feito = false;
+  const runs = arr => { const r = []; let n = 0; arr.forEach(v => { if (v) n++; else if (n){ r.push(n); n = 0; } }); if (n) r.push(n); return r.length ? r : [0]; };
+  function montar(idx){
+    P = PUZ[idx]; const n = P.n; feito = false; painel.classList.remove('feito'); tab.classList.remove('resolvido');
+    est = Array(n * n).fill(0);
+    const sol = [...P.sol].map(Number), lin = r => sol.slice(r*n, r*n+n), col = c => sol.filter((_, k) => k % n === c);
+    const tam = Math.min(n === 5 ? 54 : 36, Math.floor((Math.min(innerWidth, 600) - 140) / n));
+    tab.style.setProperty('--c', tam + 'px'); tab.style.gridTemplateColumns = `auto repeat(${n}, ${tam}px)`;
+    let h = '<div></div>';
+    for (let c = 0; c < n; c++) h += `<div class="pista col" data-c="${c}">${runs(col(c)).map(v => `<span>${v}</span>`).join('')}</div>`;
+    for (let r = 0; r < n; r++){
+      h += `<div class="pista" data-r="${r}">${runs(lin(r)).map(v => `<span>${v}</span>`).join('')}</div>`;
+      for (let c = 0; c < n; c++) h += `<div class="cel${(c % 5 === 4 && c < n-1) ? ' b5r' : ''}${(r % 5 === 4 && r < n-1) ? ' b5b' : ''}" data-k="${r*n+c}"></div>`;
+    }
+    tab.innerHTML = h;
+    evImg.className = 'escondido'; evImg.src = 'murder-by-numbers/' + P.img; evNome.textContent = '???'; evDesc.textContent = 'Resolva o picross para descobrir o que é.';
+    document.querySelectorAll('.abas [data-p]').forEach(b => b.setAttribute('aria-pressed', b.dataset.p == idx));
+  }
+  function pintar(k, v){
+    if (feito) return; est[k] = v; const el = tab.querySelector(`[data-k="${k}"]`);
+    el.classList.toggle('on', v === 1); el.classList.toggle('x', v === 2); conferir();
+  }
+  function conferir(){
+    const n = P.n, sol = [...P.sol].map(Number), on = est.map(v => v === 1 ? 1 : 0);
+    for (let r = 0; r < n; r++) tab.querySelector(`.pista[data-r="${r}"]`).classList.toggle('ok', runs(on.slice(r*n, r*n+n)).join() === runs(sol.slice(r*n, r*n+n)).join());
+    for (let c = 0; c < n; c++){ const a = on.filter((_, k) => k % n === c), b = sol.filter((_, k) => k % n === c); tab.querySelector(`.pista.col[data-c="${c}"]`).classList.toggle('ok', runs(a).join() === runs(b).join()); }
+    if (on.join('') === P.sol){
+      feito = true; tab.classList.add('resolvido');
+      tab.querySelectorAll('.cel').forEach(el => { const k = +el.dataset.k; el.style.background = P.cores[Math.floor(k / n)][k % n]; });
+      evImg.className = ''; evNome.textContent = P.nome; evDesc.innerHTML = P.desc.replace(/\\n/g, '\n'); painel.classList.add('feito');
+    }
+  }
+  tab.addEventListener('contextmenu', e => e.preventDefault());
+  tab.addEventListener('pointerdown', e => {
+    const el = e.target.closest('.cel'); if (!el || feito) return; e.preventDefault();
+    const k = +el.dataset.k, tipo = (e.button === 2 || modo === 'x') ? 2 : 1;
+    const v = est[k] === tipo ? 0 : tipo; arrasto = {v}; pintar(k, v);
+  });
+  tab.addEventListener('pointermove', e => {
+    if (!arrasto) return; const el = document.elementFromPoint(e.clientX, e.clientY)?.closest('.cel');
+    if (el && tab.contains(el) && est[+el.dataset.k] !== arrasto.v) pintar(+el.dataset.k, arrasto.v);
+  });
+  addEventListener('pointerup', () => arrasto = null);
+  document.querySelectorAll('.abas [data-p]').forEach(b => b.addEventListener('click', () => montar(+b.dataset.p)));
+  document.querySelectorAll('.modo button').forEach(b => b.addEventListener('click', () => { modo = b.dataset.m; document.querySelectorAll('.modo button').forEach(x => x.setAttribute('aria-pressed', x === b)); }));
+  montar(0);
+})();
+</script>
+</body>
+</html>
