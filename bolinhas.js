@@ -385,8 +385,6 @@ ART.letter = (() => {
     } rows.push(r); }
   return { pal:{W:'#f3ead7', w:'#a8977a', s:'#d6c8ad', R:'#e3262f', P:'#ff8a8a'}, rows };
 })();
-// Murder by Numbers: a maçã do picross do caso 1, com as cores da própria evidência
-ART.maca = { pal:{A:'#769f27',B:'#628320',C:'#423627',D:'#c52633',E:'#9e1e27',F:'#8b1b26',G:'#28ddc8',H:'#1bac9a',I:'#8b301b',J:'#cbbf9f',K:'#8b511b',L:'#8b721b'}, rows:['..AB......','....C.....','.DDDEEFG..','DD.EEF.FH.','E.EEF...G.','EEEI...F..','FEFII..J..','FFIKIK..F.','.FFIKLKI..','..FILKI...'] };
 // UNBEATABLE: placa de "proibido música" — no jogo, a música é proibida
 ART.proibido = (() => {
   const S = 21, c = 10, rows = [];
