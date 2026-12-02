@@ -47,6 +47,8 @@ const PROJETOS = [
       url:'here-comes-niko.html' },
     { key:'murder', name:'Murder by Numbers', ai:'Claude Code', desc:'Uma atriz que faz detetive na TV, um robô sem memória e um assassinato de verdade', tags:['Python'], color:'#ff3d8b', shape:'scout',
       url:'murder-by-numbers.html' },
+    { key:'duck9', name:'Duck Life 9: The Flock', ai:'Claude Code', desc:'Treine seu pato, monte um bando e encare os torneios da ilha', tags:['Python'], color:'#ffd43b', shape:'duck',
+      url:'duck-life-9.html' },
   ]},
   { title:'Standalone', items:[
     { key:'voxstage', name:'VoxStage', ai:'Codex', desc:'Karaokê local para Windows, Android e Google TV', tags:['JavaScript','app'], color:'#d4fb69', shape:'vx',
@@ -243,6 +245,15 @@ const SHAPES = {
     const resto = n - pts.length;
     return pts.concat(parte(resto / n, g => { g.lineWidth = .05; g.beginPath(); g.moveTo(-.98, -.98); g.lineTo(-.74, -.46); g.moveTo(.33, -.66); g.lineTo(.33, -.46);
       g.moveTo(.9, -.7); g.lineTo(1.1, .2); g.stroke(); }, .05, '#9a9aa6'));                                                                                       // antenas e haste
+  },
+  duck: n => {   // Duck Life 9: o patinho de perfil, corpo amarelo e bico laranja
+    const parte = (frac, draw, depth, c) => fromDrawing(draw, Math.max(1, Math.floor(n*frac)), depth).map(p => ({...p, c}));
+    const corpo = parte(.82, g => { g.beginPath(); g.ellipse(-.12, .36, .86, .52, 0, 0, Math.PI*2); g.fill();
+      g.beginPath(); g.moveTo(-.95, .1); g.lineTo(-1.12, -.22); g.lineTo(-.62, .02); g.fill();              // rabinho
+      g.beginPath(); g.arc(.38, -.42, .42, 0, Math.PI*2); g.fill();                                          // cabeça
+      g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(.5, -.52, .08, 0, Math.PI*2); g.fill(); }, .36, '#ffd43b');
+    const bico = parte(.18, g => { g.beginPath(); g.moveTo(.72, -.5); g.lineTo(1.12, -.34); g.lineTo(.72, -.22); g.fill(); }, .12, '#f29a2b');
+    return corpo.concat(bico);
   },
   gear: n => fromDrawing(g => {   // engrenagem: 10 dentes e um furo no meio
     g.beginPath(); for (let i = 0; i < 40; i++){ const a = i/40*Math.PI*2 - Math.PI/2, r = i % 4 < 2 ? 1.02 : .8; g.lineTo(Math.cos(a)*r, Math.sin(a)*r); }
@@ -461,7 +472,7 @@ const add = (id, name, sub, cat, color, make, opt = {}) => ITEMS.push({id, name,
 // projetos: cada linha da lista (sem os menus) vira uma forma
 const LEAVES = [];
 PROJETOS.forEach(g => g.items.forEach(p => (p.children || [p]).forEach(c => LEAVES.push(c))));
-const SUBS = {phone:'celular com o 8', proibido:'placa de proibido música', scout:'SCOUT', katamari:'bola com tralhas', heart:'coração', clock:'relógio', bell:'sino', cloud:'nuvem', sign:'placa de seta', chat:'janela de bate-papo', vx:'logo VX com o pontinho', floppy:'disquete', gear:'engrenagem'};
+const SUBS = {phone:'celular com o 8', proibido:'placa de proibido música', scout:'SCOUT', katamari:'bola com tralhas', heart:'coração', clock:'relógio', bell:'sino', cloud:'nuvem', duck:'patinho', sign:'placa de seta', chat:'janela de bate-papo', vx:'logo VX com o pontinho', floppy:'disquete', gear:'engrenagem'};
 LEAVES.forEach(p => add('p-' + p.key, p.name, SUBS[p.art || p.shape] || '', 'proj', p.color,
   p.art ? n => pixelPoints(ART[p.art], n) : n => SHAPES[p.shape](n), {art:p.art, live:p.live && LIVE[p.live], front:!p.spin, spin:!!p.spin, project:p}));
 
@@ -501,7 +512,7 @@ const ptsOf = it => { if (!ptsCache.has(it.id)) ptsCache.set(it.id, Promise.reso
 /* ---------- configurações (escolhidas no Labs, valem para a inicial também) ---------- */
 // rotação padrão: saudação/forma, projeto, saudação/forma, projeto...
 const DEF = ['say-oi','p-jackbox8','geo-cubo','p-unbeatable','geo-toro','p-katamari','p-wlk','geo-pirâmide','p-date','geo-hélice dupla','p-hush',
-             'geo-planeta','p-hunie2','p-niko','geo-estrela','p-emily','p-monster','p-murder','p-voxstage','geo-galáxia','p-legado','p-labs'];
+             'geo-planeta','p-hunie2','p-niko','geo-estrela','p-emily','p-monster','p-murder','p-duck9','p-voxstage','geo-galáxia','p-legado','p-labs'];
 const KEY = 'bolinhas-config-v2';
 const STYLES = {esferas:'Esferas', pixels:'Pixels', neon:'Neon'};
 const VIEWS = {bolinhas:'Bolinhas', monitor:'Monitor 8-bit'};
@@ -781,6 +792,14 @@ const PIX = {
     b.rect(13, 8, 3, 9, '#1d1d1d'); b.rect(28, 8, 3, 9, '#1d1d1d');                                    // olhos em traço
     b.rect(17, 21, 10, 2, '#1d1d1d');                                                                    // boca reta
     return b.done(); },
+  duck(){ const b = pixBuf(34, 26), C = {hi:'#fff3a8', lt:'#ffe066', md:'#ffd43b', dk:'#e0a81a', ol:'#7a4f12'};
+    b.each((x, y) => { const X = x + .5, Y = y + .5;
+      const corpo = ((X - 14)/12)**2 + ((Y - 17)/7)**2 <= 1, cabeca = Math.hypot(X - 22, Y - 8) <= 6, rabo = X >= 2 && X <= 6 && Y >= 9 + (X - 2) && Y <= 16;
+      if (X >= 27 && X <= 31 && Y >= 8 && Y <= 11 - Math.max(0, X - 29)) return '#f29a2b';               // bico
+      if (!(corpo || cabeca || rabo)) return;
+      if (Math.hypot(X - 23.5, Y - 6.5) <= 1.3) return '#1d1d1d';                                           // olho
+      return Y > 21 ? C.dk : (cabeca && Math.hypot(X - 20, Y - 5.5) < 2.5) || (corpo && Y < 13) ? C.hi : Y < 16 ? C.lt : C.md; });
+    return b.outline(C.ol).done(); },
   cloud(){ const b = pixBuf(36, 22), C = {hi:'#ffffff', lt:'#f3f9ff', md:'#dcecff', dk:'#aacdf2', ol:'#3f72aa'};
     const bolas = [[10, 12, 6.5], [18, 8.5, 8.5], [27, 12, 6.2]];
     b.each((x, y) => { const X = x + .5, Y = y + .5, dentro = bolas.some(([cx, cy, r]) => Math.hypot(X - cx, Y - cy) <= r) || (Y >= 12 && Y <= 19 && X >= 4 && X <= 33);
@@ -856,7 +875,7 @@ const PIX = {
     return b.outline(T.ol).done(); },
 };
 // qual desenho cada item usa no monitor (as saudações viram balões com o texto em fonte de pixel)
-const PIXOF = {'p-jackbox8':'phone', 'p-katamari':'katamari', 'p-wlk':'katamari', 'p-date':'heart', 'p-hush':'clock', 'p-hunie2':'bell', 'p-voxstage':'vx', 'p-niko':'cloud', 'p-monster':'sign', 'p-murder':'scout', 'p-legado':'floppy', 'p-labs':'gear',
+const PIXOF = {'p-jackbox8':'phone', 'p-katamari':'katamari', 'p-wlk':'katamari', 'p-date':'heart', 'p-hush':'clock', 'p-hunie2':'bell', 'p-voxstage':'vx', 'p-niko':'cloud', 'p-monster':'sign', 'p-murder':'scout', 'p-duck9':'duck', 'p-legado':'floppy', 'p-labs':'gear',
   'old-cassette':'cassette', 'old-notes':'notes', 'old-shh':'shh', 'old-gem':'gem', 'old-mic':'mic',
   'geo-cubo':'cube', 'geo-toro':'torus', 'geo-pirâmide':'pyramid', 'geo-hélice dupla':'helix', 'geo-planeta':'planet', 'geo-estrela':'star', 'geo-galáxia':'galaxy',
   'new-esfera':'sphere', 'new-mobius':'mobius', 'new-onda':'wave', 'new-dado':'dice'};
