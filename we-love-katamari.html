@@ -79,7 +79,9 @@
   .caixas{margin-top:110px; display:grid; grid-template-columns:1fr 1fr; gap:22px; scroll-margin-top:90px}
   .caixa{background:#fff; border-radius:30px; padding:28px; box-shadow:0 18px 40px -26px rgba(51,34,74,.4); border:3px solid var(--line)}
   .caixa.status{border-color:var(--rosa); background:linear-gradient(180deg,#fff,#fff4f9)}
-  .btn-breve{display:inline-flex; align-items:center; gap:10px; margin:4px 0 16px; font:800 19px "Seurat"; color:#fff; background:#c7b9d6; border-radius:999px; padding:12px 24px; cursor:not-allowed}
+  .btn-baixar{display:inline-flex; align-items:center; gap:10px; margin:4px 0 12px; font:800 19px "Seurat"; color:#fff; background:var(--rosa); border-radius:999px; padding:12px 24px; text-decoration:none; box-shadow:0 4px 0 #b8457a; transition:transform .15s}
+  .btn-baixar:hover{transform:translateY(-2px)}
+  .passos{margin:6px 0 12px 22px} .passos li{margin:6px 0}
   .lista{list-style:none}
   .lista li{position:relative; padding:10px 0 10px 34px; border-bottom:2px dotted var(--line)}
   .lista li:last-child{border-bottom:0}
@@ -120,13 +122,13 @@
 
 <header id="topo">
   <a class="voltar" href="index.html#projetos"><span>←</span> kauã</a>
-  <nav class="mono"><a href="#status">Status</a><a href="#fas">Fãs</a><a href="katamari.html">Katamari REROLL</a></nav>
+  <nav class="mono"><a href="#instalar">Instalar</a><a href="#fas">Fãs</a><a href="katamari.html">Katamari REROLL</a></nav>
 </header>
 
 <section class="capa">
   <div class="dentro">
     <div class="placa">
-      <p class="kicker mono"><span class="breve">em breve</span><span class="ia-tag">feita com Claude Code</span></p>
+      <p class="kicker mono"><span class="ia-tag">feita com Claude Code</span></p>
       <img class="logo" src="we-love-katamari/logo.webp" alt="We Love Katamari REROLL+ Royal Reverie">
       <h1 aria-label="em português!"><span>e</span><span>m</span> <span>p</span><span>o</span><span>r</span><span>t</span><span>u</span><span>g</span><span>u</span><span>ê</span><span>s</span><span>!</span></h1>
       <p class="lead">O Rei do Cosmos ficou famoso, e agora os fãs fazem fila com pedidos. O Príncipe rola um katamari para cada um. A tradução cobre as falas do Rei, os pedidos, os nomes e as descrições de cada objeto.</p>
@@ -155,13 +157,18 @@
     </div>
   </section>
 
-  <div class="caixas" id="status">
+  <div class="caixas" id="instalar">
     <div class="caixa status">
-      <h2>Em breve</h2>
-      <span class="btn-breve" aria-disabled="true">Download em breve</span>
-      <p class="txt-p">A tradução está pronta e passa agora por testes dentro do jogo: acentos nas fontes, encaixe do texto nas janelas e se o jogo aceita o arquivo alterado. O download sai quando os testes terminarem.</p>
-      <p class="txt-p">Ela vai substituir o texto do idioma <b>English</b>. Para jogar em português, é só escolher English nas opções. O instalador vai guardar o arquivo original para dar para desfazer.</p>
-      <p class="txt-p">Feita na versão <b>1.25.4</b> da Steam.</p>
+      <h2>Instalar a tradução</h2>
+      <a class="btn-baixar" href="https://github.com/kaua0f0m/we-love-katamari-ptbr/releases/latest" target="_blank" rel="noopener">Baixar a tradução</a>
+      <ol class="passos">
+        <li>Baixe o <code>.zip</code> da última versão e extraia.</li>
+        <li>Feche o jogo.</li>
+        <li>Abra o <code>Instalar-WeLoveKatamari-PTBR.exe</code> e escolha a opção <code>1</code> (Instalar). Leva 1 a 2 minutos.</li>
+        <li>Abra o jogo pela Steam e escolha o idioma <b>English</b> nas opções. A tradução fica no lugar do inglês.</li>
+      </ol>
+      <p class="txt-p">Para desfazer, rode de novo e escolha a opção <code>2</code> (Restaurar). Você precisa do <a href="https://store.steampowered.com/app/1730700/" target="_blank" rel="noopener">jogo original na Steam</a>; o instalador não traz nenhum arquivo do jogo.</p>
+      <p class="txt-p">O <code>.exe</code> não é assinado e o Windows pode avisar. Clique em <b>Mais informações → Executar assim mesmo</b>, ou use o <a href="https://github.com/kaua0f0m/we-love-katamari-ptbr" target="_blank" rel="noopener">código-fonte em Python</a>, que faz a mesma coisa. Feita na versão <b>1.25.4</b> da Steam.</p>
     </div>
     <div class="caixa">
       <h2>O que está traduzido</h2>

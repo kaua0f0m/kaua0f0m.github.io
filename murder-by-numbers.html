@@ -97,7 +97,10 @@
   .caixas{margin-top:110px; display:grid; grid-template-columns:1fr 1fr; gap:24px; scroll-margin-top:90px}
   .cx{background:#fff; border:4px solid var(--tinta); border-radius:26px; padding:28px; box-shadow:8px 8px 0 var(--roxo)}
   .cx.status{box-shadow:8px 8px 0 var(--rosa)}
-  .btn-breve{display:inline-block; margin:2px 0 14px; font:800 19px "Rubik"; color:#fff; background:#b6a9c9; border:3px solid var(--tinta); border-radius:14px; padding:10px 22px; cursor:not-allowed}
+  .btn-baixar{display:inline-block; margin:2px 0 12px; font:800 19px "Rubik"; color:#fff; background:var(--rosa); border:3px solid var(--tinta); border-radius:14px; padding:10px 22px; text-decoration:none; box-shadow:0 4px 0 var(--tinta); transition:transform .12s}
+  .btn-baixar:hover{transform:translateY(-2px)}
+  .passos{margin:6px 0 12px 22px} .passos li{margin:6px 0}
+  code{font-family:"JetBrains Mono"; font-size:14px; background:rgba(29,20,48,.07); padding:1px 6px; border-radius:6px; word-break:break-word}
   .p + .p{margin-top:10px}
   .lista{list-style:none}
   .lista li{position:relative; padding:9px 0 9px 32px; border-bottom:2px dashed var(--line)}
@@ -135,14 +138,14 @@
 
 <header id="topo">
   <a class="voltar" href="index.html#projetos"><span>←</span> kauã</a>
-  <nav class="mono"><a href="#picross">Picross</a><a href="#status">Status</a></nav>
+  <nav class="mono"><a href="#picross">Picross</a><a href="#instalar">Instalar</a></nav>
 </header>
 
 <section class="capa">
   <img class="honor" src="murder-by-numbers/honor_titulo.webp" alt="">
   <img class="scout" src="murder-by-numbers/scout_titulo.webp" alt="">
   <div class="titulo">
-    <div class="selos mono"><span class="breve">em breve</span><span>feita com Claude Code</span></div>
+    <div class="selos mono"><span>feita com Claude Code</span></div>
     <img class="logo" src="murder-by-numbers/logo.webp" alt="Murder by Numbers">
     <h1>em português!</h1>
     <p class="lead">Los Angeles, 1996. Honor Mizrahi faz a detetive de uma série policial, é demitida e, quando o chefe do programa é assassinado, vira suspeita. Para limpar o nome, ela se junta ao SCOUT, um robô sem memória que resolve picross. A tradução cobre os quatro casos, os puzzles e a interface.</p>
@@ -182,12 +185,18 @@
     </div>
   </section>
 
-  <div class="caixas" id="status">
+  <div class="caixas" id="instalar">
     <div class="cx status">
-      <h2>Em breve</h2>
-      <span class="btn-breve" aria-disabled="true">Download em breve</span>
-      <p class="p">Os quatro casos já estão traduzidos e passam por revisão. Depois vem o teste dentro do jogo: acentos nas fontes, texto cabendo nas caixas e os cartões soletrados letra por letra.</p>
-      <p class="p">A tradução vai substituir o texto em inglês do jogo. O japonês continua intacto.</p>
+      <h2>Instalar a tradução</h2>
+      <a class="btn-baixar" href="https://github.com/kaua0f0m/murder-by-numbers-ptbr/releases/latest" target="_blank" rel="noopener">Baixar a tradução</a>
+      <ol class="passos">
+        <li>Baixe o <code>.zip</code> da última versão e extraia.</li>
+        <li>Feche o jogo.</li>
+        <li>Abra o <code>Instalar-MurderByNumbers-PTBR.exe</code> e escolha a opção <code>1</code> (Instalar). Leva 1 a 2 minutos.</li>
+        <li>Abra o jogo pela Steam com o idioma em <b>English</b>. A tradução fica no lugar do inglês; o japonês continua intacto.</li>
+      </ol>
+      <p class="p">Para desfazer, rode de novo e escolha a opção <code>2</code> (Restaurar). Você precisa do <a href="https://store.steampowered.com/app/1140290/Murder_by_Numbers/" target="_blank" rel="noopener">jogo original na Steam</a>; o instalador não traz nenhum arquivo do jogo.</p>
+      <p class="p">O <code>.exe</code> não é assinado e o Windows pode avisar. Clique em <b>Mais informações → Executar assim mesmo</b>, ou use o <a href="https://github.com/kaua0f0m/murder-by-numbers-ptbr" target="_blank" rel="noopener">código-fonte em Python</a>, que faz a mesma coisa.</p>
     </div>
     <div class="cx">
       <h2>O que está traduzido</h2>
