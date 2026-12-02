@@ -45,7 +45,7 @@ const PROJETOS = [
       url:'monster-prom.html' },
     { key:'niko', name:'Here Comes Niko!', ai:'Claude Code', desc:'Faça amizade com uma ilha inteira, um problema de cada vez', tags:['Python'], color:'#7cc4ff', shape:'cloud',
       url:'here-comes-niko.html' },
-    { key:'murder', name:'Murder by Numbers', ai:'Claude Code', desc:'Uma atriz que faz detetive na TV, um robô sem memória e um assassinato de verdade', tags:['Python','em breve'], color:'#ff3d8b', art:'maca',
+    { key:'murder', name:'Murder by Numbers', ai:'Claude Code', desc:'Uma atriz que faz detetive na TV, um robô sem memória e um assassinato de verdade', tags:['Python','em breve'], color:'#ff3d8b', shape:'scout',
       url:'murder-by-numbers.html' },
   ]},
   { title:'Standalone', items:[
@@ -229,6 +229,21 @@ const SHAPES = {
     g.beginPath(); g.arc(-.55, .12, .42, 0, Math.PI*2); g.arc(-.02, -.12, .6, 0, Math.PI*2); g.arc(.58, .12, .44, 0, Math.PI*2); g.fill();
     g.beginPath(); g.roundRect(-1.0, .05, 2.0, .5, .25); g.fill();
   }, n, .38),
+  scout: n => {   // Murder by Numbers: o SCOUT, montado por partes com as cores dele
+    const parte = (frac, draw, depth, c) => fromDrawing(draw, Math.max(1, Math.floor(n*frac)), depth).map(p => ({...p, c}));
+    const tela = g => g.fillRect(-.66, -.3, 1.06, .9), olhos = g => { g.fillRect(-.44, -.1, .18, .4); g.fillRect(.02, -.1, .18, .4); g.fillRect(-.34, .4, .42, .13); };
+    const pts = [
+      ...parte(.3, g => { g.beginPath(); g.roundRect(-.86, -.48, 1.48, 1.3, .1); g.fill(); g.globalCompositeOperation = 'destination-out'; tela(g); }, .32, '#dcc27a'),   // cabeça
+      ...parte(.31, g => { tela(g); g.globalCompositeOperation = 'destination-out'; olhos(g); }, .06, '#ffffff'),                                                     // tela (olhos e boca ficam vazados)
+      ...parte(.08, g => { g.beginPath(); g.moveTo(.62, -.4); g.lineTo(.84, -.3); g.lineTo(.84, .72); g.lineTo(.62, .82); g.fill(); }, .2, '#a88f4f'),              // lateral
+      ...parte(.07, g => { g.beginPath(); g.ellipse(.86, .18, .12, .2, 0, 0, Math.PI*2); g.fill(); }, .14, '#b3b6c0'),                                               // prato
+      ...parte(.06, g => { g.fillRect(-.64, -.7, .32, .24); }, .12, '#ffc21a'),                                                                                     // chip amarelo
+      ...parte(.12, g => { g.beginPath(); g.moveTo(.02, -1.02); g.lineTo(.64, -1.02); g.lineTo(.58, -.66); g.lineTo(.08, -.66); g.fill(); }, .08, '#3f7de8'),        // placa solar
+    ];
+    const resto = n - pts.length;
+    return pts.concat(parte(resto / n, g => { g.lineWidth = .05; g.beginPath(); g.moveTo(-.98, -.98); g.lineTo(-.74, -.46); g.moveTo(.33, -.66); g.lineTo(.33, -.46);
+      g.moveTo(.9, -.7); g.lineTo(1.1, .2); g.stroke(); }, .05, '#9a9aa6'));                                                                                       // antenas e haste
+  },
   gear: n => fromDrawing(g => {   // engrenagem: 10 dentes e um furo no meio
     g.beginPath(); for (let i = 0; i < 40; i++){ const a = i/40*Math.PI*2 - Math.PI/2, r = i % 4 < 2 ? 1.02 : .8; g.lineTo(Math.cos(a)*r, Math.sin(a)*r); }
     g.closePath(); g.fill(); g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(0, 0, .34, 0, Math.PI*2); g.fill();
@@ -448,7 +463,7 @@ const add = (id, name, sub, cat, color, make, opt = {}) => ITEMS.push({id, name,
 // projetos: cada linha da lista (sem os menus) vira uma forma
 const LEAVES = [];
 PROJETOS.forEach(g => g.items.forEach(p => (p.children || [p]).forEach(c => LEAVES.push(c))));
-const SUBS = {phone:'celular com o 8', proibido:'placa de proibido música', maca:'maçã do picross', katamari:'bola com tralhas', heart:'coração', clock:'relógio', bell:'sino', cloud:'nuvem', sign:'placa de seta', chat:'janela de bate-papo', vx:'logo VX com o pontinho', floppy:'disquete', gear:'engrenagem'};
+const SUBS = {phone:'celular com o 8', proibido:'placa de proibido música', scout:'SCOUT', katamari:'bola com tralhas', heart:'coração', clock:'relógio', bell:'sino', cloud:'nuvem', sign:'placa de seta', chat:'janela de bate-papo', vx:'logo VX com o pontinho', floppy:'disquete', gear:'engrenagem'};
 LEAVES.forEach(p => add('p-' + p.key, p.name, SUBS[p.art || p.shape] || '', 'proj', p.color,
   p.art ? n => pixelPoints(ART[p.art], n) : n => SHAPES[p.shape](n), {art:p.art, live:p.live && LIVE[p.live], front:!p.spin, spin:!!p.spin, project:p}));
 
@@ -761,6 +776,20 @@ const PIX = {
     b.poly(P, T.md); b.poly([[1,1],[29,1],[33,5.5],[1,5.5]], T.lt); b.poly([[1,14],[33,14],[29,19],[1,19]], T.dk);
     b.line(3,3,28,3,cream); b.line(28,3,34,10,cream); b.line(34,10,28,17,cream); b.line(28,17,3,17,cream); b.line(3,3,3,17,cream);
     return b.outline('#151515').done(); },
+  scout(){   // easter egg do monitor: no modo retrô, o Murder by Numbers vira o rosto do SCOUT
+    const b = pixBuf(34, 31), C = {hi:'#fbf6e2', lt:'#f1e7c6', md:'#e4d6a6', dk:'#c4b27c', dd:'#9c8a58'}, ol = '#1d1630';
+    b.line(3, 2, 6, 10, '#2a2a2a', 2);                                                   // antena da esquerda
+    b.rect(6, 6, 6, 5, C.lt); b.rect(7, 7, 4, 3, '#f0b81e'); b.set(8, 8, '#6b4c00'); b.set(10, 8, '#6b4c00');   // chip amarelo
+    b.line(21, 5, 21, 10, '#6a6a6a');                                                     // haste da placa
+    b.poly([[15,0],[27,0],[26,6],[16,6]], '#3567c9'); b.rect(17, 1, 3, 2, '#7fb0f3'); b.rect(22, 1, 3, 2, '#7fb0f3'); b.rect(20, 4, 3, 1, '#23489a');   // placa solar azul
+    b.rect(2, 10, 24, 20, C.md); b.rect(2, 10, 24, 2, C.lt); b.rect(2, 10, 2, 20, C.lt); b.rect(2, 28, 24, 2, C.dk);   // cabeça
+    b.poly([[26,11],[30,13],[30,29],[26,30]], C.dk);                                    // lateral
+    b.rect(4, 13, 19, 14, C.dd); b.rect(5, 14, 17, 12, '#eef0ea');                      // moldura e tela
+    b.poly([[5,14],[22,14],[22,18],[5,23]], '#f8f9f4'); b.poly([[22,22],[22,26],[12,26]], '#d8dad2');   // brilho e sombra da tela
+    b.rect(9, 17, 2, 4, '#1d1d1d'); b.rect(16, 17, 2, 4, '#1d1d1d'); b.rect(11, 23, 5, 1, '#1d1d1d'); // olhos em traço e boca reta
+    b.rect(27, 17, 4, 7, '#5d5f66'); b.rect(28, 18, 2, 3, '#a7aab2'); b.rect(28, 22, 2, 1, '#2c2d31');   // prato da lateral
+    b.line(29, 9, 33, 15, '#555'); b.line(31, 11, 33, 10, '#555');                       // antena da direita
+    return b.outline(ol).done(); },
   cloud(){ const b = pixBuf(36, 22), C = {hi:'#ffffff', lt:'#f3f9ff', md:'#dcecff', dk:'#aacdf2', ol:'#3f72aa'};
     const bolas = [[10, 12, 6.5], [18, 8.5, 8.5], [27, 12, 6.2]];
     b.each((x, y) => { const X = x + .5, Y = y + .5, dentro = bolas.some(([cx, cy, r]) => Math.hypot(X - cx, Y - cy) <= r) || (Y >= 12 && Y <= 19 && X >= 4 && X <= 33);
@@ -836,7 +865,7 @@ const PIX = {
     return b.outline(T.ol).done(); },
 };
 // qual desenho cada item usa no monitor (as saudações viram balões com o texto em fonte de pixel)
-const PIXOF = {'p-jackbox8':'phone', 'p-katamari':'katamari', 'p-wlk':'katamari', 'p-date':'heart', 'p-hush':'clock', 'p-hunie2':'bell', 'p-voxstage':'vx', 'p-niko':'cloud', 'p-monster':'sign', 'p-legado':'floppy', 'p-labs':'gear',
+const PIXOF = {'p-jackbox8':'phone', 'p-katamari':'katamari', 'p-wlk':'katamari', 'p-date':'heart', 'p-hush':'clock', 'p-hunie2':'bell', 'p-voxstage':'vx', 'p-niko':'cloud', 'p-monster':'sign', 'p-murder':'scout', 'p-legado':'floppy', 'p-labs':'gear',
   'old-cassette':'cassette', 'old-notes':'notes', 'old-shh':'shh', 'old-gem':'gem', 'old-mic':'mic',
   'geo-cubo':'cube', 'geo-toro':'torus', 'geo-pirâmide':'pyramid', 'geo-hélice dupla':'helix', 'geo-planeta':'planet', 'geo-estrela':'star', 'geo-galáxia':'galaxy',
   'new-esfera':'sphere', 'new-mobius':'mobius', 'new-onda':'wave', 'new-dado':'dice'};
