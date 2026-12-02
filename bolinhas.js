@@ -27,8 +27,12 @@ const PROJETOS = [
     ]},
     { key:'unbeatable', name:'UNBEATABLE', ai:'Claude Code', desc:'Música é ilegal e você comete crimes', tags:['C#'], color:'#ff4d6d', art:'proibido',
       url:'unbeatable.html' },
-    { key:'katamari', name:'Katamari Damacy REROLL', ai:'Codex', desc:'Role uma bola, grude o mundo nela e devolva as estrelas pro céu', tags:['C#','mod'], color:'#7ddc5a', shape:'katamari', spin:true,
-      url:'katamari.html' },
+    { key:'katamari-serie', name:'Katamari', desc:'O Rei do Cosmos manda, o Príncipe rola e o mundo inteiro gruda', tags:['C#','Python'], color:'#7ddc5a', shape:'katamari', spin:true, children:[
+      { key:'katamari', name:'Katamari Damacy REROLL', ai:'Codex', desc:'Role uma bola, grude o mundo nela e devolva as estrelas pro céu', tags:['C#','mod'], color:'#7ddc5a', shape:'katamari', spin:true,
+        url:'katamari.html' },
+      { key:'wlk', name:'We Love Katamari REROLL+ Royal Reverie', ai:'Claude Code', desc:'O Rei ficou famoso, e agora cada fã quer o seu katamari', tags:['Python','em breve'], color:'#f06fa8', shape:'katamari', spin:true,
+        url:'we-love-katamari.html' },
+    ]},
     { key:'date', name:'Date Everything!', ai:'Codex', desc:'Uns óculos transformam cada objeto da sua casa em gente. Onde isso vai parar?', tags:['Python'], color:'#ff7eb6', shape:'heart',
       url:'date-everything.html' },
     { key:'hush', name:'Hush Hush', ai:'Claude Code', desc:'Um romance de visual novel com segredos bem mais sombrios do que parece', tags:['Python','+18'], color:'#d0193a', shape:'clock',
@@ -479,7 +483,7 @@ const ptsOf = it => { if (!ptsCache.has(it.id)) ptsCache.set(it.id, Promise.reso
 
 /* ---------- configurações (escolhidas no Labs, valem para a inicial também) ---------- */
 // rotação padrão: saudação/forma, projeto, saudação/forma, projeto...
-const DEF = ['say-oi','p-jackbox8','geo-cubo','p-unbeatable','geo-toro','p-katamari','geo-pirâmide','p-date','geo-hélice dupla','p-hush',
+const DEF = ['say-oi','p-jackbox8','geo-cubo','p-unbeatable','geo-toro','p-katamari','p-wlk','geo-pirâmide','p-date','geo-hélice dupla','p-hush',
              'geo-planeta','p-hunie2','p-niko','geo-estrela','p-emily','p-monster','p-voxstage','geo-galáxia','p-legado','p-labs'];
 const KEY = 'bolinhas-config-v2';
 const STYLES = {esferas:'Esferas', pixels:'Pixels', neon:'Neon'};
@@ -828,7 +832,7 @@ const PIX = {
     return b.outline(T.ol).done(); },
 };
 // qual desenho cada item usa no monitor (as saudações viram balões com o texto em fonte de pixel)
-const PIXOF = {'p-jackbox8':'phone', 'p-katamari':'katamari', 'p-date':'heart', 'p-hush':'clock', 'p-hunie2':'bell', 'p-voxstage':'vx', 'p-niko':'cloud', 'p-monster':'sign', 'p-legado':'floppy', 'p-labs':'gear',
+const PIXOF = {'p-jackbox8':'phone', 'p-katamari':'katamari', 'p-wlk':'katamari', 'p-date':'heart', 'p-hush':'clock', 'p-hunie2':'bell', 'p-voxstage':'vx', 'p-niko':'cloud', 'p-monster':'sign', 'p-legado':'floppy', 'p-labs':'gear',
   'old-cassette':'cassette', 'old-notes':'notes', 'old-shh':'shh', 'old-gem':'gem', 'old-mic':'mic',
   'geo-cubo':'cube', 'geo-toro':'torus', 'geo-pirâmide':'pyramid', 'geo-hélice dupla':'helix', 'geo-planeta':'planet', 'geo-estrela':'star', 'geo-galáxia':'galaxy',
   'new-esfera':'sphere', 'new-mobius':'mobius', 'new-onda':'wave', 'new-dado':'dice'};

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>We Love Katamari — Kauã</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* fontes do próprio jogo: a letra do Rei (King Talk), a Seurat da interface e a Humming dos balões dos fãs */
+  @font-face{font-family:"KingTalk"; src:url("katamari/KingTalk.otf")}
+  @font-face{font-family:"Seurat"; src:url("we-love-katamari/Seurat.otf"); font-weight:400 800}
+  @font-face{font-family:"Humming"; src:url("we-love-katamari/Humming.ttf"); font-weight:400 800}
+  :root{ --ceu:#8fd3f4; --grama:#8bd450; --rosa:#f06fa8; --roxo:#9b6ad8; --ouro:#ffd23f; --azul:#3aa0e8; --tinta:#33224a; --muted:#6e5f86; --papel:#fffaf2; --line:rgba(51,34,74,.12); }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--papel); scroll-behavior:smooth; overflow-x:clip}
+  body{color:var(--tinta); font-family:"Seurat",system-ui,sans-serif; font-size:17px; line-height:1.55}
+  .mono{font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.04em; text-transform:uppercase}
+  a{color:inherit}
+  code{font-family:"JetBrains Mono"; font-size:13px; background:rgba(51,34,74,.07); padding:1px 6px; border-radius:6px; word-break:break-word}
+  /* bolinhas como as das letras do logo */
+  .pontos{position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.5;
+    background:radial-gradient(circle at 25% 25%, rgba(240,111,168,.18) 0 7px, transparent 8px) 0 0/56px 56px,
+               radial-gradient(circle at 75% 75%, rgba(58,160,232,.16) 0 6px, transparent 7px) 0 0/56px 56px, var(--papel)}
+
+  header{display:flex; justify-content:space-between; align-items:center; padding:20px 44px; position:fixed; inset:0 0 auto; z-index:10; transition:background .3s}
+  header.solido{background:rgba(255,250,242,.9); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); box-shadow:0 1px 0 var(--line)}
+  .voltar{font:800 20px "Seurat"; text-decoration:none; display:flex; gap:10px; align-items:center}
+  header nav{display:flex; gap:24px} header nav a{text-decoration:none; color:var(--muted)} header nav a:hover{color:var(--tinta)}
+
+  /* ---------- capa: o arco-íris do jogo ---------- */
+  .capa{position:relative; min-height:min(100vh,820px); display:flex; align-items:center; overflow:hidden;
+    background:url("we-love-katamari/hero.jpg") 50% 100%/cover no-repeat}
+  .capa::after{content:""; position:absolute; left:0; right:0; bottom:0; height:90px; background:linear-gradient(transparent, var(--papel))}
+  .capa .dentro{position:relative; z-index:2; width:min(1180px,100%); margin:0 auto; padding:110px 44px 120px}
+  .placa{width:min(480px,92%); padding:22px 26px 24px; background:rgba(255,255,255,.86); border-radius:34px; box-shadow:0 18px 40px -18px rgba(51,34,74,.45); backdrop-filter:blur(4px)}
+  .placa .logo{display:block; width:100%; height:auto}
+  .kicker{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px; color:var(--muted)}
+  .ia-tag{border:1px dashed currentColor; border-radius:5px; padding:0 6px}
+  .breve{background:var(--rosa); color:#fff; border-radius:999px; padding:2px 10px; font-weight:500}
+  h1{font:800 clamp(34px,4vw,50px)/1.05 "Seurat"; margin:14px 0 10px; letter-spacing:-.01em}
+  h1 span:nth-child(5n+1){color:var(--azul)} h1 span:nth-child(5n+2){color:var(--grama)} h1 span:nth-child(5n+3){color:var(--rosa)} h1 span:nth-child(5n+4){color:var(--roxo)} h1 span:nth-child(5n){color:#e0a400}
+  .lead{color:#4b3d63}
+
+  .wrap{max-width:1180px; margin:0 auto; padding:0 44px}
+  h2{font:800 32px/1.1 "Seurat"; margin-bottom:18px}
+
+  /* ---------- o Rei fala (com a moldura psicodélica do jogo) ---------- */
+  .rei{display:grid; grid-template-columns:300px minmax(0,1fr); gap:36px; align-items:center; margin-top:40px}
+  .moldura{position:relative; width:300px; aspect-ratio:1; display:grid; place-items:center}
+  .moldura img{position:absolute; inset:0; width:100%; height:100%; animation:gira 30s linear infinite}
+  .moldura b{position:relative; font:400 30px/1 "KingTalk"; color:#fff; text-shadow:0 3px 0 var(--tinta), 3px 0 0 var(--tinta), -3px 0 0 var(--tinta), 0 -3px 0 var(--tinta); text-align:center}
+  @keyframes gira{to{transform:rotate(360deg)}}
+  .fala-rei{position:relative; background:#fff; border:4px solid var(--tinta); border-radius:30px; padding:24px 30px 30px; min-height:220px; cursor:pointer; user-select:none; -webkit-user-select:none; box-shadow:8px 8px 0 var(--roxo)}
+  .fala-rei::before{content:""; position:absolute; left:-24px; top:44%; border:12px solid transparent; border-right:16px solid var(--tinta)}
+  .fala-rei p{font:400 clamp(20px,2.2vw,26px)/1.45 "KingTalk"; white-space:pre-line; min-height:6em}
+  .fala-rei .seg{position:absolute; right:22px; bottom:14px; font-size:13px; color:var(--muted)}
+  .c1{color:#e8423f} .c2{color:#f08a24} .c3{color:#d9a400} .c4{color:#2a9d4a} .c5{color:#2f7fe0} .c6{color:#8a4fd0} .c7{color:#8a8a8a}
+
+  /* ---------- os fãs e seus pedidos ---------- */
+  .fas-sec{margin-top:110px; scroll-margin-top:90px}
+  .fas-sec > p{color:var(--muted); max-width:640px; margin:-8px 0 20px}
+  .fas{display:grid; grid-template-columns:minmax(0,1fr) 420px; gap:28px; align-items:start}
+  .grade{display:grid; grid-template-columns:repeat(auto-fill, minmax(96px,1fr)); gap:10px}
+  .grade button{aspect-ratio:1; border:3px solid transparent; border-radius:22px; background:#fff; cursor:pointer; padding:6px; box-shadow:0 4px 0 rgba(51,34,74,.12); transition:transform .15s, border-color .15s}
+  .grade button:nth-child(4n+1){background:#e6f6ff} .grade button:nth-child(4n+2){background:#fde8f2} .grade button:nth-child(4n+3){background:#eefbe2} .grade button:nth-child(4n){background:#f3ebff}
+  .grade button:hover{transform:translateY(-3px) rotate(-2deg)}
+  .grade button[aria-pressed="true"]{border-color:var(--tinta)}
+  .grade img{width:100%; height:100%; object-fit:contain; display:block}
+  .pedido{position:sticky; top:90px; background:#fff; border-radius:30px; padding:20px; box-shadow:0 18px 40px -22px rgba(51,34,74,.45); border:4px solid rgb(120,160,30)}
+  .pedido .quem{display:flex; align-items:flex-end; gap:14px; margin-bottom:12px}
+  .pedido .quem img{width:120px; height:120px; object-fit:contain}
+  .pedido .oi{font:800 26px "Humming"; color:rgb(96,128,24)}
+  .pedido .num{font-size:12px; color:var(--muted)}
+  .pedido .txt{font:400 17px/1.55 "Humming"; white-space:pre-line; max-height:380px; overflow-y:auto}
+
+  /* ---------- em breve / o que vem ---------- */
+  .caixas{margin-top:110px; display:grid; grid-template-columns:1fr 1fr; gap:22px; scroll-margin-top:90px}
+  .caixa{background:#fff; border-radius:30px; padding:28px; box-shadow:0 18px 40px -26px rgba(51,34,74,.4); border:3px solid var(--line)}
+  .caixa.status{border-color:var(--rosa); background:linear-gradient(180deg,#fff,#fff4f9)}
+  .btn-breve{display:inline-flex; align-items:center; gap:10px; margin:4px 0 16px; font:800 19px "Seurat"; color:#fff; background:#c7b9d6; border-radius:999px; padding:12px 24px; cursor:not-allowed}
+  .lista{list-style:none}
+  .lista li{position:relative; padding:10px 0 10px 34px; border-bottom:2px dotted var(--line)}
+  .lista li:last-child{border-bottom:0}
+  .lista li::before{content:""; position:absolute; left:2px; top:13px; width:20px; height:20px; border-radius:50%;
+    background:conic-gradient(var(--rosa) 0 20%, var(--ouro) 0 40%, var(--grama) 0 60%, var(--azul) 0 80%, var(--roxo) 0)}
+  .txt-p + .txt-p{margin-top:10px}
+  .credits{list-style:none; margin-top:8px}
+  .credits li{display:grid; grid-template-columns:150px 1fr; gap:12px; padding:8px 0; border-bottom:2px dotted var(--line)}
+  .credits li:last-child{border-bottom:0}
+  .credits span{color:var(--muted)}
+
+  footer{margin-top:110px; padding:24px 44px 30px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; color:var(--muted); border-top:1px solid var(--line)}
+
+  @media (max-width:980px){
+    header{padding:14px 16px} header nav{gap:14px} header nav a:nth-child(2){display:none}
+    .capa{min-height:0; background-position:56% 100%}
+    .capa .dentro{padding:84px 16px 150px}
+    .placa{padding:16px 18px 18px; width:100%}
+    .wrap{padding:0 16px}
+    .rei{grid-template-columns:minmax(0,1fr); gap:12px; justify-items:center}
+    .moldura{width:190px}
+    .moldura b{font-size:22px}
+    .fala-rei{padding:20px 20px 30px; justify-self:stretch}
+    .fala-rei::before{left:50%; top:-26px; transform:translateX(-50%); border:12px solid transparent; border-bottom:16px solid var(--tinta)}
+    .fas{grid-template-columns:minmax(0,1fr)}
+    .pedido{position:static; order:-1}
+    .grade{grid-template-columns:repeat(4, minmax(0,1fr)); gap:8px}
+    .caixas{grid-template-columns:minmax(0,1fr)}
+    .caixa{padding:22px 18px}
+    .credits li{grid-template-columns:1fr; gap:0}
+    footer{padding:20px 16px 26px}
+  }
+  @media (prefers-reduced-motion:reduce){ .moldura img{animation:none} }
+</style>
+</head>
+<body>
+<div class="pontos" aria-hidden="true"></div>
+
+<header id="topo">
+  <a class="voltar" href="index.html#projetos"><span>←</span> kauã</a>
+  <nav class="mono"><a href="#status">Status</a><a href="#fas">Fãs</a><a href="katamari.html">Katamari REROLL</a></nav>
+</header>
+
+<section class="capa">
+  <div class="dentro">
+    <div class="placa">
+      <p class="kicker mono"><span class="breve">em breve</span><span class="ia-tag">feita com Claude Code</span></p>
+      <img class="logo" src="we-love-katamari/logo.webp" alt="We Love Katamari REROLL+ Royal Reverie">
+      <h1 aria-label="em português!"><span>e</span><span>m</span> <span>p</span><span>o</span><span>r</span><span>t</span><span>u</span><span>g</span><span>u</span><span>ê</span><span>s</span><span>!</span></h1>
+      <p class="lead">O Rei do Cosmos ficou famoso, e agora os fãs fazem fila com pedidos. O Príncipe rola um katamari para cada um. A tradução cobre as falas do Rei, os pedidos, os nomes e as descrições de cada objeto.</p>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="rei" aria-label="O Rei do Cosmos fala">
+    <div class="moldura" aria-hidden="true"><img src="we-love-katamari/moldura.webp" alt=""><b>O Rei<br>do Cosmos</b></div>
+    <div class="fala-rei" id="fala-rei" role="button" tabindex="0" aria-label="Fala do Rei. Clique para continuar.">
+      <p id="rei-txt" aria-live="polite"></p>
+      <span class="seg mono" id="rei-n"></span>
+    </div>
+  </section>
+
+  <section class="fas-sec" id="fas">
+    <h2>Os fãs e seus pedidos</h2>
+    <p>Cada fã aparece com um pedido diferente. Escolha um para ler o que ele pede ao Rei, já em português.</p>
+    <div class="fas">
+      <div class="grade" id="grade"></div>
+      <div class="pedido" aria-live="polite">
+        <div class="quem"><img id="p-img" src="" alt=""><div><div class="oi" id="p-oi"></div><div class="num mono" id="p-num"></div></div></div>
+        <div class="txt" id="p-txt"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="caixas" id="status">
+    <div class="caixa status">
+      <h2>Em breve</h2>
+      <span class="btn-breve" aria-disabled="true">Download em breve</span>
+      <p class="txt-p">A tradução está pronta e passa agora por testes dentro do jogo: acentos nas fontes, encaixe do texto nas janelas e se o jogo aceita o arquivo alterado. O download sai quando os testes terminarem.</p>
+      <p class="txt-p">Ela vai substituir o texto do idioma <b>English</b>. Para jogar em português, é só escolher English nas opções. O instalador vai guardar o arquivo original para dar para desfazer.</p>
+      <p class="txt-p">Feita na versão <b>1.25.4</b> da Steam.</p>
+    </div>
+    <div class="caixa">
+      <h2>O que está traduzido</h2>
+      <ul class="lista">
+        <li>As falas do Rei em cada fase, nos resultados e nos finais.</li>
+        <li>Os pedidos dos fãs e o que eles dizem depois.</li>
+        <li>O nome e a descrição de cada objeto que dá para enrolar.</li>
+        <li>Menus, guia, telas de carregamento e as variantes por plataforma.</li>
+        <li>Texturas, vídeos e imagens com texto desenhado continuam como no original.</li>
+      </ul>
+      <h2 style="margin-top:26px">Créditos</h2>
+      <ul class="credits">
+        <li><span>Criação</span>kaua0f0m</li>
+        <li><span>Tradução</span>Claude Code (Anthropic), seguindo o glossário da tradução do Katamari Damacy REROLL</li>
+        <li><span>Jogo original</span>Bandai Namco (logo, fãs, moldura e fontes desta página vêm do jogo)</li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<footer class="mono">
+  <span>Tradução de fãs, sem fins lucrativos e sem vínculo com a Bandai Namco · feito com IA (Claude Code)</span>
+  <a href="index.html#projetos">voltar aos projetos</a>
+</footer>
+
+<script>
+(() => {
+  const topo = document.getElementById('topo');
+  addEventListener('scroll', () => topo.classList.toggle('solido', scrollY > 40), {passive:true});
+
+  // as marcações do jogo viram cor; o resto (som, olhos, boca do Rei) sai
+  const NOMES = {0:'Príncipe', 1:'Primo', 5:'Primo'};
+  function marcar(s){
+    s = s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    s = s.replace(/\\ouji\[(\d+)\]/g, (_, n) => NOMES[n] || 'Príncipe');
+    s = s.replace(/\\(se|keye|kmouth|camera|krule|line)\[[^\]]*\]/g, '');
+    let aberto = false;
+    s = s.replace(/\\col\[(\d+)\]/g, (_, n) => { const fecha = aberto ? '</span>' : ''; aberto = n !== '0'; return fecha + (aberto ? `<span class="c${n}">` : ''); });
+    return s + (aberto ? '</span>' : '');
+  }
+
+  /* ===== o Rei: letra por letra, clique para continuar ===== */
+  const REI = ["Aqui está ele.\n\nEste é um katamari mediano,\ntotalmente desprovido de qualquer\nnovidade ou melhoria.\n\nPegue este katamari padrão e\nrole-o com firmeza usando \\col[6]as duas mãos\\col[0].\nUse as mãos \\col[6]esquerda e direita\\col[0]\npara rolar. Entendeu? Entendeu?\n\\keye[1]\\kmouth[2]Já basta, não é?\nNós fomos bem, não fomos?\nEntão role por aí até dominar\nKatamari Damacy sozinho. \\keye[0]\\kmouth[0]\n\nMuito bem...\n\nEstá vendo a plataforma \\col[4]amarela\\col[0] ali na frente?\nPor enquanto, vamos até lá.", "\\se[0]Oh, sim, você subiu.\nMuito bem, você é tão esperto.\nAgora, vamos lá,\nenrole \\col[4]coisas\\col[0].\nEnrole um monte e cresça\nbem grandão.", "\\se[0]Oh, você cresceu.\nMuito bem, você é tão fofo.\nCom um katamari desse tamanho,\nvocê sobe até \\col[3]mais alto\\col[0].\nExperimente, experimente!\nVamos experimentar!", "\\se[0]\\keye[1]\\kmouth[2]Opa, você chegou lá\nem cima são e salvo.\nOpa, mais uma coisa\nque você sabe fazer.", "\\se[0]Fabuloso!\nVocê é bem bom.\nEnfim, vamos voltar.\n\n\\col[1]A\\col[2]r\\col[3]c\\col[4]o-\\col[5]Í\\col[6]r\\col[1]i\\col[2]s \\col[3]R\\col[4]e\\col[5]a\\col[6]l!"];
+  const reiTxt = document.getElementById('rei-txt'), reiN = document.getElementById('rei-n'), caixaRei = document.getElementById('fala-rei');
+  let r = 0, t = null, html = '';
+  function falar(){
+    html = marcar(REI[r]); reiN.textContent = `${r + 1} / ${REI.length} · clique`;
+    const tmp = document.createElement('div'); tmp.innerHTML = html; const total = tmp.textContent.length;
+    let i = 0; clearInterval(t);
+    t = setInterval(() => { i += 2; reiTxt.innerHTML = corta(html, i); if (i >= total){ clearInterval(t); t = null; reiTxt.innerHTML = html; } }, 30);
+  }
+  function corta(h, n){ // mostra só os n primeiros caracteres visíveis, mantendo as cores
+    let out = '', vis = 0;
+    for (const parte of h.split(/(<[^>]+>)/)){
+      if (parte.startsWith('<')){ out += parte; continue; }
+      const resto = n - vis; if (resto <= 0) break;
+      const ent = parte.match(/&[a-z]+;|[\s\S]/g) || [];
+      out += ent.slice(0, resto).join(''); vis += Math.min(resto, ent.length);
+    }
+    return out;
+  }
+  function seguir(){ if (t){ clearInterval(t); t = null; reiTxt.innerHTML = html; return; } r = (r + 1) % REI.length; falar(); }
+  caixaRei.addEventListener('click', seguir);
+  caixaRei.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); seguir(); } });
+  new IntersectionObserver((es, ob) => { if (es[0].isIntersecting){ falar(); ob.disconnect(); } }, {threshold:.4}).observe(caixaRei);
+
+  /* ===== os fãs ===== */
+  const FAS = [{"n": "01", "pedido": "Olá, Vossa Alteza.\nEu simplesmente amo você!\nAquela barba, aquele nariz, aquele queixo,\naquele estilo, aquela coroa...\nAmo tudo, mas o que mais amo\né o Arco-íris Real.\nMeu sonho é ver um ao vivo!!\nPor favor, me mostre!", "oi": "Olá!"}, {"n": "02", "pedido": "E aí, Rei, mano!\n\nVocê é tão descolado e tranquilo,\nrelaxando por aí como sempre.\nAdoro Katamari Damacy.\nAdoro como é suave.\nEntão estou copiando Katamari Damacy\ne relaxando por aí.\nOh, agora estou pegando no sono.\nMas antes...\nQuero ver um \\col[4]katamari de verdade\\col[0].\nVamos, mano! Mostre!", "oi": "E aí..."}, {"n": "03", "pedido": "Ah, então você é o Rei.\n\nNossa, que queixo bonito,\ne que bela barba.\nEnfim...\nMeu neto não me dá sossego.\nEle pede Katamari Damacy,\ne não para de falar nisso.\nÉ a menina dos meus olhos, então\ngostaria de comprar para ele, mas\n\\col[4]videogames\\col[0] podem\nfazer mal, não é?\nEntão pensei em jogar primeiro...\nE ver com meus próprios olhos...\nO que acha?", "oi": "Iuhuuuu!"}, {"n": "04", "pedido": "Então você é o Rei.\nMuito prazer.\nTenho quase 89 anos,\nmas sou jovem de espírito.\nMinha visão ainda é \\col[4]fresca\\col[0], mas\nparece que nada me diverte.\nUm amigo me disse que\nKatamari Damacy era divertido.\nÉ verdade?", "oi": "Bom dia!"}, {"n": "05", "pedido": "Ei, eu sou um pássaro.\nIsso mesmo, sou um pássaro.\nEu adoro Katamari Damacy.\nJoguei até as penas\ncaírem.\nEnquanto jogo, eu penso:\nNossa, se eu fosse grande assim...\nO quê? Entendi errado?\nDá para ser grande por dentro?\nAh... É verdade.\nSer grande por dentro...\nTudo está no \\col[4]coração\\col[1]♥\\col[0]\nPor favor, bom Rei...\nNão me deixa rolar?", "oi": "Piu!"}, {"n": "06", "pedido": "Sou um cachorro, mas adoro\nKatamari Damacy.\nJogo o tempo todo quando\nestou na casinha.\nTambém jogo contra outros cães.\n\nAu, eu estava pensando,\nserá que você não consegue enrolar o \\col[4]Sol\\col[0]?\nTenho certeza que sim, au!\nDá para enrolar, né, au?", "oi": "Au..."}, {"n": "08", "pedido": "O que significa ser “novo”?\nA novidade é necessária?\nO que é ikebana novo?\nO que é \\col[4]ikebana nouvelle\\col[0]?\nEu gostaria de perguntar à\ndinâmica Alteza.", "oi": "Majestade!"}, {"n": "09", "pedido": "Meus alunos são grandes\nfãs de Katamari Damacy.\nCom o Rei de Katamari Damacy\npor perto, eles ficam agitados demais para estudar.\nAlteza, posso lhe pedir\npara vir ver os alunos?", "oi": "Bom dia!"}, {"n": "10", "pedido": "Sou piloto de F1, é o que eu faço.\n\nJoguei Katamari Damacy\noutro dia.\nÉ divertido, esse jogo.\nDá pra enrolar carros, sabe?\nTentei sozinho \\col[4]durante uma corrida\\col[0],\nmas não consegui enrolar nenhum.\nMe dê uma chance, por favor!", "oi": "Vrooom..."}, {"n": "11", "pedido": "Olá, Alteza.\n\nTodo mundo na minha escola ama\nKatamari Damacy.\nAlunos, professores, a gente\njoga junto.\nEnfim, Alteza,\namanhã é a nossa excursão,\nmas vai \\col[4]chover\\col[0].\n\nEntão a gente conversou\nna hora da chamada e\nmeio que decidiu pedir que\no senhor enrole as nuvens de chuva.\nPode nos ajudar?", "oi": "Olá!"}, {"n": "12", "pedido": "Prazer em conhecê-lo, Alteza.\nAcho Katamari Damacy divertido.\nEu jogo bastante...\n\\col[4]Sozinho\\col[0].\nNunca joguei o modo versus...\nPorque estou \\col[4]sozinho\\col[0].\nHã, Alteza...\nO senhor quer ser meu amigo?", "oi": "Au..."}, {"n": "13", "pedido": "Eu não conheço Katamari Damacy,\nmas minha amiga adora.\nEntão, essa amiga...\nEstá doente agora e não vem à escola.\nQuero que ela melhore logo, então\nestamos fazendo \\col[4]mil tsurus de origami\\col[0].\nMas os tsurus se espalharam\ncom o vento, e está uma bagunça.\nAlteza, pode nos ajudar a\njuntar os tsurus pra minha amiga?", "oi": "Bom dia!"}, {"n": "14", "pedido": "Prazer em conhecê-lo,\nAlteza.\nKatamari Damacy é muito divertido.\nFazer estrelas, que máximo.\nEntão acabei fazendo\no \\col[4]anel de Saturno\\col[0].\nMas... Não consigo fazer o\nplaneta do meio.\nQuero muito ver um novo Saturno\nque caiba certinho neste anel.\nAlteza, estou pedindo de coração\nque faça um novo Saturno, por favor!", "oi": "Alô?"}, {"n": "15", "pedido": "É um desastre!\n\nAcordei hoje de manhã...\nE eles não estavam no pasto!!\nAs \\col[4]vacas\\col[0] e os \\col[4]ursos\\col[0]!!\n\nEu amo Katamari Damacy,\ne estou feliz de conhecer o Rei, mas...\nTenho problemas mais sérios!!\nIsso não é bom. Nada bom.\nAlteza, por favor, pegue\nminhas \\col[4]vacas\\col[0] e meus \\col[4]ursos\\col[0].", "oi": "E aí!"}, {"n": "18", "pedido": "\\col[4]Apoie uma boa causa hoje!\\col[0]\nSalve os pandas-vermelhos!\nSe não agirmos, os pandas-vermelhos\nvão virar pandas comuns.\nEles precisam comer morangos gostosos\nou viram pandas comuns.\nPor isso estamos arrecadando dinheiro\npara dar morangos aos pandas.\n\\col[4]Precisamos do seu apoio!!\\col[0]", "oi": "Salvem os pandas!"}, {"n": "19", "pedido": "Uau, é o Rei!\nIncrível, isso é incrível!\nEu sou o João.\nE eu sou a Maria.\nJuntos somos\nJoão & Maria!\nAdoramos Katamari Damacy,\nmas também adoramos doces!!\nViemos de longe porque ouvimos\nque o Rei realiza \\col[4]desejos\\col[0].\nQueremos nos empanturrar\nde coisas doces!!\nQue tal?", "oi": "Olá!"}, {"n": "20", "pedido": "Uau, como você é enorme!\nMuito prazer, Majestade.\nNão parece, mas\nsou um verdadeiro tijolo.\nÉ, não sei nadar, mas\nmeu sonho é ser \\col[4]medalhista de ouro\\col[0].\nEstou pensando nos 100m borboleta.\n\nJá que preciso treinar mesmo,\nvamos tentar rolar debaixo d'água.\nNo primeiro Katamari Damacy\nnão dava pra ir debaixo d'água.\nO que acha?\nVamos rolar?", "oi": "Hoy!"}, {"n": "21", "pedido": "'Allo, Alteza.\n\nKatamari Damacy é muito popular\n\\col[4]no mundo todo\\col[0].\nEnfim, estou numa viagem\nde acampamento agora.\nEstamos todos curtindo o\nacampamento. E todo acampamento\nprecisa de uma fogueira!\nMas...\nNão conseguimos acender o fogo.\nQuer dizer, não tivemos sorte.\nAlteza, pode nos ajudar?", "oi": "Olá"}, {"n": "22", "pedido": "Prazer em conhecer, Vossa Alteza.\n\nComo pode ver, sou bem pequeno,\nmas sou lutador de sumô.\nSou tão pequeno que quase\nnunca consigo vencer.\nAchei que jogar Katamari Damacy\nme deixaria maior, mas nada.\nMeu \\col[4]mestre\\col[0] ficou bravo e\nmandou eu parar de jogar videogame.\nMesmo assim, pensei bastante e\nquero estudar com Vossa Alteza.\nQuero ficar mais forte.\nPor favor, diga que sim!", "oi": "Muito obrigado!"}, {"n": "24", "pedido": "Uau... Vossa Alteza é mesmo\nresplandecente.\nEu amo estudar, então não tenho\njogado Katamari Damacy ultimamente.\nSinto muito... Enfim,\nestudei tanto que cortaram a\n\\col[4]eletricidade\\col[0] do meu\napartamento.\nSó estudo e não\nganho dinheiro nenhum.\nPor isso.\nNem percebi, mas eu quero\nestudar quando está escuro à noite.\nVossa Alteza, pode ajudar?", "oi": "Olá!"}, {"n": "27", "pedido": "Olá, quanto tempo.\nAqui é Tomio Hoshino...\nNós nos conhecemos em Katamari Damacy.\nFoi uma experiência incrível.\nParece que também pôs a\n\\col[4]família Hoshino\\col[0] no mapa.\nMas, espere, quem se importa?\nA Terra está em perigo!!\nVossa Alteza é a única que\npode nos salvar!!\nPor favor, precisamos de ajuda!", "oi": "Olá!"}, {"n": "28", "pedido": "Olá!\nAqui é Mutsuo Hoshino.\nKatamari Damacy é ótimo.\nÉ muito divertido.\nMas, em We Love Katamari,\nhá muito mais primos, né?\n40 deles contando o Príncipe.\nNem precisava de uma melhoria.\nEnfim... São tantos que...\nEu \\col[4]esqueci\\col[0] o nome de todos.\nNão tenho escolha a não ser lembrar\nfazendo amizade com todos.\nEntão, dito isso,\nvamos brincar juntos!!", "oi": "Olá!"}];
+  const grade = document.getElementById('grade'), pImg = document.getElementById('p-img'), pOi = document.getElementById('p-oi'), pNum = document.getElementById('p-num'), pTxt = document.getElementById('p-txt');
+  function abrir(i){
+    const f = FAS[i];
+    grade.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+    pImg.src = `we-love-katamari/fa_${f.n}.webp`; pOi.innerHTML = marcar(f.oi || 'Olá!'); pNum.textContent = `pedido da fase ${f.n}`;
+    pTxt.innerHTML = marcar(f.pedido); pTxt.scrollTop = 0;
+  }
+  FAS.forEach((f, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `Fã da fase ${f.n}`);
+    b.innerHTML = `<img src="we-love-katamari/fa_${f.n}.webp" alt="" loading="lazy">`; b.addEventListener('click', () => abrir(i)); grade.appendChild(b);
+  });
+  abrir(0);
+})();
+</script>
+</body>
+</html>
