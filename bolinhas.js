@@ -30,7 +30,7 @@ const PROJETOS = [
     { key:'katamari-serie', name:'Katamari', desc:'O Rei do Cosmos manda, o Príncipe rola e o mundo inteiro gruda', tags:['C#','Python'], color:'#7ddc5a', shape:'katamari', spin:true, children:[
       { key:'katamari', name:'Katamari Damacy REROLL', ai:'Codex', desc:'Role uma bola, grude o mundo nela e devolva as estrelas pro céu', tags:['C#','mod'], color:'#7ddc5a', shape:'katamari', spin:true,
         url:'katamari.html' },
-      { key:'wlk', name:'We Love Katamari REROLL+ Royal Reverie', ai:'Claude Code', desc:'O Rei ficou famoso, e agora cada fã quer o seu katamari', tags:['Python','em breve'], color:'#f06fa8', shape:'katamari', spin:true,
+      { key:'wlk', name:'We Love Katamari REROLL+ Royal Reverie', ai:'Claude Code', desc:'O Rei ficou famoso, e agora cada fã quer o seu katamari', tags:['Python'], color:'#f06fa8', shape:'katamari', spin:true,
         url:'we-love-katamari.html' },
     ]},
     { key:'date', name:'Date Everything!', ai:'Codex', desc:'Uns óculos transformam cada objeto da sua casa em gente. Onde isso vai parar?', tags:['Python'], color:'#ff7eb6', shape:'heart',
@@ -45,7 +45,7 @@ const PROJETOS = [
       url:'monster-prom.html' },
     { key:'niko', name:'Here Comes Niko!', ai:'Claude Code', desc:'Faça amizade com uma ilha inteira, um problema de cada vez', tags:['Python'], color:'#7cc4ff', shape:'cloud',
       url:'here-comes-niko.html' },
-    { key:'murder', name:'Murder by Numbers', ai:'Claude Code', desc:'Uma atriz que faz detetive na TV, um robô sem memória e um assassinato de verdade', tags:['Python','em breve'], color:'#ff3d8b', shape:'scout',
+    { key:'murder', name:'Murder by Numbers', ai:'Claude Code', desc:'Uma atriz que faz detetive na TV, um robô sem memória e um assassinato de verdade', tags:['Python'], color:'#ff3d8b', shape:'scout',
       url:'murder-by-numbers.html' },
   ]},
   { title:'Standalone', items:[
@@ -774,20 +774,13 @@ const PIX = {
     b.poly(P, T.md); b.poly([[1,1],[29,1],[33,5.5],[1,5.5]], T.lt); b.poly([[1,14],[33,14],[29,19],[1,19]], T.dk);
     b.line(3,3,28,3,cream); b.line(28,3,34,10,cream); b.line(34,10,28,17,cream); b.line(28,17,3,17,cream); b.line(3,3,3,17,cream);
     return b.outline('#151515').done(); },
-  scout(){   // easter egg do monitor: no modo retrô, o Murder by Numbers vira o rosto do SCOUT
-    const b = pixBuf(34, 31), C = {hi:'#fbf6e2', lt:'#f1e7c6', md:'#e4d6a6', dk:'#c4b27c', dd:'#9c8a58'}, ol = '#1d1630';
-    b.line(3, 2, 6, 10, '#2a2a2a', 2);                                                   // antena da esquerda
-    b.rect(6, 6, 6, 5, C.lt); b.rect(7, 7, 4, 3, '#f0b81e'); b.set(8, 8, '#6b4c00'); b.set(10, 8, '#6b4c00');   // chip amarelo
-    b.line(21, 5, 21, 10, '#6a6a6a');                                                     // haste da placa
-    b.poly([[15,0],[27,0],[26,6],[16,6]], '#3567c9'); b.rect(17, 1, 3, 2, '#7fb0f3'); b.rect(22, 1, 3, 2, '#7fb0f3'); b.rect(20, 4, 3, 1, '#23489a');   // placa solar azul
-    b.rect(2, 10, 24, 20, C.md); b.rect(2, 10, 24, 2, C.lt); b.rect(2, 10, 2, 20, C.lt); b.rect(2, 28, 24, 2, C.dk);   // cabeça
-    b.poly([[26,11],[30,13],[30,29],[26,30]], C.dk);                                    // lateral
-    b.rect(4, 13, 19, 14, C.dd); b.rect(5, 14, 17, 12, '#eef0ea');                      // moldura e tela
-    b.poly([[5,14],[22,14],[22,18],[5,23]], '#f8f9f4'); b.poly([[22,22],[22,26],[12,26]], '#d8dad2');   // brilho e sombra da tela
-    b.rect(9, 17, 2, 4, '#1d1d1d'); b.rect(16, 17, 2, 4, '#1d1d1d'); b.rect(11, 23, 5, 1, '#1d1d1d'); // olhos em traço e boca reta
-    b.rect(27, 17, 4, 7, '#5d5f66'); b.rect(28, 18, 2, 3, '#a7aab2'); b.rect(28, 22, 2, 1, '#2c2d31');   // prato da lateral
-    b.line(29, 9, 33, 15, '#555'); b.line(31, 11, 33, 10, '#555');                       // antena da direita
-    return b.outline(ol).done(); },
+  scout(){   // easter egg do monitor: a tela vira a carinha do SCOUT (os acessórios ficam em volta da carcaça)
+    const b = pixBuf(44, 30);
+    b.rect(0, 0, 44, 30, '#e9ebe3');
+    b.poly([[0,0],[44,0],[44,9],[0,22]], '#f6f7f1'); b.poly([[44,20],[44,30],[24,30]], '#d6d8cf');   // brilho e sombra da tela
+    b.rect(13, 8, 3, 9, '#1d1d1d'); b.rect(28, 8, 3, 9, '#1d1d1d');                                    // olhos em traço
+    b.rect(17, 21, 10, 2, '#1d1d1d');                                                                    // boca reta
+    return b.done(); },
   cloud(){ const b = pixBuf(36, 22), C = {hi:'#ffffff', lt:'#f3f9ff', md:'#dcecff', dk:'#aacdf2', ol:'#3f72aa'};
     const bolas = [[10, 12, 6.5], [18, 8.5, 8.5], [27, 12, 6.2]];
     b.each((x, y) => { const X = x + .5, Y = y + .5, dentro = bolas.some(([cx, cy, r]) => Math.hypot(X - cx, Y - cy) <= r) || (Y >= 12 && Y <= 19 && X >= 4 && X <= 33);
@@ -882,7 +875,19 @@ function gridOf(it){
 
 const MONITOR_HTML = `<div class="crt"><div class="glow"></div><div class="bezel">
   <div class="inset"><div class="screen"><canvas class="scr"></canvas><div class="status"></div></div></div>
-  <span class="brand"><b>KAUÃ</b>-TRON 95</span><span class="knobs"><i></i><i></i><i class="led"></i></span></div></div>`;
+  <span class="brand"><b>KAUÃ</b>-TRON 95</span><span class="knobs"><i></i><i></i><i class="led"></i></span></div>
+  <svg class="scout-extras" viewBox="0 0 124 112" aria-hidden="true">
+    <g class="sx-antena"><line x1="15" y1="3" x2="23" y2="27" stroke="#2a2a30" stroke-width="1.6" stroke-linecap="round"/><circle cx="15" cy="3" r="1.6" fill="#2a2a30"/></g>
+    <g class="sx-chip"><rect x="26" y="15" width="14" height="11" rx="2" fill="#efe4bf" stroke="#1d1630" stroke-width="1.1"/><rect x="28.2" y="17" width="9.6" height="6.5" rx=".8" fill="#f0b81e"/>
+      <path d="M30 23 L31.5 18 M32.6 23 L34.1 18 M35.2 23 L36.7 18" stroke="#6b4c00" stroke-width=".9"/></g>
+    <g class="sx-painel"><line x1="86" y1="25" x2="86" y2="13" stroke="#6a6a70" stroke-width="1.8"/>
+      <path d="M72 1 L100 1 L98 13 L74 13 Z" fill="#3567c9" stroke="#1d1630" stroke-width="1.1"/>
+      <path d="M81 1.5 L80.4 12.6 M90.5 1.5 L91.2 12.6 M73.2 7 L99 7" stroke="#23489a" stroke-width=".8"/>
+      <path d="M74.5 2.5 L79 2.5 L78.6 5.6 L74.1 5.6 Z M83 2.5 L88.5 2.5 L88.6 5.6 L82.8 5.6 Z" fill="#7fb0f3"/></g>
+    <g class="sx-prato"><line x1="107" y1="38" x2="122" y2="78" stroke="#4a4a52" stroke-width="1.4"/>
+      <path d="M110 44 L116 41 M113.5 54 L119.5 51 M117 64 L123 61" stroke="#4a4a52" stroke-width="1.2"/>
+      <ellipse cx="113.5" cy="59" rx="4.6" ry="9.5" fill="#8d9099" stroke="#1d1630" stroke-width="1.1"/><ellipse cx="112.6" cy="56" rx="1.8" ry="4.2" fill="#c9ccd4"/></g>
+  </svg></div>`;
 function monitor(root){
   root.classList.add('bmon'); root.innerHTML = MONITOR_HTML;
   const scr = root.querySelector('.scr'), sx = scr.getContext('2d'), statusEl = root.querySelector('.status'), glowEl = root.querySelector('.glow');

@@ -24,6 +24,14 @@
 .bmon .knobs i{width:18px; height:18px; border-radius:50%; background:radial-gradient(circle at 35% 35%, #d8d0bb, #8e8572); box-shadow:0 1px 2px rgba(0,0,0,.5)}
 .bmon .knobs .led{width:9px; height:9px; background:#3dff6a; box-shadow:0 0 8px #3dff6a; animation:bmon-led 3s infinite}
 @keyframes bmon-led{92%{opacity:1}94%{opacity:.4}96%{opacity:1}}
+/* easter egg do Murder by Numbers: o monitor vira o SCOUT (carcaça creme e os acessórios dele em volta) */
+.bmon .scout-extras{position:absolute; left:-12%; top:-24%; width:124%; height:auto; overflow:visible; pointer-events:none; z-index:2}
+.bmon .scout-extras g{opacity:0; transform-box:fill-box; transform-origin:center bottom; transform:translateY(8px) scale(.6); transition:opacity .25s, transform .35s cubic-bezier(.3,1.6,.5,1)}
+.bmon.scout .scout-extras g{opacity:1; transform:none}
+.bmon.scout .scout-extras .sx-chip{transition-delay:.05s} .bmon.scout .scout-extras .sx-painel{transition-delay:.12s} .bmon.scout .scout-extras .sx-prato{transition-delay:.18s}
+.bmon .bezel{transition:background .3s}
+.bmon.scout .bezel{background:linear-gradient(160deg,#f7f0d8 0%,#ecdfb4 45%,#d3c18c 100%)}
+.bmon.scout .glow{--g:rgba(255,236,170,.22)}
 @media (max-width:900px){
   .bmon .crt{width:min(64vw, 27vh, 340px)}
   .bmon .bezel{padding:14px 15px 32px; border-radius:16px}
