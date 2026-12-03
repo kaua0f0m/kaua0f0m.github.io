@@ -44,6 +44,9 @@
   .chat .corpo{display:grid; grid-template-columns:84px minmax(0,1fr); gap:14px 16px}
   .icone{width:84px; height:84px; background:#82a8ff url("emily-is-away/icones.png") 0 0/840px auto no-repeat; image-rendering:pixelated}
   .icone.eu{background-color:#0d7bcc; background-image:none}
+  .abas{grid-column:1 / -1; display:flex; gap:4px; border-bottom:2px solid var(--azul); margin-bottom:-6px}
+  .abas button{font:400 15px "Forced"; padding:5px 14px 4px; cursor:pointer; border:1px solid var(--cinza); border-bottom:0; border-radius:6px 6px 0 0; background:linear-gradient(180deg,#fff,#ece9d8); color:#333}
+  .abas button[aria-selected="true"]{background:var(--azul); color:#fff; border-color:var(--azul)}
   .log{height:330px; overflow-y:auto; padding:10px 12px; font-size:15px; line-height:1.5}
   .log p{margin:2px 0}
   .log .n{font-weight:700}
@@ -102,6 +105,7 @@
     .chat .corpo{grid-template-columns:56px minmax(0,1fr); gap:10px}
     .icone{width:56px; height:56px; background-size:560px auto}
     .log{height:300px}
+    .abas button{padding:5px 8px 4px; font-size:13px; flex:1}
     .corpo{padding:12px}
     .caixa{padding:14px}
     .tasks a:nth-child(n+2){display:none}
@@ -127,8 +131,9 @@
   </section>
 
   <section class="win chat conversa" id="conversa" aria-label="Conversa de exemplo">
-    <div class="bar"><img class="ico px" src="emily-is-away/ico_pato.png" alt=""><span class="t">kaua0f0m — Conversa</span><span class="btns" aria-hidden="true"><img class="px" src="emily-is-away/botoes.png" alt=""></span></div>
+    <div class="bar"><img class="ico px" src="emily-is-away/ico_pato.png" alt=""><span class="t" id="titulo-chat">kaua0f0m — Conversa</span><span class="btns" aria-hidden="true"><img class="px" src="emily-is-away/botoes.png" alt=""></span></div>
     <div class="corpo">
+      <div class="abas" id="abas" role="tablist" aria-label="Com qual kaua0f0m conversar"></div>
       <div class="icone" id="icone-ele" aria-hidden="true"></div>
       <div class="log poco" id="log" aria-live="polite"></div>
       <div class="icone eu" id="icone-eu" aria-hidden="true"></div>
@@ -198,33 +203,69 @@
   iconeEle.style.backgroundPosition = pos(GATO, iconeEle.clientWidth);
   addEventListener('resize', () => { iconeEle.style.backgroundPosition = pos(GATO, iconeEle.clientWidth); });
 
-  /* ===== conversa: você escolhe o que perguntar; cada resposta volta para o menu e às vezes puxa outro assunto.
-     As suas falas são digitadas como no jogo, com um erro de letra vizinha (teclado ABNT) apagado na hora. ===== */
+  /* ===== conversa: três kaua0f0m de épocas diferentes, cada um com o seu menu de perguntas.
+     Cada resposta volta para o menu e às vezes puxa outro assunto. As suas falas são digitadas como no jogo,
+     com um erro de letra vizinha (teclado ABNT) apagado na hora. ===== */
   const ME = 'você', THEM = 'kaua0f0m', IA = 'claude';
-  const PERGUNTAS = {
-    comprar:   {q:'precisa comprar o jogo?', r:['o 1º, que é este, não. é de graça na steam', 'se eu voltar pro segundo ou pro terceiro, aí sim']},
-    erros:     {q:'traduziram os erros de digitação??', r:['sim, e ele ainda calibra pro teclado abnt :)', 'repara que vc mesmo tá errando letra vizinha aqui'], abre:['musicas']},
-    musicas:   {q:'e as letras de música dos perfis?', r:['ficaram em inglês, por escolha minha', 'o claude tinha traduzido elas no começo', 'o que é irônico se eu te contar que ele já fez birra por letra com copyright antes', 'e tb por uma piada de uma personagem que disse, de brincadeira, que era menor de idade (ela não era)'], abre:['quem', 'hush']},
-    quem:      {q:'quem é claude??', r:['um amigo meu... de bem depois de 2006', 'xiii, quebrei a linha do tempo', 'vc não ouviu nada de mim'], abre:['ia']},
-    hush:      {q:'e o que é hush hush?', r:['outra visual novel que eu traduzi', 'só que ela ainda nem existe nessa época', 'xiii, quebrei a linha do tempo de novo. finge que eu não falei nada']},
-    porque:    {q:'por que esse jogo?', r:['pq não? ele é dahora pô!', 'mas falando sério, dps que eu traduzi o primeiro com IA deu vontade de tirar do papel todos os meus sonhos antigos de tradução', ['e deu nesses ', ['jogos que tão lá na página inicial', 'index.html#projetos']]]},
-    triste:    {q:'o jogo é triste?', r:['vc é triste?', 'se for, receba um abraço virtual. estamos nessa juntos']},
-    windows:   {q:'o windows reclamou do .exe', r:['e do que que ele não reclama?', ['mas falando sério, o ', ['código-fonte', 'https://github.com/kaua0f0m/emily-is-away-ptbr'], ' é livre se vc tiver alguma dúvida'], 'dá até pra rodar pelo cmd mesmo']},
-    ruim:      {q:'e se der ruim?', r:['joga tudo no lixo', 'ou roda o instalador de novo e escolhe a opção 2, que volta tudo pro inglês']},
-    minusculo: {q:'por que tá tudo minúsculo e com vc/tb?', r:['uai, tu acabou de escrever minúsculo tb'], abre:['escrever']},
-    escrever:  {q:'mas eu não posso escrever, só tem uns botões com coisa pré-escrita', r:['a ilusão de escolha é algo doce', 'boas-vindas à parábola.']},
-    ia:        {q:'foi feito por IA?', r:['péraí, vou chamar um amigo pro grupo'], ia:true},
-    ausente:   {q:'tá ocupado?', r:[], ausente:true},
-    erro:      {q:'achei um erro na tradução', r:[['abre uma ', ['issue lá no github', 'https://github.com/kaua0f0m/emily-is-away-ptbr/issues'], ' que eu arrumo'], 'com print, se der. e com o capítulo']},
-    emily:     {q:'a emily é de verdade?', r:['tão de verdade quanto qualquer pessoa que já te deixou no vácuo']},
-    tempo:     {q:'quanto tempo leva pra zerar?', r:['uma tarde', 'mais, se vc ficar encarando a tela pensando no que responder']},
+  const CHATS = {
+    '2002': {   // ainda era um bebê
+      oi:['gugu'],
+      perguntas:{
+        oi:     {q:'oi?', r:['gugu dadá']},
+        falar:  {q:'vc sabe falar?', r:['bububu']},
+        quem:   {q:'quem tá digitando aí?', r:['asdfghjkl']},
+        jogo:   {q:'traduz um jogo pra mim?', r:['ffffffffffffffffffffffffffff', 'dadá']},
+        pais:   {q:'cadê seus pais?', r:[], sys:'kaua0f0m está ausente: trocando a fralda', depois:['gugu']},
+        futuro: {q:'vc vai traduzir jogo quando crescer?', r:['mamá', '*baba no teclado*']},
+      },
+      ordem:['oi', 'falar', 'quem', 'jogo', 'pais', 'futuro'],
+      fim:{q:'tchau, neném', r:['buá']},
+    },
+    '2015': {   // entra no papel de um adolescente do jogo, lá pelos anos 2000
+      oi:['oiii', 'finalmente alguém online', 'a internet discada caiu 3 vezes hj'],
+      perguntas:{
+        festa:   {q:'vai na festa sexta?', r:['depende se minha mãe liberar', 'e se ela não precisar do telefone justo na hora kkk']},
+        cd:      {q:'me grava um cd?', r:['manda a lista', 'mas se passar de 80 minutos não cabe hein', 'e nada de música repetida']},
+        perfil:  {q:'viu meu perfil novo?', r:['vi. letra de música de novo né', 'tá tudo bem aí?']},
+        facul:   {q:'já mandou a inscrição da faculdade?', r:['ainda não', 'tô travado na redação', 'queria que alguém escrevesse por mim'], abre:['claude']},
+        claude:  {q:'conhece um tal de claude?', r:['claude? um amigo meu... de bem depois de 2006', 'xiii, quebrei a linha do tempo', 'vc não ouviu nada de mim']},
+        ausente: {q:'por que vc vive com mensagem de ausente?', r:['mensagem de ausente é um estilo de vida', 'e escolher a letra certa pra ela leva uns 40 minutos']},
+        gosta:   {q:'tá gostando de alguém?', r:['pergunta perigosa', '...', 'próxima pergunta']},
+      },
+      ordem:['festa', 'cd', 'perfil', 'facul', 'ausente', 'gosta'],
+      fim:{q:'falou, até amanhã', r:['preciso sair mesmo', 'minha mãe vai usar o telefone']},
+    },
+    '2026': {   // o de agora, que responde sério (ou quase)
+      oi:['oi!', 'traduzi o emily is away todo pra pt-br', 'pergunta o que quiser (dentro dessas opções aí kkk)'],
+      perguntas:{
+        comprar:   {q:'precisa comprar o jogo?', r:['o 1º, que é este, não. é de graça na steam', 'se eu voltar pro segundo ou pro terceiro, aí sim']},
+        erros:     {q:'traduziram os erros de digitação??', r:['sim, e ele ainda calibra pro teclado abnt :)', 'repara que vc mesmo tá errando letra vizinha aqui'], abre:['musicas']},
+        musicas:   {q:'e as letras de música dos perfis?', r:['ficaram em inglês, por escolha minha', 'o claude tinha traduzido elas no começo', 'o que é irônico se eu te contar que ele já fez birra por letra com copyright antes', 'e tb por uma piada de uma personagem que disse, de brincadeira, que era menor de idade (ela não era)', 'inclusive essa explicação aqui em cima foi cortada pelo claude tb. um dia desses eu mexo.'], abre:['quem']},
+        quem:      {q:'quem é claude??', r:['a IA da anthropic que fez a tradução comigo', 'quer falar com ele? pergunta se foi feito por IA'], abre:['ia']},
+        porque:    {q:'por que esse jogo?', r:['pq não? ele é dahora pô!', 'mas falando sério, dps que eu traduzi o primeiro com IA deu vontade de tirar do papel todos os meus sonhos antigos de tradução', ['e deu nesses ', ['jogos que tão lá na página inicial', 'index.html#projetos']]]},
+        triste:    {q:'o jogo é triste?', r:['vc é triste?', 'se for, receba um abraço virtual. estamos nessa juntos']},
+        windows:   {q:'o windows reclamou do .exe', r:['e do que que ele não reclama?', ['mas falando sério, o ', ['código-fonte', 'https://github.com/kaua0f0m/emily-is-away-ptbr'], ' é livre se vc tiver alguma dúvida'], 'dá até pra rodar pelo cmd mesmo']},
+        ruim:      {q:'e se der ruim?', r:['joga tudo no lixo', 'ou roda o instalador de novo e escolhe a opção 2, que volta tudo pro inglês']},
+        minusculo: {q:'por que tá tudo minúsculo e com vc/tb?', r:['uai, tu acabou de escrever minúsculo tb'], abre:['escrever']},
+        escrever:  {q:'mas eu não posso escrever, só tem uns botões com coisa pré-escrita', r:['a ilusão de escolha é algo doce', 'boas-vindas à parábola.']},
+        ia:        {q:'foi feito por IA?', r:['péraí, vou chamar um amigo pro grupo'], ia:true},
+        ocupado:   {q:'tá ocupado?', r:[], sys:'kaua0f0m está ausente: fui jantar, volto já', depois:['zoeira, tô aqui', 'não resisti, o jogo chama emily is away né']},
+        erro:      {q:'achei um erro na tradução', r:[['abre uma ', ['issue lá no github', 'https://github.com/kaua0f0m/emily-is-away-ptbr/issues'], ' que eu tento arrumar, se o claude já n tiver morto'], 'com print, se der. e com o capítulo']},
+        emily:     {q:'a emily é de verdade?', r:['tão de verdade quanto qualquer pessoa que já te deixou no vácuo']},
+        tempo:     {q:'quanto tempo leva pra zerar?', r:['uma tarde', 'mais, se vc ficar encarando a tela pensando no que responder']},
+      },
+      ordem:['comprar', 'erros', 'porque', 'triste', 'minusculo', 'ia', 'windows', 'ruim', 'ocupado', 'emily', 'tempo', 'erro'],
+      fim:{q:'valeu, falou!', r:['boa jogatina =]']},
+    },
   };
-  const ORDEM = ['comprar', 'erros', 'porque', 'triste', 'minusculo', 'ia', 'windows', 'ruim', 'ausente', 'emily', 'tempo', 'erro'];
   const VISIVEIS = 4;
 
   const log = document.getElementById('log'), field = document.getElementById('field'), opts = document.getElementById('opts'), status = document.getElementById('status');
+  const abas = document.getElementById('abas'), titulo = document.getElementById('titulo-chat');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+  // trocar de aba encerra a conversa anterior: as esperas dela param no meio
+  let sessao = 0; const PARAR = {};
+  const wait = ms => { const t = sessao; return new Promise((res, rej) => setTimeout(() => t === sessao ? res() : rej(PARAR), reduce ? 0 : ms)); };
   function line(who, text){
     const p = document.createElement('p');
     if (who === 'sys'){ p.className = 'sys'; p.textContent = text; }
@@ -263,54 +304,61 @@
   async function fala(quem, textos){
     for (const t of textos){
       const tam = (Array.isArray(t) ? t.flat().join('') : t).length;
-      status.textContent = quem + ' está digitando...'; await wait(700 + tam*22); status.innerHTML = '&nbsp;';
+      status.textContent = quem + ' está digitando...'; await wait(700 + Math.min(tam, 60)*22); status.innerHTML = '&nbsp;';
       line(quem, t); await wait(260);
     }
   }
-  let feitas = new Set(), fila = [...ORDEM], n = 0;
-  function menu(){
+  function menu(C, feitas, fila){
     opts.innerHTML = '';
     const escolhas = fila.filter(id => !feitas.has(id)).slice(0, VISIVEIS);
     return new Promise(res => {
-      escolhas.forEach(id => { const b = document.createElement('button'); b.type = 'button'; b.textContent = PERGUNTAS[id].q;
+      escolhas.forEach(id => { const b = document.createElement('button'); b.type = 'button'; b.textContent = C.perguntas[id].q;
         b.onclick = () => { opts.innerHTML = ''; res(id); }; opts.appendChild(b); });
-      const fim = document.createElement('button'); fim.type = 'button'; fim.className = 'fim'; fim.textContent = 'valeu, falou!';
+      const fim = document.createElement('button'); fim.type = 'button'; fim.className = 'fim'; fim.textContent = C.fim.q;
       fim.onclick = () => { opts.innerHTML = ''; res(null); }; opts.appendChild(fim);
     });
   }
-  async function responder(id){
-    const P = PERGUNTAS[id];
-    feitas.add(id);
-    line(ME, await type(comErro(P.q, ++n * 7 + id.length)));
-    if (P.ausente){
-      await wait(500); line('sys', 'kaua0f0m está ausente: fui jantar, volto já');
-      await wait(2200); await fala(THEM, ['zoeira, tô aqui', 'não resisti, o jogo chama emily is away né']);
-    } else await fala(THEM, P.r);
-    if (P.ia){
-      await wait(500); line('sys', 'claude entrou na conversa.');
-      await fala(IA, ['oi! sim, fui eu que traduzi', 'o kaua revisou e mandou refazer o que ficou com cara de tradução', 'os erros de digitação são de propósito, tá? eu juro', 'e sobre as letras de música... foi mal kkk']);
-      await wait(400); line('sys', 'claude saiu.');
-      await fala(THEM, ['e aí, convencido?']);
-    }
-    // assunto puxa assunto: o que abriu entra no começo da fila
-    if (P.abre) fila = [...P.abre.filter(a => !feitas.has(a)), ...fila.filter(a => !P.abre.includes(a))];
-  }
-  async function run(){
-    await fala(THEM, ['oi!', 'traduzi o emily is away todo pra pt-br', 'pergunta o que quiser (dentro dessas opções aí kkk)']);
+  async function conversa(ano){
+    const C = CHATS[ano];
+    let feitas = new Set(), fila = [...C.ordem], n = 0;
+    await fala(THEM, C.oi);
     while (true){
-      const id = await menu();
+      const id = await menu(C, feitas, fila);
       if (id === null){
-        line(ME, await type(comErro('valeu, falou!', 3)));
-        await fala(THEM, ['boa jogatina =]']); await wait(500); line('sys', 'kaua0f0m saiu.');
+        line(ME, await type(comErro(C.fim.q, 3)));
+        await fala(THEM, C.fim.r); await wait(500); line('sys', 'kaua0f0m saiu.');
         const de_novo = document.createElement('button'); de_novo.type = 'button'; de_novo.textContent = 'chamar o kaua0f0m de novo';
-        de_novo.onclick = () => { opts.innerHTML = ''; log.innerHTML = ''; feitas = new Set(); fila = [...ORDEM]; run(); }; opts.appendChild(de_novo);
+        de_novo.onclick = () => abrir(ano); opts.appendChild(de_novo);
         return;
       }
-      await responder(id);
-      if (fila.every(id => feitas.has(id))){ await fala(THEM, ['acabou meu repertório kkk']); }
+      const P = C.perguntas[id];
+      feitas.add(id);
+      line(ME, await type(comErro(P.q, ++n * 7 + id.length)));
+      await fala(THEM, P.r);
+      if (P.sys){ await wait(500); line('sys', P.sys); await wait(2200); await fala(THEM, P.depois || []); }
+      if (P.ia){
+        await wait(500); line('sys', 'claude entrou na conversa.');
+        await fala(IA, ['oi! sim, fui eu que traduzi', 'o kaua revisou e mandou refazer o que ficou com cara de tradução', 'os erros de digitação são de propósito, tá? eu juro', 'e sobre as letras de música... foi mal kkk']);
+        await wait(400); line('sys', 'claude saiu.');
+        await fala(THEM, ['e aí, convencido?']);
+      }
+      // assunto puxa assunto: o que abriu entra no começo da fila
+      if (P.abre) fila = [...P.abre.filter(a => !feitas.has(a)), ...fila.filter(a => !P.abre.includes(a))];
+      if (fila.every(f => feitas.has(f))) await fala(THEM, ano === '2002' ? ['gugu?'] : ['acabou meu repertório kkk']);
     }
   }
-  run();
+  function abrir(ano){
+    sessao++;
+    log.innerHTML = ''; opts.innerHTML = ''; setField(''); status.innerHTML = '&nbsp;';
+    titulo.textContent = `kaua0f0m (${ano}) — Conversa`;
+    abas.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.ano === ano));
+    conversa(ano).catch(e => { if (e !== PARAR) throw e; });
+  }
+  Object.keys(CHATS).forEach(ano => {
+    const b = document.createElement('button'); b.type = 'button'; b.role = 'tab'; b.dataset.ano = ano; b.textContent = `kaua0f0m (${ano})`;
+    b.onclick = () => abrir(ano); abas.appendChild(b);
+  });
+  abrir('2026');
 })();
 </script>
 </body>
