@@ -289,7 +289,7 @@
     combo++; swing = {d:f.d, t:now};
     bursts.push({x:tx, y:ty, t:now, lab, col:COL[f.d], tcol:col});
     for (let j = 0; j < 7; j++){ const a = (Math.random() - .5)*1.6 - (high(f.d) ? .5 : .2);
-      shards.push({x:tx, y:ty, vx:side(f.d)*Math.cos(a)*u*(5 + Math.random()*5), vy:Math.sin(a)*u*(5 + Math.random()*4), r:Math.random()*6, t:now, c:j % 2 ? COL[f.d] : INK}); }
+      shards.push({x:tx, y:ty, vx:side(f.d)*Math.cos(a)*u*(5 + Math.random()*5), vy:Math.sin(a)*u*(5 + Math.random()*4), r:Math.random()*6, t:now, c:j % 2 ? COL[f.d] : '#f4f1ff'}); }
   }
 
   /* --- fundo: cidade em silhueta, janelas piscando na batida, chão com faixas --- */
@@ -315,28 +315,28 @@
       ctx.strokeStyle = COL[d]; ctx.globalAlpha = .5; ctx.lineWidth = u*.05; ctx.beginPath(); ctx.arc(x, y, u*.5*s, 0, Math.PI*2); ctx.stroke(); ctx.globalAlpha = 1; }
   }
 
-  /* --- inimigo: bola de ruído espinhosa com dois olhos bravos; os do alto voam, os de baixo pulam --- */
+  /* --- inimigo: bola de ruído branca e espinhosa com dois olhos bravos; os do alto voam, os de baixo pulam --- */
   function ruido(x, y, d, now, seed){
     const hi = high(d), t = now*9 + seed;
     if (hi) y += Math.sin(t*.8)*u*.08; else y -= Math.abs(Math.sin(t*.55))*u*.28;
     ctx.save(); ctx.translate(x, y); ctx.scale(-side(d), 1);   // olha para o centro
-    if (hi){ const fl = Math.sin(t*2)*.6; ctx.fillStyle = '#e9e6ff';
+    if (hi){ const fl = Math.sin(t*2)*.6; ctx.fillStyle = COL[d];
       for (const s of [-1, 1]){ ctx.save(); ctx.rotate(s*.3 + fl*s*.4); ctx.beginPath(); ctx.moveTo(0, -u*.1); ctx.lineTo(s*u*.2, -u*.62); ctx.lineTo(s*u*.48, -u*.38); ctx.closePath(); ctx.fill(); ctx.restore(); } }
     ctx.beginPath();
     for (let i = 0; i < 14; i++){ const a = i/14*Math.PI*2 + Math.sin(t*.3)*.08, r = u*(i % 2 ? .3 : .42) + Math.sin(t + i)*u*.025;
       i ? ctx.lineTo(Math.cos(a)*r, Math.sin(a)*r) : ctx.moveTo(Math.cos(a)*r, Math.sin(a)*r); }
-    ctx.closePath(); ctx.fillStyle = INK; ctx.fill(); ctx.strokeStyle = COL[d]; ctx.lineWidth = u*.06; ctx.stroke();
+    ctx.closePath(); ctx.fillStyle = '#f4f1ff'; ctx.fill(); ctx.strokeStyle = COL[d]; ctx.lineWidth = u*.06; ctx.stroke();
     // estática dentro
-    ctx.fillStyle = 'rgba(255,255,255,.25)';
+    ctx.fillStyle = 'rgba(21,18,42,.22)';
     for (let i = 0; i < 5; i++){ const k = (Math.sin(t*3 + i*7)*.5 + .5); ctx.fillRect(-u*.2 + k*u*.3, -u*.18 + i*u*.08, u*.1, u*.025); }
     // olhos
-    for (const ex of [-.11, .1]){ ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(ex*u - u*.02, -u*.04, u*.085, u*.07, 0, 0, Math.PI*2); ctx.fill();
-      ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(ex*u - u*.05, -u*.03, u*.035, 0, Math.PI*2); ctx.fill(); }
-    ctx.strokeStyle = '#fff'; ctx.lineWidth = u*.035; ctx.beginPath(); ctx.moveTo(-u*.22, -u*.17); ctx.lineTo(-u*.04, -u*.11); ctx.moveTo(u*.2, -u*.17); ctx.lineTo(u*.03, -u*.11); ctx.stroke();
+    for (const ex of [-.11, .1]){ ctx.fillStyle = INK; ctx.beginPath(); ctx.ellipse(ex*u - u*.02, -u*.04, u*.085, u*.07, 0, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ex*u - u*.05, -u*.03, u*.035, 0, Math.PI*2); ctx.fill(); }
+    ctx.strokeStyle = INK; ctx.lineWidth = u*.035; ctx.beginPath(); ctx.moveTo(-u*.22, -u*.17); ctx.lineTo(-u*.04, -u*.11); ctx.moveTo(u*.2, -u*.17); ctx.lineTo(u*.03, -u*.11); ctx.stroke();
     ctx.restore();
   }
 
-  /* --- personagem original: moletom amarelo, capuz com visor-equalizador, fones rosa, cachecol ciano e baqueta --- */
+  /* --- personagem original: moletom amarelo, capuz rosa com visor-equalizador, fones ciano, cachecol ciano e baqueta --- */
   // pulo: sobe um pouco antes de cada nota alta e desce logo depois do golpe
   function pulo(now){
     let j = 0; const UP = .13, DOWN = .26;
@@ -384,13 +384,13 @@
     ctx.fillStyle = CYAN; ctx.beginPath(); ctx.roundRect(-u*.3, shY - u*.06, u*.62, u*.17, u*.08); ctx.fill();   // volta do cachecol
     // cabeça: capuz + visor com equalizador
     const hx = u*.04, hy = shY - u*.42;
-    ctx.fillStyle = GOLD; ctx.beginPath(); ctx.arc(hx, hy, u*.46, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = PINK; ctx.beginPath(); ctx.arc(hx, hy, u*.46, 0, Math.PI*2); ctx.fill();
     ctx.fillStyle = INK; ctx.beginPath(); ctx.roundRect(hx - u*.12, hy - u*.2, u*.5, u*.36, u*.14); ctx.fill();
     const eq = hurt ? [.2,.2,.2,.2] : [0,1,2,3].map(i => .25 + .75*Math.abs(Math.sin(now*6 + i*1.3))*(.5 + (1 - beat)*.5));
     eq.forEach((v, i) => { ctx.fillStyle = hurt ? '#ff4d5e' : (i % 2 ? PINK : CYAN); const bh = u*.24*v; ctx.fillRect(hx - u*.04 + i*u*.095, hy + u*.1 - bh, u*.06, bh); });
     // fone
-    ctx.fillStyle = PINK; ctx.beginPath(); ctx.arc(hx - u*.3, hy, u*.17, 0, Math.PI*2); ctx.fill();
-    ctx.strokeStyle = PINK; ctx.lineWidth = u*.07; ctx.beginPath(); ctx.arc(hx - u*.05, hy, u*.46, Math.PI*1.08, Math.PI*1.62); ctx.stroke();
+    ctx.fillStyle = CYAN; ctx.beginPath(); ctx.arc(hx - u*.3, hy, u*.17, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = CYAN; ctx.lineWidth = u*.07; ctx.beginPath(); ctx.arc(hx - u*.05, hy, u*.46, Math.PI*1.08, Math.PI*1.62); ctx.stroke();
     ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(hx - u*.3, hy, u*.07, 0, Math.PI*2); ctx.fill();
     // braço da frente + baqueta
     const sx = u*.12, sy = shY + u*.18, ex = sx + Math.cos(arm)*u*.75, ey = sy + Math.sin(arm)*u*.75;
