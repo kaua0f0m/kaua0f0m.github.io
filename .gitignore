@@ -3,3 +3,6 @@
 node_modules/
 .wrangler/
 *.local.*
+
+# extras locais do Hush Hush
+hush-hush-local/
