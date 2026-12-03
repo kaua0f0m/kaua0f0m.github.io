@@ -35,18 +35,10 @@
   .logo-aim{display:block; width:100%; height:auto; border:0}
   .entrar h1{font:400 30px/1 "Forced"; color:var(--azul2); text-align:center; margin:14px 0 4px}
   .entrar .ia-tag{display:table; margin:0 auto 12px; font-size:12px; color:var(--muted); border:1px dashed var(--muted); padding:0 6px}
-  .campo{display:block; margin-top:12px; font:400 15px "Forced"; color:#333}
-  .campo input{display:block; width:100%; margin-top:4px; font:15px Tahoma, sans-serif; padding:7px 8px; outline:0; background:#fff; border:4px solid var(--cinza); border-right-color:#f2f1ea; border-bottom-color:#f2f1ea}
-  .campo input:focus{border-color:#7a9cd8 #dfe8fa #dfe8fa #7a9cd8}
   .xp-btn{font:400 16px "Forced"; color:#111; padding:6px 20px; cursor:pointer; border:2px solid #003c74; border-radius:4px; background:linear-gradient(180deg, #fff, #ece9d8 85%, #d8d2bd)}
   .xp-btn:hover{box-shadow:inset 0 0 0 2px #f8b636}
-  .linha-btn{display:flex; justify-content:flex-end; margin-top:14px}
-  .resultado{margin-top:14px; min-height:96px; display:flex; gap:12px; align-items:center; font-size:14px; line-height:1.4}
-  .resultado img{width:72px; height:72px; flex:none; border:3px solid var(--azul2); background:#fff}
-  .resultado b{font:400 16px "Forced"; color:var(--azul2); display:block}
-  .todos{display:grid; grid-template-columns:repeat(auto-fill, 40px); gap:4px; margin-top:10px}
-  .todos i{width:40px; height:40px; background:url("emily-is-away/icones.png") 0 0/400px auto; image-rendering:pixelated}
-  .dica{font-size:13px; color:var(--muted); margin-top:10px; line-height:1.45}
+  .dica{font-size:13px; color:var(--muted); margin-top:10px; line-height:1.45; text-align:center}
+  .entrar-baixar{display:flex; justify-content:center; margin-top:18px}
 
   /* ---------- conversa ---------- */
   .chat .corpo{display:grid; grid-template-columns:84px minmax(0,1fr); gap:14px 16px}
@@ -55,7 +47,9 @@
   .log{height:330px; overflow-y:auto; padding:10px 12px; font-size:15px; line-height:1.5}
   .log p{margin:2px 0}
   .log .n{font-weight:700}
-  .log .them .n{color:#c8302c} .log .me .n{color:#1c5fe8}
+  .log .them .n{color:#c8302c} .log .me .n{color:#1c5fe8} .log .ia .n{color:#1f8a3a}
+  .log a{color:#1c5fe8}
+  .opts .fim{border-left-color:#c8302c; color:#555}
   .log .sys{color:var(--muted); font-style:italic; text-align:center; margin-top:8px}
   .digitar{display:flex; flex-direction:column}
   .campo-chat{min-height:64px; padding:10px 12px; font-size:15px}
@@ -127,14 +121,8 @@
       <img class="logo-aim px" src="emily-is-away/aim_logo.png" alt="Emily is Away">
       <h1>em português.</h1>
       <span class="ia-tag">feita com Claude Code</span>
-      <form id="form-entrar" autocomplete="off">
-        <label class="campo">Nome de tela<input id="nome-tela" maxlength="24" spellcheck="false" placeholder="ex.: kappa"></label>
-        <label class="campo">Senha<input type="password" value="emily" disabled aria-disabled="true"></label>
-        <div class="linha-btn"><button class="xp-btn" type="submit">Entrar</button></div>
-      </form>
-      <div class="resultado" id="resultado" aria-live="polite"></div>
-      <p class="dica">No jogo, alguns nomes de tela desbloqueiam ícones secretos. As regras aqui são as mesmas do jogo, tiradas do código dele.</p>
-      <p class="dica"><a href="#leia">Quer só baixar a tradução? Vá para o Leia-me.</a></p>
+      <div class="entrar-baixar"><a class="baixar" href="https://github.com/kaua0f0m/emily-is-away-ptbr/releases/latest" target="_blank" rel="noopener">Baixar a tradução</a></div>
+      <p class="dica"><a href="#leia">Como instalar? Veja o Leia-me.</a></p>
     </div>
   </section>
 
@@ -171,7 +159,7 @@
         <ul class="list">
           <li>Os 5 capítulos inteiros, as opções de resposta, os perfis e a interface.</li>
           <li>O jogo digita as suas respostas letra por letra, com erros de digitação e apagadas de propósito. Na tradução, os erros foram refeitos em português, com letras vizinhas no teclado.</li>
-          <li>As citações de músicas e jogos dos ícones de perfil foram traduzidas, e as que rimam continuam rimando.</li>
+          <li>As letras de música dos perfis ficaram em inglês, como no original.</li>
           <li>O chat segue o jeito de escrever da época: minúsculas, "vc", "tb", "pq" e pouca pontuação. Os nomes ficam em inglês.</li>
         </ul>
         <h2 style="margin-top:18px"><img class="px" src="emily-is-away/ico_boneco.png" alt="">Créditos</h2>
@@ -203,80 +191,123 @@
   const tick = () => clock.textContent = new Date().toLocaleTimeString('pt-BR', {timeZone:'America/Sao_Paulo', hour:'2-digit', minute:'2-digit'});
   tick(); setInterval(tick, 10000);
 
-  /* ===== ícones: posição na folha (10 por linha, 100px cada) ===== */
-  const SEG = {"itens": [{"n": 66, "label": "emily's", "palavras": [["password123", "="], ["emerly35", "="]], "i": 0}, {"n": 67, "label": "julie's", "palavras": [["jules", "~"], ["julie", "~"]], "i": 1}, {"n": 68, "label": "travis's", "palavras": [["travis", "~"]], "i": 2}, {"n": 69, "label": "brad's", "palavras": [["brad", "~"]], "i": 3}, {"n": 70, "label": "robot loves kitty", "palavras": [["robot", "~"], ["kitty", "~"]], "i": 4}, {"n": 71, "label": "hjtenchi", "palavras": [["hjtenchi", "~"]], "i": 5}, {"n": 72, "label": "chilled chaos", "palavras": [["chilledchaos", "~"]], "i": 6}, {"n": 73, "label": "kappa", "palavras": [["kappa", "~"], ["twitch", "~"], ["unlock", "~"]], "i": 7}, {"n": 74, "label": "binding of isaac", "palavras": [["biblethump", "~"], ["isaac", "~"], ["binding", "~"]], "i": 8}, {"n": 75, "label": "zelda", "palavras": [["zelda", "~"], ["hyrule", "~"], ["triforce", "~"], ["game", "~"]], "i": 9}, {"n": 76, "label": "crafting", "palavras": [["notch", "~"], ["creeper", "~"], ["minecraft", "~"]], "i": 10}, {"n": 77, "label": "\nicon unlocked", "palavras": [["halflife", "~"], ["confirmed", "~"], ["lambda", "~"], ["gordan", "~"], ["freeman", "~"]], "i": 11}, {"n": 78, "label": "fallout", "palavras": [["fallout", "~"], ["vaultboy", "~"], ["wasteland", "~"]], "i": 12}, {"n": 79, "label": "borderlands", "palavras": [["borderlands", "~"], ["pandora", "~"], ["vaulthunter", "~"]], "i": 13}, {"n": 80, "label": "dota", "palavras": [["dota", "~"], ["valve", "~"], ["ancient", "~"]], "i": 14}, {"n": 81, "label": "bioshock", "palavras": [["daddy", "~"], ["bioshock", "~"], ["andrew", "~"], ["ryan", "~"]], "i": 15}, {"n": 82, "label": "cibele", "palavras": [["cibele", "~"], ["valtameri", "~"]], "i": 16}, {"n": 83, "label": "actual sunlight", "palavras": [["sunlight", "~"], ["willoneill", "~"], ["actual", "~"]], "i": 17}, {"n": 84, "label": "the walking dead", "palavras": [["walkingdead", "~"], ["telltale", "~"], ["zombie", "~"]], "i": 18}, {"n": 85, "label": "the stanley parable", "palavras": [["stanley", "~"], ["parable", "~"], ["story", "~"], ["cheat", "~"]], "i": 19}, {"n": 86, "label": "disco dodgeball", "palavras": [["disco", "~"], ["dodgeball", "~"], ["82apps", "~"]], "i": 20}, {"n": 87, "label": "elegy for a dead world", "palavras": [["elegy", "~"], ["popcannibal", "~"], ["deadworld", "~"]], "i": 21}, {"n": 88, "label": "job simulator", "palavras": [["jobbot", "~"], ["simulator", "~"], ["owlchemy", "~"]], "i": 22}, {"n": 89, "label": "mushroom 11", "palavras": [["shroom", "~"], ["untame", "~"]], "i": 23}, {"n": 90, "label": "coheed and cambria", "palavras": [["grimecraft", "~"], ["coheed", "~"], ["cambria", "~"]], "i": 24}, {"n": 91, "label": "radiohead", "palavras": [["radio", "~"], ["thief", "~"]], "i": 25}, {"n": 92, "label": "nine inch nails", "palavras": [["teeth", "~"], ["nineinch", "~"], ["nail", "~"]], "i": 26}, {"n": 93, "label": "death from above 1979", "palavras": [["fromabove", "~"], ["1979", "~"]], "i": 27}, {"n": 94, "label": "prodigy", "palavras": [["prodigy", "~"], ["outnumbered", "~"], ["outgunned", "~"]], "i": 28}, {"n": 95, "label": "daft punk", "palavras": [["daft", "~"], ["discovery", "~"], ["punk", "~"]], "i": 29}, {"n": 96, "label": "interpol", "palavras": [["interpol", "~"], ["brightlights", "~"]], "i": 30}, {"n": 97, "label": "the strokes", "palavras": [["stroke", "~"], ["isthisit", "~"]], "i": 31}, {"n": 98, "label": "modest mouse", "palavras": [["modest", "~"], ["mouse", "~"], ["antartica", "~"]], "i": 32}, {"n": 99, "label": "snow patrol", "palavras": [["snow", "~"], ["patrol", "~"], ["allover", "~"]], "i": 33}, {"n": 100, "label": "arcade fire", "palavras": [["arcade", "~"], ["fire", "~"], ["funeral", "~"]], "i": 34}, {"n": 101, "label": "sigur ros", "palavras": [["sigur", "~"], ["iceland", "~"], ["agaetis", "~"], ["byrjun", "~"]], "i": 35}, {"n": 102, "label": "freddy fazbear", "palavras": [["fivenights", "~"], ["freddy", "~"], ["fazbear", "~"], ["toonster", "~"], ["2mas", "~"]], "i": 36}, {"n": 103, "label": "elder scrolls: morrowind", "palavras": [["elder", "~"], ["scrolls", "~"], ["morrowind", "~"], ["cybarian", "~"]], "i": 37}, {"n": 104, "label": "hotline miami", "palavras": [["hotline", "~"], ["miami", "~"], ["minisvet", "~"], ["gr4ybyt3", "~"]], "i": 38}, {"n": 105, "label": "undertale", "palavras": [["under", "~"], ["flowey", "~"], ["bobbysmiles", "~"]], "i": 39}, {"n": 106, "label": "crash bandicoot", "palavras": [["crash", "~"], ["bandicoot", "~"], ["galco", "~"]], "i": 40}, {"n": 107, "label": "kingdom hearts", "palavras": [["kingdom", "~"], ["hearts", "~"], ["rogerxblake", "~"], ["bloodberry", "~"]], "i": 41}, {"n": 108, "label": "kinda funny videos", "palavras": [["kinda", "~"], ["funny", "~"]], "i": 42}, {"n": 109, "label": "jack septic eye", "palavras": [["septiceye", "~"], ["jackseptic", "~"]], "i": 43}, {"n": 110, "label": "\nicon unlocked", "palavras": [["doge", "~"], ["rogerxblake", "~"], ["much", "~"]], "i": 44}, {"n": 111, "label": "kreygasm", "palavras": [["kreygasm", "~"], ["orgasm", "~"], ["orgy", "~"]], "i": 45}, {"n": 112, "label": "pokemon", "palavras": [["pokemon", "~"], ["pokeball", "~"], ["ashketchum", "~"], ["furiousfox", "~"], ["squirtle", "~"]], "i": 46}, {"n": 113, "label": "death cab for cutie", "palavras": [["deathcab", "~"], ["cutie", "~"], ["atlantic", "~"], ["farias", "~"]], "i": 47}, {"n": 114, "label": "rust", "palavras": [["rust", "~"], ["survive", "~"]], "i": 48}, {"n": 115, "label": "team fortress 2", "palavras": [["team", "~"], ["fortress", "~"]], "i": 49}, {"n": 116, "label": "portal", "palavras": [["portal", "~"], ["glad0s", "~"], ["chell", "~"]], "i": 50}, {"n": 117, "label": "grand theft auto", "palavras": [["theft", "~"], ["auto", "~"], ["vice", "~"], ["city", "~"]], "i": 51}, {"n": 118, "label": "dodger", "palavras": [["dodger", "~"], ["dexbonus", "~"]], "i": 52}, {"n": 119, "label": "ssundee", "palavras": [["sundee", "~"], ["creeper", "~"]], "i": 53}, {"n": 120, "label": "pewdiepie", "palavras": [["pew", "~"], ["diepie", "~"]], "i": 54}, {"n": 121, "label": "squeezie", "palavras": [["squeezie", "~"]], "i": 55}, {"n": 122, "label": "\nicon unlocked", "palavras": [["clippy", "~"], ["word", "~"], ["paperclip", "~"]], "i": 56}, {"n": 123, "label": "nyan cat", "palavras": [["nyan", "~"], ["cat", "~"]], "i": 57}, {"n": 124, "label": "\nicon unlocked", "palavras": [["john", "~"], ["cena", "~"], ["mytime", "~"]], "i": 58}, {"n": 125, "label": "avenged sevenfold", "palavras": [["avenged", "~"], ["sevenfold", "~"], ["fallen", "~"]], "i": 59}], "gato": 60};
+  /* ===== ícone do kaua0f0m: o gato da folha de ícones (10 por linha) ===== */
+  const GATO = 60;
   const pos = (i, tam) => `${-(i % 10) * tam}px ${-Math.floor(i / 10) * tam}px`;
   const iconeEle = document.getElementById('icone-ele'), iconeEu = document.getElementById('icone-eu');
-  iconeEle.style.backgroundPosition = pos(SEG.gato, iconeEle.clientWidth);
-  addEventListener('resize', () => { iconeEle.style.backgroundPosition = pos(SEG.gato, iconeEle.clientWidth); if (meu !== null) iconeEu.style.backgroundPosition = pos(meu, iconeEu.clientWidth); });
+  iconeEle.style.backgroundPosition = pos(GATO, iconeEle.clientWidth);
+  addEventListener('resize', () => { iconeEle.style.backgroundPosition = pos(GATO, iconeEle.clientWidth); });
 
-  /* ===== tela de entrar: as mesmas regras do jogo (minúsculas; "=" nome inteiro, "~" contém; vale o primeiro da lista) ===== */
-  let meu = null;
-  const res = document.getElementById('resultado'), campo = document.getElementById('nome-tela');
-  const ICO = i => `<img class="px" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" style="background:url(emily-is-away/icones.png) ${pos(i, 72)}/720px auto" alt="">`;
-  document.getElementById('form-entrar').addEventListener('submit', e => {
-    e.preventDefault();
-    const nome = campo.value.trim().toLowerCase();
-    if (!nome){ res.innerHTML = 'Digite um nome de tela.'; return; }
-    if (nome === 'password123'){
-      res.innerHTML = `<span><b>Todos os ícones liberados</b>Igual no jogo: essa senha libera todos de uma vez.<span class="todos">${SEG.itens.map(it => `<i style="background-position:${pos(it.i, 40)}" title="${it.label}"></i>`).join('')}</span></span>`;
-      return;
-    }
-    const achou = SEG.itens.find(it => it.palavras.some(([p, modo]) => modo === '=' ? nome === p : nome.includes(p)));
-    if (achou){
-      meu = achou.i; iconeEu.style.backgroundImage = ''; iconeEu.style.background = `#0d7bcc url(emily-is-away/icones.png) ${pos(achou.i, iconeEu.clientWidth)}/${iconeEu.clientWidth * 10}px auto no-repeat`;
-      res.innerHTML = `${ICO(achou.i)}<span><b>Ícone desbloqueado</b>${achou.label}<br><small>Ele aparece na conversa ao lado.</small></span>`;
-    } else {
-      res.innerHTML = '<span><b>Nenhum ícone secreto</b>Esse nome não desbloqueia nada. Tente o nome de um jogo ou de uma banda.</span>';
-    }
-  });
+  /* ===== conversa: você escolhe o que perguntar; cada resposta volta para o menu e às vezes puxa outro assunto.
+     As suas falas são digitadas como no jogo, com um erro de letra vizinha (teclado ABNT) apagado na hora. ===== */
+  const ME = 'você', THEM = 'kaua0f0m', IA = 'claude';
+  const PERGUNTAS = {
+    comprar:   {q:'precisa comprar o jogo?', r:['o 1º, que é este, não. é de graça na steam', 'se eu voltar pro segundo ou pro terceiro, aí sim']},
+    erros:     {q:'traduziram os erros de digitação??', r:['sim, e ele ainda calibra pro teclado abnt :)', 'repara que vc mesmo tá errando letra vizinha aqui'], abre:['musicas']},
+    musicas:   {q:'e as letras de música dos perfis?', r:['ficaram em inglês, por escolha minha', 'o claude tinha traduzido elas no começo', 'o que é irônico se eu te contar que ele já fez birra por letra com copyright antes', 'e tb por uma piada de uma personagem que disse, de brincadeira, que era menor de idade (ela não era)'], abre:['quem', 'hush']},
+    quem:      {q:'quem é claude??', r:['um amigo meu... de bem depois de 2006', 'xiii, quebrei a linha do tempo', 'vc não ouviu nada de mim'], abre:['ia']},
+    hush:      {q:'e o que é hush hush?', r:['outra visual novel que eu traduzi', 'só que ela ainda nem existe nessa época', 'xiii, quebrei a linha do tempo de novo. finge que eu não falei nada']},
+    porque:    {q:'por que esse jogo?', r:['pq não? ele é dahora pô!', 'mas falando sério, dps que eu traduzi o primeiro com IA deu vontade de tirar do papel todos os meus sonhos antigos de tradução', ['e deu nesses ', ['jogos que tão lá na página inicial', 'index.html#projetos']]]},
+    triste:    {q:'o jogo é triste?', r:['vc é triste?', 'se for, receba um abraço virtual. estamos nessa juntos']},
+    windows:   {q:'o windows reclamou do .exe', r:['e do que que ele não reclama?', ['mas falando sério, o ', ['código-fonte', 'https://github.com/kaua0f0m/emily-is-away-ptbr'], ' é livre se vc tiver alguma dúvida'], 'dá até pra rodar pelo cmd mesmo']},
+    ruim:      {q:'e se der ruim?', r:['joga tudo no lixo', 'ou roda o instalador de novo e escolhe a opção 2, que volta tudo pro inglês']},
+    minusculo: {q:'por que tá tudo minúsculo e com vc/tb?', r:['uai, tu acabou de escrever minúsculo tb'], abre:['escrever']},
+    escrever:  {q:'mas eu não posso escrever, só tem uns botões com coisa pré-escrita', r:['a ilusão de escolha é algo doce', 'boas-vindas à parábola.']},
+    ia:        {q:'foi feito por IA?', r:['péraí, vou chamar um amigo pro grupo'], ia:true},
+    ausente:   {q:'tá ocupado?', r:[], ausente:true},
+    erro:      {q:'achei um erro na tradução', r:[['abre uma ', ['issue lá no github', 'https://github.com/kaua0f0m/emily-is-away-ptbr/issues'], ' que eu arrumo'], 'com print, se der. e com o capítulo']},
+    emily:     {q:'a emily é de verdade?', r:['tão de verdade quanto qualquer pessoa que já te deixou no vácuo']},
+    tempo:     {q:'quanto tempo leva pra zerar?', r:['uma tarde', 'mais, se vc ficar encarando a tela pensando no que responder']},
+  };
+  const ORDEM = ['comprar', 'erros', 'porque', 'triste', 'minusculo', 'ia', 'windows', 'ruim', 'ausente', 'emily', 'tempo', 'erro'];
+  const VISIVEIS = 4;
 
-  /* ===== conversa: as falas de "você" são digitadas como no jogo — "<" apaga uma letra, "~" envia.
-     Os erros usam letras vizinhas no teclado. Texto original, não são falas do jogo. ===== */
-  const ME = 'você', THEM = 'kaua0f0m';
-  const SCRIPT = [
-    {them:['oi!', 'vc já jogou emily is away?']},
-    {opts:[['joguei sim, faz tempo', 'joguei d<sim, faz rmp<<<tempo~'], ['ainda não', 'aibd<<nda nao<<ão~']]},
-    {them:['traduzi ele todo pra pt-br', 'até os erros de digitação kkk']},
-    {opts:[['até as rimas?', 'atr<é as rimas?~'], ['como assim os erros?', 'como asim<<sim os erros?~']]},
-    {them:['tudo. quando a pessoa digita errado e apaga, em português também acontece', 'só que com letra vizinha no nosso teclado :p']},
-    {opts:[['e esse nome de tela aí do lado?', 'e esse nome de tela ai<í do lado?~'], ['tá, e eu baixo onde?', 'tá, e eu baico<<xo onde?~']]},
-    {them:['tenta um nome tipo kappa ou zelda lá na janela de entrar', 'o jogo tem ícone secreto pra um monte de nome', 'e pra baixar é só ir no leia-me =]']},
-    {opts:[['vou baixar agora', 'vou baic<xar agpr<<ora~'], ['valeu!', 'vakl<<leu!~']]},
-    {them:['boa jogatina']},
-    {sys:'kaua0f0m saiu.'},
-  ];
   const log = document.getElementById('log'), field = document.getElementById('field'), opts = document.getElementById('opts'), status = document.getElementById('status');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
   function line(who, text){
     const p = document.createElement('p');
     if (who === 'sys'){ p.className = 'sys'; p.textContent = text; }
-    else { p.className = who === ME ? 'me' : 'them'; const n = document.createElement('span'); n.className = 'n'; n.textContent = who + ': '; p.append(n, text); }
+    else {
+      p.className = who === ME ? 'me' : who === IA ? 'ia' : 'them';
+      const n = document.createElement('span'); n.className = 'n'; n.textContent = who + ': '; p.append(n);
+      // texto simples ou lista de pedaços, em que ['texto', 'link'] vira link
+      for (const parte of Array.isArray(text) ? text : [text]){
+        if (Array.isArray(parte)){ const a = document.createElement('a'); a.textContent = parte[0]; a.href = parte[1];
+          if (/^https?:/.test(parte[1])){ a.target = '_blank'; a.rel = 'noopener'; } p.append(a); }
+        else p.append(parte);
+      }
+    }
     log.appendChild(p); log.scrollTop = log.scrollHeight;
   }
   const caret = '<span class="caret"></span>';
   const setField = t => { field.textContent = t; field.insertAdjacentHTML('beforeend', caret); };
+  // erro de digitação: uma letra vizinha no teclado ABNT, apagada logo depois
+  const VIZ = {a:'qs', b:'vn', c:'xv', d:'sf', e:'wr', f:'dg', g:'fh', h:'gj', i:'uo', j:'hk', k:'jl', l:'kç', m:'n', n:'bm', o:'ip', p:'o', q:'w', r:'et', s:'ad', t:'ry', u:'yi', v:'cb', w:'qe', x:'zc', y:'tu', z:'x', ç:'l'};
+  function comErro(texto, semente){
+    const pos = [...texto].map((c, i) => VIZ[c] && i > 2 ? i : -1).filter(i => i >= 0);
+    if (!pos.length) return texto + '~';
+    const i = pos[semente % pos.length], viz = VIZ[texto[i]], err = viz[semente % viz.length];
+    return texto.slice(0, i) + err + '<' + texto.slice(i) + '~';
+  }
   async function type(code){
     let t = '';
     for (const ch of code){
       if (ch === '~') break;
-      if (ch === '<'){ t = t.slice(0, -1); await wait(70); }
-      else { t += ch; await wait(55 + Math.random()*70); }
+      if (ch === '<'){ await wait(160); t = t.slice(0, -1); }
+      else { t += ch; await wait(45 + Math.random()*60); }
       setField(t);
     }
-    await wait(350); setField(''); return t;
+    await wait(300); setField(''); return t;
+  }
+  async function fala(quem, textos){
+    for (const t of textos){
+      const tam = (Array.isArray(t) ? t.flat().join('') : t).length;
+      status.textContent = quem + ' está digitando...'; await wait(700 + tam*22); status.innerHTML = '&nbsp;';
+      line(quem, t); await wait(260);
+    }
+  }
+  let feitas = new Set(), fila = [...ORDEM], n = 0;
+  function menu(){
+    opts.innerHTML = '';
+    const escolhas = fila.filter(id => !feitas.has(id)).slice(0, VISIVEIS);
+    return new Promise(res => {
+      escolhas.forEach(id => { const b = document.createElement('button'); b.type = 'button'; b.textContent = PERGUNTAS[id].q;
+        b.onclick = () => { opts.innerHTML = ''; res(id); }; opts.appendChild(b); });
+      const fim = document.createElement('button'); fim.type = 'button'; fim.className = 'fim'; fim.textContent = 'valeu, falou!';
+      fim.onclick = () => { opts.innerHTML = ''; res(null); }; opts.appendChild(fim);
+    });
+  }
+  async function responder(id){
+    const P = PERGUNTAS[id];
+    feitas.add(id);
+    line(ME, await type(comErro(P.q, ++n * 7 + id.length)));
+    if (P.ausente){
+      await wait(500); line('sys', 'kaua0f0m está ausente: fui jantar, volto já');
+      await wait(2200); await fala(THEM, ['zoeira, tô aqui', 'não resisti, o jogo chama emily is away né']);
+    } else await fala(THEM, P.r);
+    if (P.ia){
+      await wait(500); line('sys', 'claude entrou na conversa.');
+      await fala(IA, ['oi! sim, fui eu que traduzi', 'o kaua revisou e mandou refazer o que ficou com cara de tradução', 'os erros de digitação são de propósito, tá? eu juro', 'e sobre as letras de música... foi mal kkk']);
+      await wait(400); line('sys', 'claude saiu.');
+      await fala(THEM, ['e aí, convencido?']);
+    }
+    // assunto puxa assunto: o que abriu entra no começo da fila
+    if (P.abre) fila = [...P.abre.filter(a => !feitas.has(a)), ...fila.filter(a => !P.abre.includes(a))];
   }
   async function run(){
-    for (const step of SCRIPT){
-      if (step.them){ for (const t of step.them){ status.textContent = THEM + ' está digitando...'; await wait(900 + t.length*25); status.innerHTML = '&nbsp;'; line(THEM, t); await wait(300); } }
-      else if (step.sys){ await wait(600); line('sys', step.sys); }
-      else if (step.opts){
-        const pick = await new Promise(res => { opts.innerHTML = '';
-          step.opts.forEach(([label, code]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
-            b.onclick = () => { opts.innerHTML = ''; res(code); }; opts.appendChild(b); }); });
-        line(ME, await type(pick));
+    await fala(THEM, ['oi!', 'traduzi o emily is away todo pra pt-br', 'pergunta o que quiser (dentro dessas opções aí kkk)']);
+    while (true){
+      const id = await menu();
+      if (id === null){
+        line(ME, await type(comErro('valeu, falou!', 3)));
+        await fala(THEM, ['boa jogatina =]']); await wait(500); line('sys', 'kaua0f0m saiu.');
+        const de_novo = document.createElement('button'); de_novo.type = 'button'; de_novo.textContent = 'chamar o kaua0f0m de novo';
+        de_novo.onclick = () => { opts.innerHTML = ''; log.innerHTML = ''; feitas = new Set(); fila = [...ORDEM]; run(); }; opts.appendChild(de_novo);
+        return;
       }
+      await responder(id);
+      if (fila.every(id => feitas.has(id))){ await fala(THEM, ['acabou meu repertório kkk']); }
     }
   }
   run();
