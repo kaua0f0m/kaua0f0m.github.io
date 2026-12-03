@@ -97,6 +97,69 @@
     footer{padding:20px 16px 26px}
   }
   @media (prefers-reduced-motion:reduce){ h1 .w{animation:none; opacity:1; transform:none; filter:none} }
+
+  /* ===== grade de traduções (cartão 2x2 no hover) e filtros ===== */
+  .barra{display:flex; justify-content:space-between; align-items:center; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--line); margin-bottom:18px; position:relative; z-index:6}
+  .barra h2{color:var(--muted); font-weight:400}
+  .barra h2 b{color:var(--text); font-weight:500}
+  .filtros{position:relative}
+  .filtros summary{list-style:none; cursor:pointer; display:flex; gap:8px; align-items:center; border:1px solid #2c2c2c; border-radius:999px; padding:6px 12px; color:#c8c8c8; transition:border-color .2s}
+  .filtros summary::-webkit-details-marker{display:none}
+  .filtros summary:hover, .filtros[open] summary{border-color:#6e6e6e; color:var(--text)}
+  .filtros summary .n{background:var(--text); color:#000; border-radius:999px; padding:0 6px; font-weight:500}
+  .filtros .menu{position:absolute; right:0; top:calc(100% + 8px); width:min(320px, 86vw); background:#0b0b0b; border:1px solid #2c2c2c; border-radius:14px; padding:14px; display:grid; gap:14px; box-shadow:0 20px 50px rgba(0,0,0,.6)}
+  .filtros .menu p{color:var(--muted); margin-bottom:8px}
+  .chips{display:flex; flex-wrap:wrap; gap:6px}
+  .chips button{font:inherit; font-size:11px; letter-spacing:.04em; text-transform:uppercase; background:none; color:#9a9a9a; border:1px solid #2c2c2c; border-radius:999px; padding:5px 10px; cursor:pointer; transition:all .15s}
+  .chips button:hover{color:var(--text); border-color:#6e6e6e}
+  .chips button[aria-pressed=true]{background:var(--text); color:#000; border-color:var(--text)}
+  .ativos{display:flex; gap:6px; flex-wrap:wrap; margin:-6px 0 16px}
+  .ativos button{font:inherit; font-size:10.5px; background:#151515; color:#c8c8c8; border:0; border-radius:999px; padding:4px 10px; cursor:pointer}
+  .ativos button::after{content:" ×"; color:var(--muted)}
+
+  .grade{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:10px; position:relative}
+  .tile{--c:#fff; position:relative; aspect-ratio:1; border:1px solid var(--line); border-radius:12px; background:#070707; display:flex; flex-direction:column; justify-content:space-between; padding:10px; transition:border-color .2s, transform .25s cubic-bezier(.2,.8,.2,1)}
+  .tile:hover, .tile.on{border-color:var(--c); z-index:5}
+  .tile .tela{position:relative; display:block; aspect-ratio:3/2; border-radius:9px / 11px; overflow:hidden; background:radial-gradient(ellipse at center, #0b130d 0%, #030604 80%); box-shadow:inset 0 0 0 3px #1a1a1a, inset 0 0 14px rgba(0,0,0,.9)}
+  .tile .tela::after{content:""; position:absolute; inset:0; background:repeating-linear-gradient(transparent 0 2px, rgba(0,0,0,.28) 2px 3px); pointer-events:none}
+  .tile canvas.ico{position:absolute; inset:0; width:100%; height:100%; image-rendering:pixelated; cursor:inherit; filter:drop-shadow(0 0 3px rgba(255,255,255,.12))}
+  .tile .nm{font-size:12.5px; font-weight:700; line-height:1.15; letter-spacing:-.01em; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+  .tile .ia-mini{position:absolute; top:8px; right:8px; width:7px; height:7px; border-radius:50%; background:var(--c); box-shadow:0 0 10px var(--c)}
+  .tile.saindo{opacity:0; transform:scale(.92)}
+
+  /* o cartão que abre no hover: 2x2, cresce para dentro da grade */
+  .pop{isolation:isolate; position:absolute; width:calc(200% + 10px); height:calc(200% + 10px); border-radius:14px; overflow:hidden; pointer-events:none; opacity:0; transform:scale(.6); transition:opacity .2s, transform .3s cubic-bezier(.2,.8,.2,1); background:var(--c); box-shadow:0 24px 60px rgba(0,0,0,.7); display:flex; flex-direction:column; justify-content:flex-end; padding:14px; color:#fff; border:1px solid var(--c)}
+  .tile[data-x=l] .pop{left:-1px} .tile[data-x=r] .pop{right:-1px}
+  .tile[data-y=t] .pop{top:-1px} .tile[data-y=b] .pop{bottom:-1px}
+  .tile[data-x=l][data-y=t] .pop{transform-origin:0 0} .tile[data-x=r][data-y=t] .pop{transform-origin:100% 0}
+  .tile[data-x=l][data-y=b] .pop{transform-origin:0 100%} .tile[data-x=r][data-y=b] .pop{transform-origin:100% 100%}
+  .tile.on .pop{opacity:1; transform:none}   /* o cartão é só visual: o mouse passa através e chega nos quadrados de baixo */
+  .pop .bg{position:absolute; inset:0; background-size:cover; background-position:center; z-index:-2}
+  .pop::before{content:""; position:absolute; left:0; right:0; bottom:0; height:52%; z-index:-1; background:linear-gradient(180deg, transparent, rgba(0,0,0,.82))}   /* só embaixo, para o texto; o fundo fica limpo */
+  .pop .lg{position:absolute; left:10%; right:10%; top:8%; height:46%; background-size:contain; background-repeat:no-repeat; background-position:center; filter:drop-shadow(0 6px 14px rgba(0,0,0,.55))}
+  .pop .tl{font-size:15px; font-weight:700; line-height:1.25; letter-spacing:-.01em; text-shadow:0 1px 8px rgba(0,0,0,.6)}
+  .pop .bd{display:flex; gap:6px; align-items:center; margin-top:10px; flex-wrap:wrap}
+  .pop .bd span{font-size:10.5px; border-radius:999px; padding:3px 9px; background:rgba(0,0,0,.55); border:1px solid rgba(255,255,255,.25)}
+  .pop .bd .ia{border-style:dashed}
+  .ci{display:inline-grid; place-items:center; min-width:24px; height:24px; border-radius:5px; font:800 12px "Inter Tight",sans-serif; color:#fff; padding:0 4px}
+  .ci-L{background:#0c9447} .ci-10{background:#0f7dc2} .ci-12{background:#e0b412; color:#000} .ci-14{background:#e67824} .ci-16{background:#db2827} .ci-18{background:#1d1815; border:1px solid #555}
+  .ci-x{background:transparent; border:1px dashed #888; color:#bbb}
+
+  /* VoxStage: o palco da logo, as pílulas e as linhas da página dele */
+  .pop.vox{background:linear-gradient(130deg,#454c38,#242835); border-color:#d4fb6966; box-shadow:0 24px 60px rgba(0,0,0,.7), inset 0 0 0 1px #ffffff08}
+  .pop.vox::before{background:linear-gradient(180deg, transparent, rgba(17,18,22,.88))}
+  .pop.vox .lg{filter:none; top:10%; height:40%}
+  .pop.vox .bd span{background:#181a1f; border:1px solid #2c2e35; color:#c6c9d3; border-radius:30px}
+  .outros{margin-top:44px}
+  .outros .grade{grid-template-columns:repeat(4, minmax(0,1fr))}
+  .vazio{grid-column:1/-1; padding:30px 0; color:var(--muted); text-align:center}
+
+  @media (max-width:900px){
+    .grade, .outros .grade{grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px}
+    .pop{width:calc(200% + 8px); height:calc(200% + 8px)}
+    .tile .nm{font-size:11px}
+    .pop{padding:10px} .pop .lg{top:6%; height:34%} .pop .tl{font-size:13px} .pop .bd{margin-top:6px}
+  }
 </style>
 </head>
 <body>
@@ -140,35 +203,93 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const touch = matchMedia('(hover: none)').matches;
 
-  /* ---------- monta a lista ---------- */
+  /* ---------- grade de traduções + filtros ---------- */
   const list = $('projetos'), ROWS = [];
-  const tagsOf = p => `${p.tags.map(t => `<span>${t}</span>`).join('')}${p.ai ? `<span class="ai">${p.ai === 'sem IA' ? 'feito sem IA' : 'IA · ' + p.ai}</span>` : ''}`;
-  function row(p, cls = ''){
-    const a = document.createElement('a'); a.className = 'proj ' + cls; a.href = p.url; a.style.setProperty('--c', p.color);
-    if (p.url.startsWith('http')){ a.target = '_blank'; a.rel = 'noopener'; }
-    const desc = Array.isArray(p.desc) ? p.desc[Math.random()*p.desc.length|0] : p.desc;   // várias taglines: sorteia uma a cada visita
-    a.innerHTML = `<span class="dot"></span><span class="t">${p.name}<span class="d">${desc}</span><span class="tags mono">${tagsOf(p)}</span></span>`;
+  // extras do cartão: série, logo, fundo (só cenário, sem personagem), ClassInd da Steam Brasil (DEJUS, dez/2026; Hush Hush fica 18 pelo conteúdo +18 da página, a Steam dá 16 ao jogo base; HuniePop 2 não tem lá) e data da página
+  const EX = {
+    jackbox8:{serie:'Jackbox', logo:'jackbox-8/logo.png', bg:'jackbox-8/papel.jpg', ci:'14', data:'2026-11-19'},
+    unbeatable:{logo:'unbeatable/logo.png', ci:'12', data:'2026-11-19'},
+    katamari:{serie:'Katamari', logo:'katamari/logo.png', ci:'L', data:'2026-11-19'},
+    wlk:{serie:'Katamari', logo:'we-love-katamari/logo.webp', ci:'L', data:'2026-12-01'},
+    date:{logo:'date-everything/logo.png', ci:'14', data:'2026-11-19'},
+    hush:{logo:'hush-hush/logo.webp', bg:'hush-hush/praia_tarde.jpg', ci:'18', data:'2026-11-19'},
+    hunie2:{logo:'huniepop-2/logo.webp', ci:'18', data:'2026-11-19'},
+    emily:{logo:'emily-is-away/aim_logo.png', bg:'emily-is-away/fundo.jpg', ci:'14', data:'2026-12-01'},
+    monster:{logo:'monster-prom/logo.png', ci:'18', data:'2026-12-01'},
+    niko:{logo:'here-comes-niko/logo.webp', ci:'L', data:'2026-11-26'},
+    murder:{logo:'murder-by-numbers/logo.webp', bg:'murder-by-numbers/ferro_velho.jpg', ci:'14', data:'2026-12-01'},
+    duck9:{logo:'duck-life-9/logo.webp', bg:'duck-life-9/ceu.jpg', ci:'L', data:'2026-12-02'},
+    voxstage:{logo:"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2210%203%2090%2086%22%20color%3D%22%23d4fb69%22%3E%3Cg%20transform%3D%22translate%28-3.5%20-12%29%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M26%2049L39%2078L52%2049%22/%3E%3Cpath%20d%3D%22M66%2049L84%2078M84%2049L66%2078%22/%3E%3C/g%3E%3Cg%20fill%3D%22currentColor%22%3E%3Ccircle%20cx%3D%2254%22%20cy%3D%2224%22%20r%3D%221.8%22%20opacity%3D%22.2%22/%3E%3Ccircle%20cx%3D%2261%22%20cy%3D%2224%22%20r%3D%222.3%22%20opacity%3D%22.4%22/%3E%3Ccircle%20cx%3D%2268%22%20cy%3D%2228%22%20r%3D%222.8%22%20opacity%3D%22.65%22/%3E%3Ccircle%20cx%3D%2275%22%20cy%3D%2235%22%20r%3D%224.5%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E", tema:'vox'},   // logo e materiais da própria página do VoxStage
+  };
+  const curta = (p, pai) => Array.isArray(p.desc) ? (pai ? pai.desc : p.desc[0]) : p.desc;
+  const TRAD = [], OUTROS = [];
+  B.PROJETOS.forEach((g, gi) => g.items.forEach(p => (p.children || [p]).forEach(c => (gi === 0 ? TRAD : OUTROS).push({p:c, pai:p.children ? p : null, i:TRAD.length + OUTROS.length}))));
+
+  // ícone: a mesma tela 8-bit do monitor, em miniatura
+  function icone(cv, it){
+    cv.width = B.GW; cv.height = B.GH; const g = cv.getContext('2d');
+    B.gridOf(it).then(gr => { gr.forEach((c, n) => { if (c){ g.fillStyle = c; g.fillRect(n % B.GW, (n / B.GW)|0, 1, 1); } }); });
+  }
+  const iaTxt = ai => ai === 'sem IA' ? 'feito sem IA' : ai ? 'IA · ' + ai : '';
+  function tile(o){
+    const {p, pai} = o, ex = EX[p.key] || {}, a = document.createElement('a');
+    a.className = 'tile'; a.href = p.url; a.style.setProperty('--c', p.color);
+    a.innerHTML = `<span class="tela" aria-hidden="true"><canvas class="ico"></canvas></span><span class="nm">${p.name}</span>
+      <span class="pop" aria-hidden="true">${ex.bg ? `<span class="bg" style="background-image:url('${ex.bg}')"></span>` : ''}
+        ${ex.logo ? `<span class="lg" style="background-image:url('${ex.logo}')"></span>` : ''}
+        <span class="tl">${curta(p, pai)}</span>
+        <span class="bd mono">${ex.ci && ex.ci !== 'x' ? `<b class="ci ci-${ex.ci}" title="Classificação indicativa">${ex.ci}</b>` : ''}${p.ai ? `<span class="ia">${iaTxt(p.ai)}</span>` : ''}${ex.serie ? `<span>${ex.serie}</span>` : ''}${p.tags.filter(t => t !== '+18').map(t => `<span>${t}</span>`).join('')}</span>
+      </span>`;
+    if (ex.tema) a.querySelector('.pop').classList.add(ex.tema);
+    else if (!ex.bg) a.querySelector('.pop').style.background = `radial-gradient(120% 90% at 50% 20%, ${p.color}, #0a0a0a 75%)`;
+    icone(a.querySelector('.ico'), B.byId['p-' + p.key]);
     return a;
   }
-  B.PROJETOS.forEach(g => {
-    const sec = document.createElement('div'); sec.className = 'group';
-    sec.innerHTML = `<h2 class="mono"><b>${g.title}</b></h2>`;
-    g.items.forEach(p => {
-      if (!p.children){ const el = row(p); ROWS.push({el, p, item:B.byId['p-' + p.key]}); sec.appendChild(el); return; }
-      // menu que abre: um jogo por linha, e espaço para os próximos
-      const head = document.createElement('button'); head.type = 'button'; head.className = 'proj parent'; head.style.setProperty('--c', p.color);
-      head.setAttribute('aria-expanded', 'false');
-      const packs = p.children.length + (p.children.length === 1 ? ' jogo' : ' jogos');
-      head.innerHTML = `<span class="dot"></span><span class="t">${p.name}<span class="d">${p.desc}</span><span class="tags mono">${p.tags.map(t => `<span>${t}</span>`).join('')}<span class="ai">${packs}</span></span></span><span class="ar">▾</span>`;
-      const kids = document.createElement('div'); kids.className = 'kids'; const inner = document.createElement('div'); kids.appendChild(inner);
-      head.onclick = () => { const open = head.getAttribute('aria-expanded') !== 'true'; head.setAttribute('aria-expanded', open); kids.classList.toggle('open', open); };
-      ROWS.push({el:head, p, item:B.byId['p-' + p.children[0].key]});
-      p.children.forEach(c => { const el = row(c, 'kid'); ROWS.push({el, p:c, item:B.byId['p-' + c.key]}); inner.appendChild(el); });
-      if (p.soon){ const s = document.createElement('div'); s.className = 'soon mono'; s.textContent = p.soon; inner.appendChild(s); }
-      sec.appendChild(head); sec.appendChild(kids);
-    });
-    list.appendChild(sec);
+
+  // filtros
+  const F = {serie:'todas', ia:'todas', idade:'todas', ordem:'lancamento'};   // por padrão aparece tudo, +18 incluído
+  const IDADE = {L:0, '10':10, '12':12, '14':14, '16':16, '18':18};
+  const IAS = [...new Set(TRAD.map(o => o.p.ai).filter(Boolean))];
+  const OPC = {serie:[['todas','Todas'],['Jackbox','Jackbox'],['Katamari','Katamari']], ia:[['todas','Todas'], ...IAS.map(x => [x, x])], idade:[['todas','Todas'],['16','até 16'],['14','até 14'],['12','até 12'],['10','até 10'],['L','Livre']], ordem:[['lancamento','Lançamento'],['az','A–Z']]};
+  const NOMES = {serie:'Série', ia:'IA', idade:'Classificação', ordem:'Ordem'};
+  list.innerHTML = `<div class="barra"><h2 class="mono"><b>Traduções &amp; mods</b> · <span id="conta"></span></h2>
+    <details class="filtros mono"><summary>Filtros <span class="n" id="nf" hidden></span> ▾</summary><div class="menu">
+    ${Object.keys(OPC).map(k => `<div><p>${NOMES[k]}</p><div class="chips" data-k="${k}">${OPC[k].map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${F[k] === v}">${t}</button>`).join('')}</div></div>`).join('')}
+    </div></details></div><div class="ativos mono" id="ativos"></div><div class="grade" id="grade"></div>
+    <div class="outros"><div class="barra"><h2 class="mono"><b>Apps, legado &amp; labs</b></h2></div><div class="grade" id="grade2"></div></div>`;
+  const grade = $('grade'), grade2 = $('grade2');
+  TRAD.forEach(o => { o.el = tile(o); ROWS.push({el:o.el, p:o.p, item:B.byId['p-' + o.p.key]}); });
+  OUTROS.forEach(o => { o.el = tile(o); ROWS.push({el:o.el, p:o.p, item:B.byId['p-' + o.p.key]}); grade2.appendChild(o.el); });
+
+  function aplicar(){
+    let vis = TRAD.filter(o => (F.serie === 'todas' || (EX[o.p.key] || {}).serie === F.serie) && (F.ia === 'todas' || o.p.ai === F.ia)
+      && (F.idade === 'todas' || !(o.p.key in EX) || EX[o.p.key].ci === 'x' || IDADE[EX[o.p.key].ci] <= IDADE[F.idade]));   // sem classificação ainda: continua visível
+    vis = F.ordem === 'az' ? vis.sort((a, b) => a.p.name.localeCompare(b.p.name, 'pt'))
+                           : vis.sort((a, b) => ((EX[b.p.key] || {}).data || '').localeCompare((EX[a.p.key] || {}).data || '') || a.i - b.i);
+    grade.replaceChildren(...vis.map(o => o.el));
+    if (!vis.length) grade.innerHTML = '<p class="vazio mono">nada com esses filtros</p>';
+    $('conta').textContent = vis.length + (vis.length === 1 ? ' jogo' : ' jogos');
+    const at = ['serie', 'ia', 'idade'].filter(k => F[k] !== 'todas');
+    $('nf').hidden = !at.length; $('nf').textContent = at.length;
+    $('ativos').innerHTML = at.map(k => `<button type="button" data-k="${k}">${NOMES[k]}: ${OPC[k].find(o => o[0] === F[k])[1]}</button>`).join('');
+    list.querySelectorAll('.chips button').forEach(b => b.setAttribute('aria-pressed', F[b.parentNode.dataset.k] === b.dataset.v));
+    lado();
+  }
+  // o cartão 2x2 cresce para dentro da grade
+  function lado(){
+    [grade, grade2].forEach(gr => { const ts = [...gr.querySelectorAll('.tile')]; if (!ts.length) return;
+      const cols = getComputedStyle(gr).gridTemplateColumns.split(' ').length, rows = Math.ceil(ts.length/cols);
+      ts.forEach((t, i) => { const c = i % cols, r = (i/cols)|0; t.dataset.x = c >= cols - 1 ? 'r' : 'l'; t.dataset.y = (r >= rows - 1 && rows > 1) ? 'b' : 't'; }); });
+  }
+  list.addEventListener('click', e => {
+    const b = e.target.closest('.chips button'); if (b){ F[b.parentNode.dataset.k] = b.dataset.v; aplicar(); return; }
+    const x = e.target.closest('.ativos button'); if (x){ F[x.dataset.k] = 'todas'; aplicar(); }
   });
+  document.addEventListener('click', e => { const d = list.querySelector('.filtros'); if (d.open && !d.contains(e.target)) d.open = false; });
+  addEventListener('resize', lado);
+  aplicar();
+  // no celular: primeiro toque abre o cartão, o segundo entra
+  if (matchMedia('(hover: none)').matches) ROWS.forEach(r => r.el.addEventListener('click', e => { if (!r.el.classList.contains('on')){ e.preventDefault(); activate(r); } }));
 
   /* ---------- bolinhas ou monitor 8-bit (escolhido no Labs) ---------- */
   let cfg = B.loadConfig();
@@ -220,12 +341,6 @@
   if (!touch){
     ROWS.forEach(r => { r.el.addEventListener('mouseenter', () => activate(r)); r.el.addEventListener('focus', () => activate(r));
       r.el.addEventListener('mouseleave', () => { clearTimeout(leaveTimer); leaveTimer = setTimeout(deactivate, 350); }); });
-  } else {
-    // no celular: o projeto no meio da tela é o ativo
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) activate(ROWS.find(r => r.el === e.target)); }), {rootMargin:'-55% 0px -40% 0px'});
-    ROWS.forEach(r => io.observe(r.el));
-    const top = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) deactivate(); }), {threshold:.6});
-    top.observe(document.querySelector('h1'));
   }
   right.addEventListener('click', () => { if (!active && rot) rot.next(); });
 
