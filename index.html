@@ -138,8 +138,8 @@
   .pop::before{content:""; position:absolute; left:0; right:0; bottom:0; height:52%; z-index:-1; background:linear-gradient(180deg, transparent, rgba(0,0,0,.82))}   /* só embaixo, para o texto; o fundo fica limpo */
   .pop .marca{position:absolute; left:0; right:0; top:17%; text-align:center; font:800 clamp(40px,4.4vw,64px)/1 "Inter Tight",system-ui,sans-serif; letter-spacing:-.055em; color:#fff; text-shadow:0 6px 24px rgba(0,0,0,.45)}
   .pop .marca i{font-style:normal; opacity:.5}
-  .pop .marca{top:9%; display:flex; flex-direction:column; align-items:center; gap:10px}
-  .pop .marca .mi{display:block; width:clamp(48px,4.6vw,66px); opacity:.95}
+  .pop .marca{top:20%; display:flex; flex-direction:row; justify-content:center; align-items:center; gap:.22em}   /* ícone à esquerda, o ponto colado no texto */
+  .pop .marca .mi{display:block; width:.82em; flex:none; opacity:.95}
   .pop .marca .mi svg{display:block; width:100%; height:auto}
   .pop .lg{position:absolute; left:10%; right:10%; top:8%; height:46%; background-size:contain; background-repeat:no-repeat; background-position:center; filter:drop-shadow(0 6px 14px rgba(0,0,0,.55))}
   .pop .tl{font-size:15px; font-weight:700; line-height:1.25; letter-spacing:-.01em; text-shadow:0 1px 8px rgba(0,0,0,.6)}
@@ -246,7 +246,7 @@
     a.className = 'tile'; a.href = p.url; a.style.setProperty('--c', p.color);
     a.innerHTML = `<span class="tela" aria-hidden="true"><canvas class="ico"></canvas></span><span class="nm">${p.name}</span>
       <span class="pop" aria-hidden="true">${ex.bg ? `<span class="bg" style="background-image:url('${ex.bg}')"></span>` : ''}
-        ${ex.logo ? `<span class="lg" style="background-image:url('${ex.logo}')"></span>` : ''}${ex.marca ? `<span class="marca">${ex.ico ? `<span class="mi">${ICO[ex.ico]}</span>` : ''}${ex.marca}<i>.</i></span>` : ''}
+        ${ex.logo ? `<span class="lg" style="background-image:url('${ex.logo}')"></span>` : ''}${ex.marca ? `<span class="marca">${ex.ico ? `<span class="mi">${ICO[ex.ico]}</span>` : ''}<span>${ex.marca}<i>.</i></span></span>` : ''}
         <span class="tl">${curta(p, pai)}</span>
         <span class="bd mono">${ex.ci && ex.ci !== 'x' ? `<b class="ci ci-${ex.ci}" title="Classificação indicativa">${ex.ci}</b>` : ''}${p.ai ? `<span class="ia">${iaTxt(p.ai)}</span>` : ''}${ex.serie ? `<span>${ex.serie}</span>` : ''}${p.tags.filter(t => t !== '+18').map(t => `<span>${t}</span>`).join('')}</span>
       </span>`;
