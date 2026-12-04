@@ -138,6 +138,9 @@
   .pop::before{content:""; position:absolute; left:0; right:0; bottom:0; height:52%; z-index:-1; background:linear-gradient(180deg, transparent, rgba(0,0,0,.82))}   /* só embaixo, para o texto; o fundo fica limpo */
   .pop .marca{position:absolute; left:0; right:0; top:17%; text-align:center; font:800 clamp(40px,4.4vw,64px)/1 "Inter Tight",system-ui,sans-serif; letter-spacing:-.055em; color:#fff; text-shadow:0 6px 24px rgba(0,0,0,.45)}
   .pop .marca i{font-style:normal; opacity:.5}
+  .pop .marca{top:9%; display:flex; flex-direction:column; align-items:center; gap:10px}
+  .pop .marca .mi{display:block; width:clamp(48px,4.6vw,66px); opacity:.95}
+  .pop .marca .mi svg{display:block; width:100%; height:auto}
   .pop .lg{position:absolute; left:10%; right:10%; top:8%; height:46%; background-size:contain; background-repeat:no-repeat; background-position:center; filter:drop-shadow(0 6px 14px rgba(0,0,0,.55))}
   .pop .tl{font-size:15px; font-weight:700; line-height:1.25; letter-spacing:-.01em; text-shadow:0 1px 8px rgba(0,0,0,.6)}
   .pop .bd{display:flex; gap:6px; align-items:center; margin-top:10px; flex-wrap:wrap}
@@ -222,7 +225,7 @@
     murder:{logo:'murder-by-numbers/logo.webp', bg:'murder-by-numbers/ferro_velho.jpg', ci:'14', data:'2026-12-01'},
     duck9:{logo:'duck-life-9/logo.webp', bg:'duck-life-9/ceu.jpg', ci:'L', data:'2026-12-02'},
     voxstage:{logo:"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2210%203%2090%2086%22%20color%3D%22%23d4fb69%22%3E%3Cg%20transform%3D%22translate%28-3.5%20-12%29%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M26%2049L39%2078L52%2049%22/%3E%3Cpath%20d%3D%22M66%2049L84%2078M84%2049L66%2078%22/%3E%3C/g%3E%3Cg%20fill%3D%22currentColor%22%3E%3Ccircle%20cx%3D%2254%22%20cy%3D%2224%22%20r%3D%221.8%22%20opacity%3D%22.2%22/%3E%3Ccircle%20cx%3D%2261%22%20cy%3D%2224%22%20r%3D%222.3%22%20opacity%3D%22.4%22/%3E%3Ccircle%20cx%3D%2268%22%20cy%3D%2228%22%20r%3D%222.8%22%20opacity%3D%22.65%22/%3E%3Ccircle%20cx%3D%2275%22%20cy%3D%2235%22%20r%3D%224.5%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E", tema:'vox'},   // logo e materiais da própria página do VoxStage
-    legado:{marca:'legado'}, labs:{marca:'labs'},   // marca escrita na fonte do site, como o kauã. do topo
+    legado:{marca:'legado', ico:'cartucho'}, labs:{marca:'labs', ico:'engrenagem'},   // marca escrita na fonte do site, como o kauã. do topo
   };
   const curta = (p, pai) => Array.isArray(p.desc) ? (pai ? pai.desc : p.desc[0]) : p.desc;
   const TRAD = [], OUTROS = [];
@@ -234,12 +237,16 @@
     B.gridOf(it).then(gr => { gr.forEach((c, n) => { if (c){ g.fillStyle = c; g.fillRect(n % B.GW, (n / B.GW)|0, 1, 1); } }); });
   }
   const iaTxt = ai => ai === 'sem IA' ? 'feito sem IA' : ai ? 'IA · ' + ai : '';
+  const ICO = {
+    cartucho:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M14 6h30l6 6v46H14z"/><rect x="20" y="14" width="24" height="20" rx="2" fill="currentColor" fill-opacity=".18"/><path d="M20 44h24M20 50h24"/><path d="M22 58v-4M28 58v-4M34 58v-4M40 58v-4" stroke-width="2.4"/></svg>',
+    engrenagem:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M28 6h8l1.6 7.2a19 19 0 0 1 5.3 2.2l6.2-4 5.7 5.7-4 6.2a19 19 0 0 1 2.2 5.3L60 28v8l-7.2 1.6a19 19 0 0 1-2.2 5.3l4 6.2-5.7 5.7-6.2-4a19 19 0 0 1-5.3 2.2L36 60h-8l-1.6-7.2a19 19 0 0 1-5.3-2.2l-6.2 4-5.7-5.7 4-6.2a19 19 0 0 1-2.2-5.3L4 36v-8l7.2-1.6a19 19 0 0 1 2.2-5.3l-4-6.2 5.7-5.7 6.2 4a19 19 0 0 1 5.3-2.2z"/><circle cx="32" cy="32" r="8" fill="currentColor" fill-opacity=".18"/></svg>',
+  };
   function tile(o){
     const {p, pai} = o, ex = EX[p.key] || {}, a = document.createElement('a');
     a.className = 'tile'; a.href = p.url; a.style.setProperty('--c', p.color);
     a.innerHTML = `<span class="tela" aria-hidden="true"><canvas class="ico"></canvas></span><span class="nm">${p.name}</span>
       <span class="pop" aria-hidden="true">${ex.bg ? `<span class="bg" style="background-image:url('${ex.bg}')"></span>` : ''}
-        ${ex.logo ? `<span class="lg" style="background-image:url('${ex.logo}')"></span>` : ''}${ex.marca ? `<span class="marca">${ex.marca}<i>.</i></span>` : ''}
+        ${ex.logo ? `<span class="lg" style="background-image:url('${ex.logo}')"></span>` : ''}${ex.marca ? `<span class="marca">${ex.ico ? `<span class="mi">${ICO[ex.ico]}</span>` : ''}${ex.marca}<i>.</i></span>` : ''}
         <span class="tl">${curta(p, pai)}</span>
         <span class="bd mono">${ex.ci && ex.ci !== 'x' ? `<b class="ci ci-${ex.ci}" title="Classificação indicativa">${ex.ci}</b>` : ''}${p.ai ? `<span class="ia">${iaTxt(p.ai)}</span>` : ''}${ex.serie ? `<span>${ex.serie}</span>` : ''}${p.tags.filter(t => t !== '+18').map(t => `<span>${t}</span>`).join('')}</span>
       </span>`;
