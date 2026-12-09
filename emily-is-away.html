@@ -169,6 +169,7 @@
     footer{padding:0 12px 24px}
   }
   @media (prefers-reduced-motion:reduce){ .caret{animation:none} }
+  [data-breve][hidden], [data-lancado][hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -256,14 +257,17 @@
     <div class="bar"><img class="ico px" src="emily-is-away/ico_pato.png" alt=""><span class="t">Emily is Away Too — em breve</span><a class="btns" href="#" aria-label="Fechar e voltar à escolha de jogo"><img class="px" src="emily-is-away/botoes.png" alt=""></a></div>
     <div class="corpo">
       <div class="caixa">
-        <span class="breve-tag">chega na atualização XX/12/2026</span>
+        <span class="breve-tag" data-breve>chega na atualização XX/12/2026</span>
+        <div data-lancado hidden style="margin-bottom:14px">
+          <a class="baixar" href="https://github.com/kaua0f0m/emily-is-away-too-ptbr/releases/latest" target="_blank" rel="noopener">Baixar a tradução</a>
+        </div>
         <p class="lead">A continuação se passa no último ano do colégio, entre 2006 e 2007. Desta vez você conversa com duas garotas, a Emily e a Evelyn, e em certo momento só consegue ajudar uma delas.</p>
         <ul class="list">
           <li>Os cinco capítulos, as opções de resposta e as histórias secretas.</li>
           <li>Os erros de digitação refeitos em português, como no primeiro jogo.</li>
           <li>Os sites falsos que o jogo abre (YouToob, Facenook, YTMND e outros) também em português.</li>
         </ul>
-        <p class="txt">Enquanto isso, a tradução do <a href="#entrar">primeiro jogo</a> já está disponível.</p>
+        <p class="txt" data-breve>Enquanto isso, a tradução do <a href="#entrar">primeiro jogo</a> já está disponível.</p>
       </div>
     </div>
   </section>
@@ -283,6 +287,15 @@
 <script>
 (() => {
   /* ===== série: sem endereço = tela de boas-vindas; #too = Emily is Away Too; o resto = primeiro jogo ===== */
+  /* LANÇAMENTO: troque para true quando o release do Emily is Away Too estiver no GitHub */
+  const TOO_LANCADO = false;
+  if (TOO_LANCADO) {
+    const c = document.querySelector('.conta.breve'); c.classList.remove('breve');
+    c.querySelector('small').textContent = '2006 a 2007 · tradução disponível';
+    document.querySelectorAll('#too [data-breve]').forEach(e => e.hidden = true);
+    document.querySelectorAll('#too [data-lancado]').forEach(e => e.hidden = false);
+    document.querySelector('#too .t').textContent = 'Emily is Away Too';
+  }
   const DO1 = ['#entrar', '#conversa', '#leia', '#baixar'];
   function tela(){
     const h = location.hash;

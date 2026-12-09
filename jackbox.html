@@ -254,6 +254,7 @@
   .pp-breve .notes li b{color:var(--text); font-weight:600}
   body.so-breve .sample{visibility:hidden}
   @media (max-width:900px){ .packs{margin-bottom:24px; gap:6px} .pack{padding:9px 8px 8px; border-radius:11px} .pack b{font-size:24px} .pack .n{font-size:10px} .pack small{font-size:9.5px; letter-spacing:.02em} }
+  [data-breve][hidden], [data-lancado][hidden]{display:none!important}
 </style>
 <!-- "kauã" do canto: mesma fonte da página inicial -->
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800&text=kau%C3%A3.%E2%86%90%3C&display=swap" rel="stylesheet">
@@ -279,8 +280,24 @@
 
     <div class="pp pp-breve" id="pp7" hidden>
       <h1>The Jackbox Party Pack 7<span class="dim">em português.</span></h1>
-      <span class="breve-tag mono">chega na atualização XX/12/2026</span>
       <p class="lead">Mais cinco jogos de festa traduzidos para o <b>português do Brasil</b>.</p>
+      <span class="breve-tag mono" data-breve>chega na atualização XX/12/2026</span>
+      <div class="hl" data-lancado hidden style="margin-top:34px">
+        <div class="hl-part">
+          <p class="hl-lbl mono">Instalar a tradução <em>Steam / PC</em></p>
+          <a class="hl-btn" href="https://github.com/kaua0f0m/jackbox-party-pack-7-ptbr/releases/latest" target="_blank" rel="noopener">Baixar tradução</a>
+          <ol class="steps">
+            <li>Feche o jogo. Precisa ter o <a href="https://store.steampowered.com/app/1211630/" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">original na Steam</a> e o <a href="https://www.python.org/downloads/" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">Python 3</a>.</li>
+            <li>Abra o <code>instalar.bat</code> e escolha <code>1) Instalar</code>. Ele acha o jogo sozinho e guarda os originais em <code>_backup_ptbr</code>.</li>
+            <li>Para voltar ao inglês, rode de novo e escolha <code>2) Desinstalar</code>.</li>
+          </ol>
+        </div>
+        <div class="hl-part">
+          <p class="hl-lbl mono">Controle no celular em português</p>
+          <p class="hl-txt">Na hora de entrar na sala, os jogadores abrem:</p>
+          <a class="hl-url" href="https://kaua0f0m.github.io/jackbox-lol" target="_blank" rel="noopener">kaua0f0m.github.io/jackbox-lol</a>
+        </div>
+      </div>
       <div class="group" style="margin-top:56px">
         <h2 class="mono"><b>Os jogos</b></h2>
         <ul class="notes">
@@ -295,8 +312,24 @@
 
     <div class="pp pp-breve" id="pp9" hidden>
       <h1>The Jackbox Party Pack 9<span class="dim">em português.</span></h1>
-      <span class="breve-tag mono">chega na atualização XX/12/2026</span>
       <p class="lead">Mais cinco jogos de festa traduzidos para o <b>português do Brasil</b>.</p>
+      <span class="breve-tag mono" data-breve>chega na atualização XX/12/2026</span>
+      <div class="hl" data-lancado hidden style="margin-top:34px">
+        <div class="hl-part">
+          <p class="hl-lbl mono">Instalar a tradução <em>Steam / PC</em></p>
+          <a class="hl-btn" href="https://github.com/kaua0f0m/jackbox-party-pack-9-ptbr/releases/latest" target="_blank" rel="noopener">Baixar tradução</a>
+          <ol class="steps">
+            <li>Feche o jogo. Precisa ter o <a href="https://store.steampowered.com/app/1850960/" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">original na Steam</a> e o <a href="https://www.python.org/downloads/" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">Python 3</a>.</li>
+            <li>Abra o <code>instalar.bat</code> e escolha <code>1) Instalar</code>. Ele acha o jogo sozinho e guarda os originais em <code>_backup_ptbr</code>.</li>
+            <li>Para voltar ao inglês, rode de novo e escolha <code>2) Desinstalar</code>.</li>
+          </ol>
+        </div>
+        <div class="hl-part">
+          <p class="hl-lbl mono">Controle no celular em português</p>
+          <p class="hl-txt">Na hora de entrar na sala, os jogadores abrem:</p>
+          <a class="hl-url" href="https://kaua0f0m.github.io/jackbox-lol" target="_blank" rel="noopener">kaua0f0m.github.io/jackbox-lol</a>
+        </div>
+      </div>
       <div class="group" style="margin-top:56px">
         <h2 class="mono"><b>Os jogos</b></h2>
         <ul class="notes">
@@ -410,6 +443,15 @@
 <script>
 (() => {
   /* ===== série: #pp7, #pp8 (padrão) ou #pp9 ===== */
+  /* LANÇAMENTO: troque para true quando o release do pacote estiver no GitHub */
+  const LANCADO = {'7':false, '9':false};
+  Object.entries(LANCADO).forEach(([n, ok]) => {
+    if (!ok) return;
+    const b = document.querySelector('.pack[data-p="' + n + '"]'), sec = document.getElementById('pp' + n);
+    b.classList.remove('breve'); b.querySelector('small').textContent = 'disponível';
+    sec.querySelectorAll('[data-breve]').forEach(e => e.hidden = true);
+    sec.querySelectorAll('[data-lancado]').forEach(e => e.hidden = false);
+  });
   const bts = [...document.querySelectorAll('button.pack')];
   function mostra(p, rolar){
     bts.forEach(b => b.setAttribute('aria-pressed', b.dataset.p === p));
