@@ -85,6 +85,7 @@
   .tile:hover img{transform:scale(1.04)}
   .tile .faixa{position:absolute; inset:0 0 auto; z-index:1; background:var(--amarelo); color:var(--ink); font-size:11px; font-weight:900; text-transform:uppercase; text-align:center; padding:3px 0 4px}
   .tile.breve img{top:15%}
+  .tile.oficial .faixa{background:#fff}
   .tile.so-logo{background:#1a1a1a; border:3px dashed #3a3a3a}
   .tile.so-logo img{filter:grayscale(1) brightness(.55)}
   .vazio{color:#8c8c8c; font-size:20px; text-align:center; padding:70px 0; border:3px dashed #333; border-radius:10px; margin-top:30px}
@@ -238,7 +239,7 @@ const PACKS = [
   { n:'7', nome:'The Jackbox Party Pack 7', status:'breve', appid:1211630, repo:'jackbox-party-pack-7-ptbr', instalador:'bat', c:'#a3123f',
     lead:'Quiplash 3, a família de diabos de The Devils and the Details e mais três jogos, traduzidos para o português do Brasil.',
     jogos:[
-      {k:'quip',   nome:'Quiplash 3', j:'3 a 8', tr:'perguntas, frases de segurança, interface', d:'Duas pessoas respondem à mesma pergunta e o resto da sala vota na resposta mais engraçada.'},
+      {k:'quip',   nome:'Quiplash 3', j:'3 a 8', tr:'perguntas, frases de segurança, interface', nota:'O Quiplash 3 também já existe em português oficial, com dublagem, no The Jackbox Party Starter.', d:'Duas pessoas respondem à mesma pergunta e o resto da sala vota na resposta mais engraçada.'},
       {k:'devils', nome:'The Devils and the Details', j:'3 a 8', tr:'tarefas, diálogos, episódios', d:'Uma família de diabos tenta dar conta das tarefas de casa, todo mundo ao mesmo tempo e sem se entender.'},
       {k:'champ',  nome:"Champ'd Up", j:'3 a 8', tr:'disputas, categorias', desenho:true, d:'Cada um desenha um campeão para uma categoria absurda, e os campeões se enfrentam na votação.'},
       {k:'talk',   nome:'Talking Points', j:'3 a 8', tr:'apresentações, interface', d:'Você improvisa uma palestra com slides que nunca viu, escolhidos ao vivo por outra pessoa.'},
@@ -267,30 +268,60 @@ const PACKS = [
       'Atualizações do jogo ou a verificação de arquivos da Steam podem desfazer a tradução. É só instalar de novo.',
     ] },
 
-  { n:'10', nome:'The Jackbox Party Pack 10', status:'oficial', appid:2216830, loja:'https://store.steampowered.com/app/2216830/', c:'#c2186b',
-    lead:'O Party Pack 10 já vem em português do Brasil, com áudio, direto da Jackbox. Não precisa de tradução de fã: é só escolher o idioma no jogo.' },
+  /* oficiais: já vêm em português do Brasil, com dublagem (conferido na Steam em 09/12/2026) */
+  { n:'10', nome:'The Jackbox Party Pack 10', status:'oficial', appid:2216830, c:'#c2186b', destaque:true,
+    lead:'O Party Pack 10 já vem em português do Brasil, com áudio, direto da Jackbox. Não precisa de tradução de fã: é só escolher o idioma no jogo.',
+    jogos:[
+      {k:'teeko2',   nome:'Tee K.O. 2', desenho:true, d:'Batalhas de camiseta: você desenha e escreve, e as estampas da sala se enfrentam na votação.'},
+      {k:'fixy',     nome:'FixyText', d:'Todo mundo escreve ao mesmo tempo no mesmo texto, numa disputa caótica de digitação.'},
+      {k:'timejinx', nome:'Timejinx', d:'Trivia de viagem no tempo: você chuta em que ano cada coisa aconteceu.'},
+      {k:'hypno',    nome:'Hypnotorious', d:'Identidades escondidas: descubra quem é do seu grupo sem se entregar.'},
+      {k:'dodo',     nome:'Dodo Re Mi', d:'A sala faz música junto, cada um tocando a sua parte no celular.'},
+    ] },
+  { n:'starter', nome:'The Jackbox Party Starter', status:'oficial', appid:1755580, c:'#2a2410',
+    lead:'Três jogos clássicos atualizados, com voz, legendas e até as músicas dos créditos em português do Brasil, feitos pela própria Jackbox.',
+    jogos:[
+      {k:'quip', id:'starter-quip', nome:'Quiplash 3', j:'3 a 8', d:'Duas pessoas respondem à mesma pergunta e o resto da sala vota na resposta mais engraçada.'},
+      {k:'tmp2',  nome:'Trivia Murder Party 2', d:'Trivia num hotel macabro: quem erra enfrenta minijogos para sobreviver.'},
+      {k:'teeko', nome:'Tee K.O.', desenho:true, d:'Você desenha e escreve frases, e a sala monta camisetas que se enfrentam na votação.'},
+    ] },
+  { n:'naughty', nome:'The Jackbox Naughty Pack', status:'oficial', appid:2652000, c:'#0d1730', adulto:true,
+    lead:'Três jogos de festa para adultos, já em português do Brasil pela Jackbox.',
+    jogos:[
+      {k:'fakin',  nome:"Fakin' It All Night Long", j:'3 a 8', d:'Todo mundo recebe uma tarefa secreta, menos o impostor, que tenta se misturar.'},
+      {k:'dirty',  nome:'Dirty Drawful', j:'3 a 8', desenho:true, d:'Drawful com temas apimentados: desenhe, invente títulos falsos e ache o verdadeiro.'},
+      {k:'letme',  nome:'Let Me Finish', j:'3 a 8', d:'Cada um defende a sua resposta para perguntas absurdas e apimentadas.'},
+    ] },
+  { n:'survey', nome:'The Jackbox Survey Scramble', status:'oficial', appid:2948640, c:'#141a33',
+    lead:'Modos de jogo com respostas de uma palavra tiradas de pesquisas reais, já em português do Brasil pela Jackbox.',
+    jogos:[
+      {k:'survey', nome:'The Jackbox Survey Scramble', d:'Adivinhe o que as pessoas responderam em pesquisas de uma palavra só.'},
+    ] },
 ];
+PACKS.forEach(p => { if (p.status === 'oficial') p.loja = 'https://store.steampowered.com/app/' + p.appid + '/'; if (/^\d+$/.test(p.n)) p.destaque = true; });
 
 const ROTULO = {disponivel:'disponível', breve:'em breve', oficial:'tradução oficial'};
 const GRITO  = {disponivel:'em português', breve:'em português em breve', oficial:'já é oficial'};
 const PILULA = {disponivel:'Disponível agora!', breve:'Em breve!', oficial:'Tradução oficial!'};
+const FAIXA = {breve:'Disponível em breve', oficial:'Oficial em português'};
 const $ = s => document.querySelector(s);
-const JOGOS = PACKS.flatMap(p => (p.jogos || []).map(g => ({...g, p})));
+const JOGOS = PACKS.flatMap(p => (p.jogos || []).map(g => ({...g, id:g.id || g.k, p})));
 const LOGO = k => `jackbox/${k}-logo.webp`, FUNDO = k => `jackbox/${k}-fundo.webp`;
-const SEM_FUNDO = {talk:'#efe4cc'};
+const SEM_FUNDO = {talk:'#efe4cc', dodo:'#232a33'};
 const L = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
 
 /* ---------- destaque ---------- */
 const dest = $('#destaque');
-dest.innerHTML = PACKS.map((p, i) => `
+const DEST = PACKS.filter(p => p.destaque);
+dest.innerHTML = DEST.map((p, i) => `
   <div class="slide" style="--c:${p.c}" data-i="${i}" aria-label="${p.nome}">
     <div class="mosaico" aria-hidden="true">${(p.jogos || []).concat(p.jogos || []).slice(0, 6).map(g => `<span style="background-image:url(${SEM_FUNDO[g.k] ? LOGO(g.k) : FUNDO(g.k)}); background-color:${SEM_FUNDO[g.k] || '#222'}; ${SEM_FUNDO[g.k] ? 'background-size:80% auto; background-repeat:no-repeat' : ''}"></span>`).join('')}</div>
     <div class="esq"><img src="jackbox/pack${p.n}.webp" alt="${p.nome}"><p class="grito">${GRITO[p.status]}</p>
       <button class="pilula" type="button" data-pack="${p.n}">${PILULA[p.status]}</button></div>
-  </div>`).join('') + `<div class="pontos" role="tablist">${PACKS.map((p, i) => `<button type="button" role="tab" aria-label="Party Pack ${p.n}" data-i="${i}"></button>`).join('')}</div>`;
+  </div>`).join('') + `<div class="pontos" role="tablist">${DEST.map((p, i) => `<button type="button" role="tab" aria-label="${p.nome}" data-i="${i}"></button>`).join('')}</div>`;
 let si = 0, st = 0;
 function slide(i){
-  si = (i + PACKS.length) % PACKS.length;
+  si = (i + DEST.length) % DEST.length;
   dest.querySelectorAll('.slide').forEach((s, k) => { s.classList.toggle('on', k === si); s.setAttribute('aria-hidden', k !== si); });
   dest.querySelectorAll('.pontos button').forEach((b, k) => b.setAttribute('aria-current', k === si));
 }
@@ -301,13 +332,14 @@ slide(0); roda();
 
 /* ---------- fileiras ---------- */
 const FILEIRAS = [
-  {id:'traduzidos', t:'Disponíveis em português', f:g => g.p.status === 'disponivel'},
-  ...PACKS.filter(p => p.jogos && p.status !== 'disponivel').map(p => ({id:'pp' + p.n, t:'Party Pack ' + p.n, st:p.status, f:g => g.p === p})),
+  {id:'traduzidos', t:'Tradução de fã disponível', f:g => g.p.status === 'disponivel'},
+  ...PACKS.filter(p => p.status === 'breve').map(p => ({id:'pp' + p.n, t:'Party Pack ' + p.n, st:p.status, f:g => g.p === p})),
+  {id:'oficial', t:'Já vêm em português (oficial da Jackbox)', st:'oficial', f:g => g.p.status === 'oficial'},
   {id:'desenho', t:'Jogos de desenho', f:g => g.desenho},
-  {id:'muitos', t:'Para muita gente (até 9 ou 10)', f:g => +g.j.split(' a ')[1] >= 9},
+  {id:'muitos', t:'Para muita gente (até 9 ou 10)', f:g => g.j && +g.j.split(' a ')[1] >= 9},
 ];
-const tile = g => `<button type="button" class="tile${g.p.status === 'breve' ? ' breve' : ''}" data-k="${g.k}" data-nome="${g.nome.toLowerCase()}" style="${SEM_FUNDO[g.k] ? '--c:' + SEM_FUNDO[g.k] : `background-image:url(${FUNDO(g.k)})`}" aria-label="${g.nome}${g.p.status === 'breve' ? ' (em breve)' : ''}">
-    ${g.p.status === 'breve' ? '<span class="faixa">Disponível em breve</span>' : ''}<img src="${LOGO(g.k)}" alt="" loading="lazy"></button>`;
+const tile = g => `<button type="button" class="tile${FAIXA[g.p.status] ? ' breve ' + g.p.status : ''}" data-k="${g.id}" data-pack="${g.p.n}" data-nome="${g.nome.toLowerCase()}" style="${SEM_FUNDO[g.k] ? '--c:' + SEM_FUNDO[g.k] : `background-image:url(${FUNDO(g.k)})`}" aria-label="${g.nome}${FAIXA[g.p.status] ? ' (' + FAIXA[g.p.status].toLowerCase() + ')' : ''}">
+    ${FAIXA[g.p.status] ? `<span class="faixa">${FAIXA[g.p.status]}</span>` : ''}<img src="${LOGO(g.k)}" alt="" loading="lazy"></button>`;
 const seta = '<svg viewBox="0 0 40 56" aria-hidden="true"><path d="M8 4 34 28 8 52" fill="#ffe14d" stroke="#111" stroke-width="5" stroke-linejoin="round"/></svg>';
 $('#fileiras').innerHTML = FILEIRAS.map(r => `
   <section class="fileira" id="f-${r.id}" data-fil="${r.id}">
@@ -331,18 +363,18 @@ document.querySelectorAll('.fileira').forEach(f => {
 addEventListener('resize', setas); setas();
 
 /* ---------- chips + busca ---------- */
-const CHIPS = [['todos','Todos os jogos'],['traduzidos','Já em português'],['breve','Em breve']];
+const CHIPS = [['todos','Todos os jogos'],['traduzidos','Tradução de fã'],['breve','Em breve'],['oficial','Oficial']];
 $('#chips').innerHTML = `<div class="grupo">${CHIPS.map(([v, t], i) => `<button type="button" class="chip" data-v="${v}" aria-pressed="${i === 0}">${t}</button>`).join('')}</div>`
-  + PACKS.filter(p => p.jogos).map(p => `<button type="button" class="chip" data-v="pp${p.n}" aria-pressed="false">Pack ${p.n}</button>`).join('')
+  + PACKS.filter(p => p.status !== 'oficial').map(p => `<button type="button" class="chip" data-v="pp${p.n}" aria-pressed="false">Pack ${p.n}</button>`).join('')
   + '<span class="ia">feita com Claude Code</span>';
 let filtro = 'todos';
 function aplica(){
-  const q = $('#busca').value.trim().toLowerCase(); let algum = false;
+  const q = $('#busca').value.trim().toLowerCase(), pk = filtro.startsWith('pp') ? filtro.slice(2) : null; let algum = false;
   document.querySelectorAll('#fileiras .fileira').forEach(f => {
     const id = f.dataset.fil;
-    const okFil = filtro === 'todos' || id === filtro || (filtro === 'breve' && id.startsWith('pp'));
+    const okFil = pk ? !['desenho', 'muitos'].includes(id) : (filtro === 'todos' || id === filtro || (filtro === 'breve' && id.startsWith('pp')));
     let vis = 0;
-    f.querySelectorAll('.tile').forEach(t => { const ok = !q || t.dataset.nome.includes(q); t.hidden = !ok; vis += ok; });
+    f.querySelectorAll('.tile').forEach(t => { const ok = (!q || t.dataset.nome.includes(q)) && (!pk || t.dataset.pack === pk); t.hidden = !ok; vis += ok; });
     f.hidden = !okFil || !vis; algum = algum || !f.hidden;
   });
   $('#vazio').hidden = algum; setas();
@@ -378,21 +410,23 @@ function botaoPack(p){
   return `<span class="botao cinza" aria-disabled="true">Em breve · XX/12/2026</span>`;
 }
 function abreJogo(k, origem){
-  const g = JOGOS.find(x => x.k === k); if (!g) return;
+  const g = JOGOS.find(x => x.id === k); if (!g) return; const a = g.k;
   history.replaceState(null, '', '#jogo-' + k);
   abre(`
-    <div class="cab" style="${SEM_FUNDO[k] ? 'background:' + SEM_FUNDO[k] : `background-image:url(${FUNDO(k)})`}"><img src="${LOGO(k)}" alt="${g.nome}"><button class="fechar" type="button" aria-label="Fechar">×</button></div>
+    <div class="cab" style="${SEM_FUNDO[a] ? 'background:' + SEM_FUNDO[a] : `background-image:url(${FUNDO(a)})`}"><img src="${LOGO(a)}" alt="${g.nome}"><button class="fechar" type="button" aria-label="Fechar">×</button></div>
     <div class="corpo">
       <h3>${g.nome}</h3>
       <p>${g.d}</p>
-      <div class="tags"><span class="tag">${g.j} jogadores</span><span class="tag">Party Pack ${g.p.n}</span><span class="tag">${ROTULO[g.p.status]}</span></div>
+      <div class="tags">${g.j ? `<span class="tag">${g.j} jogadores</span>` : ''}<span class="tag">${g.p.nome.replace('The Jackbox ', '')}</span><span class="tag">${ROTULO[g.p.status]}</span>${g.p.adulto ? '<span class="tag">para adultos</span>' : ''}</div>
       ${g.tr ? `<p><b>O que está traduzido:</b> ${g.tr}.</p>` : ''}
-      ${g.p.amostras && G[k] ? `<h4>Trecho da tradução</h4><div class="say" id="say"></div>` : ''}
+      ${g.p.status === 'oficial' ? '<p>Esse já vem em português do Brasil, com dublagem, direto da Jackbox. É só escolher o idioma no jogo.</p>' : ''}
+      ${g.nota ? `<div class="alerta"><b>Ah, e…</b>${g.nota}</div>` : ''}
+      ${g.p.amostras && G[a] ? `<h4>Trecho da tradução</h4><div class="say" id="say"></div>` : ''}
       <p class="rot">Está no</p>
       <a href="#pp${g.p.n}" class="pk-link" data-pack="${g.p.n}"><img src="jackbox/pack${g.p.n}.webp" alt="${g.p.nome}: ver instalação"></a>
       <div style="margin-top:18px">${botaoPack(g.p)}</div>
     </div>`, origem);
-  if (g.p.amostras && G[k]){ idx = 0; amostra(G[k]); ciclo = setInterval(() => { idx++; amostra(G[k]); }, 4200); }
+  if (g.p.amostras && G[a]){ idx = 0; amostra(G[a]); ciclo = setInterval(() => { idx++; amostra(G[a]); }, 4200); }
 }
 function abrePack(n, origem){
   const p = PACKS.find(x => x.n === n); if (!p) return;
@@ -410,7 +444,7 @@ function abrePack(n, origem){
     <div class="corpo">
       <h3>${p.nome}</h3>
       <p>${p.lead}</p>
-      <div class="tags"><span class="tag">${ROTULO[p.status]}</span>${p.jogos ? `<span class="tag">${p.jogos.length} jogos</span>` : ''}</div>
+      <div class="tags"><span class="tag">${ROTULO[p.status]}</span>${p.jogos ? `<span class="tag">${p.jogos.length} ${p.jogos.length > 1 ? 'jogos' : 'jogo'}</span>` : ''}${p.adulto ? '<span class="tag">para adultos</span>' : ''}</div>
       ${botaoPack(p)}
       ${p.status === 'disponivel' ? `<h4>Como instalar</h4><ol class="passos">${passos}</ol>
         ${p.instalador === 'exe' ? `<p style="margin-top:8px; font-size:13px">Prefere código aberto? ${L('https://github.com/kaua0f0m/' + p.repo, 'Use o instalar.bat com Python')}.</p>` : ''}` : ''}
@@ -475,7 +509,7 @@ function amostra(g){
 }
 /* abre direto pelo endereço: #pp7, #jogo-quip… */
 (() => {
-  const h = location.hash, mp = h.match(/^#pp(\d+)$/), mj = h.match(/^#jogo-(\w+)$/);
+  const h = location.hash, mp = h.match(/^#pp(\w+)$/), mj = h.match(/^#jogo-([\w-]+)$/);
   if (mp) abrePack(mp[1]); else if (mj) abreJogo(mj[1]);
 })();
 </script>
