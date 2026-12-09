@@ -35,7 +35,7 @@
   .selo-br b{font-size:26px; font-weight:900; letter-spacing:-.04em}
   .trilho a{width:96px; display:flex; flex-direction:column; align-items:center; gap:6px; padding:10px 0; font-size:11px; font-weight:800; text-transform:uppercase; color:#8c8c8c; text-align:center}
   .trilho a svg{width:40px; height:40px}
-  .trilho a.ativo, .trilho a:hover{color:var(--amarelo)}
+  .trilho a[aria-current="page"], .trilho a:hover{color:var(--amarelo)}
   .trilho hr{width:84px; border:0; border-top:1px solid var(--linha); margin:4px 0}
   .trilho small{margin-top:auto; margin-bottom:16px; font-size:10px; color:#555; font-weight:600}
 
@@ -93,11 +93,39 @@
   .st{font-family:"JetBrains Mono",monospace; font-size:11px; font-weight:500; letter-spacing:.03em; text-transform:uppercase; padding:3px 9px; border-radius:999px; color:var(--ink); white-space:nowrap}
   .st.disponivel{background:#9ff0c8} .st.breve{background:var(--amarelo)} .st.oficial{background:#fff}
 
-  /* pacotes (logos) */
-  .pacotes .trilha{grid-auto-columns:clamp(220px,18.5vw,342px)}
-  .pk{aspect-ratio:1000/600; border-radius:8px; background:#141414; border:2px solid #2a2a2a; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:16px; transition:transform .18s, box-shadow .18s, border-color .18s}
-  .pk img{max-width:86%; max-height:64%; object-fit:contain}
-  .pk:hover, .pk.aberto{transform:scale(1.04); box-shadow:0 0 0 4px var(--amarelo); border-color:transparent}
+  /* ---------- aba Pacotes ---------- */
+  .tit-vista{font-size:28px; font-weight:900; margin:6px 0 4px}
+  .grupo-t{font-size:18px; font-weight:800; margin:30px 0 14px; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px}
+  .grupo-t span{font-size:13px; font-weight:600; color:var(--apagado)}
+  .grade-pk{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap:18px}
+  .pkc{position:relative; aspect-ratio:16/10; border-radius:10px; overflow:hidden; background:var(--c); text-align:left; transition:transform .18s, box-shadow .18s; display:block}
+  .pkc:hover, .pkc:focus-visible, .pkc.aberto{transform:scale(1.03); box-shadow:0 0 0 4px var(--amarelo); outline:0; z-index:2}
+  .pkc .mos{position:absolute; inset:0; display:grid; grid-template-columns:1fr 1fr; opacity:.5}
+  .pkc .mos span{background:center/cover}
+  .pkc::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, color-mix(in srgb, var(--c) 55%, transparent), color-mix(in srgb, var(--c) 80%, #000) 72%)}
+  .pkc .lg{position:absolute; z-index:1; left:8%; right:8%; top:10%; height:52%; width:84%; object-fit:contain; filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
+  .pkc .pe{position:absolute; z-index:1; left:0; right:0; bottom:0; padding:12px 14px; display:flex; align-items:flex-end; justify-content:space-between; gap:10px}
+  .pkc .pe b{display:block; font-size:15px; font-weight:800; line-height:1.15}
+  .pkc .pe small{display:block; color:#d6d6d6; font-size:12px; font-weight:600; margin-top:3px}
+  .pkc .mini{display:flex; gap:6px; margin-top:8px}
+  .pkc .mini img{height:22px; width:auto; max-width:56px; object-fit:contain; filter:drop-shadow(0 1px 2px #000)}
+
+  /* aviso de +18 (o mesmo das outras páginas de jogo adulto) */
+  .gate{display:none; position:fixed; inset:0; z-index:100; place-items:center; padding:16px; background:rgba(0,0,0,.6); backdrop-filter:blur(22px) saturate(.8); -webkit-backdrop-filter:blur(22px) saturate(.8)}
+  .gated .gate{display:grid}
+  .gated body{overflow:hidden}
+  .gate-card{width:min(480px,100%); border-radius:14px; background:var(--painel); padding:34px 30px 28px; box-shadow:0 40px 100px -20px rgba(0,0,0,.8)}
+  .gate-card .badge{display:inline-flex; align-items:center; justify-content:center; width:64px; height:64px; border-radius:16px; background:#e8264b; color:#fff; font-weight:900; font-size:26px; margin-bottom:20px}
+  .gate-card h2{font-size:26px; font-weight:900; margin-bottom:12px}
+  .gate-card p{color:#e6e6e6; font-size:16px; font-weight:600; line-height:1.55}
+  .gate-card p + p{margin-top:10px}
+  .gate-btns{display:flex; gap:12px; margin-top:26px; flex-wrap:wrap}
+  .gate-btns button{background:var(--amarelo); color:var(--ink); border:4px solid var(--ink); box-shadow:0 0 0 3px var(--amarelo); border-radius:999px; padding:10px 20px; font-weight:900; text-transform:uppercase; font-size:14px}
+  .gate-btns a{border:3px solid #8a8a8a; border-radius:999px; padding:10px 20px; font-weight:800; font-size:14px; text-transform:uppercase}
+  .gate-btns a:hover{border-color:#fff}
+  .gate-btns :focus-visible{outline:3px solid #fff; outline-offset:3px}
+  .debug{font:inherit; color:inherit; text-decoration:underline; text-underline-offset:3px; cursor:pointer}
+
 
   /* ---------- painel de informações (como o do Megapicker) ---------- */
   .velado{position:fixed; inset:0; z-index:30; background:rgba(0,0,0,.55); opacity:0; pointer-events:none; transition:opacity .25s}
@@ -156,8 +184,11 @@
   footer a{text-decoration:underline; text-underline-offset:3px} footer a:hover{color:#fff}
 
   @media (max-width:900px){
-    .trilho{display:none}
-    main{padding:68px 12px 30px} footer{margin-left:0; padding:20px 12px 26px}
+    .trilho{top:auto; bottom:0; right:0; width:auto; height:64px; flex-direction:row; justify-content:space-around; align-items:center; padding:0 0 env(safe-area-inset-bottom); gap:0; border-top:1px solid var(--linha)}
+    .trilho .selo-br, .trilho hr, .trilho small{display:none}
+    .trilho a{width:auto; flex:1; padding:6px 0; gap:3px; font-size:10px}
+    .trilho a svg{width:26px; height:26px}
+    main{padding:68px 12px 30px} footer{margin-left:0; padding:20px 12px 90px}
     .topo{gap:12px; padding:0 12px}
     .topo nav{display:none}
     .busca{height:36px; padding-left:16px} .busca input{font-size:15px}
@@ -185,30 +216,44 @@
 
 <aside class="trilho" aria-label="Atalhos">
   <div class="selo-br" title="Jackbox em português"><b>BR</b></div>
-  <a href="#inicio" class="ativo"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 19 20 7l14 12v14H6z"/><path d="M16 33v-9h8v9"/></svg>Início</a>
-  <a href="#pacotes"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="8" width="7" height="24" rx="1"/><rect x="15" y="8" width="7" height="24" rx="1"/><path d="m25 10 6-2 5 22-6 2z"/></svg>Pacotes</a>
+  <a href="#inicio" data-v="inicio"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 19 20 7l14 12v14H6z"/><path d="M16 33v-9h8v9"/></svg>Início</a>
+  <a href="#pacotes" data-v="pacotes"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="8" width="7" height="24" rx="1"/><rect x="15" y="8" width="7" height="24" rx="1"/><path d="m25 10 6-2 5 22-6 2z"/></svg>Pacotes</a>
   <hr>
   <a href="https://kaua0f0m.github.io/jackbox-lol" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="5" width="16" height="30" rx="3"/><path d="M18 30h4"/></svg>Controle</a>
   <small>feito com Claude Code</small>
 </aside>
 
-<main id="inicio">
+<main>
+ <div id="vista-inicio">
   <section class="destaque" id="destaque" aria-roledescription="carrossel" aria-label="Pacotes em destaque"></section>
   <div class="chips" id="chips" role="toolbar" aria-label="Filtros"></div>
   <div id="fileiras"></div>
   <p class="vazio" id="vazio" hidden>Nenhum jogo com esse nome</p>
-  <section class="fileira pacotes" id="pacotes">
-    <h2>Pacotes</h2>
-    <div class="trilha" id="trilha-pacotes"></div>
-  </section>
+ </div>
+ <section id="vista-pacotes" hidden aria-labelledby="tit-pk">
+  <h1 class="tit-vista" id="tit-pk">Pacotes</h1>
+  <h2 class="grupo-t">Tradução de fã <span>feita por mim, um pacote de cada vez</span></h2>
+  <div class="grade-pk" id="pk-fa"></div>
+  <h2 class="grupo-t">Já vêm em português <span>tradução oficial da Jackbox, com dublagem</span></h2>
+  <div class="grade-pk" id="pk-of"></div>
+ </section>
 </main>
 
 <footer>
   <span>Tradução feita por fã, sem vínculo com a Jackbox Games · feito com IA (Claude Code)</span>
   <span>Logos e artes dos jogos: Jackbox Games, tirados do Jackbox Megapicker</span>
-  <a href="index.html#projetos">voltar aos projetos</a>
+  <span><button type="button" class="debug" id="debug18" title="Apaga a confirmação salva e mostra o aviso de novo">debug: aviso +18</button> · <a href="index.html#projetos">voltar aos projetos</a></span>
 </footer>
 
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-t">
+  <div class="gate-card">
+    <span class="badge">18+</span>
+    <h2 id="gate-t">Antes de continuar: conteúdo +18</h2>
+    <p>O Jackbox Naughty Pack é feito para adultos: perguntas, desenhos e piadas de teor sexual.</p>
+    <p>Você tem 18 anos ou mais?</p>
+    <div class="gate-btns"><button type="button" id="gate-ok">Tenho 18 anos, continuar</button><a href="#" id="gate-no">Cancelar</a></div>
+  </div>
+</div>
 <div class="velado" id="velado"></div>
 <aside class="info" id="info" role="dialog" aria-modal="true" aria-label="Informações" tabindex="-1"></aside>
 
@@ -347,7 +392,27 @@ $('#fileiras').innerHTML = FILEIRAS.map(r => `
     <div class="trilha">${JOGOS.filter(r.f).map(tile).join('')}</div>
     <button type="button" class="seta volta" aria-label="Voltar">${seta}</button><button type="button" class="seta" aria-label="Avançar">${seta}</button>
   </section>`).join('');
-$('#trilha-pacotes').innerHTML = PACKS.map(p => `<button type="button" class="pk" data-pack="${p.n}" aria-label="${p.nome}"><img src="jackbox/pack${p.n}.webp" alt="" loading="lazy"><span class="st ${p.status}">${ROTULO[p.status]}</span></button>`).join('');
+/* ---------- aba Pacotes ---------- */
+const cartao = p => { const js = p.jogos || []; const f = js.filter(g => !SEM_FUNDO[g.k]).concat(js).slice(0, 4);
+  return `<button type="button" class="pkc" data-pack="${p.n}" style="--c:${p.c}" aria-label="${p.nome}, ${ROTULO[p.status]}">
+    <span class="mos" aria-hidden="true">${f.map(g => `<span style="background-image:url(${FUNDO(g.k)})"></span>`).join('')}</span>
+    <img class="lg" src="jackbox/pack${p.n}.webp" alt="" loading="lazy">
+    <span class="pe"><span><b>${p.nome.replace('The Jackbox ', '')}</b><small>${js.length} ${js.length > 1 ? 'jogos' : 'jogo'}${p.adulto ? ' · para adultos' : ''}</small>
+      <span class="mini" aria-hidden="true">${js.map(g => `<img src="${LOGO(g.k)}" alt="" loading="lazy">`).join('')}</span></span>
+      <span class="st ${p.status}">${ROTULO[p.status]}</span></span>
+  </button>`; };
+$('#pk-fa').innerHTML = PACKS.filter(p => p.status !== 'oficial').map(cartao).join('');
+$('#pk-of').innerHTML = PACKS.filter(p => p.status === 'oficial').map(cartao).join('');
+
+let vistaAtual = 'inicio';
+function vista(v){
+  vistaAtual = v;
+  $('#vista-inicio').hidden = v !== 'inicio'; $('#vista-pacotes').hidden = v !== 'pacotes';
+  document.querySelectorAll('.trilho a[data-v]').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  document.title = (v === 'pacotes' ? 'Pacotes · ' : '') + 'Jackbox Games — Kauã';
+  scrollTo({top:0, behavior:'instant'}); setas();
+}
+addEventListener('hashchange', () => { if (location.hash === '#pacotes') vista('pacotes'); else if (location.hash === '#inicio' || !location.hash) vista('inicio'); });
 
 function setas(){
   document.querySelectorAll('.fileira').forEach(f => {
@@ -382,7 +447,7 @@ function aplica(){
 document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
   filtro = c.dataset.v; document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === c)); aplica();
 }));
-$('#busca').addEventListener('input', aplica);
+$('#busca').addEventListener('input', () => { if (vistaAtual !== 'inicio') location.hash = '#inicio'; aplica(); });
 
 /* ---------- painel de informações ---------- */
 const info = $('#info'), velado = $('#velado');
@@ -398,7 +463,7 @@ function abre(html, origem){
 function fecha(){
   clearInterval(ciclo); info.classList.remove('on'); velado.classList.remove('on');
   document.querySelectorAll('.aberto').forEach(e => e.classList.remove('aberto'));
-  if (/^#(pp|jogo-)/.test(location.hash)) history.replaceState(null, '', location.pathname);
+  if (/^#(pp|jogo-)/.test(location.hash)) history.replaceState(null, '', vistaAtual === 'pacotes' ? '#pacotes' : location.pathname);
   if (quemAbriu) quemAbriu.focus({preventScroll:true}); quemAbriu = null;
 }
 velado.addEventListener('click', fecha);
@@ -411,6 +476,7 @@ function botaoPack(p){
 }
 function abreJogo(k, origem){
   const g = JOGOS.find(x => x.id === k); if (!g) return; const a = g.k;
+  if (g.p.adulto && !ok18()) return pede18(() => abreJogo(k, origem), origem);
   history.replaceState(null, '', '#jogo-' + k);
   abre(`
     <div class="cab" style="${SEM_FUNDO[a] ? 'background:' + SEM_FUNDO[a] : `background-image:url(${FUNDO(a)})`}"><img src="${LOGO(a)}" alt="${g.nome}"><button class="fechar" type="button" aria-label="Fechar">×</button></div>
@@ -430,6 +496,7 @@ function abreJogo(k, origem){
 }
 function abrePack(n, origem){
   const p = PACKS.find(x => x.n === n); if (!p) return;
+  if (p.adulto && !ok18()) return pede18(() => abrePack(n, origem), origem);
   history.replaceState(null, '', '#pp' + n);
   const passos = p.instalador === 'exe' ? `
       <li>Feche o jogo. Precisa ter o ${L('https://store.steampowered.com/app/' + p.appid + '/', 'original na Steam')}.</li>
@@ -460,9 +527,21 @@ function abrePack(n, origem){
         </ul>` : ''}
     </div>`, origem);
 }
+/* ---------- aviso de +18 (o navegador lembra a resposta) ---------- */
+const raiz = document.documentElement, g18ok = $('#gate-ok'), g18no = $('#gate-no');
+let depois18 = null, volta18 = null;
+const ok18 = () => { try { return localStorage.getItem('jackbox-18') === 'ok'; } catch(e){ return false; } };
+function pede18(fn, origem){ depois18 = fn; volta18 = origem || null; raiz.classList.add('gated'); g18ok.focus(); }
+function fecha18(){ raiz.classList.remove('gated'); depois18 = null; if (volta18) volta18.focus({preventScroll:true}); volta18 = null; if (/^#(pp|jogo-)/.test(location.hash)) history.replaceState(null, '', vistaAtual === 'pacotes' ? '#pacotes' : location.pathname); }
+g18ok.addEventListener('click', () => { try { localStorage.setItem('jackbox-18', 'ok'); } catch(e){} raiz.classList.remove('gated'); const f = depois18; depois18 = null; if (f) f(); });
+g18no.addEventListener('click', e => { e.preventDefault(); fecha18(); });
+$('#gate').addEventListener('click', e => { if (e.target.id === 'gate') fecha18(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && raiz.classList.contains('gated')) fecha18(); });
+$('#debug18').addEventListener('click', () => { try { localStorage.removeItem('jackbox-18'); } catch(e){} pede18(null); });
+
 document.addEventListener('click', e => {
   const t = e.target.closest('.tile'); if (t) return abreJogo(t.dataset.k, t);
-  const p = e.target.closest('.pk, .pilula'); if (p && !info.contains(p)) return abrePack(p.dataset.pack, p);
+  const p = e.target.closest('.pkc, .pilula'); if (p && !info.contains(p)) return abrePack(p.dataset.pack, p);
 });
 </script>
 <script>
@@ -510,6 +589,7 @@ function amostra(g){
 /* abre direto pelo endereço: #pp7, #jogo-quip… */
 (() => {
   const h = location.hash, mp = h.match(/^#pp(\w+)$/), mj = h.match(/^#jogo-([\w-]+)$/);
+  vista(h === '#pacotes' ? 'pacotes' : 'inicio');
   if (mp) abrePack(mp[1]); else if (mj) abreJogo(mj[1]);
 })();
 </script>
