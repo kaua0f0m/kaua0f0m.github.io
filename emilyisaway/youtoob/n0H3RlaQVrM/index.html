@@ -1,0 +1,120 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR">
+
+<head>
+<meta charset="utf-8"/>
+<title>Youtoob - Coheed and Cambria - Welcome Home</title>
+
+<link href="https://fonts.googleapis.com/css?family=Play" rel="stylesheet"> 
+<link rel="stylesheet" type="text/css" href="../css/style.css"/>
+<link rel="shortcut icon" type="image/x-icon" href="../css/favicon.ico"/> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+</head>
+<body>
+<div class="container">
+	<div class="video">
+	<div id="player"></div>
+	</div>
+	<script>
+      var tag = document.createElement('script');
+
+      tag.src = "https://www.youtube.com/iframe_api";
+      var firstScriptTag = document.getElementsByTagName('script')[0];
+      firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+      var player;
+      function onYouTubeIframeAPIReady() {
+        player = new YT.Player('player', {
+          height: '372',
+          width: '496',
+          videoId: 'n0H3RlaQVrM',
+          playerVars: { 'autoplay': 1, 'iv_load_policy': 3, 'rel': 0 },
+          events: {
+            'onReady': onPlayerReady,
+            'onStateChange': onPlayerStateChange
+          }
+        });
+      	
+      	document.getElementById("button").onclick = function () {
+        	var state = player.getPlayerState();
+        	if(state == 0 || state == 2 || state == -1) {
+        		player.playVideo();
+        		document.getElementById("button").style.backgroundImage = "url('../css/pause.png')";
+        	} else if(state == 1) {
+        		player.pauseVideo();
+        		document.getElementById("button").style.backgroundImage = "url('../css/play.png')";
+        	}
+        }
+      }
+
+      function updateTime() {
+      	var sec_num = parseInt(player.getCurrentTime(), 10);
+      	var minutes = Math.floor(sec_num / 60);
+    	var seconds = sec_num - (minutes * 60);
+
+  		if (minutes > 99) {minutes = "99";}
+    	if (minutes < 10) {minutes = "0"+minutes;}
+    	if (seconds < 10) {seconds = "0"+seconds;}
+
+      	document.getElementById("time1").innerHTML = minutes+':'+seconds + "/";
+      	setTimeout(updateTime, 1000);
+      }
+
+      function onPlayerReady(event) {
+        event.target.playVideo();
+        updateTime();
+      }
+
+      function onPlayerStateChange(event) {
+        if (event.data == YT.PlayerState.ENDED) {
+          window.location.href = "../BzqzWaNkr9A";
+        }
+      }
+    </script>
+
+	<div class="tag" id="header">Coheed and Cambria - Welcome Home</div>
+	<div class="tag" id="description">Videoclipe oficial de 'Welcome Home', do Coheed and Cambria.</div>
+
+	<div class="tag" id="comment1">ei, eu gosto mt do seu cabelo.</div>
+	<div class="tag" id="comment2">eu choro em algumas partes dessa música </div>
+	<div class="tag" id="comment3">sério, se vc ouvir essa música em qualquer lugar ela deixa o que vc estiver fazendo 10X melhor</div>
+
+	<div class="tag" id="link1"><a href="../BzqzWaNkr9A">DITTO (Feat. ABSRDST)</a></div>
+	<div class="tag" id="link2"><a href="../Kr-Z-ogrdpY">PokeBike</a></div>
+	<div class="tag" id="link3"><a href="../zGBAPZYicyc">Malie City</a></div>
+	<div class="tag" id="link4"><a href="../Ok1SHwXVQlI">Angel (GRIMECRAFT Remix)</a></div>
+	<div class="tag" id="link5"><a href="../n0H3RlaQVrM">Welcome Home</a></div>
+
+	<div class="tag" id="thumb1"><a href="../BzqzWaNkr9A"><div class="thumblarge"></div></a></div>
+	<div class="tag" id="thumb2"><a href="../Kr-Z-ogrdpY"><div class="thumblarge"></div></a></div>
+	<div class="tag" id="thumb3"><a href="../zGBAPZYicyc"><div class="thumblarge"></div></a></div>
+	<div class="tag" id="thumb4"><a href="../Ok1SHwXVQlI"><div class="thumblarge"></div></a></div>
+	<div class="tag" id="thumb5"><a href="../n0H3RlaQVrM"><div class="thumblarge"></div></a></div>
+
+	<div class="tag" id="dthumb1"><a href="../KmtzQCSh6xk"><div class="thumbsmall"></div></a></div>
+	<div class="tag" id="dthumb2"><a href="../hMnk7lh9M3o"><div class="thumbsmall"></div></a></div>
+	<div class="tag" id="dthumb3"><a href="../yECd_Sz_zJ8"><div class="thumbsmall"></div></a></div>
+	<div class="tag" id="dthumb4"><a href="../D2kJZOfq7zk"><div class="thumbsmall"></div></a></div>
+
+	<div class="tag" id="direct1"><a href="../KmtzQCSh6xk">Numa Numa</a></div>
+	<div class="tag" id="direct2"><a href="../hMnk7lh9M3o">Thriller</a></div>
+	<div class="tag" id="direct3"><a href="../yECd_Sz_zJ8">The Landlord</a></div>
+	<div class="tag" id="direct4"><a href="../D2kJZOfq7zk">Urban Ninja</a></div>
+
+	<div class="tag" id="username">coheedandcambria</div>
+	<div class="tag" id="time1">00:00/</div>
+	<div class="tag" id="time2">04:23</div>
+
+	<div class="tag" id="commentname1">Grimecraft</div>
+	<div class="tag" id="commentname2">NewFoundGoonie</div>
+	<div class="tag" id="commentname3">darkowlblues7</div>
+
+	<div class="tag" id="ad1"><a href="../../newgrounds">newgrounds.com</a></div>
+	<div class="tag" id="ad2"><a href="../../ytmnd">ytmnd.com</a></div>
+	<div class="tag" id="ad3"><a href="../../steampowered">steam.com</a></div>
+
+	<img class="content" src="../css/backgroundgc.png"/>
+	<div class="tag" id="button"></div>
+</div>
+</body>

@@ -1,0 +1,120 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR">
+
+<head>
+<meta charset="utf-8"/>
+<title>YouToob - What I've Done (Official Video) - Linkin Park</title>
+
+<link href="https://fonts.googleapis.com/css?family=Play" rel="stylesheet"> 
+<link rel="stylesheet" type="text/css" href="../css/style.css"/>
+<link rel="shortcut icon" type="image/x-icon" href="../css/favicon.ico"/> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+</head>
+<body>
+<div class="container">
+	<div class="video">
+	<div id="player"></div>
+	</div>
+	<script>
+      var tag = document.createElement('script');
+
+      tag.src = "https://www.youtube.com/iframe_api";
+      var firstScriptTag = document.getElementsByTagName('script')[0];
+      firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+      var player;
+      function onYouTubeIframeAPIReady() {
+        player = new YT.Player('player', {
+          height: '372',
+          width: '496',
+          videoId: '8sgycukafqQ',
+          playerVars: { 'autoplay': 1, 'iv_load_policy': 3, 'rel': 0 },
+          events: {
+            'onReady': onPlayerReady,
+            'onStateChange': onPlayerStateChange
+          }
+        });
+      	
+      	document.getElementById("button").onclick = function () {
+        	var state = player.getPlayerState();
+        	if(state == 0 || state == 2 || state == -1) {
+        		player.playVideo();
+        		document.getElementById("button").style.backgroundImage = "url('../css/pause.png')";
+        	} else if(state == 1) {
+        		player.pauseVideo();
+        		document.getElementById("button").style.backgroundImage = "url('../css/play.png')";
+        	}
+        }
+      }
+
+      function updateTime() {
+      	var sec_num = parseInt(player.getCurrentTime(), 10);
+      	var minutes = Math.floor(sec_num / 60);
+    	var seconds = sec_num - (minutes * 60);
+
+  		if (minutes > 99) {minutes = "99";}
+    	if (minutes < 10) {minutes = "0"+minutes;}
+    	if (seconds < 10) {seconds = "0"+seconds;}
+
+      	document.getElementById("time1").innerHTML = minutes+':'+seconds + "/";
+      	setTimeout(updateTime, 1000);
+      }
+
+      function onPlayerReady(event) {
+        event.target.playVideo();
+        updateTime();
+      }
+
+      function onPlayerStateChange(event) {
+        if (event.data == YT.PlayerState.ENDED) {
+          window.location.href = "../1OjTspCqvk8";
+        }
+      }
+    </script>
+
+	<div class="tag" id="header">What I've Done (Official Video) - Linkin Park</div>
+	<div class="tag" id="description">Linkin Park<br>What I've Done<br>Warner Bros. Records</div>
+
+	<div class="tag" id="comment1">essa nem é uma das melhores músicas deles e é muito foda!!!@</div>
+	<div class="tag" id="comment2">tudo q eles fazem sempre foi emo pelo menos não é música de amor</div>
+	<div class="tag" id="comment3">eles parecem bem mais uma banda de rock os clipes de crawling e from the inside não me convenceram de q eles eram uma banda de rock MAS TIPO como o midnightmoshing disse Mudar é bom :)</div>
+
+	<div class="tag" id="link1"><a href="../rzJ21OpFnZ0">Thrash Unreal</a></div>
+	<div class="tag" id="link2"><a href="../SBjQ9tuuTJQ">The Pretender</a></div>
+	<div class="tag" id="link3"><a href="../8sgycukafqQ">What I've Done</a></div>
+	<div class="tag" id="link4"><a href="../1OjTspCqvk8">Icky Thump</a></div>
+	<div class="tag" id="link5"><a href="../aCyGvGEtOwc">Misery Business</a></div>
+
+	<div class="tag" id="thumb1"><a href="../rzJ21OpFnZ0"><div class="thumblarge"></div></a></div>
+	<div class="tag" id="thumb2"><a href="../SBjQ9tuuTJQ"><div class="thumblarge"></div></a></div>
+	<div class="tag" id="thumb3"><a href="../8sgycukafqQ"><div class="thumblarge"></div></a></div>
+	<div class="tag" id="thumb4"><a href="../1OjTspCqvk8"><div class="thumblarge"></div></a></div>
+	<div class="tag" id="thumb5"><a href="../aCyGvGEtOwc"><div class="thumblarge"></div></a></div>
+
+	<div class="tag" id="dthumb1"><a href="../KmtzQCSh6xk"><div class="thumbsmall"></div></a></div>
+	<div class="tag" id="dthumb2"><a href="../hMnk7lh9M3o"><div class="thumbsmall"></div></a></div>
+	<div class="tag" id="dthumb3"><a href="../yECd_Sz_zJ8"><div class="thumbsmall"></div></a></div>
+	<div class="tag" id="dthumb4"><a href="../D2kJZOfq7zk"><div class="thumbsmall"></div></a></div>
+
+	<div class="tag" id="direct1"><a href="../KmtzQCSh6xk">Numa Numa</a></div>
+	<div class="tag" id="direct2"><a href="../hMnk7lh9M3o">Thriller</a></div>
+	<div class="tag" id="direct3"><a href="../yECd_Sz_zJ8">The Landlord</a></div>
+	<div class="tag" id="direct4"><a href="../D2kJZOfq7zk">Urban Ninja</a></div>
+
+	<div class="tag" id="username">linkinparktv</div>
+	<div class="tag" id="time1">00:00/</div>
+	<div class="tag" id="time2">03:27</div>
+
+	<div class="tag" id="commentname1">SuPmAn420</div>
+	<div class="tag" id="commentname2">lopuke</div>
+	<div class="tag" id="commentname3">sdm101</div>
+
+	<div class="tag" id="ad1"><a href="../../newgrounds">newgrounds.com</a></div>
+	<div class="tag" id="ad2"><a href="../../ytmnd">ytmnd.com</a></div>
+	<div class="tag" id="ad3"><a href="../../steampowered">steam.com</a></div>
+
+	<img class="content" src="../css/backgroundpunk.png"/>
+	<div class="tag" id="button"></div>
+</div>
+</body>

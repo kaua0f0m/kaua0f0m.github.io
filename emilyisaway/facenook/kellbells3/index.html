@@ -1,0 +1,49 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR">
+
+<head>
+<meta charset="utf-8"/>
+<title>Facenook | Perfil da Kelly</title>
+
+<link href="https://fonts.googleapis.com/css?family=Play" rel="stylesheet"> 
+<link rel="stylesheet" type="text/css" href="../css/style.css"/>
+<link rel="shortcut icon" type="image/x-icon" href="../css/favicon.ico"/> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+
+<script type="text/javascript"> 
+	function setStatus() {
+		var d = new Date();
+		var h = d.getHours();
+
+		var s = "";
+		if(h < 1 || h > 20) {
+			s = "Kelly is staying up late.";
+		} else if(h < 8) {
+			s = "Kelly is zzzzzzz.";
+		} else if(h < 15) {
+			s = "Kelly is at school.";
+		} else {
+			s = "Kelly is hanging out."
+		}
+
+		document.getElementById("status_one").innerHTML = s;
+	}
+</script>
+
+</head>
+<body onload="setStatus()">
+<div class="container">
+	<div class="tag" id="poke"><a href="#poke" onClick="alert('Você cutucou a Kelly!')">Cutucar!</a></div>
+
+	<div class="tag" id="status_one"></div>
+
+	<div class="tag" id="mutual1"><a href="../matatat7">Mat</a></div>
+	<div class="tag" id="mutual2"><a href="../emerz35">Emily</a></div>
+
+	<div class="tag" id="posted1">Vídeo: <a href ="../../youtoob/xftx7GnVJcU">Step Up<br>(2006) Trailer</a></div>
+	<div class="tag" id="posted2">Link: <a href ="../../bradford">Aulas de História<br>do Sr. Bradford</a></div>
+
+	<img class="content" src="./background.png"/>
+</div>
+</body>

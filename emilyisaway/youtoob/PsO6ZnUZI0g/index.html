@@ -1,0 +1,120 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR">
+
+<head>
+<meta charset="utf-8"/>
+<title>YouToob - Kanye West - Stronger</title>
+
+<link href="https://fonts.googleapis.com/css?family=Play" rel="stylesheet"> 
+<link rel="stylesheet" type="text/css" href="../css/style.css"/>
+<link rel="shortcut icon" type="image/x-icon" href="../css/favicon.ico"/> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+</head>
+<body>
+<div class="container">
+	<div class="video">
+	<div id="player"></div>
+	</div>
+	<script>
+      var tag = document.createElement('script');
+
+      tag.src = "https://www.youtube.com/iframe_api";
+      var firstScriptTag = document.getElementsByTagName('script')[0];
+      firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+      var player;
+      function onYouTubeIframeAPIReady() {
+        player = new YT.Player('player', {
+          height: '372',
+          width: '496',
+          videoId: 'PsO6ZnUZI0g',
+          playerVars: { 'autoplay': 1, 'iv_load_policy': 3, 'rel': 0 },
+          events: {
+            'onReady': onPlayerReady,
+            'onStateChange': onPlayerStateChange
+          }
+        });
+      	
+      	document.getElementById("button").onclick = function () {
+        	var state = player.getPlayerState();
+        	if(state == 0 || state == 2 || state == -1) {
+        		player.playVideo();
+        		document.getElementById("button").style.backgroundImage = "url('../css/pause.png')";
+        	} else if(state == 1) {
+        		player.pauseVideo();
+        		document.getElementById("button").style.backgroundImage = "url('../css/play.png')";
+        	}
+        }
+      }
+
+      function updateTime() {
+      	var sec_num = parseInt(player.getCurrentTime(), 10);
+      	var minutes = Math.floor(sec_num / 60);
+    	var seconds = sec_num - (minutes * 60);
+
+  		if (minutes > 99) {minutes = "99";}
+    	if (minutes < 10) {minutes = "0"+minutes;}
+    	if (seconds < 10) {seconds = "0"+seconds;}
+
+      	document.getElementById("time1").innerHTML = minutes+':'+seconds + "/";
+      	setTimeout(updateTime, 1000);
+      }
+
+      function onPlayerReady(event) {
+        event.target.playVideo();
+        updateTime();
+      }
+
+      function onPlayerStateChange(event) {
+        if (event.data == YT.PlayerState.ENDED) {
+          window.location.href = "../8UFIYGkROII";
+        }
+      }
+    </script>
+
+	<div class="tag" id="header">Kanye West - Stronger</div>
+	<div class="tag" id="description">Videoclipe de Kanye West com Stronger. (C) 2007 Roc-A-Fella Records, LLC</div>
+
+	<div class="tag" id="comment1">q bom ver o daft punk</div>
+	<div class="tag" id="comment2">Acho q eu nunca tinha visto esse vídeo porque senão teria notado na hora que O KANYE WEST É O TETSUO SHIMA!!!!!!!</div>
+	<div class="tag" id="comment3">e é ai q vc se enganou daft punl samplearam Cola Bottle Baby do Edwin Birdsong então aprende uma coisa ou duas antes de abrir essa sua boca de burro</div>
+
+	<div class="tag" id="link1"><a href="../TwyE3WJ4AWo">This Is Why I'm Hot</a></div>
+	<div class="tag" id="link2"><a href="../CvBfHwUxHIk">Umbrella</a></div>
+	<div class="tag" id="link3"><a href="../PsO6ZnUZI0g">Stronger</a></div>
+	<div class="tag" id="link4"><a href="../8UFIYGkROII">Crank That Soulja Boy</a></div>
+	<div class="tag" id="link5"><a href="../UDAaevTq51I">Low</a></div>
+
+	<div class="tag" id="thumb1"><a href="../TwyE3WJ4AWo"><div class="thumblarge"></div></a></div>
+	<div class="tag" id="thumb2"><a href="../CvBfHwUxHIk"><div class="thumblarge"></div></a></div>
+	<div class="tag" id="thumb3"><a href="../PsO6ZnUZI0g"><div class="thumblarge"></div></a></div>
+	<div class="tag" id="thumb4"><a href="../8UFIYGkROII"><div class="thumblarge"></div></a></div>
+	<div class="tag" id="thumb5"><a href="../UDAaevTq51I"><div class="thumblarge"></div></a></div>
+
+	<div class="tag" id="dthumb1"><a href="../KmtzQCSh6xk"><div class="thumbsmall"></div></a></div>
+	<div class="tag" id="dthumb2"><a href="../hMnk7lh9M3o"><div class="thumbsmall"></div></a></div>
+	<div class="tag" id="dthumb3"><a href="../yECd_Sz_zJ8"><div class="thumbsmall"></div></a></div>
+	<div class="tag" id="dthumb4"><a href="../D2kJZOfq7zk"><div class="thumbsmall"></div></a></div>
+
+	<div class="tag" id="direct1"><a href="../KmtzQCSh6xk">Numa Numa</a></div>
+	<div class="tag" id="direct2"><a href="../hMnk7lh9M3o">Thriller</a></div>
+	<div class="tag" id="direct3"><a href="../yECd_Sz_zJ8">The Landlord</a></div>
+	<div class="tag" id="direct4"><a href="../D2kJZOfq7zk">Urban Ninja</a></div>
+
+	<div class="tag" id="username">KanyeWestVEVO</div>
+	<div class="tag" id="time1">00:00/</div>
+	<div class="tag" id="time2">04:26</div>
+
+	<div class="tag" id="commentname1">KiteAsHigh</div>
+	<div class="tag" id="commentname2">FigGod</div>
+	<div class="tag" id="commentname3">R3troTelamuw</div>
+
+	<div class="tag" id="ad1"><a href="../../newgrounds">newgrounds.com</a></div>
+	<div class="tag" id="ad2"><a href="../../ytmnd">ytmnd.com</a></div>
+	<div class="tag" id="ad3"><a href="../../steampowered">steam.com</a></div>
+
+	<img class="content" src="../css/backgroundrap.png"/>
+	<div class="tag" id="button"></div>
+</div>
+</body>

@@ -1,0 +1,49 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR">
+
+<head>
+<meta charset="utf-8"/>
+<title>Facenook | Perfil do Jeff</title>
+
+<link href="https://fonts.googleapis.com/css?family=Play" rel="stylesheet"> 
+<link rel="stylesheet" type="text/css" href="../css/style.css"/>
+<link rel="shortcut icon" type="image/x-icon" href="../css/favicon.ico"/> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+
+<script type="text/javascript"> 
+	function setStatus() {
+		var d = new Date();
+		var h = d.getHours();
+
+		var s = "";
+		if(h > 18) {
+			s = "Jeff is partyin.";
+		} else if(h < 8) {
+			s = "Jeff is restin.";
+		} else if(h < 14) {
+			s = "Jeff is bored.";
+		} else {
+			s = "Jeff is rockin."
+		}
+
+		document.getElementById("status_one").innerHTML = s;
+	}
+</script>
+
+</head>
+<body onload="setStatus()">
+<div class="container">
+	<div class="tag" id="poke"><a href="#poke" onClick="alert('Você cutucou o Jeff!')">Cutucar!</a></div>
+
+	<div class="tag" id="status_one"></div>
+
+	<div class="tag" id="mutual1"><a href="../emerz35">Emily</a></div>
+	<div class="tag" id="mutual2"><a href="../punk4eva">Evelyn</a></div>
+
+	<div class="tag" id="posted1">Vídeo: <a href ="../../youtoob/Q3Yc3HhSl1Q">Muse - Knights Of Cydonia (Video)</a></div>
+	<div class="tag" id="posted2">Link: <a href ="../../steampowered">SteamPowered -<br>Welcome to Steam</a></div>
+
+	<img class="content" src="./background.png"/>
+</div>
+</body>
