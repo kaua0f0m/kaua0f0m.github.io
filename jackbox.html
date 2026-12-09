@@ -472,7 +472,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && info.classList.cont
 function botaoPack(p){
   if (p.status === 'disponivel') return `<a class="botao" href="https://github.com/kaua0f0m/${p.repo}/releases/latest" target="_blank" rel="noopener">Baixar tradução</a>`;
   if (p.status === 'oficial') return `<a class="botao" href="${p.loja}" target="_blank" rel="noopener">Ver na Steam ↗</a>`;
-  return `<span class="botao cinza" aria-disabled="true">Em breve · XX/12/2026</span>`;
+  return `<span class="botao cinza" aria-disabled="true">Em breve</span>`;
 }
 function abreJogo(k, origem){
   const g = JOGOS.find(x => x.id === k); if (!g) return; const a = g.k;
