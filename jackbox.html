@@ -21,12 +21,10 @@
   .mono{font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.04em; text-transform:uppercase; font-weight:400}
   [hidden]{display:none!important}
 
-  /* fundo: cor do pacote + papel de parede da arte do Party Pack 8 + confete */
+  /* fundo: cor do pacote + confete */
   .fundo{position:fixed; inset:0; z-index:-1; pointer-events:none;
     background:radial-gradient(ellipse 60% 50% at 80% 14%, color-mix(in srgb, var(--tint) 66%, #000), transparent 70%),
                linear-gradient(170deg, color-mix(in srgb, var(--tint) 62%, #000), color-mix(in srgb, var(--tint) 40%, #000))}
-  .fundo::before{content:""; position:absolute; inset:0; opacity:.2; mix-blend-mode:overlay; background:url("jackbox-8/papel.jpg") 0 0/420px 420px; animation:papel 70s linear infinite}
-  @keyframes papel{to{background-position:420px 420px}}
   .fundo::after{content:""; position:absolute; inset:0; opacity:.7; background:
       radial-gradient(circle 5px at 12% 18%, #ffd23f 98%, transparent), radial-gradient(circle 4px at 28% 64%, #ff8fc7 98%, transparent),
       radial-gradient(circle 5px at 46% 12%, #fff 98%, transparent), radial-gradient(circle 4px at 63% 42%, #ffd23f 98%, transparent),
@@ -84,7 +82,6 @@
   .banner{position:relative; border:3px solid var(--ink); border-radius:26px; overflow:hidden; box-shadow:8px 8px 0 var(--ink); min-height:clamp(200px,24vw,320px);
     display:flex; align-items:center; padding:28px clamp(20px,4vw,56px);
     background:radial-gradient(ellipse 70% 90% at 85% 50%, color-mix(in srgb, var(--tint) 70%, #fff 14%), transparent 70%), linear-gradient(120deg, color-mix(in srgb, var(--tint) 80%, #000), color-mix(in srgb, var(--tint) 55%, #000))}
-  .banner::before{content:""; position:absolute; inset:0; opacity:.22; mix-blend-mode:overlay; background:url("jackbox-8/papel.jpg") 0 0/360px 360px}
   .banner .hero{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
   .banner.com-hero::after{content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(0,0,0,.55), transparent 65%)}
   .banner .marca{position:relative; z-index:1; max-width:min(560px, 70%)}
@@ -187,7 +184,7 @@
     .say{min-height:0}
     footer{padding:20px 16px 26px}
   }
-  @media (prefers-reduced-motion:reduce){ .fundo::before, .fa, .fb{animation:none} .fb{display:none} }
+  @media (prefers-reduced-motion:reduce){ .fa, .fb{animation:none} .fb{display:none} }
 </style>
 </head>
 <body>
