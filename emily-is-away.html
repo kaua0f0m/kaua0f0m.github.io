@@ -99,6 +99,62 @@
   .tasks a img{height:18px; image-rendering:pixelated}
   .tray{height:100%; display:flex; align-items:center; padding:0 14px; color:#fff; font-size:13px; background:linear-gradient(180deg, #19a6f5, #0f82e0); border-left:1px solid #0a5fb8}
 
+
+  /* ---------- série: tela de boas-vindas do XP, uma conta para cada jogo ---------- */
+  body.tela-boas{padding-bottom:0}
+  body.tela-boas .desk, body.tela-boas footer, body.tela-boas .taskbar, body.tela-boas .fundo{display:none}
+  body:not(.tela-boas) .boas{display:none}
+  body.tela-1 .too{display:none}
+  body.tela-too .entrar, body.tela-too .conversa, body.tela-too .leia{display:none}
+  body.tela-too .desk{grid-template-columns:minmax(0,760px); grid-template-areas:"too"; justify-content:center}
+  .boas{min-height:100vh; display:grid; grid-template-rows:76px 1fr 76px; background:#5a7edc; font-family:Tahoma, "Segoe UI", sans-serif; color:#fff}
+  .boas-top, .boas-baixo{background:#00309c; position:relative}
+  .boas-top::after{content:""; position:absolute; left:0; right:0; bottom:0; height:3px; background:linear-gradient(90deg, transparent, #f6a43a 20%, #ffd280 50%, #f6a43a 80%, transparent)}
+  .boas-baixo::before{content:""; position:absolute; left:0; right:0; top:0; height:3px; background:linear-gradient(90deg, transparent, #7aa8ff 20%, #fff 50%, #7aa8ff 80%, transparent)}
+  .boas-meio{display:grid; grid-template-columns:1fr 2px 1fr; align-items:center; gap:0 40px; padding:30px 48px;
+    background:radial-gradient(ellipse 60% 80% at 20% 30%, #8fb0f2 0%, #6a8fe6 40%, #5a7edc 75%)}
+  .boas-esq{justify-self:end; text-align:right; max-width:380px}
+  .boas-esq img{width:min(300px, 100%); height:auto; display:block; margin-left:auto; filter:drop-shadow(0 6px 14px rgba(0,30,110,.45))}
+  .boas-esq p{font-size:20px; margin-top:22px; text-shadow:0 1px 2px rgba(0,30,110,.5)}
+  .boas-div{align-self:stretch; background:linear-gradient(180deg, transparent, rgba(255,255,255,.85) 30%, rgba(255,255,255,.85) 70%, transparent)}
+  .contas{list-style:none; display:flex; flex-direction:column; gap:10px; max-width:420px}
+  .conta{display:flex; align-items:center; gap:16px; padding:10px 14px 10px 10px; border-radius:10px; color:#fff; text-decoration:none; border:2px solid transparent; transition:background .15s, border-color .15s}
+  .conta:hover, .conta:focus-visible{background:linear-gradient(90deg, #00309c, rgba(0,48,156,.15)); border-color:rgba(255,255,255,.35); outline:0}
+  .conta .foto{flex:none; width:68px; height:68px; border:3px solid #fff; border-radius:7px; background:#e8eefc; display:grid; place-items:center; box-shadow:0 3px 8px rgba(0,30,110,.4); transition:border-color .15s}
+  .conta:hover .foto{border-color:#ffcf5c}
+  .conta .foto img{width:46px; height:auto; image-rendering:pixelated}
+  .conta b{display:block; font-size:21px; font-weight:400}
+  .conta small{display:block; font-size:13px; color:#dce6ff; margin-top:3px}
+  .conta.breve .foto{filter:grayscale(.65); opacity:.85}
+  .conta.breve small{color:#ffe08a}
+  .boas-baixo{display:flex; align-items:center; justify-content:space-between; gap:18px; padding:0 48px}
+  .desligar{display:flex; align-items:center; gap:10px; color:#fff; text-decoration:none; font-size:15px}
+  .desligar i{width:30px; height:30px; border-radius:6px; border:2px solid #fff; background:linear-gradient(180deg, #f0703a, #c43a12); position:relative}
+  .desligar i::before{content:""; position:absolute; left:50%; top:5px; width:2px; height:10px; margin-left:-1px; background:#fff; border-radius:1px}
+  .desligar i::after{content:""; position:absolute; left:6px; top:7px; width:14px; height:14px; border:2px solid #fff; border-top-color:transparent; border-radius:50%}
+  .desligar:hover{text-decoration:underline}
+  .boas-baixo p{font-size:13px; color:#c9d6ff; text-align:right; max-width:420px}
+
+  /* janela do Emily is Away Too (em breve) */
+  .too{grid-area:too}
+  .too .lead{font-size:16px}
+  .breve-tag{display:inline-block; font:400 15px "Forced"; background:#ffe08a; color:#5a3d00; border:1px solid #c79a2a; padding:2px 10px; margin-bottom:12px}
+
+  @media (max-width:900px){
+    .boas{grid-template-rows:56px 1fr 64px}
+    .boas-meio{grid-template-columns:minmax(0,1fr); grid-template-rows:auto 2px auto; gap:22px; padding:26px 18px; background:radial-gradient(ellipse 90% 60% at 50% 20%, #8fb0f2 0%, #6a8fe6 45%, #5a7edc 80%)}
+    .boas-esq{justify-self:center; text-align:center}
+    .boas-esq img{margin:0 auto; width:min(220px, 70vw)}
+    .boas-esq p{font-size:17px; margin-top:14px}
+    .boas-div{background:linear-gradient(90deg, transparent, rgba(255,255,255,.85) 30%, rgba(255,255,255,.85) 70%, transparent)}
+    .contas{max-width:none; width:100%}
+    .conta .foto{width:56px; height:56px}
+    .conta .foto img{width:38px}
+    .conta b{font-size:18px}
+    .boas-baixo{padding:0 16px}
+    .boas-baixo p{display:none}
+  }
+
   @media (max-width:900px){
     .desk{grid-template-columns:minmax(0,1fr); grid-template-areas:"entrar" "conversa" "leia"; padding:16px 12px 30px; gap:18px}
     .leia .corpo{grid-template-columns:minmax(0,1fr)}
@@ -118,9 +174,29 @@
 <body>
 <div class="fundo" aria-hidden="true"></div>
 
+<section class="boas" id="boas" aria-label="Escolha o jogo">
+  <div class="boas-top"></div>
+  <div class="boas-meio">
+    <div class="boas-esq">
+      <img class="px" src="emily-is-away/aim_logo.png" alt="Emily is Away">
+      <p>Para começar, clique no seu jogo</p>
+    </div>
+    <div class="boas-div" aria-hidden="true"></div>
+    <ul class="contas">
+      <li><a class="conta" href="#entrar"><span class="foto"><img src="emily-is-away/ico_boneco.png" alt=""></span><span><b>Emily is Away</b><small>2002 a 2006 · tradução disponível</small></span></a></li>
+      <li><a class="conta breve" href="#too"><span class="foto"><img src="emily-is-away/ico_pato.png" alt=""></span><span><b>Emily is Away Too</b><small>2006 a 2007 · em breve, na atualização XX/12/2026</small></span></a></li>
+    </ul>
+  </div>
+  <div class="boas-baixo">
+    <a class="desligar" href="index.html#projetos"><i aria-hidden="true"></i>Voltar aos projetos</a>
+    <p>Depois de entrar, clique em "iniciar" para trocar de jogo.</p>
+  </div>
+</section>
+
+
 <main class="desk">
   <section class="win entrar" id="entrar">
-    <div class="bar"><img class="ico px" src="emily-is-away/ico_boneco.png" alt=""><span class="t">Entrar</span><a class="btns" href="index.html#projetos" aria-label="Fechar e voltar aos projetos"><img class="px" src="emily-is-away/botoes.png" alt=""></a></div>
+    <div class="bar"><img class="ico px" src="emily-is-away/ico_boneco.png" alt=""><span class="t">Entrar</span><a class="btns" href="#" aria-label="Fechar e voltar à escolha de jogo"><img class="px" src="emily-is-away/botoes.png" alt=""></a></div>
     <div class="corpo">
       <img class="logo-aim px" src="emily-is-away/aim_logo.png" alt="Emily is Away">
       <h1>em português.</h1>
@@ -176,6 +252,21 @@
       </div>
     </div>
   </section>
+  <section class="win too" id="too">
+    <div class="bar"><img class="ico px" src="emily-is-away/ico_pato.png" alt=""><span class="t">Emily is Away Too — em breve</span><a class="btns" href="#" aria-label="Fechar e voltar à escolha de jogo"><img class="px" src="emily-is-away/botoes.png" alt=""></a></div>
+    <div class="corpo">
+      <div class="caixa">
+        <span class="breve-tag">chega na atualização XX/12/2026</span>
+        <p class="lead">A continuação se passa no último ano do colégio, entre 2006 e 2007. Desta vez você conversa com duas garotas, a Emily e a Evelyn, e em certo momento só consegue ajudar uma delas.</p>
+        <ul class="list">
+          <li>Os cinco capítulos, as opções de resposta e as histórias secretas.</li>
+          <li>Os erros de digitação refeitos em português, como no primeiro jogo.</li>
+          <li>Os sites falsos que o jogo abre (YouToob, Facenook, YTMND e outros) também em português.</li>
+        </ul>
+        <p class="txt">Enquanto isso, a tradução do <a href="#entrar">primeiro jogo</a> já está disponível.</p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -184,11 +275,29 @@
 </footer>
 
 <nav class="taskbar" aria-label="Barra de tarefas">
-  <a class="start" href="index.html#projetos"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i>iniciar</a>
+  <a class="start" href="#" title="Trocar de jogo"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i>iniciar</a>
   <div class="tasks"><a href="#entrar"><img src="emily-is-away/ico_boneco.png" alt="">Entrar</a><a href="#conversa"><img src="emily-is-away/ico_pato.png" alt="">kaua0f0m — Conversa</a><a href="#leia"><img src="emily-is-away/ico_boneco.png" alt="">Leia-me</a></div>
   <span class="tray" id="clock">--:--</span>
 </nav>
 
+<script>
+(() => {
+  /* ===== série: sem endereço = tela de boas-vindas; #too = Emily is Away Too; o resto = primeiro jogo ===== */
+  const DO1 = ['#entrar', '#conversa', '#leia', '#baixar'];
+  function tela(){
+    const h = location.hash;
+    const t = !h || h === '#' ? 'boas' : h === '#too' ? 'too' : '1';
+    document.body.classList.remove('tela-boas', 'tela-1', 'tela-too');
+    document.body.classList.add('tela-' + t);
+    document.title = t === 'too' ? 'Emily is Away Too — Kauã' : 'Emily is Away — Kauã';
+    if (t !== 'boas' && !DO1.includes(h) && h !== '#too') scrollTo(0, 0);
+    if (t === 'boas') scrollTo(0, 0);
+  }
+  addEventListener('hashchange', tela); tela();
+  // "#" sozinho não dispara hashchange quando já está sem hash: trata o clique
+  document.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); history.pushState(null, '', location.pathname); tela(); }));
+})();
+</script>
 <script>
 (() => {
   // relógio da barra de tarefas, no horário do Brasil

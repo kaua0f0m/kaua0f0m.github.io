@@ -23,7 +23,7 @@ const PROJETOS = [
         'The Poll Mine: adivinhe o que o grupo pensa ou fique preso na mina',
         'Weapons Drawn: cometa um crime perfeito desenhando a arma e esconda a sua inicial nela',
       ], tags:['Python'], color:'#ffcc33', shape:'phone',
-        url:'jackbox-8.html' },
+        url:'jackbox.html' },
     ]},
     { key:'unbeatable', name:'UNBEATABLE', ai:'Claude Code', desc:'Música é ilegal e você comete crimes', tags:['C#'], color:'#ff4d6d', art:'proibido',
       url:'unbeatable.html' },

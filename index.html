@@ -36,6 +36,10 @@
   @keyframes in{to{opacity:1; transform:none; filter:none}}
   .lead{margin-top:32px; max-width:460px; font-size:18px; line-height:1.55; color:#9a9a9a}
   .lead b{color:var(--text); font-weight:500}
+  .novidade{margin-top:22px; max-width:520px; color:#ffd23f; line-height:1.9; opacity:0; animation:in 1s .5s cubic-bezier(.2,.8,.2,1) forwards; transform:translateY(20px)}
+  .novidade b{font-weight:500; background:#ffd23f; color:#000; padding:2px 8px; border-radius:4px; margin-right:6px}
+  .novidade a{color:#ffd23f; border-bottom:1px solid rgba(255,210,63,.4); transition:border-color .2s}
+  .novidade a:hover{border-color:#ffd23f}
 
   #projetos{margin-top:22vh; scroll-margin-top:100px}
   .group{margin-bottom:56px}
@@ -96,7 +100,7 @@
     .proj.parent{grid-template-columns:12px 1fr 18px}
     footer{padding:20px 16px 26px}
   }
-  @media (prefers-reduced-motion:reduce){ h1 .w{animation:none; opacity:1; transform:none; filter:none} }
+  @media (prefers-reduced-motion:reduce){ h1 .w, .novidade{animation:none; opacity:1; transform:none; filter:none} }
 
   /* ===== grade de traduções (cartão 2x2 no hover) e filtros ===== */
   .barra{display:flex; justify-content:space-between; align-items:center; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--line); margin-bottom:18px; position:relative; z-index:6}
@@ -183,6 +187,7 @@
       <span class="w" style="animation-delay:.33s">Kauã!</span>
     </h1>
     <p class="lead">Traduzo jogos para o <b>português do Brasil</b>, faço mods e crio apps.</p>
+    <p class="novidade mono"><b>atualização XX/12/2026</b> <a href="emily-is-away.html#too">Emily is Away Too</a>, <a href="jackbox.html#pp7">Jackbox Party Pack 7</a> e <a href="jackbox.html#pp9">9</a> e <a href="voxstage.html">VoxStage 2.2.1</a></p>
 
     <div id="projetos"></div>
   </section>
@@ -200,7 +205,7 @@
   <span class="soc"><a href="labs.html">Labs</a><a href="https://github.com/kaua0f0m" target="_blank" rel="noopener">GitHub</a></span>
 </footer>
 
-<script src="bolinhas.js?v=20261202141349"></script>
+<script src="bolinhas.js?v=20261209120000"></script>
 <script>
 /* Os projetos, as formas e o motor ficam em bolinhas.js (o mesmo arquivo do Labs). */
 (() => {
@@ -229,7 +234,9 @@
   };
   const curta = (p, pai) => Array.isArray(p.desc) ? (pai ? pai.desc : p.desc[0]) : p.desc;
   const TRAD = [], OUTROS = [];
-  B.PROJETOS.forEach((g, gi) => g.items.forEach(p => (p.children || [p]).forEach(c => (gi === 0 ? TRAD : OUTROS).push({p:c, pai:p.children ? p : null, i:TRAD.length + OUTROS.length}))));
+  const SERIE = {jackbox:'jackbox.html'};   // séries com página própria: um quadrado só, com o nome da série
+  const filhos = p => !p.children ? [p] : SERIE[p.key] ? [{...p.children[0], name:p.name, url:SERIE[p.key]}] : p.children;
+  B.PROJETOS.forEach((g, gi) => g.items.forEach(p => filhos(p).forEach(c => (gi === 0 ? TRAD : OUTROS).push({p:c, pai:p.children ? p : null, i:TRAD.length + OUTROS.length}))));
 
   // ícone: a mesma tela 8-bit do monitor, em miniatura
   function icone(cv, it){
