@@ -93,6 +93,9 @@
   .start i{width:18px; height:18px; display:grid; grid-template-columns:1fr 1fr; gap:2px; transform:skewY(-6deg)}
   .start i b{border-radius:2px}
   .start i b:nth-child(1){background:#f35325} .start i b:nth-child(2){background:#81bc06} .start i b:nth-child(3){background:#05a6f0} .start i b:nth-child(4){background:#ffba08}
+  .tasks.t2{display:none}
+  body.tela-too .tasks.t1{display:none}
+  body.tela-too .tasks.t2{display:flex}
   .tasks{flex:1; display:flex; gap:6px; min-width:0}
   .tasks a{min-width:0; max-width:220px; flex:1; display:flex; align-items:center; gap:7px; height:30px; padding:0 10px; border-radius:3px; color:#fff; text-decoration:none; font-size:13px;
     background:linear-gradient(180deg, #4d93f5, #2a64de); border:1px solid #1941a5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
@@ -104,9 +107,9 @@
   body.tela-boas{padding-bottom:0}
   body.tela-boas .desk, body.tela-boas footer, body.tela-boas .taskbar, body.tela-boas .fundo{display:none}
   body:not(.tela-boas) .boas{display:none}
-  body.tela-1 .too{display:none}
+  body.tela-1 .too-capa, body.tela-1 .too-sites, body.tela-1 .too-leia{display:none}
   body.tela-too .entrar, body.tela-too .conversa, body.tela-too .leia{display:none}
-  body.tela-too .desk{grid-template-columns:minmax(0,760px); grid-template-areas:"too"; justify-content:center}
+  body.tela-too .desk{grid-template-columns:330px minmax(0,1fr); grid-template-areas:"tcapa tsites" "tleia tleia"}
   .boas{min-height:100vh; display:grid; grid-template-rows:76px 1fr 76px; background:#5a7edc; font-family:Tahoma, "Segoe UI", sans-serif; color:#fff}
   .boas-top, .boas-baixo{background:#00309c; position:relative}
   .boas-top::after{content:""; position:absolute; left:0; right:0; bottom:0; height:3px; background:linear-gradient(90deg, transparent, #f6a43a 20%, #ffd280 50%, #f6a43a 80%, transparent)}
@@ -135,10 +138,20 @@
   .desligar:hover{text-decoration:underline}
   .boas-baixo p{font-size:13px; color:#c9d6ff; text-align:right; max-width:420px}
 
-  /* janela do Emily is Away Too (em breve) */
-  .too{grid-area:too}
-  .too .lead{font-size:16px}
-  .breve-tag{display:inline-block; font:400 15px "Forced"; background:#ffe08a; color:#5a3d00; border:1px solid #c79a2a; padding:2px 10px; margin-bottom:12px}
+  /* ---------- Emily is Away Too: capa, sites e leia-me ---------- */
+  .too-capa{grid-area:tcapa} .too-sites{grid-area:tsites} .too-leia{grid-area:tleia}
+  .too-capa h1{font:400 30px/1 "Forced"; color:var(--azul2); text-align:center; margin:14px 0 4px}
+  .too-capa .ia-tag{display:table; margin:0 auto 12px; font-size:12px; color:var(--muted); border:1px dashed var(--muted); padding:0 6px}
+  .bar img.ico-lisa{height:24px; width:auto; image-rendering:auto}
+  .too-leia .corpo{display:grid; grid-template-columns:1.1fr 1fr; gap:18px}
+  .too-leia .list li::before{background-image:url("emily-is-away/too_icone.png"); image-rendering:auto}
+  .too-sites .corpo{display:flex; flex-direction:column; gap:14px}
+  .shots{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .shot{display:block; text-decoration:none; color:inherit}
+  .shot img{display:block; width:100%; height:auto; border:4px solid var(--cinza); border-right-color:#f2f1ea; border-bottom-color:#f2f1ea; background:#fff; image-rendering:auto}
+  .shot:hover img{border-color:#f8b636}
+  .shot span{display:block; font-size:13px; color:var(--muted); margin-top:6px; text-align:center}
+  .linkaqui{display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:6px; font-size:14px}
 
   @media (max-width:900px){
     .boas{grid-template-rows:56px 1fr 64px}
@@ -158,6 +171,8 @@
   @media (max-width:900px){
     .desk{grid-template-columns:minmax(0,1fr); grid-template-areas:"entrar" "conversa" "leia"; padding:16px 12px 30px; gap:18px}
     .leia .corpo{grid-template-columns:minmax(0,1fr)}
+    body.tela-too .desk{grid-template-columns:minmax(0,1fr); grid-template-areas:"tcapa" "tsites" "tleia"}
+    .too-leia .corpo, .shots{grid-template-columns:minmax(0,1fr)}
     .chat .corpo{grid-template-columns:56px minmax(0,1fr); gap:10px}
     .icone{width:56px; height:56px; background-size:560px auto}
     .log{height:300px}
@@ -169,7 +184,6 @@
     footer{padding:0 12px 24px}
   }
   @media (prefers-reduced-motion:reduce){ .caret{animation:none} }
-  [data-breve][hidden], [data-lancado][hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -185,7 +199,7 @@
     <div class="boas-div" aria-hidden="true"></div>
     <ul class="contas">
       <li><a class="conta" href="#entrar"><span class="foto"><img src="emily-is-away/ico_boneco.png" alt=""></span><span><b>Emily is Away</b><small>2002 a 2006 · tradução disponível</small></span></a></li>
-      <li><a class="conta breve" href="#too"><span class="foto"><img src="emily-is-away/ico_pato.png" alt=""></span><span><b>Emily is Away Too</b><small>2006 a 2007 · em breve, na atualização XX/12/2026</small></span></a></li>
+      <li><a class="conta" href="#too"><span class="foto"><img src="emily-is-away/too_icone.png" alt=""></span><span><b>Emily is Away Too</b><small>2006 a 2007 · tradução disponível</small></span></a></li>
     </ul>
   </div>
   <div class="boas-baixo">
@@ -253,21 +267,67 @@
       </div>
     </div>
   </section>
-  <section class="win too" id="too">
-    <div class="bar"><img class="ico px" src="emily-is-away/ico_pato.png" alt=""><span class="t">Emily is Away Too — em breve</span><a class="btns" href="#" aria-label="Fechar e voltar à escolha de jogo"><img class="px" src="emily-is-away/botoes.png" alt=""></a></div>
+  <section class="win too-capa" id="too">
+    <div class="bar"><img class="ico ico-lisa" src="emily-is-away/too_icone.png" alt=""><span class="t">Emily is Away Too</span><a class="btns" href="#" aria-label="Fechar e voltar à escolha de jogo"><img class="px" src="emily-is-away/botoes.png" alt=""></a></div>
+    <div class="corpo">
+      <img class="logo-aim px" src="emily-is-away/too_logo.png" alt="Emily is Away Too">
+      <h1>em português.</h1>
+      <span class="ia-tag">feita com Claude Code</span>
+      <div class="entrar-baixar"><a class="baixar" href="https://github.com/kaua0f0m/emily-is-away-too-ptbr/releases/latest" target="_blank" rel="noopener">Baixar a tradução</a></div>
+      <p class="dica"><a href="#too-leia">Como instalar? Veja o Leia-me.</a></p>
+      <p class="dica">versão 1.0.0 · 09/12/2026</p>
+    </div>
+  </section>
+
+  <section class="win too-sites" id="too-sites">
+    <div class="bar"><img class="ico ico-lisa" src="emily-is-away/too_icone.png" alt=""><span class="t">Os sites do jogo, também em português</span><span class="btns" aria-hidden="true"><img class="px" src="emily-is-away/botoes.png" alt=""></span></div>
+    <div class="corpo">
+      <p class="lead" style="margin-bottom:0">Ao longo da história o jogo abre páginas de 2006 e 2007 no seu navegador. Os endereços originais deixaram de existir, então esta tradução hospeda uma cópia aqui, com os textos e também os menus desenhados nas imagens em português. Os links do jogo já apontam para cá.</p>
+      <div class="shots">
+        <a class="shot" href="https://kaua0f0m.github.io/emilyisaway/youtoob/0fwLvHR7Rgw/" target="_blank" rel="noopener"><img src="emily-is-away/too_youtoob.png" alt="Página do YouToob em português" loading="lazy"><span>YouToob</span></a>
+        <a class="shot" href="https://kaua0f0m.github.io/emilyisaway/facenook/emerz35/" target="_blank" rel="noopener"><img src="emily-is-away/too_facenook.png" alt="Perfil da Emily no Facenook em português" loading="lazy"><span>Facenook: o perfil da Emily</span></a>
+      </div>
+      <div class="linkaqui">
+        <a href="https://kaua0f0m.github.io/emilyisaway/ytmnd/" target="_blank" rel="noopener">YTMND</a>
+        <a href="https://kaua0f0m.github.io/emilyisaway/badassbuddy/page2/" target="_blank" rel="noopener">Badass Buddy</a>
+        <a href="https://kaua0f0m.github.io/emilyisaway/google/alice/" target="_blank" rel="noopener">Google</a>
+        <a href="https://kaua0f0m.github.io/emilyisaway/newgrounds/" target="_blank" rel="noopener">Newgrounds</a>
+        <a href="https://kaua0f0m.github.io/emilyisaway/steampowered/" target="_blank" rel="noopener">Steam</a>
+        <a href="https://kaua0f0m.github.io/emilyisaway/backup/chatlog.html" target="_blank" rel="noopener">Log de chat</a>
+      </div>
+      <p class="txt" style="margin-top:2px">Os vídeos do YouToob são o player real do YouTube, então dependem de o vídeo ainda existir lá. As páginas e a arte são de Kyle Seeley.</p>
+    </div>
+  </section>
+
+  <section class="win too-leia" id="too-leia">
+    <div class="bar"><img class="ico ico-lisa" src="emily-is-away/too_icone.png" alt=""><span class="t">Leia-me — Emily is Away Too em português</span><span class="btns" aria-hidden="true"><img class="px" src="emily-is-away/botoes.png" alt=""></span></div>
     <div class="corpo">
       <div class="caixa">
-        <span class="breve-tag" data-breve>chega na atualização XX/12/2026</span>
-        <div data-lancado hidden style="margin-bottom:14px">
-          <a class="baixar" href="https://github.com/kaua0f0m/emily-is-away-too-ptbr/releases/latest" target="_blank" rel="noopener">Baixar a tradução</a>
-        </div>
-        <p class="lead">A continuação se passa no último ano do colégio, entre 2006 e 2007. Desta vez você conversa com duas garotas, a Emily e a Evelyn, e em certo momento só consegue ajudar uma delas.</p>
+        <p class="lead">A continuação conta o último ano do colégio, de 2006 para 2007. Desta vez você conversa com duas garotas, a Emily e a Evelyn, e em certo momento só consegue ajudar uma delas.</p>
+        <a class="baixar" href="https://github.com/kaua0f0m/emily-is-away-too-ptbr/releases/latest" target="_blank" rel="noopener">Baixar a tradução</a>
+        <ol class="steps">
+          <li>Extraia o <code>.zip</code> e feche o jogo (e o Emily Online).</li>
+          <li>Abra o <code>Instalar-EmilyIsAwayToo-PTBR.exe</code> e escolha a opção <code>1</code> (Instalar). Leva poucos segundos.</li>
+          <li>Abra o jogo pela Steam.</li>
+        </ol>
+        <p class="txt">Você precisa do <a href="https://store.steampowered.com/app/523780/Emily_is_Away_Too/" target="_blank" rel="noopener">jogo na Steam</a>. O instalador não traz os arquivos do jogo: ele aplica patches na sua cópia e confere a versão antes (feita para a build 6565616; se a Steam atualizar o jogo, ele avisa e não mexe em nada). Para desfazer, rode de novo e escolha a opção <code>2</code> (Restaurar).</p>
+        <p class="txt">O <code>.exe</code> não é assinado e o Windows pode avisar. Clique em <b>Mais informações → Executar assim mesmo</b>, ou use o <a href="https://github.com/kaua0f0m/emily-is-away-too-ptbr" target="_blank" rel="noopener">código-fonte em Python</a>, que faz a mesma coisa.</p>
+      </div>
+      <div class="caixa">
+        <h2><img src="emily-is-away/too_icone.png" alt="" style="image-rendering:auto">O que está traduzido</h2>
         <ul class="list">
-          <li>Os cinco capítulos, as opções de resposta e as histórias secretas.</li>
-          <li>Os erros de digitação refeitos em português, como no primeiro jogo.</li>
-          <li>Os sites falsos que o jogo abre (YouToob, Facenook, YTMND e outros) também em português.</li>
+          <li>Todos os capítulos (cerca de 10 mil linhas), as opções de resposta, os perfis, os cartões de data e a interface.</li>
+          <li>O Emily Online, o jogo dentro do jogo, e a fonte do jogo com os acentos que faltavam.</li>
+          <li>Os erros de digitação refeitos em português, com letras vizinhas no teclado, e as apagadas na quantidade certa.</li>
+          <li>O chat segue o jeito de escrever da época: minúsculas, "vc", "tb" e pouca pontuação. Os nomes ficam em inglês, e as letras de música dos perfis também.</li>
+          <li>O jogo é 14 anos na Steam: os palavrões seguem o original.</li>
         </ul>
-        <p class="txt" data-breve>Enquanto isso, a tradução do <a href="#entrar">primeiro jogo</a> já está disponível.</p>
+        <h2 style="margin-top:18px"><img src="emily-is-away/ico_boneco.png" class="px" alt="">Créditos</h2>
+        <div class="credits">
+          <span>Criação</span><span>kaua0f0m</span>
+          <span>Tradução</span><span>Claude Code (Anthropic), com revisão do criador</span>
+          <span>Jogo original</span><span>Kyle Seeley (logo e arte vêm do jogo)</span>
+        </div>
       </div>
     </div>
   </section>
@@ -280,30 +340,23 @@
 
 <nav class="taskbar" aria-label="Barra de tarefas">
   <a class="start" href="#" title="Trocar de jogo"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i>iniciar</a>
-  <div class="tasks"><a href="#entrar"><img src="emily-is-away/ico_boneco.png" alt="">Entrar</a><a href="#conversa"><img src="emily-is-away/ico_pato.png" alt="">kaua0f0m — Conversa</a><a href="#leia"><img src="emily-is-away/ico_boneco.png" alt="">Leia-me</a></div>
+  <div class="tasks t1"><a href="#entrar"><img src="emily-is-away/ico_boneco.png" alt="">Entrar</a><a href="#conversa"><img src="emily-is-away/ico_pato.png" alt="">kaua0f0m — Conversa</a><a href="#leia"><img src="emily-is-away/ico_boneco.png" alt="">Leia-me</a></div>
+  <div class="tasks t2"><a href="#too"><img src="emily-is-away/too_icone.png" alt="" style="image-rendering:auto">Emily is Away Too</a><a href="#too-sites"><img src="emily-is-away/too_icone.png" alt="" style="image-rendering:auto">Sites do jogo</a><a href="#too-leia"><img src="emily-is-away/too_icone.png" alt="" style="image-rendering:auto">Leia-me</a></div>
   <span class="tray" id="clock">--:--</span>
 </nav>
 
 <script>
 (() => {
   /* ===== série: sem endereço = tela de boas-vindas; #too = Emily is Away Too; o resto = primeiro jogo ===== */
-  /* LANÇAMENTO: troque para true quando o release do Emily is Away Too estiver no GitHub */
-  const TOO_LANCADO = true;
-  if (TOO_LANCADO) {
-    const c = document.querySelector('.conta.breve'); c.classList.remove('breve');
-    c.querySelector('small').textContent = '2006 a 2007 · tradução disponível';
-    document.querySelectorAll('#too [data-breve]').forEach(e => e.hidden = true);
-    document.querySelectorAll('#too [data-lancado]').forEach(e => e.hidden = false);
-    document.querySelector('#too .t').textContent = 'Emily is Away Too';
-  }
   const DO1 = ['#entrar', '#conversa', '#leia', '#baixar'];
   function tela(){
     const h = location.hash;
-    const t = !h || h === '#' ? 'boas' : h === '#too' ? 'too' : '1';
+    const t = !h || h === '#' ? 'boas' : h.startsWith('#too') ? 'too' : '1';
     document.body.classList.remove('tela-boas', 'tela-1', 'tela-too');
     document.body.classList.add('tela-' + t);
     document.title = t === 'too' ? 'Emily is Away Too — Kauã' : 'Emily is Away — Kauã';
-    if (t !== 'boas' && !DO1.includes(h) && h !== '#too') scrollTo(0, 0);
+    if (t === '1' && !DO1.includes(h)) scrollTo(0, 0);
+    if (t === 'too' && h === '#too') scrollTo(0, 0);
     if (t === 'boas') scrollTo(0, 0);
   }
   addEventListener('hashchange', tela); tela();
