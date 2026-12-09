@@ -236,7 +236,7 @@
   }
 
   /* ---------- série: seletor de pacote ---------- */
-  .packs{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px; margin-bottom:34px; max-width:560px}
+  .packs{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:10px; margin-bottom:34px; max-width:680px}
   .pack{font:inherit; color:var(--text); text-align:left; cursor:pointer; padding:12px 14px 11px; border-radius:14px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.05);
     backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); transition:background .2s, border-color .2s, transform .2s}
   .pack:hover{background:rgba(255,255,255,.1); transform:translateY(-2px)}
@@ -244,6 +244,8 @@
   .pack b{display:block; font-size:clamp(28px,3vw,40px); font-weight:800; letter-spacing:-.04em; line-height:1; margin:4px 0 6px}
   .pack small{display:block; font-family:"JetBrains Mono",monospace; font-size:10.5px; letter-spacing:.04em; text-transform:uppercase; color:var(--soft)}
   .pack.breve small{color:#ffd23f}
+  a.pack{text-decoration:none; border-style:dashed}
+  .pack.oficial small{color:#9ff0c8}
   .pack[aria-pressed="true"]{background:var(--text); color:#000; border-color:var(--text)}
   .pack[aria-pressed="true"] .n, .pack[aria-pressed="true"] small{color:rgba(0,0,0,.6)}
   .pp[hidden]{display:none}
@@ -251,7 +253,7 @@
   .breve-tag{display:inline-block; margin:26px 0 6px; padding:5px 12px; border-radius:999px; background:#ffd23f; color:#000}
   .pp-breve .notes li b{color:var(--text); font-weight:600}
   body.so-breve .sample{visibility:hidden}
-  @media (max-width:900px){ .packs{margin-bottom:24px} .pack{padding:10px 10px 9px} .pack b{font-size:26px} }
+  @media (max-width:900px){ .packs{margin-bottom:24px; gap:6px} .pack{padding:9px 8px 8px; border-radius:11px} .pack b{font-size:24px} .pack .n{font-size:10px} .pack small{font-size:9.5px; letter-spacing:.02em} }
 </style>
 <!-- "kauã" do canto: mesma fonte da página inicial -->
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800&text=kau%C3%A3.%E2%86%90%3C&display=swap" rel="stylesheet">
@@ -272,6 +274,7 @@
       <button type="button" class="pack breve" data-p="7" aria-pressed="false"><span class="n">Party Pack</span><b>7</b><small>em breve</small></button>
       <button type="button" class="pack" data-p="8" aria-pressed="true"><span class="n">Party Pack</span><b>8</b><small>disponível</small></button>
       <button type="button" class="pack breve" data-p="9" aria-pressed="false"><span class="n">Party Pack</span><b>9</b><small>em breve</small></button>
+      <a class="pack oficial" href="https://store.steampowered.com/app/2216830/" target="_blank" rel="noopener" title="O Party Pack 10 já vem em português do Brasil, com áudio, direto da Jackbox"><span class="n">Party Pack</span><b>10</b><small>tradução oficial ↗</small></a>
     </nav>
 
     <div class="pp pp-breve" id="pp7" hidden>
@@ -407,7 +410,7 @@
 <script>
 (() => {
   /* ===== série: #pp7, #pp8 (padrão) ou #pp9 ===== */
-  const bts = [...document.querySelectorAll('.pack')];
+  const bts = [...document.querySelectorAll('button.pack')];
   function mostra(p, rolar){
     bts.forEach(b => b.setAttribute('aria-pressed', b.dataset.p === p));
     ['7', '8', '9'].forEach(n => document.getElementById('pp' + n).hidden = n !== p);
