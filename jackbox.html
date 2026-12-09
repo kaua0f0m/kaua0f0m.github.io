@@ -6,467 +6,398 @@
 <title>Jackbox Games — Kauã</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Caveat:wght@600&family=Special+Elite&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Caveat:wght@600&family=Special+Elite&display=swap" rel="stylesheet">
+<!-- "kauã" do canto: mesma fonte da página inicial -->
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800&text=kau%C3%A3.%E2%86%90%3C&display=swap" rel="stylesheet">
 <style>
-  /* --tint: cor do fundo, muda suavemente com o jogo ativo */
+  /* --tint muda com o pacote escolhido; --acc com o jogo em foco */
   @property --tint{ syntax:'<color>'; inherits:true; initial-value:#1fa89a; }
-  :root{ --bg:#000; --text:#f2f2f2; --muted:#8a8a8a; --soft:#a8a8a8; --line:rgba(255,255,255,.1); --acc:#f2f2f2; --tint:#1fa89a; transition:--tint 1.1s ease; }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{background:var(--bg)}
-  body{background:transparent}
-  .fade{position:fixed; inset:0; z-index:-1; pointer-events:none;
-    background:
-      radial-gradient(ellipse 70% 60% at 78% 28%, color-mix(in srgb, var(--tint) 70%, #fff 6%), transparent 70%),
-      linear-gradient(160deg, color-mix(in srgb, var(--tint) 74%, #050505) 0%, color-mix(in srgb, var(--tint) 58%, #050505) 55%, color-mix(in srgb, var(--tint) 44%, #050505) 100%)}
-  /* textura: o papel de parede da arte do jogo, bem suave */
-  .fade::before{content:""; position:absolute; inset:0; opacity:.16; mix-blend-mode:soft-light; background:url("jackbox-8/papel.jpg") 0 0/360px 360px}
-  .fade::after{content:""; position:absolute; inset:0; opacity:.18; mix-blend-mode:overlay;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-  html{scroll-behavior:smooth}
-  body{color:var(--text); font-family:"Inter Tight",system-ui,sans-serif; overflow-x:hidden}
-  .mono{font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.04em; text-transform:uppercase}
+  :root{ --tint:#1fa89a; --acc:#fff4d8; --ink:#151515; --creme:#fff4d8; --text:#fff; --muted:rgba(255,255,255,.8); transition:--tint 1s ease; }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{background:#000; scroll-behavior:smooth}
+  body{color:var(--text); font-family:"Fredoka",system-ui,sans-serif; font-weight:500; overflow-x:hidden}
   a{color:inherit; text-decoration:none}
+  button{font:inherit; color:inherit}
+  .mono{font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.04em; text-transform:uppercase; font-weight:400}
+  [hidden]{display:none!important}
 
-  header{display:flex; justify-content:space-between; align-items:center; padding:28px 48px; position:fixed; inset:0 0 auto; z-index:10; background:linear-gradient(color-mix(in srgb, var(--tint) 70%, #050505) 30%, transparent)}
-  .logo{font-weight:800; font-size:20px; letter-spacing:-.03em; display:flex; gap:10px; align-items:center}
-  .logo span{color:var(--muted); font-weight:500; transition:transform .2s}
-  .logo:hover span{transform:translateX(-3px); color:var(--text)}
-  .logo i{font-style:normal; color:var(--muted)}
-  header nav{display:flex; gap:28px}
-  header nav a{color:var(--muted); transition:color .2s}
-  header nav a:hover{color:var(--text)}
-
-  main{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); padding:0 48px; gap:48px}
-  .left{padding:22vh 0 10vh}
-  .kicker{color:var(--muted); margin-bottom:30px; display:flex; gap:10px; align-items:center}
-  h1{font-size:clamp(48px,6.4vw,104px); line-height:.92; letter-spacing:-.05em; font-weight:800}
-  h1 .dim{color:rgba(255,255,255,.55); display:block; margin-top:-.1em}
-  h1 .logo{display:block; width:min(100%, 560px); margin-left:-2%; filter:drop-shadow(0 0 1.5px #fff8e8) drop-shadow(0 0 1.5px #fff8e8) drop-shadow(0 0 22px rgba(255,236,190,.45))}
-  .lead{margin-top:30px; max-width:480px; font-size:18px; line-height:1.55; color:var(--soft)}
-  .lead b{color:var(--text); font-weight:500}
-  .facts{display:flex; gap:28px; margin-top:36px; color:var(--muted); flex-wrap:wrap}
-  .facts b{display:block; color:var(--text); font-family:"Inter Tight"; font-size:26px; font-weight:700; letter-spacing:-.02em; text-transform:none; margin-bottom:2px}
-
-  /* ---------- bloco em destaque: instalar + controle ---------- */
-  .hl{margin-top:48px; border:1px solid rgba(255,255,255,.18); border-radius:16px; background:rgba(255,255,255,.06); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); overflow:hidden; scroll-margin-top:100px; box-shadow:0 30px 80px -30px color-mix(in srgb, var(--tint) 70%, transparent)}
-  .hl-part{padding:28px 28px 26px}
-  .hl-part + .hl-part{border-top:1px solid rgba(255,255,255,.12)}
-  .hl-lbl{color:var(--text); display:flex; gap:12px; align-items:baseline; margin-bottom:18px}
-  .hl-lbl span{color:var(--muted)}
-  .hl-lbl em{font-style:normal; color:var(--muted); margin-left:auto}
-  .hl-btn{display:inline-flex; align-items:center; gap:14px; background:var(--text); color:#000; font-weight:700; font-size:20px; letter-spacing:-.02em; padding:14px 22px; border-radius:999px; transition:transform .2s, box-shadow .2s}
-  .hl-btn span{transition:transform .2s}
-  .hl-btn:hover{transform:translateY(-2px); box-shadow:0 10px 30px -8px color-mix(in srgb, var(--tint) 80%, transparent)}
-  .hl-btn:hover span{transform:translateX(4px)}
-  .hl .steps{margin-top:18px}
-  .hl .steps li{font-size:15px; padding:12px 0 12px 40px}
-  .hl .steps li::before{top:15px}
-  .hl .steps li:last-child{border-bottom:0}
-  .hl-alt{color:var(--muted); margin-top:10px; line-height:1.8; text-transform:none; letter-spacing:0}
-  .hl-alt a{color:var(--soft); text-decoration:underline; text-underline-offset:3px; text-decoration-color:rgba(255,255,255,.3)}
-  .hl-alt a:hover{color:var(--text)}
-  .hl-txt{color:var(--soft); font-size:15px; line-height:1.55}
-  .hl-url{display:inline-block; margin:10px 0 12px; font-size:clamp(22px,2.4vw,32px); font-weight:700; letter-spacing:-.03em; border-bottom:2px solid var(--acc); padding-bottom:2px; word-break:break-all; transition:color .3s, border-color .4s}
-  .hl-url:hover{color:var(--acc)}
-
-  .group{margin-top:12vh}
-  .group h2{display:flex; justify-content:space-between; color:var(--muted); padding-bottom:14px; border-bottom:1px solid var(--line)}
-  .group h2 b{color:var(--text); font-weight:500}
-
-  .game{--c:#fff; display:grid; grid-template-columns:96px minmax(0,1fr); column-gap:20px; row-gap:4px; align-items:start; padding:22px 0 22px; border-bottom:1px solid var(--line); cursor:default; position:relative; transition:padding .35s cubic-bezier(.2,.8,.2,1)}
-  .game::before{content:""; position:absolute; left:-48px; top:0; bottom:0; width:2px; background:var(--c); transform:scaleY(0); transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-  .game .bolo{grid-row:1 / span 3; width:96px; height:120px; object-fit:contain; filter:drop-shadow(0 6px 12px rgba(0,0,0,.35)); transition:transform .3s}
-  .game.on .bolo{transform:rotate(-4deg) scale(1.08)}
-  .game h3{grid-column:2; font-size:clamp(22px,2.2vw,28px); font-weight:700; letter-spacing:-.025em; line-height:1.1; transition:color .3s}
-  .game p{grid-column:2; color:#8a8a8a; font-size:15px; line-height:1.5; max-width:520px}
-  .game .tr{grid-column:2; color:var(--muted); margin-top:8px; line-height:1.6}
-  .game.on{padding-left:14px}
-  .game.on::before{transform:scaleY(1)}
-  .game.on h3{color:var(--c)}
-
-  .steps{list-style:none; counter-reset:s}
-  .steps li{counter-increment:s; position:relative; padding:18px 0 18px 52px; border-bottom:1px solid var(--line); font-size:17px; line-height:1.6; color:#cfcfcf}
-  .steps li::before{content:counter(s, decimal-leading-zero); position:absolute; left:0; top:22px; font-family:"JetBrains Mono"; font-size:12px; color:var(--muted)}
-  .steps code{font-family:"JetBrains Mono"; font-size:13px; color:var(--text); background:rgba(255,255,255,.08); padding:1px 6px; border-radius:4px; white-space:nowrap}
-  .steps a{text-decoration:underline; text-underline-offset:3px; text-decoration-color:#444}
-  .steps a:hover{text-decoration-color:var(--text)}
-  .dl{display:flex; flex-wrap:wrap; gap:12px 28px; margin-top:28px; align-items:center}
-  .dl a.main{font-size:20px; font-weight:700; letter-spacing:-.02em; border-bottom:2px solid var(--text); padding-bottom:2px}
-  .dl a.main:hover{color:var(--acc); border-color:var(--acc)}
-  .dl a.sec{color:var(--muted)} .dl a.sec:hover{color:var(--text)}
-
-  .notes{list-style:none}
-  .notes li{position:relative; padding:14px 0 14px 52px; border-bottom:1px solid var(--line); color:var(--soft); font-size:15px; line-height:1.55}
-  .notes li::before{content:"—"; position:absolute; left:0; color:var(--muted)}
-
-  /* ---------- painel à direita ---------- */
-  .right{position:sticky; top:0; height:100vh; display:flex; flex-direction:column; justify-content:center; gap:34px; padding:90px 0 40px}
-  .lbl{color:var(--muted); display:flex; justify-content:space-between}
-  .code{display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(8px,1vw,14px); margin-top:14px}
-  .flap{aspect-ratio:3/4; border:1px solid rgba(255,255,255,.14); border-radius:6px; position:relative; display:grid; place-items:center; overflow:hidden; background:linear-gradient(rgba(0,0,0,.55) 50%, rgba(0,0,0,.7) 50%); backdrop-filter:blur(6px)}
-  .flap::after{content:""; position:absolute; left:0; right:0; top:50%; height:1px; background:#000; box-shadow:0 1px 0 #1a1a1a}
-  .flap span{font-family:"Inter Tight"; font-weight:800; font-size:clamp(54px,7.2vw,118px); letter-spacing:-.04em; color:var(--acc); transition:color .4s; line-height:1}
-  .flap.tick span{animation:tick .06s steps(1)}
-  @keyframes tick{50%{transform:scaleY(.82)}}
-  .join{margin-top:16px; color:var(--muted)}
-  .join a{color:var(--text); border-bottom:1px solid #444}
-  .join a:hover{border-color:var(--text)}
-
-  .sample{border-top:1px solid var(--line); padding-top:22px; min-height:220px}
-  .sample .lbl b{color:var(--acc); font-weight:500; transition:color .4s}
-  .say{margin-top:18px; transition:opacity .35s, transform .35s; min-height:150px}
-  .say.out{opacity:0; transform:translateY(8px)}
-  .say .cat{color:var(--muted); margin-bottom:10px}
-  /* tipografia de cada jogo */
-  .s-default{font-size:clamp(22px,2.2vw,30px); font-weight:500; letter-spacing:-.02em; line-height:1.25; color:#cfcfcf}
-  .s-wheel{font-family:"Instrument Serif"; font-size:clamp(30px,3.2vw,46px); line-height:1.1; font-style:italic}
-  .s-drawful{font-family:Caveat; font-size:clamp(38px,4.2vw,60px); line-height:1.05}
-  .s-drawful svg{display:block; width:130px; height:auto; margin-bottom:6px}
-  .fa{animation:fa .5s steps(1) infinite} .fb{animation:fb .5s steps(1) infinite}
-  @keyframes fa{50%{opacity:0}} @keyframes fb{0%{opacity:0}50%{opacity:1}}
-  .s-job{font-family:"Special Elite"; font-size:clamp(20px,2vw,26px); line-height:1.35}
-  .s-job .q{color:var(--muted); font-family:"JetBrains Mono"; font-size:12px; letter-spacing:.04em; text-transform:uppercase; display:block; margin-bottom:10px}
-  .s-poll{font-size:clamp(22px,2.2vw,30px); font-weight:700; letter-spacing:-.02em; line-height:1.2}
-  .s-poll ol{list-style:none; margin-top:14px; font-weight:500; font-size:16px; color:var(--soft); letter-spacing:0}
-  .s-poll ol li{display:flex; gap:12px; padding:6px 0; border-bottom:1px dashed #222}
-  .s-poll ol li span{font-family:"JetBrains Mono"; font-size:12px; color:var(--muted); padding-top:3px}
-  .s-weap{font-family:"Instrument Serif"; font-size:clamp(40px,4.6vw,66px); line-height:1}
-  .s-weap small{display:block; font-family:"JetBrains Mono"; font-size:12px; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); margin-top:16px}
-  .s-weap em{color:var(--acc); font-style:italic}
-
-  footer{display:flex; justify-content:space-between; padding:24px 48px 28px; color:var(--muted); gap:16px; flex-wrap:wrap; border-top:1px solid var(--line)}
-  footer a:hover{color:var(--text)}
-
-  @media (max-width:900px){
-    header{padding:18px 16px} header nav{gap:16px}
-    main{grid-template-columns:minmax(0,1fr); padding:0 16px; gap:0}
-    .right{order:-1; position:sticky; top:0; height:auto; z-index:3; background:color-mix(in srgb, var(--tint) 70%, #070707); padding:68px 0 14px; gap:14px; margin:0 -16px; padding-left:16px; padding-right:16px}
-    .right::after{content:""; position:absolute; left:0; right:0; bottom:-36px; height:36px; background:linear-gradient(color-mix(in srgb, var(--tint) 70%, #070707),transparent); pointer-events:none}
-    .flap span{font-size:clamp(26px,9vw,40px)}
-    .code{max-width:210px; margin-top:8px}
-    .join{margin-top:8px; font-size:10px}
-    .sample{min-height:0; padding-top:12px}
-    .say{min-height:96px; margin-top:10px}
-    .s-wheel{font-size:19px} .s-drawful{font-size:24px} .s-drawful svg{width:56px} .s-job{font-size:14px} .s-poll{font-size:15px} .s-poll ol{display:none} .s-weap{font-size:24px} .s-default{font-size:15px}
-    .say{min-height:64px} .right{gap:8px; padding-top:60px}
-    .left{padding:5vh 0 30vh}
-    .hl-part{padding:22px 18px}
-    .hl-lbl em{display:none}
-    .hl-btn{width:100%; justify-content:space-between}
-    .game::before{left:-16px}
-    .game{grid-template-columns:68px minmax(0,1fr); column-gap:14px}
-    .game .bolo{width:68px; height:86px}
-    h1 .logo{width:min(100%, 420px)}
-    footer{padding:20px 16px 26px}
-  }
-  @media (prefers-reduced-motion:reduce){ .fa,.fb{animation:none} .fb{display:none} }
-  .ia-tag{border:1px dashed currentColor; border-radius:4px; padding:0 6px; opacity:.85}
-  .depot pre{font-family:"JetBrains Mono",monospace; font-size:13px; line-height:1.7; background:rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.1); border-radius:10px; padding:14px 16px; overflow-x:auto; margin:10px 0; white-space:pre}
-  .online-alert{margin:16px 0 6px; padding:14px 16px; border:1px solid #ffcc33; border-left-width:4px; border-radius:10px; background:rgba(255,204,51,.08); font-size:14.5px; line-height:1.55; color:var(--soft); overflow-wrap:anywhere}
-  .online-alert b{color:#ffcc33; display:block; margin-bottom:4px}
-  .online-alert a{color:var(--text); text-decoration:underline; text-underline-offset:3px}
-  .depot code{word-break:break-all} .depot li{overflow-wrap:anywhere}
-
-  /* ===== passada 2: festa de aniversário (bolos, vela e papel de parede da arte do jogo) ===== */
-  :root{ --ink:#151515; --creme:#fff4d8; --muted:rgba(255,255,255,.86); --soft:#ffffff; }
-  body{font-family:"Fredoka","Inter Tight",system-ui,sans-serif; font-weight:500}
-  .fade{background:
-      radial-gradient(ellipse 60% 50% at 80% 18%, color-mix(in srgb, var(--tint) 62%, #000) 0%, transparent 70%),
-      linear-gradient(170deg, color-mix(in srgb, var(--tint) 64%, #000) 0%, color-mix(in srgb, var(--tint) 46%, #000) 100%)}
-  .fade::before{opacity:.2; mix-blend-mode:overlay; background-size:420px 420px; animation:papel 70s linear infinite}
+  /* fundo: cor do pacote + papel de parede da arte do Party Pack 8 + confete */
+  .fundo{position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:radial-gradient(ellipse 60% 50% at 80% 14%, color-mix(in srgb, var(--tint) 66%, #000), transparent 70%),
+               linear-gradient(170deg, color-mix(in srgb, var(--tint) 62%, #000), color-mix(in srgb, var(--tint) 40%, #000))}
+  .fundo::before{content:""; position:absolute; inset:0; opacity:.2; mix-blend-mode:overlay; background:url("jackbox-8/papel.jpg") 0 0/420px 420px; animation:papel 70s linear infinite}
   @keyframes papel{to{background-position:420px 420px}}
-  @media (prefers-reduced-motion:reduce){ .fade::before{animation:none} }
-  /* confete */
-  .fade::after{mix-blend-mode:normal; opacity:.7; background:
+  .fundo::after{content:""; position:absolute; inset:0; opacity:.7; background:
       radial-gradient(circle 5px at 12% 18%, #ffd23f 98%, transparent), radial-gradient(circle 4px at 28% 64%, #ff8fc7 98%, transparent),
       radial-gradient(circle 5px at 46% 12%, #fff 98%, transparent), radial-gradient(circle 4px at 63% 42%, #ffd23f 98%, transparent),
       radial-gradient(circle 5px at 78% 78%, #ff8fc7 98%, transparent), radial-gradient(circle 4px at 91% 30%, #fff 98%, transparent),
       radial-gradient(circle 4px at 7% 82%, #7fb0ff 98%, transparent), radial-gradient(circle 5px at 54% 90%, #b69cff 98%, transparent)}
-  .bunting{position:absolute; top:60px; left:0; right:0; height:84px; z-index:4; pointer-events:none;
-    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='84'%3E%3Cpath d='M0 6 Q150 34 300 6' fill='none' stroke='%23151515' stroke-width='3'/%3E%3Cpath d='M10 12 L54 20 L26 58Z' fill='%23ff5a5a' stroke='%23151515' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M66 22 L110 25 L84 62Z' fill='%23ffd23f' stroke='%23151515' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M122 26 L166 26 L144 64Z' fill='%23b69cff' stroke='%23151515' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M178 25 L222 22 L204 62Z' fill='%237fb0ff' stroke='%23151515' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M234 20 L278 12 L262 58Z' fill='%23ff8fc7' stroke='%23151515' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0/300px 84px repeat-x}
-  header{background:linear-gradient(color-mix(in srgb, var(--tint) 62%, #000) 55%, transparent)}
-  h1 .logo{width:min(100%, 620px); transform:rotate(-3deg); filter:drop-shadow(0 0 1.5px #fff8e8) drop-shadow(0 0 1.5px #fff8e8) drop-shadow(6px 8px 0 rgba(21,21,21,.55))}
-  h1 .dim{color:var(--creme); font-family:"Fredoka"; font-weight:700; font-size:.5em; display:inline-block; margin-top:.25em; padding:.05em .5em .12em;
-    background:var(--ink); border-radius:999px; transform:rotate(2deg); letter-spacing:0}
-  .lead{color:#fff; font-size:20px; line-height:1.45}
-  .lead b{background:linear-gradient(transparent 58%, rgba(255,210,63,.65) 58%); color:#fff}
-  .facts b{font-family:"Fredoka"; font-weight:700; font-size:34px}
-  .ia-tag{background:var(--creme); color:var(--ink); border:2px solid var(--ink); border-radius:999px; opacity:1; padding:1px 10px}
-  /* painéis de instalar */
-  .hl{background:rgba(8,44,44,.62); border:3px solid var(--creme); border-radius:22px; box-shadow:8px 8px 0 var(--ink)}
-  .hl-btn{background:var(--creme); color:var(--ink); border:3px solid var(--ink); box-shadow:5px 5px 0 var(--ink); font-family:"Fredoka"; font-weight:700}
-  .hl-btn:hover{box-shadow:7px 7px 0 var(--ink); transform:translate(-2px,-2px)}
-  /* cartões dos jogos */
-  .game{background:var(--creme); color:var(--ink); border:3px solid var(--ink); border-radius:20px; padding:16px 18px; margin:0 0 18px; box-shadow:6px 6px 0 var(--ink);
-    transform:rotate(-.8deg); transition:transform .25s, box-shadow .25s, background .25s}
-  .game:nth-of-type(even){transform:rotate(.9deg)}
-  .game::before{display:none}
-  .game h3{color:var(--ink); font-family:"Fredoka"; font-weight:700; letter-spacing:-.01em}
-  .game p{color:#3a3a3a; font-size:16px}
-  .game .tr{color:#5a5a5a}
-  .game.on{padding-left:18px; transform:rotate(0) translate(-3px,-3px); box-shadow:10px 10px 0 var(--ink); background:color-mix(in srgb, var(--c) 34%, var(--creme))}
-  .game.on h3{color:var(--ink)}
-  .game .bolo{filter:drop-shadow(0 4px 0 rgba(21,21,21,.35))}
-  .group h2 b{font-family:"Fredoka"; font-weight:700; font-size:26px; color:var(--creme); text-shadow:3px 3px 0 var(--ink)}
-  .notes li{color:#fff}
-  /* código da sala: placas de bolo */
-  .flap{background:var(--creme); border:3px solid var(--ink); border-radius:14px; box-shadow:6px 6px 0 var(--ink)}
-  .flap::after{background:rgba(21,21,21,.18); box-shadow:none}
-  .flap span{font-family:"Fredoka"; font-weight:700; color:var(--tint); letter-spacing:0}
-  .lbl{color:rgba(255,255,255,.85)}
-  .join{color:rgba(255,255,255,.85)} .join a{border-bottom-color:rgba(255,255,255,.6)}
-  /* trechos da tradução: balão de fala */
-  .sample{border-top:0; padding-top:0}
-  .say{position:relative; background:var(--creme); color:var(--ink); border:3px solid var(--ink); border-radius:22px; padding:18px 20px; box-shadow:6px 6px 0 var(--ink)}
-  .say::before{content:""; position:absolute; left:34px; top:-17px; width:26px; height:26px; background:var(--creme); border-left:3px solid var(--ink); border-top:3px solid var(--ink); transform:rotate(45deg); border-radius:4px 0 0 0}
-  .say .cat{color:#666}
-  .s-default{color:#2b2b2b} .s-poll ol{color:#3a3a3a} .s-poll ol li{border-bottom-color:rgba(21,21,21,.25)} .s-poll ol li span{color:#777}
-  .s-job .q{color:#777} .s-weap small{color:#666} .s-weap em{color:var(--tint)}
-  .online-alert{background:var(--creme); color:var(--ink); border:3px solid var(--ink); box-shadow:6px 6px 0 var(--ink)}
-  .online-alert b{color:#b0123f} .online-alert a{color:var(--ink)}
-  footer{border-top:4px solid var(--creme); background:rgba(8,44,44,.35)}
-  @media (max-width:900px){
-    .bunting{display:none}
-    .say{background:transparent; color:var(--text); border:0; box-shadow:none; padding:0}
-    .say::before{display:none}
-    .say .cat, .s-job .q, .s-weap small{color:rgba(255,255,255,.7)} .s-default, .s-poll ol{color:#fff} .s-weap em{color:#ffd23f}
-    .flap{box-shadow:3px 3px 0 var(--ink); border-width:2px; border-radius:8px}
-    .game{margin-bottom:14px}
-  }
 
-  /* ---------- série: seletor de pacote ---------- */
-  .packs{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:10px; margin-bottom:34px; max-width:680px}
-  .pack{font:inherit; color:var(--text); text-align:left; cursor:pointer; padding:12px 14px 11px; border-radius:14px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.05);
-    backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); transition:background .2s, border-color .2s, transform .2s}
-  .pack:hover{background:rgba(255,255,255,.1); transform:translateY(-2px)}
-  .pack .n{display:block; font-size:12px; color:var(--muted); font-family:"JetBrains Mono",monospace; letter-spacing:.04em; text-transform:uppercase}
-  .pack b{display:block; font-size:clamp(28px,3vw,40px); font-weight:800; letter-spacing:-.04em; line-height:1; margin:4px 0 6px}
-  .pack small{display:block; font-family:"JetBrains Mono",monospace; font-size:10.5px; letter-spacing:.04em; text-transform:uppercase; color:var(--soft)}
-  .pack.breve small{color:#ffd23f}
-  a.pack{text-decoration:none; border-style:dashed}
-  .pack.oficial small{color:#9ff0c8}
-  .pack[aria-pressed="true"]{background:var(--text); color:#000; border-color:var(--text)}
-  .pack[aria-pressed="true"] .n, .pack[aria-pressed="true"] small{color:rgba(0,0,0,.6)}
-  .pp[hidden]{display:none}
-  .pp-breve h1{font-size:clamp(44px,5.6vw,92px)}
-  .breve-tag{display:inline-block; margin:26px 0 6px; padding:5px 12px; border-radius:999px; background:#ffd23f; color:#000}
-  .pp-breve .notes li b{color:var(--text); font-weight:600}
-  body.so-breve .sample{visibility:hidden}
-  @media (max-width:900px){ .packs{margin-bottom:24px; gap:6px} .pack{padding:9px 8px 8px; border-radius:11px} .pack b{font-size:24px} .pack .n{font-size:10px} .pack small{font-size:9.5px; letter-spacing:.02em} }
-  [data-breve][hidden], [data-lancado][hidden]{display:none!important}
+  header{display:flex; justify-content:space-between; align-items:center; padding:24px 48px; position:fixed; inset:0 0 auto; z-index:10;
+    background:linear-gradient(color-mix(in srgb, var(--tint) 58%, #000) 55%, transparent)}
+  .logo{display:flex; gap:10px; align-items:center}
+  .logo span{opacity:.7; transition:transform .2s} .logo:hover span{transform:translateX(-3px); opacity:1}
+  .logo i{font-style:normal; opacity:.55}
+  header nav{display:flex; gap:28px} header nav a{color:var(--muted)} header nav a:hover{color:#fff}
+  .marca-kaua{font-family:"Inter Tight",system-ui,sans-serif!important; font-weight:800!important; font-size:20px!important; letter-spacing:-.03em!important; line-height:1.2}
+
+  .wrap{max-width:1320px; margin:0 auto; padding:0 48px}
+
+  /* ---------- topo ---------- */
+  .topo{display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:48px; align-items:end; padding-top:clamp(104px,15vh,160px)}
+  .ia-tag{display:inline-block; background:var(--creme); color:var(--ink); border:2px solid var(--ink); border-radius:999px; padding:2px 10px; margin-bottom:22px}
+  h1{font-size:clamp(50px,6.2vw,104px); line-height:.9; font-weight:700; letter-spacing:-.03em; color:var(--creme); text-shadow:6px 6px 0 var(--ink)}
+  h1 .pill{display:inline-block; font-size:.4em; color:var(--creme); background:var(--ink); padding:.08em .55em .14em; border-radius:999px; transform:rotate(2deg); text-shadow:none; letter-spacing:0; vertical-align:middle; margin-top:.3em}
+  .lead{margin-top:26px; max-width:520px; font-size:20px; line-height:1.45}
+  .lead b{background:linear-gradient(transparent 58%, rgba(255,210,63,.65) 58%); font-weight:600}
+
+  /* código da sala: plaquinhas */
+  .sala .lbl{display:flex; justify-content:space-between; color:var(--muted)}
+  .code{display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(8px,1vw,14px); margin-top:12px}
+  .flap{aspect-ratio:3/4; position:relative; display:grid; place-items:center; overflow:hidden; background:var(--creme); border:3px solid var(--ink); border-radius:14px; box-shadow:6px 6px 0 var(--ink)}
+  .flap::after{content:""; position:absolute; left:0; right:0; top:50%; height:2px; background:rgba(21,21,21,.16)}
+  .flap span{font-weight:700; font-size:clamp(44px,5vw,84px); line-height:1; color:var(--tint)}
+  .flap.tick span{animation:tick .06s steps(1)} @keyframes tick{50%{transform:scaleY(.82)}}
+  .join{margin-top:14px; color:var(--muted); line-height:1.7}
+  .join a{color:#fff; border-bottom:1px solid rgba(255,255,255,.6)}
+
+  /* ---------- estante de pacotes ---------- */
+  .estante{display:flex; gap:18px; margin:40px 0 0; padding:6px 8px 22px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin}
+  .caixa{--c:#1fa89a; flex:0 0 clamp(150px,15vw,200px); scroll-snap-align:start; cursor:pointer; text-align:left; border:3px solid var(--ink); border-radius:18px; overflow:hidden;
+    background:var(--c); box-shadow:6px 6px 0 var(--ink); transform:rotate(-1.2deg); transition:transform .25s, box-shadow .25s; display:flex; flex-direction:column}
+  .caixa:nth-child(even){transform:rotate(1.1deg)}
+  .caixa:hover{transform:rotate(0) translate(-2px,-3px); box-shadow:9px 9px 0 var(--ink)}
+  .caixa[aria-pressed="true"]{transform:rotate(0) translate(-3px,-5px); box-shadow:10px 10px 0 var(--ink); outline:4px solid var(--creme); outline-offset:-10px}
+  .caixa .arte{aspect-ratio:4/3; display:grid; place-items:center; padding:12px; position:relative;
+    background:radial-gradient(circle at 30% 20%, rgba(255,255,255,.28), transparent 60%), linear-gradient(160deg, color-mix(in srgb, var(--c) 92%, #fff), color-mix(in srgb, var(--c) 70%, #000))}
+  .caixa .arte img{max-width:100%; max-height:100%; object-fit:contain; filter:drop-shadow(3px 4px 0 rgba(21,21,21,.5))}
+  .caixa .num{font-weight:700; line-height:.85; color:var(--creme); text-shadow:4px 4px 0 var(--ink); text-align:center}
+  .caixa .num small{display:block; font-size:13px; letter-spacing:.06em; text-shadow:2px 2px 0 var(--ink)}
+  .caixa .num b{font-size:clamp(54px,5vw,72px); font-weight:700}
+  .caixa .rot{background:var(--creme); color:var(--ink); border-top:3px solid var(--ink); padding:8px 12px 9px; display:flex; justify-content:space-between; align-items:center; gap:6px}
+  .caixa .rot b{font-size:16px; font-weight:700; white-space:nowrap}
+  .st{color:var(--ink); font-family:"JetBrains Mono",monospace; font-size:10px; letter-spacing:.04em; text-transform:uppercase; padding:2px 7px; border-radius:999px; border:2px solid var(--ink); white-space:nowrap}
+  .st.disponivel{background:#9ff0c8} .st.breve{background:#ffd23f} .st.oficial{background:#fff}
+
+  /* ---------- palco do pacote ---------- */
+  .palco{margin-top:40px; scroll-margin-top:90px}
+  .banner{position:relative; border:3px solid var(--ink); border-radius:26px; overflow:hidden; box-shadow:8px 8px 0 var(--ink); min-height:clamp(200px,24vw,320px);
+    display:flex; align-items:center; padding:28px clamp(20px,4vw,56px);
+    background:radial-gradient(ellipse 70% 90% at 85% 50%, color-mix(in srgb, var(--tint) 70%, #fff 14%), transparent 70%), linear-gradient(120deg, color-mix(in srgb, var(--tint) 80%, #000), color-mix(in srgb, var(--tint) 55%, #000))}
+  .banner::before{content:""; position:absolute; inset:0; opacity:.22; mix-blend-mode:overlay; background:url("jackbox-8/papel.jpg") 0 0/360px 360px}
+  .banner .hero{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+  .banner.com-hero::after{content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(0,0,0,.55), transparent 65%)}
+  .banner .marca{position:relative; z-index:1; max-width:min(560px, 70%)}
+  .banner .marca img{display:block; width:100%; max-height:240px; object-fit:contain; object-position:left; transform:rotate(-3deg);
+    filter:drop-shadow(0 0 1.5px #fff8e8) drop-shadow(0 0 1.5px #fff8e8) drop-shadow(6px 8px 0 rgba(21,21,21,.55))}
+  .banner .marca .nome{font-size:clamp(40px,5.4vw,84px); font-weight:700; line-height:.9; color:var(--creme); text-shadow:5px 5px 0 var(--ink)}
+  .banner .marca .nome small{display:block; font-size:.36em; letter-spacing:.08em; text-transform:uppercase; margin-bottom:.15em}
+  .banner .selo{position:absolute; z-index:1; right:22px; top:22px; font-size:12px; padding:5px 12px; box-shadow:3px 3px 0 var(--ink)}
+
+  .corpo{display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); grid-template-areas:"intro lado" "jogos lado" "notas lado"; column-gap:48px; margin-top:44px; align-items:start}
+  .intro{grid-area:intro} .jogos-g{grid-area:jogos} .notas-g{grid-area:notas}
+  .lado{grid-area:lado; position:sticky; top:96px; display:flex; flex-direction:column; gap:28px}
+  .intro .lead{margin-top:0; max-width:none}
+
+  .group{margin-top:56px}
+  .group h2{font-size:28px; font-weight:700; color:var(--creme); text-shadow:3px 3px 0 var(--ink); padding-bottom:12px; border-bottom:2px solid rgba(255,255,255,.18); margin-bottom:22px}
+
+  /* cartões dos jogos */
+  .jogos{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:20px}
+  .jogo{--c:#fff; background:var(--creme); color:var(--ink); border:3px solid var(--ink); border-radius:20px; box-shadow:6px 6px 0 var(--ink); overflow:hidden;
+    transform:rotate(-.7deg); transition:transform .25s, box-shadow .25s, background .25s; display:flex; flex-direction:column; cursor:default}
+  .jogo:nth-child(even){transform:rotate(.8deg)}
+  .jogo.on{transform:rotate(0) translate(-3px,-3px); box-shadow:10px 10px 0 var(--ink); background:color-mix(in srgb, var(--c) 30%, var(--creme))}
+  .jogo .capa{height:132px; display:grid; place-items:center; border-bottom:3px solid var(--ink); background:radial-gradient(circle at 30% 25%, rgba(255,255,255,.35), transparent 60%), var(--c)}
+  .jogo .capa img{height:118px; width:auto; filter:drop-shadow(0 4px 0 rgba(21,21,21,.35)); transition:transform .3s}
+  .jogo.on .capa img{transform:rotate(-4deg) scale(1.06)}
+  .jogo .capa .ini{font-size:54px; font-weight:700; color:var(--creme); text-shadow:4px 4px 0 var(--ink); letter-spacing:-.02em}
+  .jogo .txt{padding:14px 16px 16px}
+  .jogo h3{font-size:22px; font-weight:700; line-height:1.1}
+  .jogo p{color:#3a3a3a; font-size:15.5px; line-height:1.45; margin-top:6px}
+  .jogo .tr{display:block; color:#666; margin-top:10px; line-height:1.6; font-size:11px}
+
+  .notes{list-style:none}
+  .notes li{position:relative; padding:13px 0 13px 40px; border-bottom:1px solid rgba(255,255,255,.14); font-size:15.5px; line-height:1.55}
+  .notes li::before{content:"—"; position:absolute; left:0; opacity:.6}
+  .notes a, .steps a{text-decoration:underline; text-underline-offset:3px}
+  .notes code, .steps code{font-family:"JetBrains Mono"; font-size:13px; background:rgba(255,255,255,.12); padding:1px 6px; border-radius:4px; word-break:break-all}
+  .depot pre{font-family:"JetBrains Mono",monospace; font-size:13px; line-height:1.7; background:rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.14); border-radius:10px; padding:12px 14px; overflow-x:auto; margin:10px 0; white-space:pre}
+  .alerta{margin:0 0 14px; padding:14px 16px; background:var(--creme); color:var(--ink); border:3px solid var(--ink); border-radius:14px; box-shadow:6px 6px 0 var(--ink); font-size:15px; line-height:1.5; overflow-wrap:anywhere}
+  .alerta b{color:#b0123f; display:block; margin-bottom:4px} .alerta a{text-decoration:underline; text-underline-offset:3px}
+
+  /* caixa lateral: instalar / em breve / oficial */
+  .hl{background:color-mix(in srgb, var(--tint) 30%, rgba(0,0,0,.55)); border:3px solid var(--creme); border-radius:22px; box-shadow:8px 8px 0 var(--ink); overflow:hidden}
+  .hl-part{padding:24px 24px 22px} .hl-part + .hl-part{border-top:2px solid rgba(255,255,255,.15)}
+  .hl-lbl{display:flex; justify-content:space-between; gap:10px; margin-bottom:16px}
+  .hl-lbl em{font-style:normal; opacity:.7}
+  .hl-btn{display:inline-flex; align-items:center; gap:12px; background:var(--creme); color:var(--ink); border:3px solid var(--ink); box-shadow:5px 5px 0 var(--ink); font-weight:700; font-size:20px; padding:12px 22px; border-radius:999px; transition:transform .2s, box-shadow .2s}
+  .hl-btn:hover{transform:translate(-2px,-2px); box-shadow:7px 7px 0 var(--ink)}
+  .hl-txt{font-size:16px; line-height:1.5}
+  .hl-alt{margin-top:12px; opacity:.85; line-height:1.7; text-transform:none; letter-spacing:0}
+  .hl-alt a{text-decoration:underline; text-underline-offset:3px}
+  .steps{list-style:none; counter-reset:s; margin-top:16px}
+  .steps li{counter-increment:s; position:relative; padding:11px 0 11px 36px; border-bottom:1px solid rgba(255,255,255,.14); font-size:15px; line-height:1.55}
+  .steps li:last-child{border-bottom:0}
+  .steps li::before{content:counter(s, decimal-leading-zero); position:absolute; left:0; top:14px; font-family:"JetBrains Mono"; font-size:12px; opacity:.7}
+  .steps code{white-space:nowrap}
+  .breve-tag{display:inline-block; background:#ffd23f; color:var(--ink); border:2px solid var(--ink); border-radius:999px; padding:4px 12px; margin-bottom:14px}
+
+  /* trechos da tradução: balão */
+  .sample .lbl{display:flex; justify-content:space-between; color:var(--muted)}
+  .sample .lbl b{color:var(--acc); font-weight:500; transition:color .4s}
+  .say{position:relative; margin-top:22px; min-height:150px; background:var(--creme); color:var(--ink); border:3px solid var(--ink); border-radius:22px; padding:18px 20px; box-shadow:6px 6px 0 var(--ink); transition:opacity .35s, transform .35s}
+  .say::before{content:""; position:absolute; left:34px; top:-17px; width:26px; height:26px; background:var(--creme); border-left:3px solid var(--ink); border-top:3px solid var(--ink); transform:rotate(45deg); border-radius:4px 0 0 0}
+  .say.out{opacity:0; transform:translateY(8px)}
+  .say .cat{color:#666; margin-bottom:10px}
+  .s-default{font-size:clamp(20px,1.8vw,26px); line-height:1.3; color:#2b2b2b}
+  .s-wheel{font-family:"Instrument Serif"; font-size:clamp(28px,2.6vw,40px); line-height:1.1; font-style:italic}
+  .s-drawful{font-family:Caveat; font-size:clamp(34px,3.4vw,52px); line-height:1.05}
+  .s-drawful svg{display:block; width:120px; height:auto; margin-bottom:6px}
+  .fa{animation:fa .5s steps(1) infinite} .fb{animation:fb .5s steps(1) infinite}
+  @keyframes fa{50%{opacity:0}} @keyframes fb{0%{opacity:0}50%{opacity:1}}
+  .s-job{font-family:"Special Elite"; font-size:clamp(18px,1.7vw,23px); line-height:1.35}
+  .s-job .q{color:#777; font-family:"JetBrains Mono"; font-size:12px; letter-spacing:.04em; text-transform:uppercase; display:block; margin-bottom:10px}
+  .s-poll{font-size:clamp(20px,1.8vw,26px); font-weight:700; line-height:1.2}
+  .s-poll ol{list-style:none; margin-top:12px; font-weight:500; font-size:15px; color:#3a3a3a}
+  .s-poll ol li{display:flex; gap:12px; padding:5px 0; border-bottom:1px dashed rgba(21,21,21,.25)}
+  .s-poll ol li span{font-family:"JetBrains Mono"; font-size:12px; color:#777; padding-top:3px}
+  .s-weap{font-family:"Instrument Serif"; font-size:clamp(36px,3.8vw,58px); line-height:1}
+  .s-weap small{display:block; font-family:"JetBrains Mono"; font-size:12px; letter-spacing:.04em; text-transform:uppercase; color:#666; margin-top:14px}
+  .s-weap em{color:var(--tint); font-style:italic}
+
+  footer{margin-top:120px; display:flex; justify-content:space-between; gap:10px 24px; flex-wrap:wrap; padding:24px 48px 28px; border-top:4px solid var(--creme); background:rgba(0,0,0,.25); color:var(--muted); line-height:1.7}
+  footer a{text-decoration:underline; text-underline-offset:3px} footer a:hover{color:#fff}
+
+  @media (max-width:1100px){ .jogos{grid-template-columns:minmax(0,1fr)} }
+  @media (max-width:900px){
+    header{padding:16px} header nav{gap:16px}
+    .wrap{padding:0 16px}
+    .topo{grid-template-columns:minmax(0,1fr); gap:28px; padding-top:96px}
+    .lead{font-size:18px}
+    .code{max-width:240px} .flap span{font-size:clamp(30px,10vw,46px)} .flap{border-radius:10px; box-shadow:4px 4px 0 var(--ink)}
+    .estante{margin:34px -16px 0; padding:6px 16px 20px; gap:14px; scroll-padding:0 16px}
+    .caixa{flex-basis:150px}
+    .corpo{grid-template-columns:minmax(0,1fr); grid-template-areas:"intro" "lado" "jogos" "notas"; margin-top:30px}
+    .lado{position:static; margin-top:28px}
+    .banner{border-radius:18px; min-height:170px; padding:20px}
+    .banner .marca{max-width:78%}
+    .banner .selo{right:12px; top:12px; font-size:10px}
+    .hl-part{padding:20px 16px} .hl-btn{width:100%; justify-content:center}
+    .say{min-height:0}
+    footer{padding:20px 16px 26px}
+  }
+  @media (prefers-reduced-motion:reduce){ .fundo::before, .fa, .fb{animation:none} .fb{display:none} }
 </style>
-<!-- "kauã" do canto: mesma fonte da página inicial -->
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800&text=kau%C3%A3.%E2%86%90%3C&display=swap" rel="stylesheet">
-<style>.marca-kaua{font-family:"Inter Tight",system-ui,sans-serif!important; font-weight:800!important; font-size:20px!important; letter-spacing:-.03em!important; text-transform:none!important; font-style:normal!important; line-height:1.2}
-.marca-kaua span, .marca-kaua i{font-weight:800!important; font-style:normal!important} .marca-kaua i{opacity:.55}</style>
 </head>
 <body>
-<div class="fade" aria-hidden="true"></div>
-<div class="bunting" aria-hidden="true"></div>
+<div class="fundo" aria-hidden="true"></div>
 <header>
   <a class="logo marca-kaua" href="index.html#projetos"><span>←</span> kauã<i>.</i></a>
-  <nav class="mono"><a href="#jogos">Jogos</a><a href="#instalar">Instalar</a><a href="https://github.com/kaua0f0m/jackbox-party-pack-8-ptbr" target="_blank" rel="noopener">GitHub</a></nav>
+  <nav class="mono"><a href="#pacotes">Pacotes</a><a href="#instalar">Instalar</a><a id="nav-gh" href="https://github.com/kaua0f0m/jackbox-party-pack-8-ptbr" target="_blank" rel="noopener">GitHub</a></nav>
 </header>
 
-<main>
-  <section class="left">
-    <nav class="packs" aria-label="Escolha o pacote">
-      <button type="button" class="pack breve" data-p="7" aria-pressed="false"><span class="n">Party Pack</span><b>7</b><small>em breve</small></button>
-      <button type="button" class="pack" data-p="8" aria-pressed="true"><span class="n">Party Pack</span><b>8</b><small>disponível</small></button>
-      <button type="button" class="pack breve" data-p="9" aria-pressed="false"><span class="n">Party Pack</span><b>9</b><small>em breve</small></button>
-      <a class="pack oficial" href="https://store.steampowered.com/app/2216830/" target="_blank" rel="noopener" title="O Party Pack 10 já vem em português do Brasil, com áudio, direto da Jackbox"><span class="n">Party Pack</span><b>10</b><small>tradução oficial ↗</small></a>
-    </nav>
-
-    <div class="pp pp-breve" id="pp7" hidden>
-      <h1>The Jackbox Party Pack 7<span class="dim">em português.</span></h1>
-      <p class="lead">Mais cinco jogos de festa traduzidos para o <b>português do Brasil</b>.</p>
-      <span class="breve-tag mono" data-breve>chega na atualização XX/12/2026</span>
-      <div class="hl" data-lancado hidden style="margin-top:34px">
-        <div class="hl-part">
-          <p class="hl-lbl mono">Instalar a tradução <em>Steam / PC</em></p>
-          <a class="hl-btn" href="https://github.com/kaua0f0m/jackbox-party-pack-7-ptbr/releases/latest" target="_blank" rel="noopener">Baixar tradução</a>
-          <ol class="steps">
-            <li>Feche o jogo. Precisa ter o <a href="https://store.steampowered.com/app/1211630/" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">original na Steam</a> e o <a href="https://www.python.org/downloads/" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">Python 3</a>.</li>
-            <li>Abra o <code>instalar.bat</code> e escolha <code>1) Instalar</code>. Ele acha o jogo sozinho e guarda os originais em <code>_backup_ptbr</code>.</li>
-            <li>Para voltar ao inglês, rode de novo e escolha <code>2) Desinstalar</code>.</li>
-          </ol>
-        </div>
-        <div class="hl-part">
-          <p class="hl-lbl mono">Controle no celular em português</p>
-          <p class="hl-txt">Na hora de entrar na sala, os jogadores abrem:</p>
-          <a class="hl-url" href="https://kaua0f0m.github.io/jackbox-lol" target="_blank" rel="noopener">kaua0f0m.github.io/jackbox-lol</a>
-        </div>
-      </div>
-      <div class="group" style="margin-top:56px">
-        <h2 class="mono"><b>Os jogos</b></h2>
-        <ul class="notes">
-          <li><b>Quiplash 3</b> · perguntas, frases de segurança e interface</li>
-          <li><b>The Devils and the Details</b> · tarefas, diálogos e episódios</li>
-          <li><b>Champ'd Up</b> · disputas e categorias</li>
-          <li><b>Talking Points</b> · apresentações e interface</li>
-          <li><b>Blather 'Round</b> · com as senhas refeitas em português</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="pp pp-breve" id="pp9" hidden>
-      <h1>The Jackbox Party Pack 9<span class="dim">em português.</span></h1>
-      <p class="lead">Mais cinco jogos de festa traduzidos para o <b>português do Brasil</b>.</p>
-      <span class="breve-tag mono" data-breve>chega na atualização XX/12/2026</span>
-      <div class="hl" data-lancado hidden style="margin-top:34px">
-        <div class="hl-part">
-          <p class="hl-lbl mono">Instalar a tradução <em>Steam / PC</em></p>
-          <a class="hl-btn" href="https://github.com/kaua0f0m/jackbox-party-pack-9-ptbr/releases/latest" target="_blank" rel="noopener">Baixar tradução</a>
-          <ol class="steps">
-            <li>Feche o jogo. Precisa ter o <a href="https://store.steampowered.com/app/1850960/" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">original na Steam</a> e o <a href="https://www.python.org/downloads/" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">Python 3</a>.</li>
-            <li>Abra o <code>instalar.bat</code> e escolha <code>1) Instalar</code>. Ele acha o jogo sozinho e guarda os originais em <code>_backup_ptbr</code>.</li>
-            <li>Para voltar ao inglês, rode de novo e escolha <code>2) Desinstalar</code>.</li>
-          </ol>
-        </div>
-        <div class="hl-part">
-          <p class="hl-lbl mono">Controle no celular em português</p>
-          <p class="hl-txt">Na hora de entrar na sala, os jogadores abrem:</p>
-          <a class="hl-url" href="https://kaua0f0m.github.io/jackbox-lol" target="_blank" rel="noopener">kaua0f0m.github.io/jackbox-lol</a>
-        </div>
-      </div>
-      <div class="group" style="margin-top:56px">
-        <h2 class="mono"><b>Os jogos</b></h2>
-        <ul class="notes">
-          <li><b>Fibbage 4</b></li>
-          <li><b>Quixort</b></li>
-          <li><b>Roomerang</b></li>
-          <li><b>Nonsensory</b></li>
-          <li><b>Junktopia</b></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="pp" id="pp8">
-    <p class="kicker mono"><span class="ia-tag">feita com Claude Code</span></p>
-    <h1><img class="logo" src="jackbox-8/logo.png" alt="The Jackbox Party Pack 8"><span class="dim">em português.</span></h1>
-    <p class="lead">Os cinco jogos do pacote traduzidos e <b>abrasileirados</b>. Onde a piada dependia de trocadilho em inglês ou de referência americana demais, entrou uma nova, daqui: novela, futebol, padaria, festa junina.</p>
-
-    <div class="hl" id="instalar">
-      <div class="hl-part">
-        <p class="hl-lbl mono">Instalar a tradução <em>Steam / PC</em></p>
-        <a class="hl-btn" href="https://github.com/kaua0f0m/jackbox-party-pack-8-ptbr/releases/latest" target="_blank" rel="noopener">Baixar instalador</a>
-        <ol class="steps">
-          <li>Feche o jogo. Precisa ter o <a href="https://store.steampowered.com/app/1552350/" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">original na Steam</a>.</li>
-          <li>Abra o <code>Instalar-Traducao-PTBR.exe</code> e escolha <code>1) Instalar</code>. Ele acha o jogo sozinho e guarda os originais em <code>_backup_ptbr</code>.</li>
-          <li>Para voltar ao inglês, rode de novo e escolha <code>2) Desinstalar</code>.</li>
-        </ol>
-        <p class="hl-alt mono">Prefere código aberto? <a href="https://github.com/kaua0f0m/jackbox-party-pack-8-ptbr" target="_blank" rel="noopener">Use o instalar.bat com Python</a></p>
-      </div>
-      <div class="hl-part">
-        <p class="hl-lbl mono">Controle no celular em português</p>
-        <p class="hl-txt">Na hora de entrar na sala, os jogadores abrem:</p>
-        <a class="hl-url" href="https://kaua0f0m.github.io/jackbox-lol" target="_blank" rel="noopener">kaua0f0m.github.io/jackbox-lol</a>
-        <p class="hl-txt">e digitam o código da sala normalmente. Pelo jackbox.tv também dá para jogar, mas o controle fica em inglês.</p>
-      </div>
-    </div>
-
-    <div class="group" id="jogos" style="margin-top:72px">
-      <h2 class="mono"><b>Os jogos</b></h2>
-      <div class="game" data-g="wheel" style="--c:#b69cff">
-        <img class="bolo" src="jackbox-8/cartao_wheel.png" alt=""><h3>The Wheel of Enormous Proportions</h3>
-        <p>Trivia em que uma roda mística faz as perguntas e quem acerta ganha fatias dela para girar no final.</p>
-        <span class="tr mono">2–8 jogadores · perguntas, respostas, dicas, legendas da roda</span>
-      </div>
-      <div class="game" data-g="drawful" style="--c:#7fb0ff">
-        <img class="bolo" src="jackbox-8/cartao_drawful.png" alt=""><h3>Drawful Animate</h3>
-        <p>Cada um desenha uma animação de dois quadros para um tema esquisito. Os outros inventam títulos falsos.</p>
-        <span class="tr mono">3–10 jogadores · temas, respostas-isca</span>
-      </div>
-      <div class="game" data-g="job" style="--c:#7dd3c0">
-        <img class="bolo" src="jackbox-8/cartao_job.png" alt=""><h3>Job Job</h3>
-        <p>Entrevista de emprego em que você só pode responder com palavras que os outros escreveram.</p>
-        <span class="tr mono">3–10 jogadores · quebra-gelos, entrevistas, pôsteres</span>
-      </div>
-      <div class="game" data-g="poll" style="--c:#ffb35c">
-        <img class="bolo" src="jackbox-8/cartao_poll.png" alt=""><h3>The Poll Mine</h3>
-        <p>Times presos numa mina tentam adivinhar como o grupo ranqueou cada pesquisa. Errou, apaga uma tocha.</p>
-        <span class="tr mono">2–10 jogadores · 600 pesquisas, nomes de time</span>
-      </div>
-      <div class="game" data-g="weap" style="--c:#ff5a5a">
-        <img class="bolo" src="jackbox-8/cartao_weap.png" alt=""><h3>Weapons Drawn</h3>
-        <p>Mistério de assassinato: você desenha a arma do crime escondendo nela uma letra do seu nome.</p>
-        <span class="tr mono">4–8 jogadores · convidados, armas</span>
-      </div>
-    </div>
-
-    <div class="group">
-      <h2 class="mono"><b>Limitações</b></h2>
-      <ul class="notes">
-        <li>A voz dos apresentadores continua em inglês, com legendas em português.</li>
-        <li>As perguntas novas, abrasileiradas, não têm narração.</li>
-        <li>Imagens com texto embutido continuam em inglês.</li>
-        <li>Atualizações do jogo ou a verificação de arquivos da Steam podem desfazer a tradução. É só instalar de novo.</li>
-        <li>O antivírus pode reclamar do .exe por ele não ser assinado.</li>
-      </ul>
-    </div>
-
-    <div class="group depot">
-      <h2 class="mono"><b>Se o jogo atualizar</b></h2>
-      <div class="online-alert" role="note">
-        <b>⚠ Atenção: o Party Pack 8 é um jogo online.</b> Os jogadores entram pelo jackbox.tv, e depois de um update os servidores podem deixar de aceitar a versão antiga, então voltar a versão pode simplesmente parar de funcionar. O caminho mais seguro é <a href="https://github.com/kaua0f0m/jackbox-party-pack-8-ptbr/fork" target="_blank" rel="noopener">fazer um fork da tradução no GitHub</a> e atualizar os textos para a versão nova do jogo. Use o passo a passo abaixo só como último recurso.
-      </div>
-      <ul class="notes">
-        <li><b>Ache a versão certa no SteamDB:</b> abra <a href="https://steamdb.info/app/1552350/depots/" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">steamdb.info/app/1552350/depots</a>, entre no depot do Windows e, na aba <b>Manifests</b>, anote o número do manifest de por volta de 18/11/2026, quando a tradução v1.0 saiu.</li>
-        <li><b>Baixe pelo console da Steam:</b> cole <code>steam://open/console</code> na barra do navegador e digite (troque DEPOT e MANIFEST pelos números que você anotou):
-          <pre>download_depot 1552350 DEPOT MANIFEST</pre></li>
-        <li><b>Copie por cima do jogo:</b> o download vai para <code>steamapps/content/app_1552350/depot_DEPOT/</code>. Copie o conteúdo para a pasta do The Jackbox Party Pack 8 e instale a tradução de novo.</li>
-        <li><b>Para a Steam não atualizar sozinha:</b> Propriedades → Atualizações → “Atualizar este jogo somente quando eu o iniciar”.</li>
-      </ul>
-    </div>
-    </div>
-  </section>
-
-  <aside class="right" aria-label="Código da sala e exemplos da tradução">
+<main class="wrap">
+  <section class="topo">
     <div>
+      <span class="ia-tag mono">feita com Claude Code</span>
+      <h1>Jackbox Games <span class="pill">em português.</span></h1>
+      <p class="lead">Os Party Packs traduzidos e <b>abrasileirados</b>, um pacote de cada vez, com o controle do celular também em português.</p>
+    </div>
+    <div class="sala">
       <p class="lbl mono"><span>Código da sala</span><span id="gname">PT-BR</span></p>
       <div class="code" id="code"><div class="flap"><span>P</span></div><div class="flap"><span>T</span></div><div class="flap"><span>B</span></div><div class="flap"><span>R</span></div></div>
       <p class="join mono">Controle em português: <a href="https://kaua0f0m.github.io/jackbox-lol" target="_blank" rel="noopener">kaua0f0m.github.io/jackbox-lol</a></p>
     </div>
-    <div class="sample">
-      <p class="lbl mono"><span>Trecho da tradução</span><b id="sname">—</b></p>
-      <div class="say" id="say"></div>
-    </div>
-  </aside>
+  </section>
+
+  <nav class="estante" id="pacotes" aria-label="Escolha o pacote"></nav>
+
+  <section class="palco" id="palco" aria-live="polite"></section>
 </main>
 
 <footer class="mono">
   <span>Tradução feita por fã, sem vínculo com a Jackbox Games · feito com IA (Claude Code)</span>
-  <a href="index.html#projetos">voltar aos projetos</a>
+  <span>Logos dos pacotes: <a href="https://www.steamgriddb.com/profile/76561198084716299" target="_blank" rel="noopener">AsetKeyZet no SteamGridDB</a></span>
+  <a href="index.html#projetos" style="text-decoration:none">voltar aos projetos</a>
 </footer>
 
 <script>
-(() => {
-  /* ===== série: #pp7, #pp8 (padrão) ou #pp9 ===== */
-  /* LANÇAMENTO: troque para true quando o release do pacote estiver no GitHub */
-  const LANCADO = {'7':false, '9':false};
-  Object.entries(LANCADO).forEach(([n, ok]) => {
-    if (!ok) return;
-    const b = document.querySelector('.pack[data-p="' + n + '"]'), sec = document.getElementById('pp' + n);
-    b.classList.remove('breve'); b.querySelector('small').textContent = 'disponível';
-    sec.querySelectorAll('[data-breve]').forEach(e => e.hidden = true);
-    sec.querySelectorAll('[data-lancado]').forEach(e => e.hidden = false);
-  });
-  const bts = [...document.querySelectorAll('button.pack')];
-  function mostra(p, rolar){
-    bts.forEach(b => b.setAttribute('aria-pressed', b.dataset.p === p));
-    ['7', '8', '9'].forEach(n => document.getElementById('pp' + n).hidden = n !== p);
-    document.body.classList.toggle('so-breve', p !== '8');
-    if (rolar) document.querySelector('.packs').scrollIntoView({block:'start', behavior:'smooth'});
-  }
-  bts.forEach(b => b.addEventListener('click', () => { history.replaceState(null, '', '#pp' + b.dataset.p); mostra(b.dataset.p); }));
-  addEventListener('hashchange', () => { const h = (location.hash.match(/^#pp([789])$/) || [])[1]; if (h) mostra(h); });
-  const ini = (location.hash.match(/^#pp([789])$/) || [])[1];
-  mostra(ini || '8');
-})();
+/* ======================================================================
+   PACOTES. Para lançar um pacote, troque status:'breve' por 'disponivel'.
+   Para um pacote novo (11, 12…), copie um bloco e ajuste.
+   Artes opcionais em jackbox-N/: logo.png (logo branco) e hero.jpg (banner);
+   marque logo:true / hero:true quando o arquivo estiver na pasta.
+   ====================================================================== */
+const PACKS = [
+  { n:'7', nome:'The Jackbox Party Pack 7', status:'breve', appid:1211630, repo:'jackbox-party-pack-7-ptbr', instalador:'bat',
+    tint:'#b8235a', code:'SETE', logo:false, hero:false,
+    lead:'Quiplash 3, a família de diabos de The Devils and the Details e mais três jogos, traduzidos para o <b>português do Brasil</b>.',
+    jogos:[
+      {k:'quip',   nome:'Quiplash 3', c:'#ffd23f', code:'QUIP', j:'3–8', tr:'perguntas, frases de segurança, interface',
+       d:'Duas pessoas respondem à mesma pergunta e o resto da sala vota na resposta mais engraçada.'},
+      {k:'devils', nome:'The Devils and the Details', c:'#ff5a5a', code:'DIAB', j:'3–8', tr:'tarefas, diálogos, episódios',
+       d:'Uma família de diabos tenta dar conta das tarefas de casa, todo mundo ao mesmo tempo e sem se entender.'},
+      {k:'champ',  nome:"Champ'd Up", c:'#7fb0ff', code:'LUTA', j:'3–8', tr:'disputas, categorias',
+       d:'Cada um desenha um campeão para uma categoria absurda, e os campeões se enfrentam na votação.'},
+      {k:'talk',   nome:'Talking Points', c:'#7dd3c0', code:'FALA', j:'3–8', tr:'apresentações, interface',
+       d:'Você improvisa uma palestra com slides que nunca viu, escolhidos ao vivo por outra pessoa.'},
+      {k:'blather',nome:"Blather 'Round", c:'#b69cff', code:'BLAH', j:'2–6', tr:'senhas e frases refeitas em português',
+       d:'Você descreve uma coisa secreta usando só frases prontas, e os outros tentam adivinhar o que é.'},
+    ],
+    limites:[
+      'A voz dos apresentadores continua em inglês.',
+      'Imagens com texto embutido continuam em inglês.',
+      'Talking Points: as legendas das imagens dos slides ainda estão em inglês.',
+      "Blather 'Round: as frases prontas foram refeitas para o português, mas a concordância de gênero às vezes escorrega.",
+      'Atualizações do jogo ou a verificação de arquivos da Steam podem desfazer a tradução. É só instalar de novo.',
+    ] },
+
+  { n:'8', nome:'The Jackbox Party Pack 8', status:'disponivel', appid:1552350, repo:'jackbox-party-pack-8-ptbr', instalador:'exe', versao:'18/11/2026',
+    tint:'#1fa89a', code:'OITO', logo:true, hero:false, amostras:true,
+    lead:'Os cinco jogos do pacote traduzidos e <b>abrasileirados</b>. Onde a piada dependia de trocadilho em inglês ou de referência americana demais, entrou uma nova, daqui: novela, futebol, padaria, festa junina.',
+    jogos:[
+      {k:'wheel',  nome:'The Wheel of Enormous Proportions', c:'#b69cff', img:'jackbox-8/cartao_wheel.png', j:'2–8', tr:'perguntas, respostas, dicas, legendas da roda',
+       d:'Trivia em que uma roda mística faz as perguntas e quem acerta ganha fatias dela para girar no final.'},
+      {k:'drawful',nome:'Drawful Animate', c:'#7fb0ff', img:'jackbox-8/cartao_drawful.png', j:'3–10', tr:'temas, respostas-isca',
+       d:'Cada um desenha uma animação de dois quadros para um tema esquisito. Os outros inventam títulos falsos.'},
+      {k:'job',    nome:'Job Job', c:'#7dd3c0', img:'jackbox-8/cartao_job.png', j:'3–10', tr:'quebra-gelos, entrevistas, pôsteres',
+       d:'Entrevista de emprego em que você só pode responder com palavras que os outros escreveram.'},
+      {k:'poll',   nome:'The Poll Mine', c:'#ffb35c', img:'jackbox-8/cartao_poll.png', j:'2–10', tr:'600 pesquisas, nomes de time',
+       d:'Times presos numa mina tentam adivinhar como o grupo ranqueou cada pesquisa. Errou, apaga uma tocha.'},
+      {k:'weap',   nome:'Weapons Drawn', c:'#ff5a5a', img:'jackbox-8/cartao_weap.png', j:'4–8', tr:'convidados, armas',
+       d:'Mistério de assassinato: você desenha a arma do crime escondendo nela uma letra do seu nome.'},
+    ],
+    limites:[
+      'A voz dos apresentadores continua em inglês, com legendas em português.',
+      'As perguntas novas, abrasileiradas, não têm narração.',
+      'Imagens com texto embutido continuam em inglês.',
+      'Atualizações do jogo ou a verificação de arquivos da Steam podem desfazer a tradução. É só instalar de novo.',
+      'O antivírus pode reclamar do .exe por ele não ser assinado.',
+    ] },
+
+  { n:'9', nome:'The Jackbox Party Pack 9', status:'breve', appid:1850960, repo:'jackbox-party-pack-9-ptbr', instalador:'bat',
+    tint:'#2a5fc4', code:'NOVE', logo:false, hero:false,
+    lead:'Fibbage 4 e mais quatro jogos, traduzidos para o <b>português do Brasil</b>.',
+    jogos:[
+      {k:'fib',   nome:'Fibbage 4', c:'#ffd23f', code:'LERO', j:'2–8',
+       d:'Você inventa uma mentira para completar um fato esquisito e tenta enganar quem está procurando a verdade.'},
+      {k:'room',  nome:'Roomerang', c:'#ff8fc7', code:'CASA', j:'4–9',
+       d:'Um reality show em que cada um interpreta um personagem e a casa vota para eliminar alguém a cada rodada.'},
+      {k:'junk',  nome:'Junktopia', c:'#9ff0c8', code:'SAPO', j:'3–8',
+       d:'Um feiticeiro transformou todo mundo em sapo. Para voltar, você inventa a história de objetos velhos para valorizá-los.'},
+      {k:'nons',  nome:'Nonsensory', c:'#ffb35c', code:'MEIO', j:'3–8',
+       d:'Você desenha ou escreve algo que caiba num ponto de uma escala, e os outros adivinham onde ele está.'},
+      {k:'quix',  nome:'Quixort', c:'#7fb0ff', code:'FILA', j:'1–10',
+       d:'Times encaixam as respostas que vão caindo na ordem certa, como num jogo de blocos.'},
+    ],
+    limites:[
+      'A voz dos apresentadores continua em inglês.',
+      'Imagens com texto embutido continuam em inglês.',
+      'Atualizações do jogo ou a verificação de arquivos da Steam podem desfazer a tradução. É só instalar de novo.',
+    ] },
+
+  { n:'10', nome:'The Jackbox Party Pack 10', status:'oficial', appid:2216830, loja:'https://store.steampowered.com/app/2216830/',
+    tint:'#6a3fd0', code:'DEZ!', logo:false, hero:false,
+    lead:'O Party Pack 10 já vem em <b>português do Brasil</b>, com áudio, direto da Jackbox. Não precisa de tradução de fã: é só escolher o idioma no jogo.' },
+];
+
+const ROTULO = {disponivel:'disponível', breve:'em breve', oficial:'tradução oficial'};
+const $ = s => document.querySelector(s);
+const estante = $('#pacotes'), palco = $('#palco');
+
+estante.innerHTML = PACKS.map(p => `
+  <button type="button" class="caixa" data-p="${p.n}" style="--c:${p.tint}" aria-pressed="false">
+    <span class="arte">${p.logo ? `<img src="jackbox-${p.n}/logo.png" alt="">` : `<span class="num"><small>Party Pack</small><b>${p.n}</b></span>`}</span>
+    <span class="rot"><b>Pack ${p.n}</b><span class="st ${p.status}">${ROTULO[p.status]}</span></span>
+  </button>`).join('');
+const caixas = [...estante.children];
+
+const L = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+function instalar(p){
+  if (p.status === 'oficial') return `
+    <div class="hl" id="instalar"><div class="hl-part">
+      <p class="hl-lbl mono"><span>Tradução oficial</span><em>Steam / PC</em></p>
+      <p class="hl-txt">Esse pacote já saiu em português pela própria Jackbox, com dublagem. Não tem nada para instalar daqui.</p>
+      <p style="margin-top:18px"><a class="hl-btn" href="${p.loja}" target="_blank" rel="noopener">Ver na Steam ↗</a></p>
+    </div></div>`;
+  if (p.status === 'breve') return `
+    <div class="hl" id="instalar"><div class="hl-part">
+      <span class="breve-tag mono">chega na atualização XX/12/2026</span>
+      <p class="hl-txt">A tradução está em andamento. Quando sair, o instalador aparece aqui e no ${L('https://github.com/kaua0f0m', 'GitHub')}.</p>
+    </div>${controle()}</div>`;
+  const passos = p.instalador === 'exe' ? `
+      <li>Feche o jogo. Precisa ter o ${L('https://store.steampowered.com/app/' + p.appid + '/', 'original na Steam')}.</li>
+      <li>Abra o <code>Instalar-Traducao-PTBR.exe</code> e escolha <code>1) Instalar</code>. Ele acha o jogo sozinho e guarda os originais em <code>_backup_ptbr</code>.</li>
+      <li>Para voltar ao inglês, rode de novo e escolha <code>2) Desinstalar</code>.</li>` : `
+      <li>Feche o jogo. Precisa ter o ${L('https://store.steampowered.com/app/' + p.appid + '/', 'original na Steam')} e o ${L('https://www.python.org/downloads/', 'Python 3')}.</li>
+      <li>Abra o <code>instalar.bat</code> e escolha <code>1) Instalar</code>. Ele acha o jogo sozinho e guarda os originais em <code>_backup_ptbr</code>.</li>
+      <li>Para voltar ao inglês, rode de novo e escolha <code>2) Desinstalar</code>.</li>`;
+  return `
+    <div class="hl" id="instalar"><div class="hl-part">
+      <p class="hl-lbl mono"><span>Instalar a tradução</span><em>Steam / PC</em></p>
+      <a class="hl-btn" href="https://github.com/kaua0f0m/${p.repo}/releases/latest" target="_blank" rel="noopener">Baixar tradução</a>
+      <ol class="steps">${passos}</ol>
+      ${p.instalador === 'exe' ? `<p class="hl-alt mono">Prefere código aberto? ${L('https://github.com/kaua0f0m/' + p.repo, 'Use o instalar.bat com Python')}</p>` : ''}
+    </div>${controle()}</div>`;
+}
+const controle = () => `<div class="hl-part">
+      <p class="hl-lbl mono"><span>Controle no celular em português</span></p>
+      <p class="hl-txt">Na hora de entrar na sala, os jogadores abrem ${L('https://kaua0f0m.github.io/jackbox-lol', '<b>kaua0f0m.github.io/jackbox-lol</b>')} e digitam o código normalmente. Pelo jackbox.tv também dá, mas o controle fica em inglês.</p>
+    </div>`;
+
+function depot(p){
+  const data = p.versao ? `, anote o número do manifest de por volta de ${p.versao}, quando a tradução saiu` : `, anote o número do manifest da época em que a tradução saiu`;
+  return `
+    <div class="group depot">
+      <h2>Se o jogo atualizar</h2>
+      <div class="alerta" role="note"><b>⚠ Atenção: o ${p.nome.replace('The Jackbox ', '')} é um jogo online.</b> Os jogadores entram pelo jackbox.tv, e depois de um update os servidores podem deixar de aceitar a versão antiga, então voltar a versão pode simplesmente parar de funcionar. O caminho mais seguro é ${L('https://github.com/kaua0f0m/' + p.repo + '/fork', 'fazer um fork da tradução no GitHub')} e atualizar os textos para a versão nova do jogo. Use o passo a passo abaixo só como último recurso.</div>
+      <ul class="notes">
+        <li><b>Ache a versão certa no SteamDB:</b> abra ${L('https://steamdb.info/app/' + p.appid + '/depots/', 'steamdb.info/app/' + p.appid + '/depots')}, entre no depot do Windows e, na aba <b>Manifests</b>${data}.</li>
+        <li><b>Baixe pelo console da Steam:</b> cole <code>steam://open/console</code> na barra do navegador e digite (troque DEPOT e MANIFEST pelos números que você anotou):<pre>download_depot ${p.appid} DEPOT MANIFEST</pre></li>
+        <li><b>Copie por cima do jogo:</b> o download vai para <code>steamapps/content/app_${p.appid}/depot_DEPOT/</code>. Copie o conteúdo para a pasta do ${p.nome} e instale a tradução de novo.</li>
+        <li><b>Para a Steam não atualizar sozinha:</b> Propriedades → Atualizações → “Atualizar este jogo somente quando eu o iniciar”.</li>
+      </ul>
+    </div>`;
+}
+
+let atual = null;
+function mostra(n, rolar){
+  const p = PACKS.find(x => x.n === n) || PACKS.find(x => x.n === '8');
+  atual = p;
+  caixas.forEach(b => b.setAttribute('aria-pressed', b.dataset.p === p.n));
+  document.documentElement.style.setProperty('--tint', p.tint);
+  $('#nav-gh').href = p.repo ? 'https://github.com/kaua0f0m/' + p.repo : 'https://github.com/kaua0f0m';
+  document.title = (p.n === '8' ? 'Jackbox Games' : 'Jackbox Party Pack ' + p.n) + ' — Kauã';
+  palco.innerHTML = `
+    <div class="banner${p.hero ? ' com-hero' : ''}">
+      ${p.hero ? `<img class="hero" src="jackbox-${p.n}/hero.jpg" alt="">` : ''}
+      <div class="marca">${p.logo ? `<img src="jackbox-${p.n}/logo.png" alt="${p.nome}">` : `<p class="nome"><small>The Jackbox</small>Party Pack ${p.n}</p>`}</div>
+      <span class="st selo ${p.status}">${ROTULO[p.status]}</span>
+    </div>
+    <div class="corpo">
+      <div class="intro"><p class="lead">${p.lead}</p></div>
+      <aside class="lado">
+        ${instalar(p)}
+        ${p.amostras ? `<div class="sample"><p class="lbl mono"><span>Trecho da tradução</span><b id="sname">—</b></p><div class="say" id="say"></div></div>` : ''}
+      </aside>
+      ${p.jogos ? `<div class="jogos-g group"><h2>Os jogos</h2><div class="jogos">${p.jogos.map(g => `
+        <article class="jogo" data-g="${g.k}" style="--c:${g.c}">
+          <div class="capa">${g.img ? `<img src="${g.img}" alt="">` : `<span class="ini">${g.code}</span>`}</div>
+          <div class="txt"><h3>${g.nome}</h3><p>${g.d}</p><span class="tr mono">${g.j} jogadores${g.tr ? ' · ' + g.tr : ''}</span></div>
+        </article>`).join('')}</div></div>` : ''}
+      ${p.limites ? `<div class="notas-g"><div class="group"><h2>Limitações</h2><ul class="notes">${p.limites.map(t => `<li>${t}</li>`).join('')}</ul></div>${p.status === 'disponivel' ? depot(p) : ''}</div>` : ''}
+    </div>`;
+  ligaJogos(p);
+  if (rolar) palco.scrollIntoView({block:'start', behavior:'smooth'});
+}
+
+caixas.forEach(b => b.addEventListener('click', () => { history.replaceState(null, '', '#pp' + b.dataset.p); mostra(b.dataset.p, true); }));
+const doHash = () => (location.hash.match(/^#pp(\d+)$/) || [])[1];
+addEventListener('hashchange', () => { if (doHash()) mostra(doHash(), true); });
 </script>
 <script>
-/* Exemplos reais, tirados dos arquivos da tradução */
+/* Exemplos reais, tirados dos arquivos da tradução do Party Pack 8 */
 const DOODLE = `<svg viewBox="0 0 140 70" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   <circle cx="40" cy="18" r="10"/><path d="M40 28v22M40 50l-10 16M40 50l10 16M40 34l-12 10"/>
   <g class="fa"><path d="M40 34l14-14"/></g><g class="fb"><path d="M40 34l16-2"/></g>
@@ -502,11 +433,9 @@ const G = {
     render:([n,w]) => `<p class="s-weap">${n}<small>arma do crime: <em style="font-family:'Instrument Serif';font-size:22px;text-transform:none;letter-spacing:0">${w}</em></small></p>` },
 };
 
-const root = document.documentElement, codeEl = document.getElementById('code'), say = document.getElementById('say');
-const gname = document.getElementById('gname'), sname = document.getElementById('sname');
+const root = document.documentElement, codeEl = document.getElementById('code'), gname = document.getElementById('gname');
 const AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 let cur = null, idx = 0, cycle = 0, flipT = [];
-
 function flipTo(word){
   flipT.forEach(clearInterval); flipT = [];
   [...codeEl.children].forEach((f, i) => {
@@ -517,32 +446,40 @@ function flipTo(word){
   });
 }
 function showSample(g){
+  const say = document.getElementById('say'); if (!say) return;
   say.classList.add('out');
   setTimeout(() => { say.innerHTML = g.render(g.items[idx % g.items.length]); say.classList.remove('out'); }, 280);
 }
+/* foco num jogo: troca o código da sala, a cor de destaque e (no Pack 8) o trecho da tradução */
 function setGame(key){
-  if (cur === key) return; cur = key; idx = 0; const g = G[key];
-  root.style.setProperty('--acc', g.color); root.style.setProperty('--tint', g.tint);
-  gname.textContent = key === 'intro' ? 'PT-BR' : g.name; sname.textContent = key === 'intro' ? '—' : g.name;
-  document.querySelectorAll('.game').forEach(r => r.classList.toggle('on', r.dataset.g === key));
-  flipTo(g.code); showSample(g);
-  clearInterval(cycle); cycle = setInterval(() => { idx++; showSample(G[cur]); }, 4200);
+  if (cur === key) return; cur = key; idx = 0;
+  const p = atual, jg = p.jogos && p.jogos.find(j => j.k === key), g = G[key];
+  document.querySelectorAll('.jogo').forEach(r => r.classList.toggle('on', r.dataset.g === key));
+  if (!jg){ root.style.setProperty('--acc', '#fff4d8'); gname.textContent = 'Pack ' + p.n; flipTo(p.code); }
+  else { root.style.setProperty('--acc', jg.c); gname.textContent = jg.nome.replace(/^The /, ''); flipTo(g ? g.code : jg.code); }
+  const sname = document.getElementById('sname');
+  if (sname){ const s = p.amostras ? (g || G.intro) : null; if (s){ sname.textContent = g ? g.name : '—'; showSample(s); } }
+  clearInterval(cycle);
+  if (p.amostras) cycle = setInterval(() => { idx++; showSample(G[cur] || G.intro); }, 4200);
 }
-
-const touch = matchMedia('(hover: none)').matches; let leaveT = 0;
-document.querySelectorAll('.game').forEach(r => {
-  if (!touch){
-    r.addEventListener('mouseenter', () => { clearTimeout(leaveT); setGame(r.dataset.g); });
-    r.addEventListener('mouseleave', () => { clearTimeout(leaveT); leaveT = setTimeout(() => setGame('intro'), 500); });
+const touch = matchMedia('(hover: none)').matches; let leaveT = 0, io = null;
+function ligaJogos(p){
+  cur = null; setGame('intro');
+  if (io) io.disconnect();
+  const cards = document.querySelectorAll('.jogo');
+  cards.forEach(r => {
+    if (!touch){
+      r.addEventListener('mouseenter', () => { clearTimeout(leaveT); setGame(r.dataset.g); });
+      r.addEventListener('mouseleave', () => { clearTimeout(leaveT); leaveT = setTimeout(() => setGame('intro'), 500); });
+    }
+    r.addEventListener('click', () => setGame(r.dataset.g));
+  });
+  if (touch){
+    io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setGame(e.target.dataset.g); }), {rootMargin:'-55% 0px -35% 0px'});
+    cards.forEach(r => io.observe(r));
   }
-  r.addEventListener('click', () => setGame(r.dataset.g));
-});
-if (touch){
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setGame(e.target.dataset.g); }), {rootMargin:'-55% 0px -35% 0px'});
-  document.querySelectorAll('.game').forEach(r => io.observe(r));
-  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setGame('intro'); }), {threshold:.5}).observe(document.querySelector('h1'));
 }
-setGame('intro');
+mostra(doHash() || '8');
 </script>
 </body>
 </html>
