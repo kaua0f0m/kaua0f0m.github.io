@@ -11,19 +11,36 @@ const N = 1500;
 /* ---------- PROJETOS — edite aqui ----------
    shape: forma feita de bolinhas (veja SHAPES) · art: desenho 8-bit (veja ART)
    children: vira um menu que abre (ex.: Jackbox Games, com um pack por linha)
-   soon: linha apagadinha no fim do menu, para o que ainda vai entrar */
+   soon: linha apagadinha no fim do menu, para o que ainda vai entrar
+   serie: o menu vira UMA forma só (a do item pai), não uma por filho */
 const PROJETOS = [
   { title:'Traduções & mods', items:[
-    { key:'jackbox', name:'Jackbox Games', desc:'A festa é na TV, e a briga, no celular de todo mundo', tags:['Python'], color:'#ffcc33', shape:'phone',
-      soon:'mais jogos em breve', children:[
+    { key:'jackbox', name:'Jackbox Games', desc:'A festa é na TV, e a briga, no celular de todo mundo', tags:['Python'], color:'#ffcc33', shape:'jackbox', img:'jackbox/jbg-icone-amarelo.png', serie:true,
+      children:[
       { key:'jackbox8', name:'The Jackbox Party Pack 8', ai:'Claude Code', desc:[
         'The Wheel of Enormous Proportions: acerte a trivia e uma roda mística responde qualquer pergunta sua',
         'Drawful Animate: anime um desenho horrível e veja todo mundo errar o que era',
         'Job Job: consiga um emprego usando só as palavras dos seus amigos',
         'The Poll Mine: adivinhe o que o grupo pensa ou fique preso na mina',
         'Weapons Drawn: cometa um crime perfeito desenhando a arma e esconda a sua inicial nela',
-      ], tags:['Python'], color:'#ffcc33', shape:'phone',
-        url:'jackbox.html' },
+      ], tags:['Python'], color:'#ffcc33', shape:'jackbox',
+        url:'jackbox.html#pp8' },
+      { key:'jackbox7', name:'The Jackbox Party Pack 7', ai:'Claude Code', desc:[
+        'Quiplash 3: a resposta mais engraçada leva o voto da sala',
+        'The Devils and the Details: uma família de diabos tentando dar conta da casa, todo mundo ao mesmo tempo',
+        "Champ'd Up: desenhe um campeão para uma categoria absurda e mande pra briga",
+        'Talking Points: faça uma palestra com slides que você nunca viu',
+        "Blather 'Round: descreva uma coisa secreta usando só frases prontas",
+      ], tags:['Python'], color:'#ffcc33', shape:'jackbox',
+        url:'jackbox.html#pp7' },
+      { key:'jackbox9', name:'The Jackbox Party Pack 9', ai:'Claude Code', desc:[
+        'Fibbage 4: invente uma mentira boa o bastante para esconder a verdade',
+        'Quixort: encaixe as respostas que caem na ordem certa',
+        'Roomerang: sobreviva a um reality show interpretando um personagem',
+        'Nonsensory: desenhe ou escreva algo que caiba num ponto da escala',
+        'Junktopia: invente a história de tralhas velhas para valorizá-las',
+      ], tags:['Python'], color:'#ffcc33', shape:'jackbox',
+        url:'jackbox.html#pp9' },
     ]},
     { key:'unbeatable', name:'UNBEATABLE', ai:'Claude Code', desc:'Música é ilegal e você comete crimes', tags:['C#'], color:'#ff4d6d', art:'proibido',
       url:'unbeatable.html' },
@@ -140,6 +157,7 @@ const bubbleWith = word => OUTLINE.map(p => ({...p})).concat(textPoints(word, N 
 const SHAPES = {
   heart: n => fromDrawing(g => { g.beginPath(); for (let i = 0; i <= 120; i++){ const t = i/120*Math.PI*2, x = 16*Math.sin(t)**3, y = 13*Math.cos(t) - 5*Math.cos(2*t) - 2*Math.cos(3*t) - Math.cos(4*t); g.lineTo(x/14.5, -y/14.5 - .05); } g.fill(); }, n, .38),
   shh: n => OUTLINE.map(p => ({...p})).concat(textPoints('shh…', n - OUTLINE.length)),
+  jackbox: n => fromImage('jackbox/jbg-icone-bolinhas.png', n).then(p => p || sphere(n)),   // o ícone da Jackbox Games (caixa com a cabeça)
   phone: n => fromDrawing(g => {
     g.beginPath(); g.roundRect(-.62,-1.08,1.24,2.16,.22); g.fill();
     g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.roundRect(-.5,-.86,1,1.6,.06); g.fill();
@@ -471,12 +489,12 @@ const add = (id, name, sub, cat, color, make, opt = {}) => ITEMS.push({id, name,
 
 // projetos: cada linha da lista (sem os menus) vira uma forma
 const LEAVES = [];
-PROJETOS.forEach(g => g.items.forEach(p => (p.children || [p]).forEach(c => LEAVES.push(c))));
-const SUBS = {phone:'celular com o 8', proibido:'placa de proibido música', scout:'SCOUT', katamari:'bola com tralhas', heart:'coração', clock:'relógio', bell:'sino', cloud:'nuvem', duck:'patinho', sign:'placa de seta', chat:'janela de bate-papo', vx:'logo VX com o pontinho', floppy:'disquete', gear:'engrenagem'};
+PROJETOS.forEach(g => g.items.forEach(p => (p.children && !p.serie ? p.children : [p]).forEach(c => LEAVES.push(c))));
+const SUBS = {jackbox:'ícone da Jackbox Games', phone:'celular com o 8', proibido:'placa de proibido música', scout:'SCOUT', katamari:'bola com tralhas', heart:'coração', clock:'relógio', bell:'sino', cloud:'nuvem', duck:'patinho', sign:'placa de seta', chat:'janela de bate-papo', vx:'logo VX com o pontinho', floppy:'disquete', gear:'engrenagem'};
 LEAVES.forEach(p => add('p-' + p.key, p.name, SUBS[p.art || p.shape] || '', 'proj', p.color,
-  p.art ? n => pixelPoints(ART[p.art], n) : n => SHAPES[p.shape](n), {art:p.art, live:p.live && LIVE[p.live], front:!p.spin, spin:!!p.spin, project:p}));
+  p.art ? n => pixelPoints(ART[p.art], n) : n => SHAPES[p.shape](n), {art:p.art, img:p.img, live:p.live && LIVE[p.live], front:!p.spin, spin:!!p.spin, project:p}));
 
-[['cassette','UNBEATABLE','fita K7 (antes da placa)','#ff4d6d'], ['notes','UNBEATABLE','notas musicais (a primeira)','#ff4d6d'],
+[['phone','Jackbox Games','celular com o 8 (antes do ícone)','#ffcc33'], ['cassette','UNBEATABLE','fita K7 (antes da placa)','#ff4d6d'], ['notes','UNBEATABLE','notas musicais (a primeira)','#ff4d6d'],
  ['shh','Hush Hush','balão “shh…” (antes do relógio)','#a78bfa'], ['gem','HuniePop 2','diamante (antes do sino)','#ffd23f'],
  ['mic','VoxStage','microfone (antes do VX)','#d4fb69']]
   .forEach(([s, name, sub, c]) => add('old-' + s, name, sub, 'old', c, n => SHAPES[s](n)));
@@ -511,7 +529,7 @@ const ptsOf = it => { if (!ptsCache.has(it.id)) ptsCache.set(it.id, Promise.reso
 
 /* ---------- configurações (escolhidas no Labs, valem para a inicial também) ---------- */
 // rotação padrão: saudação/forma, projeto, saudação/forma, projeto...
-const DEF = ['say-oi','p-jackbox8','geo-cubo','p-unbeatable','geo-toro','p-katamari','p-wlk','geo-pirâmide','p-date','geo-hélice dupla','p-hush',
+const DEF = ['say-oi','p-jackbox','geo-cubo','p-unbeatable','geo-toro','p-katamari','p-wlk','geo-pirâmide','p-date','geo-hélice dupla','p-hush',
              'geo-planeta','p-hunie2','p-niko','geo-estrela','p-emily','p-monster','p-murder','p-duck9','p-voxstage','geo-galáxia','p-legado','p-labs'];
 const KEY = 'bolinhas-config-v2';
 const STYLES = {esferas:'Esferas', pixels:'Pixels', neon:'Neon'};
@@ -521,8 +539,9 @@ function loadConfig(){
   let c = null; try { c = JSON.parse(localStorage.getItem(KEY)); } catch(e){}
   const d = defaults();
   if (!c || !Array.isArray(c.order)) return d;
-  c.order = c.order.filter(id => byId[id]); ITEMS.forEach(i => { if (!c.order.includes(i.id)) c.order.push(i.id); });
-  c.on = (Array.isArray(c.on) ? c.on : d.on).filter(id => byId[id]);
+  const ren = id => id === 'p-jackbox8' ? 'p-jackbox' : id;   // o Jackbox virou uma forma só, da série
+  c.order = c.order.map(ren).filter(id => byId[id]); ITEMS.forEach(i => { if (!c.order.includes(i.id)) c.order.push(i.id); });
+  c.on = (Array.isArray(c.on) ? c.on : d.on).map(ren).filter(id => byId[id]);
   if (!(c.speed >= 1.2 && c.speed <= 8)) c.speed = d.speed;
   if (!STYLES[c.style]) c.style = d.style;
   if (!VIEWS[c.view]) c.view = d.view;
@@ -875,7 +894,7 @@ const PIX = {
     return b.outline(T.ol).done(); },
 };
 // qual desenho cada item usa no monitor (as saudações viram balões com o texto em fonte de pixel)
-const PIXOF = {'p-jackbox8':'phone', 'p-katamari':'katamari', 'p-wlk':'katamari', 'p-date':'heart', 'p-hush':'clock', 'p-hunie2':'bell', 'p-voxstage':'vx', 'p-niko':'cloud', 'p-monster':'sign', 'p-murder':'scout', 'p-duck9':'duck', 'p-legado':'floppy', 'p-labs':'gear',
+const PIXOF = {'old-phone':'phone', 'p-katamari':'katamari', 'p-wlk':'katamari', 'p-date':'heart', 'p-hush':'clock', 'p-hunie2':'bell', 'p-voxstage':'vx', 'p-niko':'cloud', 'p-monster':'sign', 'p-murder':'scout', 'p-duck9':'duck', 'p-legado':'floppy', 'p-labs':'gear',
   'old-cassette':'cassette', 'old-notes':'notes', 'old-shh':'shh', 'old-gem':'gem', 'old-mic':'mic',
   'geo-cubo':'cube', 'geo-toro':'torus', 'geo-pirâmide':'pyramid', 'geo-hélice dupla':'helix', 'geo-planeta':'planet', 'geo-estrela':'star', 'geo-galáxia':'galaxy',
   'new-esfera':'sphere', 'new-mobius':'mobius', 'new-onda':'wave', 'new-dado':'dice'};

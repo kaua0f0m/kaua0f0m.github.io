@@ -217,7 +217,7 @@
   const list = $('projetos'), ROWS = [];
   // extras do cartão: série, logo, fundo (só cenário, sem personagem), ClassInd da Steam Brasil (DEJUS, dez/2026; Hush Hush fica 18 pelo conteúdo +18 da página, a Steam dá 16 ao jogo base; HuniePop 2 não tem lá) e data da página
   const EX = {
-    jackbox8:{serie:'Jackbox', logo:'jackbox/pack8.webp', bg:'jackbox/job-fundo.webp', ci:'14', data:'2026-11-19'},
+    jackbox:{serie:'Jackbox', logo:'jackbox/jbg-logo-horizontal.png', bg:'jackbox/job-fundo.webp', ci:'14', data:'2026-12-10'},
     unbeatable:{logo:'unbeatable/logo.png', ci:'12', data:'2026-11-19'},
     katamari:{serie:'Katamari', logo:'katamari/logo.png', ci:'L', data:'2026-11-19'},
     wlk:{serie:'Katamari', logo:'we-love-katamari/logo.webp', ci:'L', data:'2026-12-01'},
@@ -235,7 +235,7 @@
   const curta = (p, pai) => Array.isArray(p.desc) ? (pai ? pai.desc : p.desc[0]) : p.desc;
   const TRAD = [], OUTROS = [];
   const SERIE = {jackbox:'jackbox.html'};   // séries com página própria: um quadrado só, com o nome da série
-  const filhos = p => !p.children ? [p] : SERIE[p.key] ? [{...p.children[0], name:p.name, url:SERIE[p.key]}] : p.children;
+  const filhos = p => !p.children ? [p] : SERIE[p.key] ? [{...p.children[0], key:p.key, name:p.name, url:SERIE[p.key]}] : p.children;
   B.PROJETOS.forEach((g, gi) => g.items.forEach(p => filhos(p).forEach(c => (gi === 0 ? TRAD : OUTROS).push({p:c, pai:p.children ? p : null, i:TRAD.length + OUTROS.length}))));
 
   // ícone: a mesma tela 8-bit do monitor, em miniatura
