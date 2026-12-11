@@ -184,6 +184,143 @@
     footer{padding:0 12px 24px}
   }
   @media (prefers-reduced-motion:reduce){ .caret{animation:none} }
+
+  /* ---------- Emily is Away <3: área de trabalho do Mac OS X do jogo (papel de parede, logo de inicialização, botões do navegador e peças do Facenook tirados do jogo; fonte Play, a da interface) ---------- */
+  @font-face{font-family:"Play"; src:url("emily-is-away/Play-Regular.woff2") format("woff2"); font-weight:400}
+  @font-face{font-family:"Play"; src:url("emily-is-away/Play-Bold.woff2") format("woff2"); font-weight:700}
+  .mac{display:none}
+  .mac [hidden]{display:none!important}
+  body.tela-tres{padding-bottom:0; background:#120a22}
+  body.tela-tres .desk, body.tela-tres footer, body.tela-tres .taskbar, body.tela-tres .fundo, body.tela-tres .boas{display:none}
+  body.tela-tres .mac{display:block}
+  .mac{--fb:#3b5998; --fb2:#6d84b4; --fbl:#d8dfea; --fbc:#f7f7f7; min-height:100vh; padding:46px 28px 120px; font:15px/1.5 "Play", "Lucida Grande", "Helvetica Neue", sans-serif; color:#222; position:relative; isolation:isolate}
+  .mac img.px, .mac .px{image-rendering:pixelated}
+  .aurora{position:fixed; inset:-40px; z-index:-1; background:url("emily-is-away/tres_fundo.png") center/cover; filter:blur(14px) saturate(1.15)}
+  .aurora::after{content:""; position:absolute; inset:0; background:radial-gradient(ellipse at 50% 30%, transparent 40%, rgba(10,4,24,.45))}
+
+  /* barra de menus */
+  .menus{position:fixed; top:0; left:0; right:0; z-index:30; height:26px; display:flex; align-items:center; gap:20px; padding:0 14px; font-size:14px;
+    background:linear-gradient(180deg, rgba(255,255,255,.92), rgba(232,232,232,.88)); border-bottom:1px solid rgba(0,0,0,.25); box-shadow:0 1px 6px rgba(0,0,0,.25); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px)}
+  .menus img{height:18px; width:auto}
+  .menus b{font-weight:700}
+  .menus a{color:#111; text-decoration:none}
+  .menus a:hover{color:#fff; background:#3875d7; box-shadow:0 0 0 4px #3875d7}
+  .menus .dir{margin-left:auto; display:flex; gap:16px; align-items:center}
+
+  /* janelas */
+  .mesa{max-width:1180px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1fr) 360px; gap:26px; align-items:start}
+  .jan{background:#e8e8e8; border-radius:7px 7px 5px 5px; box-shadow:0 22px 50px -10px rgba(0,0,0,.7), 0 0 0 1px rgba(0,0,0,.35); overflow:hidden; scroll-margin-top:40px}
+  .jbar{height:24px; position:relative; display:flex; align-items:center; justify-content:center; font-size:13px; color:#333; text-shadow:0 1px 0 #fff;
+    background:linear-gradient(180deg, #ececec, #d3d3d3 50%, #c2c2c2); border-bottom:1px solid #8a8a8a}
+  .semaforo{position:absolute; left:8px; top:5px; display:flex; gap:7px}
+  .semaforo i, .semaforo a{width:13px; height:13px; border-radius:50%; display:block; box-shadow:inset 0 1px 2px rgba(0,0,0,.35), 0 0 0 1px rgba(0,0,0,.25)}
+  .semaforo .f{background:radial-gradient(circle at 50% 30%, #ffb3a8, #e0443a 55%, #a81e15)}
+  .semaforo .m{background:radial-gradient(circle at 50% 30%, #ffe9a8, #e5a92b 55%, #a87411)}
+  .semaforo .z{background:radial-gradient(circle at 50% 30%, #d6f7b4, #6cbd3b 55%, #3d7e18)}
+  .semaforo a:hover{filter:brightness(1.15)}
+  .nav{display:flex; align-items:center; gap:6px; padding:6px 10px; background:linear-gradient(180deg, #c2c2c2, #a9a9a9); border-bottom:1px solid #777}
+  .nav img{height:22px; width:auto}
+  .nav .end{flex:1; min-width:0; display:flex; align-items:center; gap:6px; height:24px; padding:0 8px; background:#fff; border:1px solid #6b6b6b; border-radius:3px; box-shadow:inset 0 1px 2px rgba(0,0,0,.25);
+    font:13px "Lucida Grande", Verdana, sans-serif; color:#444; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .nav .end img{height:16px}
+
+  /* Facenook */
+  .fb{background:#fff; position:relative}
+  .fbtopo{height:44px; background:var(--fb); display:flex; align-items:center; gap:18px; padding:0 16px; border-bottom:1px solid #133783}
+  .fbtopo img{height:26px; width:auto}
+  .fbtopo span{color:#fff; font-size:14px; opacity:.9}
+  .fbcorpo{display:grid; grid-template-columns:200px minmax(0,1fr); gap:20px; padding:18px 18px 70px}
+  .perfil-foto{aspect-ratio:1; display:grid; place-items:center; background:var(--fb); border:1px solid #29447e}
+  .perfil-foto img{width:62%; height:auto}
+  .lado h1{font:700 20px/1.2 "Play"; color:var(--fb); margin:12px 0 2px}
+  .lado .ia-tag{display:inline-block; font-size:12px; color:#777; border:1px dashed #999; padding:0 6px; margin-bottom:12px}
+  .fbbtn{display:block; width:100%; text-align:center; font:700 14px "Play"; color:#fff; text-decoration:none; padding:6px 10px; border:1px solid #29447e; background:#5b74a8; box-shadow:inset 0 1px 0 #8a9cc2}
+  .fbbtn:hover{background:#4e69a2}
+  .fbbtn[aria-disabled="true"]{background:#f2f2f2; color:#777; border-color:#999; box-shadow:inset 0 1px 0 #fff; cursor:default}
+  .caixinha{margin-top:16px; border-top:1px solid #94a3c4}
+  .caixinha h3{font:700 13px "Play"; color:#333; background:var(--fbl); padding:3px 6px; margin-bottom:6px}
+  .caixinha dl{display:grid; grid-template-columns:auto 1fr; gap:3px 8px; font-size:13px; padding:0 6px}
+  .caixinha dt{color:#808080}
+  .mural h2{font:700 15px "Play"; color:#333; background:var(--fbl); border-top:1px solid #94a3c4; padding:4px 8px}
+  .post{display:grid; grid-template-columns:20px minmax(0,1fr); gap:8px; padding:12px 8px; border-bottom:1px solid #e5e5e5}
+  .post > img{width:16px; height:16px; margin-top:3px}
+  .post b{color:var(--fb)}
+  .post .quando{display:block; font-size:12px; color:#999; margin-top:2px}
+  .post ul{margin:6px 0 0 18px}
+  .post li{margin:3px 0}
+  .post p + p{margin-top:6px}
+  .mac a{color:var(--fb)}
+  .mac code{font:13px Monaco, Consolas, monospace; background:#f2f2f2; border:1px solid #ddd; padding:0 4px; word-break:break-word}
+
+  /* bate-papo do Facenook (amostra do começo do capítulo 1) */
+  .papo{scroll-margin-bottom:96px; position:absolute; right:14px; bottom:0; width:min(300px, calc(100% - 28px)); z-index:2; font-size:14px; box-shadow:0 -2px 10px rgba(0,0,0,.18)}
+  .papo-barra{display:flex; align-items:center; gap:8px; width:100%; height:30px; padding:0 10px; background:#e5e5e5; border:1px solid #9a9a9a; border-bottom:0; font:700 13px "Play"; color:#333; cursor:pointer; text-align:left}
+  .papo-barra img{width:12px; height:10px}
+  .papo-barra .cont{margin-left:auto; font-weight:400; color:#666}
+  .papo-corpo{display:none; background:#fff; border:1px solid #9a9a9a; border-bottom:0}
+  .papo.aberto .papo-corpo{display:block}
+  .papo.aberto .papo-barra{background:var(--fb); color:#fff; border-color:#29447e}
+  .papo.aberto .papo-barra .cont{color:#d8dfea}
+  .papo-log{height:250px; overflow-y:auto; padding:8px 10px; line-height:1.4}
+  .papo-log p{margin:3px 0; display:grid; grid-template-columns:24px minmax(0,1fr); gap:6px; align-items:start}
+  .papo-log p img{width:24px; height:24px}
+  .papo-log p.eu{grid-template-columns:minmax(0,1fr)}
+  .papo-log p.eu span{color:#333}
+  .papo-log p.eu span::before{content:"você: "; font-weight:700; color:#6d84b4}
+  .papo-log .sys{display:block; color:#888; font-style:italic; text-align:center; margin-top:8px; font-size:13px}
+  .papo-log .dig{color:#999; font-style:italic}
+  .papo-opc{display:flex; flex-direction:column; gap:4px; padding:8px 10px 10px; border-top:1px solid #e5e5e5; background:var(--fbc)}
+  .papo-opc button{font:14px "Play"; text-align:left; padding:5px 8px; background:#fff; border:1px solid #bdc7d8; border-left:3px solid var(--fb2); cursor:pointer; color:#222}
+  .papo-opc button:hover, .papo-opc button:focus-visible{background:#eceff5; outline:0; border-left-color:var(--fb)}
+  .papo-opc .de-novo{border-left-color:#999; color:#555}
+
+  /* Leia-me no TextEdit */
+  .doc{background:#fff; padding:22px 24px 26px; font-size:14px}
+  .doc h2{font:700 17px "Play"; margin:16px 0 6px}
+  .doc h2:first-child{margin-top:0}
+  .doc ol{margin:6px 0 0 20px}
+  .doc li{margin:4px 0}
+  .doc p{margin-top:8px}
+  .doc .credits{display:grid; grid-template-columns:110px 1fr; gap:4px 10px; font-size:13px}
+  .doc .credits span:nth-child(odd){color:#888}
+  .doc .aviso{background:#fff8d8; border:1px solid #e7cf72; padding:8px 10px; font-size:13px; margin-top:10px}
+
+  /* Dock */
+  .dock{position:fixed; left:50%; bottom:8px; transform:translateX(-50%); z-index:30; display:flex; align-items:flex-end; gap:10px; padding:8px 16px 6px;
+    background:linear-gradient(180deg, rgba(255,255,255,.35), rgba(200,205,220,.55)); border:1px solid rgba(255,255,255,.55); border-radius:10px 10px 4px 4px; box-shadow:0 8px 30px rgba(0,0,0,.5); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px)}
+  .dock a{position:relative; display:grid; place-items:center; width:54px; height:54px; border-radius:12px; text-decoration:none; transition:transform .15s}
+  .dock a:hover, .dock a:focus-visible{transform:translateY(-8px) scale(1.12); outline:0}
+  .dock a img{width:46px; height:46px; object-fit:contain; filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
+  .dock a > span:last-child{position:absolute; bottom:calc(100% + 12px); left:50%; transform:translateX(-50%); white-space:nowrap; background:rgba(20,20,20,.8); color:#fff; font-size:12px; padding:2px 10px; border-radius:10px; opacity:0; pointer-events:none; transition:opacity .15s}
+  .dock a:hover > span:last-child, .dock a:focus-visible > span:last-child{opacity:1}
+  .dock a.ativo::after{content:""; position:absolute; bottom:-5px; width:5px; height:5px; border-radius:50%; background:#cfe6ff; box-shadow:0 0 6px #8cc2ff}
+  .dock .sep{width:1px; align-self:stretch; background:rgba(255,255,255,.6); margin:0 2px}
+  .dock .doc-ico{background:#fff; border:1px solid #bbb; width:38px; height:46px; border-radius:2px; box-shadow:0 3px 4px rgba(0,0,0,.35); display:flex; flex-direction:column; gap:4px; padding:9px 7px}
+  .dock .doc-ico i{height:2px; background:#9aa}
+  .dock .tela-ico{width:46px; height:46px; display:grid; place-items:center; border-radius:10px; background:linear-gradient(180deg,#e7f1ff,#a9c6f0); border:1px solid #6e8fbf}
+  .dock .tela-ico img{width:30px; height:30px}
+
+  /* inicialização (logo do Mac do jogo), só na primeira vez da sessão */
+  .boot{position:fixed; inset:0; z-index:50; display:none; place-items:center; align-content:center; gap:26px; background:#ececec}
+  .boot.on{display:grid}
+  .boot img{width:136px; height:auto}
+  .boot i{width:30px; height:30px; border-radius:50%; border:3px solid #bbb; border-top-color:#555; animation:gira .8s linear infinite}
+  @keyframes gira{to{transform:rotate(360deg)}}
+
+  @media (max-width:900px){
+    .mac{padding:38px 10px 104px}
+    .mesa{grid-template-columns:minmax(0,1fr); gap:18px}
+    .menus{gap:12px; padding:0 10px}
+    .menus .esconde{display:none}
+    .fbcorpo{grid-template-columns:minmax(0,1fr); gap:6px; padding:14px 12px 70px}
+    .perfil-foto{width:110px}
+    .nav img:nth-of-type(n+3){display:none}
+    .dock{gap:4px; padding:6px 10px 5px; max-width:calc(100% - 16px)}
+    .dock a{width:44px; height:44px}
+    .dock a img, .dock .tela-ico{width:38px; height:38px}
+    .dock .doc-ico{width:30px; height:38px; padding:7px 5px}
+  }
+  @media (prefers-reduced-motion:reduce){ .boot i{animation:none} .dock a{transition:none} }
 </style>
 </head>
 <body>
@@ -200,6 +337,7 @@
     <ul class="contas">
       <li><a class="conta" href="#entrar"><span class="foto"><img src="emily-is-away/ico_boneco.png" alt=""></span><span><b>Emily is Away</b><small>2002 a 2006 · tradução disponível</small></span></a></li>
       <li><a class="conta" href="#too"><span class="foto"><img src="emily-is-away/too_icone.png" alt=""></span><span><b>Emily is Away Too</b><small>2006 a 2007 · tradução disponível</small></span></a></li>
+      <li><a class="conta breve" href="#tres"><span class="foto"><img src="emily-is-away/tres_emily.png" alt=""></span><span><b>Emily is Away &lt;3</b><small>2008 · tradução em breve</small></span></a></li>
     </ul>
   </div>
   <div class="boas-baixo">
@@ -208,6 +346,107 @@
   </div>
 </section>
 
+
+<div class="mac" id="mac">
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="boot" id="boot" aria-hidden="true"><img class="px" src="emily-is-away/tres_e.png" alt=""><i></i></div>
+
+  <nav class="menus" aria-label="Barra de menus">
+    <img class="px" src="emily-is-away/tres_e.png" alt="">
+    <b>Emily is Away &lt;3</b>
+    <a href="#tres" class="esconde">Facenook</a>
+    <a href="#tres-leia">Leia-me</a>
+    <span class="dir"><a href="index.html#projetos" class="esconde">Voltar aos projetos</a><span id="relogio3">--:--</span></span>
+  </nav>
+
+  <div class="mesa">
+    <section class="jan" id="tres" aria-label="Facenook: Emily is Away &lt;3 em português">
+      <div class="jbar"><span class="semaforo"><a class="f" href="#" aria-label="Fechar e voltar à escolha de jogo"></a><i class="m"></i><i class="z"></i></span>Facenook | Emily is Away &lt;3</div>
+      <div class="nav" aria-hidden="true">
+        <img class="px" src="emily-is-away/tres_ff_voltar.png" alt=""><img class="px" src="emily-is-away/tres_ff_avancar.png" alt=""><img class="px" src="emily-is-away/tres_ff_atualizar.png" alt=""><img class="px" src="emily-is-away/tres_ff_inicio.png" alt="">
+        <span class="end">http://www.facenook.com/emily-is-away-3</span>
+      </div>
+      <div class="fb">
+        <div class="fbtopo"><img class="px" src="emily-is-away/tres_facenook.png" alt="facenook"><span>Perfil</span><span>Amigos</span><span>Caixa de entrada</span></div>
+        <div class="fbcorpo">
+          <aside class="lado">
+            <div class="perfil-foto"><img class="px" src="emily-is-away/tres_e.png" alt=""></div>
+            <h1>Emily is Away &lt;3 em português</h1>
+            <span class="ia-tag">feita com Claude Code</span>
+            <a class="fbbtn" data-breve aria-disabled="true">Em breve</a>
+            <a class="fbbtn" data-lancado hidden href="https://github.com/kaua0f0m/emily-is-away-3-ptbr/releases/latest" target="_blank" rel="noopener">Baixar a tradução</a>
+            <div class="caixinha">
+              <h3>Informações</h3>
+              <dl><dt>Jogo</dt><dd>Kyle Seeley, 2021</dd><dt>Ano</dt><dd>2008</dd><dt>Steam</dt><dd>12 anos</dd><dt>Tradução</dt><dd>em andamento</dd></dl>
+            </div>
+          </aside>
+          <div class="mural">
+            <h2>Mural</h2>
+            <article class="post"><img class="px" src="emily-is-away/tres_i_status.png" alt=""><div>
+              <p><b>Emily is Away &lt;3</b> agora é 2008. O AIM ficou para trás e todo mundo foi para o Facenook: perfis, murais, fotos, cutucadas e o bate-papo. Você escolhe a festa de fim de verão, da Emily ou da Evelyn, e isso decide o caminho do último ano.</p>
+              <span class="quando">Hoje</span></div></article>
+            <article class="post"><img class="px" src="emily-is-away/tres_i_nota.png" alt=""><div>
+              <p><b>O que vai estar em português</b></p>
+              <ul>
+                <li>Os capítulos dos dois caminhos, o da Emily e o da Evelyn, com as conversas do Mat e da Kelly.</li>
+                <li>O Facenook inteiro: perfis, murais, notificações, eventos, testes e presentes.</li>
+                <li>As fontes do jogo, com os acentos que faltavam.</li>
+                <li>Os sites que o jogo abre no navegador, hospedados aqui como no Too.</li>
+              </ul>
+              <span class="quando">Hoje</span></div></article>
+            <article class="post"><img class="px" src="emily-is-away/tres_i_coment.png" alt=""><div>
+              <p><b>Como fala o pessoal</b></p>
+              <p>O jeito de escrever é o de 2008: minúsculas, "vc", "tb", letras esticadas e pouca pontuação. Os nomes ficam em inglês, e as letras de música dos perfis também. O jogo é 12 anos na Steam, então os palavrões seguem o original.</p>
+              <span class="quando">Ontem</span></div></article>
+            <article class="post"><img class="px" src="emily-is-away/tres_i_cutucar.png" alt=""><div>
+              <p><b>A Emily</b> está online. Abra o bate-papo aí embaixo para uma amostra do começo do capítulo 1.</p>
+              <span class="quando">Ontem</span></div></article>
+          </div>
+        </div>
+
+        <div class="papo" id="papo">
+          <button type="button" class="papo-barra" id="papo-barra" aria-expanded="false" aria-controls="papo-corpo"><img class="px" src="emily-is-away/tres_online.png" alt="">Emily Singer<span class="cont">bate-papo</span></button>
+          <div class="papo-corpo" id="papo-corpo">
+            <div class="papo-log" id="papo-log" aria-live="polite"></div>
+            <div class="papo-opc" id="papo-opc"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="jan" id="tres-leia" aria-label="Leia-me">
+      <div class="jbar"><span class="semaforo"><i class="f"></i><i class="m"></i><i class="z"></i></span>Leia-me.rtf</div>
+      <div class="doc">
+        <h2>Instalação</h2>
+        <p data-breve>A tradução ainda não saiu. Quando sair, vai funcionar como a do Too:</p>
+        <ol>
+          <li>Extraia o <code>.zip</code> e feche o jogo.</li>
+          <li>Abra o instalador e escolha a opção <code>1</code> (Instalar).</li>
+          <li>Abra o jogo pela Steam.</li>
+        </ol>
+        <p>Você precisa do <a href="https://store.steampowered.com/app/978460/Emily_is_Away_3/" target="_blank" rel="noopener">jogo na Steam</a>. O instalador não traz os arquivos do jogo: ele aplica a tradução na sua cópia.</p>
+        <p class="aviso">No jogo, o Facenook aparece no Windows XP ou no Mac OS X, à sua escolha. A tradução vale para os dois.</p>
+        <h2>Créditos</h2>
+        <div class="credits">
+          <span>Criação</span><span>kaua0f0m</span>
+          <span>Tradução</span><span>Claude Code (Anthropic), com revisão do criador</span>
+          <span>Jogo original</span><span>Kyle Seeley (arte e fontes vêm do jogo)</span>
+        </div>
+        <p style="font-size:12px; color:#888; margin-top:14px">Tradução de fãs, sem fins lucrativos e sem vínculo com Kyle Seeley · feito com IA (Claude Code)</p>
+      </div>
+    </section>
+  </div>
+
+  <nav class="dock" aria-label="Dock">
+    <a href="#tres" class="ativo"><img class="px" src="emily-is-away/tres_e.png" alt=""><span>Facenook</span></a>
+    <a href="#tres-leia"><span class="doc-ico" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Leia-me</span></a>
+    <i class="sep" aria-hidden="true"></i>
+    <a href="#entrar"><span class="tela-ico"><img class="px" src="emily-is-away/ico_boneco.png" alt=""></span><span>Emily is Away</span></a>
+    <a href="#too"><span class="tela-ico"><img src="emily-is-away/too_icone.png" alt=""></span><span>Emily is Away Too</span></a>
+    <i class="sep" aria-hidden="true"></i>
+    <a href="#" aria-label="Trocar de jogo"><span class="tela-ico" style="background:linear-gradient(180deg,#eee,#bbb); border-color:#888"><img class="px" src="emily-is-away/tres_evelyn.png" alt=""></span><span>Trocar de jogo</span></a>
+  </nav>
+</div>
 
 <main class="desk">
   <section class="win entrar" id="entrar">
@@ -351,10 +590,11 @@
   const DO1 = ['#entrar', '#conversa', '#leia', '#baixar'];
   function tela(){
     const h = location.hash;
-    const t = !h || h === '#' ? 'boas' : h.startsWith('#too') ? 'too' : '1';
-    document.body.classList.remove('tela-boas', 'tela-1', 'tela-too');
+    const t = !h || h === '#' ? 'boas' : h.startsWith('#too') ? 'too' : h.startsWith('#tres') ? 'tres' : '1';
+    document.body.classList.remove('tela-boas', 'tela-1', 'tela-too', 'tela-tres');
     document.body.classList.add('tela-' + t);
-    document.title = t === 'too' ? 'Emily is Away Too — Kauã' : 'Emily is Away — Kauã';
+    document.title = t === 'too' ? 'Emily is Away Too — Kauã' : t === 'tres' ? 'Emily is Away <3 — Kauã' : 'Emily is Away — Kauã';
+    if (t === 'tres'){ if (h === '#tres') scrollTo(0, 0); if (window.inicia3) inicia3(); }
     if (t === '1' && !DO1.includes(h)) scrollTo(0, 0);
     if (t === 'too' && h === '#too') scrollTo(0, 0);
     if (t === 'boas') scrollTo(0, 0);
@@ -542,6 +782,71 @@
     b.onclick = () => abrir(ano); abas.appendChild(b);
   });
   abrir('2026');
+})();
+</script>
+<script>
+/* ===== Emily is Away <3 ===== */
+const TRES_LANCADO = false;   // lançar = trocar para true (troca o "Em breve" pelo botão de baixar)
+document.querySelectorAll('#mac [data-breve]').forEach(e => e.hidden = TRES_LANCADO);
+document.querySelectorAll('#mac [data-lancado]').forEach(e => e.hidden = !TRES_LANCADO);
+document.querySelectorAll('.conta[href="#tres"] small').forEach(s => { if (TRES_LANCADO){ s.textContent = '2008 · tradução disponível'; s.closest('.conta').classList.remove('breve'); } });
+
+let pronto3 = false;
+if (location.hash.startsWith('#tres')) setTimeout(() => inicia3());
+function inicia3(){
+  if (pronto3) return; pronto3 = true;
+  /* inicialização com o logo do Mac do jogo, uma vez por sessão */
+  const boot = document.getElementById('boot');
+  let viu = false; try { viu = sessionStorage.getItem('eia3-boot') === '1'; sessionStorage.setItem('eia3-boot', '1'); } catch(e){}
+  if (!viu && !matchMedia('(prefers-reduced-motion: reduce)').matches){ boot.classList.add('on'); setTimeout(() => boot.classList.remove('on'), 1100); }
+  const rel = document.getElementById('relogio3');
+  const tick = () => rel.textContent = new Date().toLocaleString('pt-BR', {timeZone:'America/Sao_Paulo', weekday:'short', hour:'2-digit', minute:'2-digit'}).replace('.', '');
+  tick(); setInterval(tick, 10000);
+}
+
+/* ===== bate-papo: amostra do começo do capítulo 1 (caminho da Emily), com o texto da tradução.
+   Cada opção manda a frase completa, como no jogo; às vezes a Emily responde de um jeito para cada opção. ===== */
+(() => {
+  const ROTEIRO = [
+    {e:['ei vc!'], o:[['e aíí', 'e aíí'], ['fala, emi!', 'fala, emi!'], ['eii amiga!', 'eii amiga!']]},
+    {e:['isso é a vida real?', 'achei que vc nunca ia entrar!'], o:[['sou tão imprevisível!', 'eu sou tão imprevisível!'], ['isso é tudo um sonho', 'nah, isso não é a vida real, é tudo um sonho!'], ['vc não me conhece!', 'ei, vc não me conhece!']]},
+    {e:['o que tá achando do facenook até agora?'], o:[['eh, é mais ou menos', 'eh, é mais ou menos, acho', 'pois éé, também acho.'], ['é bem irado!', 'sabe de uma coisa, é bem irado!', 'haha, é mesmoo, né!'], ['tem, é, bastante coisa aqui', 'tem, é, bastante coisa aquii haha', 'é, tem mesmoo..']]},
+    {e:['ainda sinto falta das mensagens de ausência, mas eu supero haha.'], o:[['eu também sinto falta!', 'ei, eu também sinto falta!'], ['fica forte!', 'eu acredito em vc, fica forte!'], ['tem os status, mais ou menos?', 'os status são a mesma coisa, mais ou menos?']]},
+    {e:['é, mais ou menoss.', 'enfim, e aí! o que vc fez hoje?'], o:[['joguei videogame', 'só joguei uns videogamess'], ['um pouco da lição de férias', 'tive que fazer um pouco da lição de férias, ugh'], ['nada, foi incrível', 'absolutamente nadaa.. foi incrível']]},
+  ];
+  const papo = document.getElementById('papo'), barra = document.getElementById('papo-barra'), log = document.getElementById('papo-log'), opc = document.getElementById('papo-opc');
+  const calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let passo = 0, comecou = false;
+  const linha = (quem, txt) => { const p = document.createElement('p');
+    if (quem === 'eu'){ p.className = 'eu'; p.innerHTML = '<span></span>'; p.firstChild.textContent = txt; }
+    else { p.innerHTML = '<img class="px" src="emily-is-away/tres_emily.png" alt=""><span></span>'; p.lastChild.textContent = txt; }
+    log.appendChild(p); log.scrollTop = log.scrollHeight; };
+  const espera = ms => new Promise(r => setTimeout(r, calma ? 0 : ms));
+  async function emily(falas){
+    for (const f of falas){
+      const d = document.createElement('p'); d.className = 'dig'; d.textContent = 'Emily está digitando…'; log.appendChild(d); log.scrollTop = log.scrollHeight;
+      await espera(500 + f.length * 22); d.remove(); linha('ela', f);
+    }
+  }
+  async function mostra(){
+    opc.innerHTML = '';
+    if (passo >= ROTEIRO.length){
+      const s = document.createElement('span'); s.className = 'sys'; s.textContent = 'fim da amostra: o resto da conversa fica para o jogo'; log.appendChild(s); log.scrollTop = log.scrollHeight;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'de-novo'; b.textContent = 'começar de novo';
+      b.addEventListener('click', () => { log.innerHTML = ''; passo = 0; roda(); }); opc.appendChild(b); return;
+    }
+    ROTEIRO[passo].o.forEach(([curta, longa, resp]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = curta;
+      b.addEventListener('click', async () => { opc.innerHTML = ''; linha('eu', longa); passo++;
+        if (resp){ await espera(300); await emily([resp]); } roda(); });
+      opc.appendChild(b);
+    });
+  }
+  async function roda(){ await emily(ROTEIRO[passo] ? ROTEIRO[passo].e : []); mostra(); }
+  barra.addEventListener('click', () => {
+    const ab = papo.classList.toggle('aberto'); barra.setAttribute('aria-expanded', ab);
+    if (ab){ papo.scrollIntoView({block:'nearest', behavior: calma ? 'auto' : 'smooth'}); if (!comecou){ comecou = true; roda(); } }
+  });
 })();
 </script>
 </body>
