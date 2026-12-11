@@ -1,0 +1,527 @@
+/* Overall Styles */
+body{
+	background-color:white;
+}
+
+div.container {
+    display: block;
+	margin: auto;
+	width: 1080px;
+	margin-top: -10px;
+	position:relative;
+}
+
+img.content{
+	width: 1080px;
+	pointer-events: none;
+
+	-khtml-user-select: none;
+    -o-user-select: none;
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.tag {
+	font-family: 'Play', Arial;
+	font-size:14px;
+
+    float: left;
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width:200px;
+	height:20px;
+
+	cursor: default;
+}
+
+/*Static Text*/
+#playlist_title {
+	font-size:20px;
+	font-weight: bold;
+	left:47px;
+	top:132px;
+	width:696px;
+	height: 24px;
+	overflow: hidden;
+}
+
+#recommend_title {
+	font-size:20px;
+	font-weight: bold;
+	left:47px;
+	top:621px;
+	width:696px;
+	height: 24px;
+	overflow: hidden;
+}
+
+div.thumbnail {
+	width: 108px;
+	height: 66px;
+	left:30px;
+}
+
+div.thumbnail img {
+	width: 108px;
+	height: 66px;
+}
+
+#playlist_thumb_1 {
+	top:174px
+}
+
+#playlist_thumb_2 {
+	top:264px
+}
+
+#playlist_thumb_3 {
+	top:354px
+}
+
+#playlist_thumb_4 {
+	top:444px
+}
+
+#playlist_thumb_5 {
+	top:534px
+}
+
+div.playlist {
+	left:150px;
+	width:408px;
+	height:66px;
+	font-size:14px;
+	overflow: hidden;
+}
+
+div.playlist a {
+	font-size:18px;
+	color:#0034cc;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+div.playlist a:hover {
+	color:#0000FF;
+}
+
+div.playlist a:visited {
+	color:#551A8B;
+}
+
+#playlist_info_1 {
+	top:178px;
+}
+
+#playlist_info_2 {
+	top:268px;
+}
+
+#playlist_info_3 {
+	top:358px;
+}
+
+#playlist_info_4 {
+	top:448px;
+}
+
+#playlist_info_5 {
+	top:538px;
+}
+
+div.avatar {
+	width: 48px;
+	height: 48px;
+	left: 582px;
+}
+
+div.avatar img {
+	width: 48px;
+	height: 48px;
+}
+
+#avatar_thumb_1 {
+	top:174px
+}
+
+#avatar_thumb_2 {
+	top:264px
+}
+
+#avatar_thumb_3 {
+	top:354px
+}
+
+#avatar_thumb_4 {
+	top:444px
+}
+
+#avatar_thumb_5 {
+	top:534px
+}
+
+div.profile {
+	left:582px;
+	width:128px;
+	height:32px;
+	font-size:14px;
+	overflow: hidden;
+}
+
+#avatar_info_1 {
+	top:226px;
+}
+
+#avatar_info_2 {
+	top:316px;
+}
+
+#avatar_info_3 {
+	top:406px;
+}
+
+#avatar_info_4 {
+	top:496px;
+}
+
+#avatar_info_5 {
+	top:586px;
+}
+
+/*Dynamic Text*/
+div.related {
+	left:150px;
+	width:408px;
+	height:66px;
+	font-size:14px;
+	overflow: hidden;
+}
+
+div.related a {
+	font-size:18px;
+	color:#0034cc;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+div.related a:hover {
+	color:#0000FF;
+}
+
+div.related a:visited {
+	color:#551A8B;
+}
+
+#related_info_1 {
+	top:667px;
+}
+
+#related_info_2 {
+	top:757px;
+}
+
+#related_info_3 {
+	top:847px;
+}
+
+#related_thumb_1 {
+	top:663px;
+}
+
+#related_thumb_2 {
+	top:753px;
+}
+
+#related_thumb_3 {
+	top:843px;
+}
+
+#related_profile_1 {
+	top:678px;
+}
+
+#related_profile_2 {
+	top:768px;
+}
+
+#related_profile_3 {
+	top:858px;
+}
+
+#video_channel {
+	font-size:16px;
+	left:800px;
+	top:175px;
+	width:256px;
+	height:36px;
+	overflow: hidden;
+}
+
+#video_desc {
+	left:740px;
+	top:229px;
+	width:310px;
+	height:70px;
+	overflow: hidden;
+}
+
+#video_desc span {
+	font-size: 16px;
+}
+
+#soon_title {
+	font-size:16px;
+	left:746px;
+	top:334px;
+	width:256px;
+	height:36px;
+	overflow: hidden;
+
+	font-weight: bold;
+	color:#9b4b01;
+}
+
+#soon_desc {
+	left:789px;
+	top:359px;
+	width:280px;
+	height:280px;
+	overflow: hidden;
+}
+
+#soon_other {
+	left:746px;
+	top:492px;
+	width:280px;
+	height:280px;
+	overflow: hidden;
+}
+
+/*Static Text*/
+#logo_caption {
+	left:22px;
+	top:61px;
+	width:116px;
+	height:14px;
+	color:#8a8a8a;
+}
+
+#header_account {
+	left:835px;
+	top:12px;
+	width:240px;
+	color:#003399;
+}
+
+div.header_tab {
+	font-size:16px;
+	font-weight: bold;
+	color:#003399;
+	top:57px;
+}
+
+#header_tab_1 {
+	left:305px;
+}
+
+#header_tab_2 {
+	left:442px;
+	color:#333333;
+}
+
+#header_tab_3 {
+	left:576px;
+}
+
+#header_tab_4 {
+	left:708px;
+}
+
+#header_text_1 {
+	top:93px;
+	left:563px;
+}
+
+#header_text_2 {
+	top:93px;
+	left:655px;
+}
+
+#header_text_3 {
+	font-weight: bold;
+	top:94px;
+	left:973px;
+	color:#9b4b01;
+}
+
+#info_text_1 {
+	font-weight: bold;
+	top:175px;
+	left:972px;
+	color:#9b4b01;
+}
+
+#info_text_2 {
+	font-weight: bold;
+	top:296px;
+	left:761px;
+	color:#666666;
+}
+
+#info_text_3 {
+	font-weight: bold;
+	top:322px;
+	left:743px;
+	color:#666666;
+}
+
+#info_text_4 {
+	font-size:13px;
+	top:296px;
+	left:799px;
+	width:250px;
+}
+
+#info_text_5 {
+	font-size:13px;
+	top:322px;
+	left:799px;
+	width:250px;
+}
+
+#promoted_text {
+	font-size:20px;
+	font-weight: bold;
+	width:300px;
+	left:758px;
+	top:810px;
+}
+
+#player_text_1 {
+	font-size:16px;
+	font-weight: bold;
+	left: 28px;
+	top: 609px;
+	width: 44px;
+}
+
+div.player_link {
+	color:#003399;
+	font-size:18px;
+	font-weight: bold;
+	top: 640px;
+}
+
+#player_text_2 {
+	left: 96px;
+}
+
+#player_text_3 {
+	left: 264px;
+}
+
+#player_text_4 {
+	left: 460px;
+}
+
+#player_text_5 {
+	left: 644px;
+	width: auto;
+}
+
+div.player_share {
+	color:#003399;
+	top: 694px;
+}
+
+#player_text_6 {
+	left: 90px;
+}
+
+#player_text_7 {
+	left: 264px;
+}
+
+#player_text_8 {
+	left: 460px;
+}
+
+#player_text_9 {
+	left: 602px;
+	width: auto;
+}
+
+#commentary_text_1 {
+	font-size:16px;
+	font-weight: bold;
+	left: 141px;
+	top: 741px;
+}
+
+#commentary_text_2 {
+	font-size:16px;
+	font-weight: bold;
+	color:#003399;
+	left: 475px;
+	top: 741px;
+}
+
+#commentary_text_3 {
+	color:#666666;
+	left:228px;
+	top:778px;
+}
+
+#commentary_text_4 {
+	left:342px;
+	top:778px;
+}
+
+#commentary_text_5 {
+	color:#666666;
+	left:375px;
+	top:778px;
+}
+
+#commentary_text_6 {
+	left:480px;
+	top:778px;
+}
+
+div.userlist a {
+	font-size:18px;
+	color:#0034cc;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+div.userlist a:hover {
+	color:#0000FF;
+}
+
+div.userlist a:visited {
+	color:#551A8B;
+}
+
+#userlist_col_1 {
+	left: 18px;
+	top: 178px;
+	height: auto;
+	width: 348px;
+}
+
+#userlist_col_2 {
+	left: 366px;
+	top: 178px;
+	height: auto;
+	width: 348px;
+}
+
+#userlist_col_3 {
+	left: 714px;
+	top: 178px;
+	height: auto;
+	width: 348px;
+}

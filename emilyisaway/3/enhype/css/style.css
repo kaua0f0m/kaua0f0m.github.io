@@ -1,0 +1,491 @@
+/* Overall Styles */
+body{
+	font-family: 'Play', Arial;
+	margin: 0;
+	background-color:white;
+}
+
+div.container {
+    display: block;
+	margin: auto;
+	width: 1080px;
+	position:relative;
+}
+
+img.content{
+	width: 1080px;
+	pointer-events: none;
+
+	-khtml-user-select: none;
+    -o-user-select: none;
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    user-select: none;    
+}
+
+div.header_block {
+	position: absolute;
+	width: 100%;
+	height:171px;
+	top:0px;
+	left:0px;
+
+	background:#84c441;
+}
+
+div.bottom_block {
+	position: relative;
+	width: 100%;
+	height:33px;
+	top:138px;
+	left:0px;
+
+	background:black;
+}
+
+.tag {
+	font-size:14px;
+
+    float: left;
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width:200px;
+	height:20px;
+
+	cursor: default;
+}
+
+div.songlist {
+	float: left;
+    position: absolute;
+    left: 9px;
+    top: 279px;
+    width:684px;
+
+    padding-bottom: 100px;
+}
+
+div.songrow {
+	width:684px;
+	height:118px;
+	position: relative;
+}
+
+div.songnumber {
+	width:54px;
+	height:54px;
+	position: absolute;
+	top:9px;
+	left:6px;
+	text-align:center;
+
+	background-color:#111111;
+	color:white;
+}
+
+div.numtext {
+	font-size:32px;
+	font-weight: bold;
+	margin-top:8px;
+}
+
+div.songtitle {
+	font-size:24px;
+	font-weight: bold;
+
+	position: absolute;
+	top:3px;
+	left:72px;
+	width:552px;
+}
+
+div.songtitle span {
+	color:#444444;
+}
+
+div.songtitle a:hover {
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+div.songborder {
+	position: absolute;
+	bottom: 0px;
+	height: 3px;
+	width: 100%;
+	background: #bbbbbb;
+}
+
+div.songinter {
+	height: 3px;
+	width:100%;
+	margin-top: 6px;
+
+	background: #dedede;
+}
+
+div.songcaption {
+	font-size: 16px;
+	font-weight: normal;
+	color:#0063dc;
+	margin-top:4px;
+}
+
+div.songcaption span{
+	color:#565656;
+}
+
+div.songplay {
+	position: absolute;
+	top: 9px;
+	right:6px;
+
+	width: 42px;
+	height: 42px;
+
+	background-image: url('button_play.png');
+	cursor: pointer;
+}
+
+div.footer {
+  background-color: #222222;
+  overflow: hidden;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+}
+
+div.footer_box {
+	margin:auto;
+	width:1080px;
+	height:48px;
+	position:relative;
+}
+
+.tag {
+	font-family: 'Play', Arial;
+	font-size:16px;
+
+    float: left;
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width:64px;
+	height:18px;
+
+	cursor: default;
+}
+
+div.butt {
+	cursor: pointer;
+}
+
+#bar1 {
+	color:white;
+	top:145px;
+	left:18px;
+}
+
+#bar2 {
+	color:white;
+	top:145px;
+	left:87px;
+}
+
+#bar3 {
+	color:white;
+	top:145px;
+	left:172px;
+}
+
+#bar4 {
+	color:white;
+	top:145px;
+	left:236px;
+}
+
+#bar5 {
+	color:white;
+	top:145px;
+	left:285px;
+}
+
+#bar6 {
+	color:white;
+	top:145px;
+	left:365px;
+}
+
+#bar7 {
+	color:white;
+	font-weight: bold;
+	width: 128px;
+	top:145px;
+	left:460px;
+}
+
+#bar8 {
+	color:white;
+	top:145px;
+	left:600px;
+}
+
+#bar9 {
+	font-size: 13px;
+	width: 128px;
+	top:152px;
+	left:950px;
+}
+
+#description {
+	font-size:18px;
+	width:620px;
+	top:185px;
+	left:36px;
+}
+
+#songlist_header {
+	font-size:18px;
+	width: 188px;
+	color:white;
+	top:248px;
+	left:18px;
+}
+
+#artistlist {
+	background-color: #edf7fc;
+	color:#0063dc;
+	width:312px;
+	height:300px;
+	left:712px;
+	top:241px;
+
+	font-size:20px;
+	font-weight: bold;
+	padding: 12px;
+}
+
+#concertlist {
+	background-color: #fef2eb;
+	color:#cccccc;
+	width:312px;
+	height:354px;
+	left:712px;
+	top:587px;
+
+	font-size:18px;
+	padding: 12px;
+}
+
+
+
+
+
+
+
+
+#player {
+	left: 9px;
+    top: 0px;
+
+	height: 48px;
+	width: 86px;
+
+	background-color:white;
+}
+
+#blocker {
+	left: 9px;
+    top: 0px;
+
+	height: 48px;
+	width: 86px;
+}
+
+#time1{
+	font-size: 14px;
+	color:white;
+	left:258px;
+	top:27px;
+	width: auto;
+	height: auto;
+}
+
+#time2{
+	font-size: 14px;
+	color:white;
+	left:969px;
+	top:27px;
+	width: auto;
+	height: auto;
+}
+
+#title{
+	font-size: 18px;
+	color:white;
+	top:4px;
+	left:300px;
+	text-align: center;
+	width: 660px;
+	height:21px;
+}
+
+#back_button {
+	left: 107px;
+    top: 0px;
+
+	height: 48px;
+	width: 48px;
+
+	background-image: url('footer_back.png');
+}
+
+#play_button {
+	left: 155px;
+    top: 0px;
+
+	height: 48px;
+	width: 48px;
+
+	background-image: url('footer_play.png');
+}
+
+#next_button {
+	left: 203px;
+    top: 0px;
+
+	height: 48px;
+	width: 48px;
+
+	background-image: url('footer_next.png');
+}
+
+#vol_button {
+	left: 1014px;
+    top: 0px;
+
+	height: 48px;
+	width: 48px;
+
+	background-image: url('footer_vol_2.png');
+}
+
+#seek_bar{
+	left: 303px;
+    top: 30px;
+
+    height: 12px;
+	width: 657px;
+}
+
+#seek_background {
+	left: 300px;
+    top: 30px;
+
+    height: 12px;
+	width: 660px;
+
+	background-color:#7dbd3f;
+}
+
+#seek_parent{
+	left: 303px;
+    top: 30px;
+
+    height: 9px;
+	width: 657px;
+
+	background-color:#30451c;
+}
+
+#seek_full{
+	height: 100%;
+	width: 0%;
+	
+	background-color:#7dbd3f;
+}
+
+
+div.source_header {
+	position: fixed;
+	top:0px;
+	left:0px;
+	width: 0px;
+	height: 100px;
+	border-top: 100px solid #ed2024;
+	border-right: 100px solid transparent;
+}
+
+div.source_text {
+	margin-top:-70px;
+	margin-left:8px;
+	font-family: 'Play', Arial;
+	font-size:18px;
+	color: white;
+	transform: rotate(-45deg);
+}
+
+
+/*Just for Range UI*/
+
+input[type=range] {
+  height: 12px;
+  -webkit-appearance: none;
+  margin: 0px;
+  width: 100%;
+  background:transparent;
+}
+input[type=range]:focus {
+  outline: none;
+  background:transparent;
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 12px;
+  cursor: pointer;
+  animate: 0.2s;
+  box-shadow: 0px 0px 0px #000000;
+  background: transparent;
+  border-radius: 0px;
+  border: 0px solid #000000;
+}
+input[type=range]::-webkit-slider-thumb {
+  box-shadow: 0px 0px 0px #000000;
+  border: 0px solid #000000;
+  height: 21px;
+  width: 21px;
+  border-radius: 0px;
+  background: url('button_seek.png');
+  cursor: pointer;
+  -webkit-appearance: none;
+  margin-top: -6px;
+}
+input[type=range]:focus::-webkit-slider-runnable-track {
+  background: transparent;
+}
+
+input[type=range]::-moz-range-track {
+  width: 100%;
+  height: 12px;
+  cursor: pointer;
+  animate: 0.2s;
+  box-shadow: 0px 0px 0px #000000;
+  background: transparent;
+  border-radius: 0px;
+  border: 0px solid #000000;
+}
+input[type=range]::-moz-range-thumb {
+  border: 0px solid #000000;
+  height: 21px;
+  width: 21px;
+  background: url('button_seek.png');
+  cursor: pointer;
+}
+input[type=range]:focus::-moz-focus-inner {
+  border: 0;
+}
+input[type=range]:focus::-moz-focus-outer {
+  border: 0;
+}

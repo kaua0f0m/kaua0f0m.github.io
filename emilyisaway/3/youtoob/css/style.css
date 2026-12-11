@@ -1,0 +1,698 @@
+/* Overall Styles */
+body{
+	background-color:white;
+}
+
+div.container {
+    display: block;
+	margin: auto;
+	width: 1080px;
+	margin-top: -10px;
+	position:relative;
+}
+
+img.content{
+	width: 1080px;
+	pointer-events: none;
+
+	-khtml-user-select: none;
+    -o-user-select: none;
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+div.video {
+	float: left;
+    position: absolute;
+    left: 18px;
+    top: 159px;
+    width:696px;
+	height:393px;
+}
+
+div.butt:hover {
+	color: black;
+	background-color: rgba(0, 0, 0, 0.1);
+}
+
+.tag {
+	font-family: 'Play', Arial;
+	font-size:14px;
+
+    float: left;
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width:200px;
+	height:20px;
+
+	cursor: default;
+}
+
+/*Video Player*/
+#main_button{
+	left: 21px;
+    top: 555px;
+
+	height: 33px;
+	width: 39px;
+
+	background-image: url('button_pause.png');
+	cursor: pointer;
+}
+
+#vol_button{
+	left: 660px;
+    top: 555px;
+
+	height: 33px;
+	width: 51px;
+
+	background-image: url('button_vol_2.png');
+	cursor: pointer;
+}
+
+#seek_bar{
+	left: 71px;
+    top: 556px;
+
+    height: 9px;
+	width: 471px;
+}
+
+#seek_parent{
+	left: 75px;
+    top: 567px;
+
+    height: 9px;
+	width: 465px;
+}
+
+#seek_full{
+	height: 100%;
+	width: 0%;
+	background: url('seek_full.png');
+}
+
+#time1{
+	font-size: 16px;
+	color:black;
+	left:555px;
+	top:562px;
+	width: auto;
+}
+
+#time2{
+	font-size: 16px;
+	color:black;
+	left:603px;
+	top:562px;
+	width: auto;
+}
+
+#offscreen{
+	top: -300px;
+}
+
+/*Dynamic Text*/
+#video_title {
+	font-size:20px;
+	font-weight: bold;
+	left:18px;
+	top:130px;
+	width:696px;
+	height: 24px;
+	overflow: hidden;
+}
+
+#video_channel {
+	font-size:16px;
+	font-weight: bold;
+	left:740px;
+	top:169px;
+	width:208px;
+	overflow: hidden;
+}
+
+#video_date {
+	left:740px;
+	top:189px;
+	width:208px;
+	color:#666666;
+	font-size:14px;
+	overflow: hidden;
+}
+
+#video_desc {
+	left:740px;
+	top:208px;
+	width:310px;
+	height:70px;
+	overflow: hidden;
+}
+
+#video_list {
+	font-size:20px;
+	font-weight: bold;
+	left:758px;
+	top:359px;
+	width:300px;
+	height:24px;
+	overflow: hidden;
+}
+
+div.related {
+	left:856px;
+	width:196px;
+	height:66px;
+	font-size:14px;
+	overflow: hidden;
+}
+
+div.related a {
+	font-size:16px;
+	color:#0034cc;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+div.related a:hover {
+	color:#0000FF;
+}
+
+div.related a:visited {
+	color:#551A8B;
+}
+
+#related_info_1 {
+	top:398px;
+}
+
+#related_info_2 {
+	top:479px;
+}
+
+#related_info_3 {
+	top:560px;
+}
+
+#related_info_4 {
+	top:641px;
+}
+
+#related_info_5 {
+	top:722px;
+}
+
+#promoted_info_1 {
+	top:848px;
+}
+
+#promoted_info_2 {
+	top:929px;
+}
+
+div.thumbnail {
+	width: 108px;
+	height: 66px;
+	left:741px;
+}
+
+div.thumbnail img {
+	width: 108px;
+	height: 66px;
+}
+
+#related_thumb_1 {
+	top:399px
+}
+
+#related_thumb_2 {
+	top:480px
+}
+
+#related_thumb_3 {
+	top:561px
+}
+
+#related_thumb_4 {
+	top:642px
+}
+
+#related_thumb_5 {
+	top:723px
+}
+
+#promoted_thumb_1 {
+	top:849px
+}
+
+#promoted_thumb_2 {
+	top:930px
+}
+
+#video_views {
+	font-size:16px;
+	text-align: right;
+	left: 503px;
+	top: 609px;
+}
+
+div.comment_name {
+	color:#003399;
+	font-weight: bold;
+	font-size: 16px;
+	left:32px;
+}
+
+#comment_name_1 {
+	top:810px;
+}
+
+#comment_name_2 {
+	top:895px;
+}
+
+#comment_name_3 {
+	top:980px;
+}
+
+div.comment_box {
+	overflow: hidden;
+	font-size: 16px;
+	width:668px;
+	height:39px;
+	left:32px;
+}
+
+#comment_box_1 {
+	top:832px;
+}
+
+#comment_box_2 {
+	top:917px;
+}
+
+#comment_box_3 {
+	top:1000px;
+}
+
+/*Static Text*/
+#logo_caption {
+	left:22px;
+	top:61px;
+	width:116px;
+	height:14px;
+	color:#8a8a8a;
+}
+
+#header_account {
+	left:835px;
+	top:12px;
+	width:240px;
+	color:#003399;
+}
+
+div.header_tab {
+	font-size:16px;
+	font-weight: bold;
+	color:#003399;
+	top:57px;
+}
+
+#header_tab_1 {
+	left:305px;
+}
+
+#header_tab_2 {
+	left:442px;
+	color:#333333;
+}
+
+#header_tab_3 {
+	left:576px;
+}
+
+#header_tab_4 {
+	left:708px;
+}
+
+#header_text_1 {
+	top:93px;
+	left:563px;
+}
+
+#header_text_2 {
+	top:93px;
+	left:655px;
+}
+
+#header_text_3 {
+	font-weight: bold;
+	top:94px;
+	left:973px;
+	color:#9b4b01;
+}
+
+#info_text_1 {
+	font-weight: bold;
+	top:175px;
+	left:972px;
+	color:#9b4b01;
+}
+
+#info_text_2 {
+	font-weight: bold;
+	top:296px;
+	left:761px;
+	color:#666666;
+}
+
+#info_text_3 {
+	font-weight: bold;
+	top:322px;
+	left:743px;
+	color:#666666;
+}
+
+#info_text_4 {
+	font-size:13px;
+	top:296px;
+	left:799px;
+	width:250px;
+}
+
+#info_text_5 {
+	font-size:13px;
+	top:322px;
+	left:799px;
+	width:250px;
+}
+
+#promoted_text {
+	font-size:20px;
+	font-weight: bold;
+	width:300px;
+	left:758px;
+	top:810px;
+}
+
+#player_text_1 {
+	font-size:16px;
+	font-weight: bold;
+	left: 28px;
+	top: 609px;
+	width: 44px;
+}
+
+div.player_link {
+	color:#003399;
+	font-size:18px;
+	font-weight: bold;
+	top: 640px;
+}
+
+#player_text_2 {
+	left: 96px;
+}
+
+#player_text_3 {
+	left: 264px;
+}
+
+#player_text_4 {
+	left: 460px;
+}
+
+#player_text_5 {
+	left: 644px;
+	width: auto;
+}
+
+div.player_share {
+	color:#003399;
+	top: 694px;
+}
+
+#player_text_6 {
+	left: 90px;
+}
+
+#player_text_7 {
+	left: 264px;
+}
+
+#player_text_8 {
+	left: 460px;
+}
+
+#player_text_9 {
+	left: 602px;
+	width: auto;
+}
+
+#commentary_text_1 {
+	font-size:16px;
+	font-weight: bold;
+	left: 141px;
+	top: 741px;
+}
+
+#commentary_text_2 {
+	font-size:16px;
+	font-weight: bold;
+	color:#003399;
+	left: 475px;
+	top: 741px;
+}
+
+#commentary_text_3 {
+	color:#666666;
+	left:228px;
+	top:778px;
+}
+
+#commentary_text_4 {
+	left:342px;
+	top:778px;
+}
+
+#commentary_text_5 {
+	color:#666666;
+	left:375px;
+	top:778px;
+}
+
+#commentary_text_6 {
+	left:480px;
+	top:778px;
+}
+
+#ratings {
+	width: 105px;
+	height: 21px;
+	left:72px;
+	top:609px;
+}
+
+#ratings input {
+	position: absolute;
+ 	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+#ratings input + div {
+	cursor: pointer;
+	opacity: 0;
+}
+
+#ratings input:hover + div {
+	opacity: 0.5;
+}
+
+#ratings input:checked + div {
+	opacity: 1;
+}
+
+#stars_1 {
+	background-image: url('stars_1.png');
+	width: 21px;
+	height: 21px;}
+
+#stars_2 {
+	background-image: url('stars_2.png');
+	width: 42px;
+	height: 21px;
+}
+
+#stars_3 {
+	background-image: url('stars_3.png');
+	width: 63px;
+	height: 21px;
+}
+
+#stars_4 {
+	background-image: url('stars_4.png');
+	width: 84px;
+	height: 21px;
+}
+
+#stars_5 {
+	background-image: url('stars_5.png');
+	width: 105px;
+	height: 21px;
+}
+
+div.comment_thumbs {
+	width: 48px;
+	height: 27px;
+	left:654px;
+}
+
+div.comment_thumbs input {
+	position: absolute;
+ 	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+div.comment_thumbs input + div {
+	cursor: pointer;
+	opacity: 0;
+}
+
+div.comment_thumbs input:hover + div {
+	opacity: 0.5;
+}
+
+div.comment_thumbs input:checked + div {
+	opacity: 1;
+}
+
+div.comment_thumbs div.thumb_down {
+	width:24px;
+	height:27px;
+	background-image: url('t_down.png');
+}
+
+div.comment_thumbs div.thumb_up {
+	width:24px;
+	height:27px;
+	left:24px;
+	background-image: url('t_up.png');
+}
+
+#comment_thumbs_1 {
+	top:804px;
+}
+
+#comment_thumbs_2 {
+	top:888px;
+}
+
+#comment_thumbs_3 {
+	top:972px;
+}
+
+div.autoplay_alert {
+	background:#eeeeee;
+	border:solid 3px #cccccc;
+	text-align: left;
+	padding:10px;
+
+	overflow: hidden;
+
+	font-size: 16px;
+	width:180px;
+	height:70px;
+
+	left:27px;
+	top:-100px;
+
+	-webkit-transition: all 0.75s ease-out;
+	-moz-transition: all 0.75s ease-out;
+	-ms-transition: all 0.75s ease-out;
+	-o-transition: all 0.75s ease-out;
+	transition: all 0.75s ease-out;
+}
+
+div.autoplay_alert.show {
+	top:14px !important;
+}
+
+div.logo_butt {
+	left:12px;
+	top:6px;
+	width:136px;
+	height:72px;
+}
+
+div.logo_butt:hover {
+	cursor: pointer;
+}
+
+
+/*Just for Range UI*/
+
+input[type=range] {
+  height: 27px;
+  -webkit-appearance: none;
+  margin: 10px 0;
+  width: 100%;
+  background:transparent;
+}
+input[type=range]:focus {
+  outline: none;
+  background:transparent;
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 9px;
+  cursor: pointer;
+  animate: 0.2s;
+  box-shadow: 0px 0px 0px #000000;
+  background: transparent;
+  border-radius: 0px;
+  border: 0px solid #000000;
+}
+input[type=range]::-webkit-slider-thumb {
+  box-shadow: 0px 0px 0px #000000;
+  border: 0px solid #000000;
+  height: 21px;
+  width: 21px;
+  border-radius: 0px;
+  background: url('button_seek.png');
+  cursor: pointer;
+  -webkit-appearance: none;
+  margin-top: -6px;
+}
+input[type=range]:focus::-webkit-slider-runnable-track {
+  background: transparent;
+}
+
+input[type=range]::-moz-range-track {
+  width: 100%;
+  height: 9px;
+  cursor: pointer;
+  animate: 0.2s;
+  box-shadow: 0px 0px 0px #000000;
+  background: transparent;
+  border-radius: 0px;
+  border: 0px solid #000000;
+}
+input[type=range]::-moz-range-thumb {
+  border: 0px solid #000000;
+  height: 21px;
+  width: 21px;
+  background: url('button_seek.png');
+  cursor: pointer;
+}
+input[type=range]:focus::-moz-focus-inner {
+  border: 0;
+}
+input[type=range]:focus::-moz-focus-outer {
+  border: 0;
+}

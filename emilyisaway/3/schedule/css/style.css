@@ -1,0 +1,200 @@
+/* Default */
+body{
+	background-image: url("background.png");
+	overflow-x:hidden;
+	margin:0px;
+}
+
+div.container {
+    display: block;
+	margin: auto;
+	width: 672px;
+	position:relative;
+	padding-top:195px;
+}
+
+div.content {
+	display: none;
+	width: 658px;
+}
+
+div.center_back {
+	width: 672px;
+	height:785px;
+	position:absolute;
+	border-left:1px solid #909496;
+	border-right:1px solid #909496;
+	border-bottom:1px solid #909496;
+
+    top:0px;
+	background-color:#fcfdfd;
+}
+
+div.center_header {
+	width: 674px;
+	height:150px;
+	position:absolute;
+
+    top:0px;
+    left:0px;
+
+	background-color:#690000;
+}
+
+div.center_image {
+	width: 384px;
+	height:192px;
+	position:absolute;
+
+    top:6px;
+    left:144px;
+
+	background:url("header.png");
+
+}
+
+
+div.schedule_parent {
+	position:relative;
+	margin-left:5px;
+}
+
+/* Desktops (desktops, 992px and up) */
+
+
+div.tag {
+	font-family: 'Play', Arial;
+	font-size: 14px;
+	color:#525356;
+
+    float: left;
+    position: absolute;
+    left: 0px;
+    top: 0px;
+
+    width:128px;
+    height:72px;
+    line-height:72px;
+    text-align: center;
+    padding:auto;
+
+    border:3px solid #fcfdfd;
+}
+
+div.header {
+	left:8px;
+	top:-30px;
+	height: 24px;
+	font-size:20px;
+	line-height: 20px;
+	color:black;
+	width:640px;
+	border:none;
+	text-align: left;
+}
+
+span {
+  display: inline-block;
+  vertical-align: middle;
+  line-height: normal;
+}
+
+div.col1 {
+	left:3px;
+}
+
+div.col2 {
+	left:134px;
+}
+
+div.col3 {
+	left:265px;
+}
+
+div.col4 {
+	left:396px;
+}
+
+div.col5 {
+	left:527px;
+}
+
+div.row1 {
+	top:3px;
+}
+
+div.row2 {
+	top:45px;
+}
+
+div.row3 {
+	top:120px;
+}
+
+div.row4 {
+	top:162px;
+}
+
+div.row5 {
+	top:237px;
+}
+
+div.row6 {
+	top:312px;
+}
+
+div.row7 {
+	top:387px;
+}
+
+div.row8 {
+	top:429px;
+}
+
+div.row9 {
+	top:504px;
+}
+
+div.day {
+	height:39px;
+	line-height:34px;
+	font-size:22px;
+	background:#333366;
+	color:#cccccc;
+}
+
+div.wide {
+	width:652px;
+	height:39px;
+	line-height:34px;
+	font-size:22px;
+	background:#333366;
+	color:#cccccc;
+}
+
+div.elective {
+	background:#d6b9ee;
+}
+
+div.science {
+	background:#99e6bf;
+}
+
+div.history {
+	background:#eac7ac;
+}
+
+div.math {
+	background:#e6de99;
+}
+
+div.english {
+	background:#ebadad;
+}
+
+div.priv {
+	background:#ced1d8;
+}
+
+
+

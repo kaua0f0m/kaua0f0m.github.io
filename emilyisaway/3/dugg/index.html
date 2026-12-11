@@ -1,0 +1,210 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR">
+
+<head>
+<meta charset="utf-8" />
+<title>Todas as Notícias, Vídeos e Imagens</title>
+
+<link href="https://fonts.googleapis.com/css?family=Play:400,700" rel="stylesheet"> 
+<link rel="stylesheet" type="text/css" href="./css/style.css"/>
+<link rel="shortcut icon" type="image/x-icon" href="./css/favicon.ico"/> 
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=0.5, maximum-scale=0.75, user-scalable=yes"/>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@emerz35">
+<meta name="twitter:creator" content="@KyleSeeley23">
+<meta name="twitter:title" content="Dugg - All News, Videos & Images">
+<meta name="twitter:description" content="It's 2008 and AIM is Dead. Better sign up for this Facenook thing everyone's talking about.">
+<meta name="twitter:image" content="https://kaua0f0m.github.io/emilyisaway/3/dugg/css/dugg_card.png">
+<style id="ajustes-pt">
+div.top_topics{white-space:nowrap;}
+#facenook_caption{font-size:12px;}
+#top_popular{font-size:12px;}
+div.dugg_row #comments,div.dugg_row #share,div.dugg_row #bury{font-size:12px;}
+div.dugg_row #bury{left:270px;}
+div.dugg_row #username{left:346px;}
+</style>
+</head>
+<body>
+<div class="container" id="cont">
+
+<!-- Static Elements -->
+<div class="tag" id="facenook_caption"><b>Conecte-se</b> com o <b>Facenook</b></div>
+<div class ="tag top_header" id="top_header_1">Cadastrar</div>
+<div class ="tag top_header" id="top_header_2">Sobre</div>
+<div class ="tag top_header" id="top_header_3">Entrar</div>
+<div class ="tag" id="top_search">Buscar no Dugg...</div>
+<div class ="tag" id="top_search_new">NOVO!</div>
+<div class ="tag top_topics">Tecnologia     Negócios     Ciência     Games     Estilo     Entretenimento     Esportes     Curiosidades</div>
+<div class ="tag top_lower" id="top_popular">Populares</div>
+<div class ="tag top_lower" id="top_lower_1">Em Alta</div>
+<div class ="tag top_lower" id="top_lower_2">Notícias   Vídeos   Imagens</div>
+<div class ="tag top_lower" id="top_lower_3">Personalizar</div>
+<div class ="tag" id="page_header">Notícias, Imagens, Vídeos</div>
+<div class ="tag" id="page_timespan">Recentes</div>
+<div class ="tag" id="page_othertimes">7 Dias     30 Dias     365 Dias</div>
+<div class ="tag number_row" id="num_previous">Anterior</div>
+<div class ="tag number_row" id="num_1">1</div>
+<div class ="tag number_row" id="num_2">2</div>
+<div class ="tag number_row" id="num_3">3</div>
+<div class ="tag number_row" id="num_4">4</div>
+<div class ="tag number_row" id="num_5">5</div>
+<div class ="tag number_row" id="num_6">6</div>
+<div class ="tag number_row" id="num_7">7</div>
+<div class ="tag number_row" id="num_8">8</div>
+<div class ="tag number_row" id="num_9">9</div>
+<div class ="tag number_row" id="num_10">1337</div>
+<div class ="tag number_row" id="num_next">Próx.</div>
+<div class ="tag footer_topic">Links do Site</div> 
+<div class ="tag footer_section">INÍCIO<br>FAÇA UM TOUR<br>BUSCAR NO DIGG<br>DIGG MOBILE<br>FEEDS RSS<br>ARQUIVO DOS POPULARES</div> 
+<div class ="tag footer_topic" id="footer_topic_2">Tudo Sobre o Dugg</div> 
+<div class ="tag footer_section" id="footer_section_2">SOBRE NÓS<br>FALE CONOSCO<br>REGRAS DA COMUNIDADE<br>O BLOG DO DUGG<br>TRABALHE NO DUGG</div> 
+<div class ="tag footer_topic" id="footer_topic_3">Loja do Dugg</div> 
+<div class ="tag footer_section" id="footer_section_3"><span>Bonés, camisetas, moletons e mais na</span> LOJA DO DUGG</div> 
+<div class ="tag footer_topic" id="footer_topic_4">Dugg Dialogg!</div> 
+<div class ="tag footer_section" id="footer_section_4">O DUGG DIALOGG<span> deixa você escolher as perguntas.</div> 
+<div class ="tag footer_topic" id="footer_topic_5">Ferramentas e API</div> 
+<div class ="tag footer_section" id="footer_section_5">FERRAMENTAS DA DUGGBAR<br>BARRA DO FIREFOX<br>FEEDS DO TWITTER<br>WIDGET NETVIBES<br>SELOS DO DUGG</div> 
+<div class ="tag footer_topic" id="footer_topic_6">Encontros do Dugg</div> 
+<div class ="tag footer_section" id="footer_section_6"><span>O Dugg está chegando a uma cidade (e computador) perto de você! Veja todos os detalhes dos nossos próximos </span>ENCONTROS<span> & </span>WEBCASTS ABERTOS</div> 
+<div class ="tag" id="side_header">O Dugg no seu e-mail!</div>
+<div class ="tag" id="side_search">Seu e-mail...</div>
+<div class ="tag" id="side_times">Diário        Semanal</div>
+<div class ="tag" id="side_subscribe">Assinar</div>
+<div class ="tag" id="side_second">Mecanismo de Recomendação</div>
+<div class ="tag" id="side_engine">Ao combinar você com Duggers parecidos com você, o Mecanismo de Recomendação ajuda a descobrir a próxima grande novidade!<br><br><span>Entrar</span> ou <span>cadastre-se</span> para começar!</div>
+
+
+
+
+
+
+
+
+<!-- Row Elements -->
+<a class="click_row" href="http://www.cnn.com/ELECTION/2008/results/president/">
+<div class="tag dugg_row" id="dugg_row_1">
+	<div class="tag" id="number">2048</div>
+	<div class="tag" id="duggs">duggs</div>
+	<div class="tag" id="content"><span>cnn.com</span> - Maior envio do Dugg. De todos os tempos.</div>
+	<div class="tag" id="comments">256 Comentários</div>
+	<div class="tag" id="share">Divulgar</div>
+	<div class="tag" id="bury">Enterrar</div>
+	<div class="tag" id="username"><span>Pipomortis</span> enviou</div>
+	<div class="tag" id="title">Barack Obama vence a eleição presidencial de 2008</div>
+</div>
+</a>
+
+<a class="click_row" href="https://kaua0f0m.github.io/emilyisaway/3/youtoob/DLxq90xmYUs/">
+<div class="tag dugg_row" id="dugg_row_2">
+	<div class="tag" id="number">1024</div>
+	<div class="tag" id="duggs">duggs</div>
+	<div class="tag" id="content"><span>youtoob.com</span> - Tom usa o novo iPhone3G para se organizar. Veja o que acontece quando ele tenta triturar o iPhone antigo. Diga o que devemos triturar nos comentários abaixo!</div>
+	<div class="tag" id="comments">128 Comentários</div>
+	<div class="tag" id="share">Divulgar</div>
+	<div class="tag" id="bury">Enterrar</div>
+	<div class="tag" id="username"><span>Transert</span> enviou</div>
+	<div class="tag" id="title">Will It Blend? - iPhone3G</div>
+</div>
+</a>
+
+<a class="click_row" href="https://www.dictionary.com/browse/cult">
+<div class="tag dugg_row" id="dugg_row_3">
+	<div class="tag" id="number">512</div>
+	<div class="tag" id="duggs">duggs</div>
+	<div class="tag" id="content"><span>dictionary.reference.com</span> - Odiamos o abuso do Digg para censura. Aqui a definição de "seita" -- cortesia do Dictionary.com</div>
+	<div class="tag" id="comments">64 Comentários</div>
+	<div class="tag" id="share">Divulgar</div>
+	<div class="tag" id="bury">Enterrar</div>
+	<div class="tag" id="username"><span>nidale</span> enviou</div>
+	<div class="tag" id="title">Dugue se cansou de $cientologistas enterrando posts</div>
+</div>
+</a>
+
+<a class="click_row" href="https://kaua0f0m.github.io/emilyisaway/3/youtoob/RcBm78rpbnI/">
+<div class="tag dugg_row" id="dugg_row_4">
+	<div class="tag" id="number">256</div>
+	<div class="tag" id="duggs">duggs</div>
+	<div class="tag" id="content"><span>youtoob.com</span> - Mais uma animação de paródia de videogame no estilo Newgrounds, cortesia do egoraptor, sobre como é perigoso ir sozinho.</div>
+	<div class="tag" id="comments">32 Comentários</div>
+	<div class="tag" id="share">Divulgar</div>
+	<div class="tag" id="bury">Enterrar</div>
+	<div class="tag" id="username"><span>Lemocapi</span> enviou</div>
+	<div class="tag" id="title">The Legend of Awesome by Egoraptor</div>
+</div>
+</a>
+
+<a class="click_row" href="https://kaua0f0m.github.io/emilyisaway/3/youtoob/k9yIBOnbJjY/">
+<div class="tag dugg_row" id="dugg_row_5">
+	<div class="tag" id="number">128</div>
+	<div class="tag" id="duggs">duggs</div>
+	<div class="tag" id="content"><span>youtoob.com</span> - A polícia de Los Angeles garantindo que os manifestantes não se machuquem no protesto do Anonymous contra a Cientologia em Hollywood</div>
+	<div class="tag" id="comments">16 Comentários</div>
+	<div class="tag" id="share">Divulgar</div>
+	<div class="tag" id="bury">Enterrar</div>
+	<div class="tag" id="username"><span>mjwarren98</span> enviou</div>
+	<div class="tag" id="title">É assim que a polícia DEVERIA reagir a manifestantes</div>
+</div>
+</a>
+
+<a class="click_row" href="https://kaua0f0m.github.io/emilyisaway/3/youtoob/txqiwrbYGrs/">
+<div class="tag dugg_row" id="dugg_row_6">
+	<div class="tag" id="number">64</div>
+	<div class="tag" id="duggs">duggs</div>
+	<div class="tag" id="content"><span>youtoob.com</span> - Ele está bem agora e os dentes estão ótimos.</div>
+	<div class="tag" id="comments">8 Comentários</div>
+	<div class="tag" id="share">Divulgar</div>
+	<div class="tag" id="bury">Enterrar</div>
+	<div class="tag" id="username"><span>BAHA™</span> enviou</div>
+	<div class="tag" id="title">Criança de 7 anos chapadona depois do dentista</div>
+</div>
+</a>
+
+<a class="click_row" href="https://www.tmz.com/2008/01/22/heath-ledger-is-dead/">
+<div class="tag dugg_row" id="dugg_row_7">
+	<div class="tag" id="number">32</div>
+	<div class="tag" id="duggs">duggs</div>
+	<div class="tag" id="content"><span>tmz.com</span> - O TMZ soube que Heath Ledger, indicado ao Oscar, morreu em Nova York.</div>
+	<div class="tag" id="comments">4 Comentários</div>
+	<div class="tag" id="share">Divulgar</div>
+	<div class="tag" id="bury">Enterrar</div>
+	<div class="tag" id="username"><span>Shyraz</span> enviou</div>
+	<div class="tag" id="title">Heath Ledger morreu</div>
+</div>
+</a>
+
+<a class="click_row" href="https://kaua0f0m.github.io/emilyisaway/3/youtoob/4-94JhLEiN0/">
+<div class="tag dugg_row" id="dugg_row_8">
+	<div class="tag" id="number">16</div>
+	<div class="tag" id="duggs">duggs</div>
+	<div class="tag" id="content"><span>youtoob.com</span> - Nossa dança de entrada no casamento ao som de Forever... é, forever. Aconteceu numa igreja em Saint Paul, Minnesota.</div>
+	<div class="tag" id="comments">2 Comentários</div>
+	<div class="tag" id="share">Divulgar</div>
+	<div class="tag" id="bury">Enterrar</div>
+	<div class="tag" id="username"><span>Joshua_Oczon</span> enviou</div>
+	<div class="tag" id="title">JK Wedding Entrance Dance</div>
+</div>
+</a>
+
+<a class="click_row" href="./css/coolness.jpg">
+<div class="tag dugg_row" id="dugg_row_9">
+	<div class="tag" id="number">8</div>
+	<div class="tag" id="duggs">duggs</div>
+	<div class="tag" id="content"><span>dugg.com</span> - IMAGEM</div>
+	<div class="tag" id="comments">1 Comentário</div>
+	<div class="tag" id="share">Divulgar</div>
+	<div class="tag" id="bury">Enterrar</div>
+	<div class="tag" id="username"><span>Bedrifa</span> enviou</div>
+	<div class="tag" id="title">Descolado</div>
+</div>
+</a>
+
+<!-- Background -->
+<img class="content" src="./css/background.png"/>
+
+</div>
+
+<a href="https://digg.com/"><div class="source_header"><div class="source_text">ver<br>original</div></div></a>
+
+</body>

@@ -1,0 +1,368 @@
+<div class="video">
+<div id="player"></div>
+</div>
+<script>
+  //setup the video player
+  var tag = document.createElement('script');
+
+  tag.src = "https://www.youtube.com/iframe_api";
+  var firstScriptTag = document.getElementsByTagName('script')[0];
+  firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+  var autocheck = 0;
+  var player;
+  var isSeeking = false;
+  var volumeSetting = 2;
+  function onYouTubeIframeAPIReady() {
+    player = new YT.Player('player', {
+      height: '393',
+      width: '696',
+      videoId: d_video,
+      playerVars: { 'autoplay': 0, 'iv_load_policy': 3, 'rel': 0, 'controls': 0, 'start': d_video_start},
+      events: {
+        'onReady': onPlayerReady,
+        'onStateChange': onPlayerStateChange
+      }
+    });
+
+    document.getElementById("main_button").onclick = function () {
+    	var state = player.getPlayerState();
+    	if(state == 0 || state == 2 || state == -1) {
+    		player.playVideo();
+    		document.getElementById("main_button").style.backgroundImage = "url('../css/button_pause.png')";
+    	} else if(state == 1) {
+    		player.pauseVideo();
+    		document.getElementById("main_button").style.backgroundImage = "url('../css/button_play.png')";
+    	}
+    }
+
+    var volumeCookie = readCookie("youtoob_vol");
+    if(volumeCookie != null) {
+      volumeSetting = parseInt(volumeCookie);
+    }
+    document.getElementById("vol_button").onclick = function () {
+      player.unMute();
+      volumeSetting = (volumeSetting+1)%4;
+
+      if(volumeSetting == 0) {
+        setVolume();
+        createCookie("youtoob_vol", 0);
+      } else if(volumeSetting == 1) {
+        setVolume();
+        createCookie("youtoob_vol", 1);
+      } else if(volumeSetting == 2) {
+        setVolume();
+        createCookie("youtoob_vol", 2);
+      } else if(volumeSetting == 3) {
+        setVolume();
+        createCookie("youtoob_vol", 3);
+      }
+    }
+
+    document.getElementById("seek_bar").addEventListener("change", function () {
+      var seconds = player.getDuration() * (document.getElementById("seek_bar").value/100);
+      player.seekTo(seconds);
+
+      var percent = (seconds / player.getDuration()) * 100;
+      document.getElementById("seek_full").style.width = percent + "%";
+    });
+
+    document.getElementById("seek_bar").addEventListener("mousedown", function() {
+      isSeeking = true;
+    });
+
+    document.getElementById("seek_bar").addEventListener("mouseup", function() {
+      isSeeking = false;
+    });
+
+    document.getElementById("logo_button").onclick = function () {
+      window.location.href = "../";
+    }
+  }
+
+  function setVolume() {
+    var button = document.getElementById("vol_button");
+
+    if(volumeSetting == 0) {
+        player.setVolume(0);
+        button.style.backgroundImage = "url('../css/button_vol_0.png')";
+      } else if(volumeSetting == 1) {
+        player.setVolume(33);
+        button.style.backgroundImage = "url('../css/button_vol_1.png')";
+      } else if(volumeSetting == 2) {
+        player.setVolume(67);
+        button.style.backgroundImage = "url('../css/button_vol_2.png')";
+      } else if(volumeSetting == 3) {
+        player.setVolume(100);
+        button.style.backgroundImage = "url('../css/button_vol_3.png')";
+      }
+  }
+
+  function updateTime() {
+    var sec_num = parseInt(player.getCurrentTime(), 10);
+    var minutes = Math.floor(sec_num / 60);
+  	var seconds = sec_num - (minutes * 60);
+
+		if (minutes > 99) {
+        minutes = "99";
+        seconds = "99";
+    }
+  	if (minutes < 10) {minutes = "0"+minutes;}
+  	if (seconds < 10) {seconds = "0"+seconds;}
+  	document.getElementById("time1").innerHTML = minutes+':'+seconds + "/";
+
+    sec_num = parseInt(player.getDuration(), 10);
+    minutes = Math.floor(sec_num / 60);
+    seconds = sec_num - (minutes * 60);
+    if (minutes > 99) {
+        minutes = "99";
+        seconds = "99";
+    }
+    if (minutes < 10) {minutes = "0"+minutes;}
+    if (seconds < 10) {seconds = "0"+seconds;}
+    document.getElementById("time2").innerHTML = minutes+':'+seconds;
+
+    if(player.getPlayerState() == 1 && !isSeeking) {
+      var percent = (player.getCurrentTime() / player.getDuration()) * 100;
+      document.getElementById("seek_bar").value = percent;
+      document.getElementById("seek_full").style.width = percent + "%";
+    }
+
+  	setTimeout(updateTime, 250);
+  }
+
+  function onPlayerReady(event) {
+    player.playVideo();
+    player.unMute();
+    setVolume();
+    updateTime();
+
+    setTimeout(checkAutoplay, 500);
+  }
+
+  function checkAutoplay() {
+    if(autocheck == 0 && player.getPlayerState() != 1) {
+      autocheck = 1;
+      setTimeout(checkAutoplay, 500);
+    } else if(autocheck == 1 && player.getPlayerState() == -1) {
+      document.getElementById("main_button").style.backgroundImage = "url('../css/button_play.png')";
+      document.getElementById("autoplay").classList.add("show");
+
+      console.log("autoplay is disabled");
+    }
+  }
+
+  function onPlayerStateChange(event) {
+    if(event.data == YT.PlayerState.PAUSED) {
+      autocheck = 2;
+      document.getElementById("main_button").style.backgroundImage = "url('../css/button_play.png')";
+    } else if(event.data == YT.PlayerState.PLAYING) {
+      document.getElementById("main_button").style.backgroundImage = "url('../css/button_pause.png')";
+    } else if (event.data == YT.PlayerState.ENDED) {
+      if(d_next_video != null && d_next_video != "") {
+        window.location.href = "../" + d_next_video;
+      }
+    }
+  }
+
+  function createCookie(key, value) {
+    var d = new Date();
+    d.setFullYear(d.getFullYear() + 1);
+    let expiration = d.toUTCString();
+    console.log(expiration);
+    let cookie = escape(key) + "=" + escape(value) + ";expires=" + expiration + ";path=/;";
+    document.cookie = cookie;
+  }
+
+  function readCookie(name) {
+    let key = name + "=";
+    let cookies = document.cookie.split(';');
+    for (let i = 0; i < cookies.length; i++) {
+      let cookie = cookies[i];
+      while (cookie.charAt(0) === ' ') {
+              cookie = cookie.substring(1, cookie.length);
+          }
+      if (cookie.indexOf(key) === 0) {
+              return cookie.substring(key.length, cookie.length);
+          }
+    }
+    return null;
+  }
+</script>
+
+<!-- Dynamic Elements -->
+<div class="tag" id="video_title"></div>
+<div class="tag" id="video_channel"></div>
+<div class="tag" id="video_date"></div>
+<div class="tag" id="video_desc"></div>
+<div class="tag" id="video_views"></div>
+
+<div class="tag comment_name" id="comment_name_1"></div>
+<div class="tag comment_box" id="comment_box_1"></div>
+<div class="tag comment_name" id="comment_name_2"></div>
+<div class="tag comment_box" id="comment_box_2"></div>
+<div class="tag comment_name" id="comment_name_3"></div>
+<div class="tag comment_box" id="comment_box_3"></div>
+
+<div class="tag" id="video_list"></div>
+<div class="tag related" id="related_info_1"></div>
+<div class="tag thumbnail" id="related_thumb_1"></div>
+<div class="tag related" id="related_info_2"></div>
+<div class="tag thumbnail" id="related_thumb_2"></div>
+<div class="tag related" id="related_info_3"></div>
+<div class="tag thumbnail" id="related_thumb_3"></div>
+<div class="tag related" id="related_info_4"></div>
+<div class="tag thumbnail" id="related_thumb_4"></div>
+<div class="tag related" id="related_info_5"></div>
+<div class="tag thumbnail" id="related_thumb_5"></div>
+<div class="tag related" id="promoted_info_1"></div>
+<div class="tag thumbnail" id="promoted_thumb_1"></div>
+<div class="tag related" id="promoted_info_2"></div>
+<div class="tag thumbnail" id="promoted_thumb_2"></div>
+
+<script type="text/javascript">
+    //Setup the dynamic elements
+    document.title = "YouToob - " + d_video_title;
+    document.getElementById("video_title").innerHTML = d_video_title;
+    document.getElementById("video_channel").innerHTML = d_video_channel;
+    document.getElementById("video_date").innerHTML = d_video_date;
+    document.getElementById("video_desc").innerHTML = d_video_desc;
+    document.getElementById("video_views").innerHTML = "<b>Visualizações: </b>" + d_video_views;
+
+    document.getElementById("comment_name_1").innerHTML = d_comment1_name;
+    document.getElementById("comment_box_1").innerHTML = d_comment1_text;
+    document.getElementById("comment_name_2").innerHTML = d_comment2_name;
+    document.getElementById("comment_box_2").innerHTML = d_comment2_text;
+    document.getElementById("comment_name_3").innerHTML = d_comment3_name;
+    document.getElementById("comment_box_3").innerHTML = d_comment3_text;
+
+    document.getElementById("video_list").innerHTML = d_video_list;
+
+    document.getElementById("related_info_1").innerHTML = "<a href=\"../" + d_rel1.href + "\">" + d_rel1.title + "</a><br><b>Visualizações:</b> " + d_rel1.views;
+    document.getElementById("related_thumb_1").innerHTML = "<a href=\"../" + d_rel1.href + "\"><img src=\"" + d_rel1.thumb + "\"></img></a>";
+
+    document.getElementById("related_info_2").innerHTML = "<a href=\"../" + d_rel2.href + "\">" + d_rel2.title + "</a><br><b>Visualizações:</b> " + d_rel2.views;
+    document.getElementById("related_thumb_2").innerHTML = "<a href=\"../" + d_rel2.href + "\"><img src=\"" + d_rel2.thumb + "\"></img></a>";
+
+    document.getElementById("related_info_3").innerHTML = "<a href=\"../" + d_rel3.href + "\">" + d_rel3.title + "</a><br><b>Visualizações:</b> " + d_rel3.views;
+    document.getElementById("related_thumb_3").innerHTML = "<a href=\"../" + d_rel3.href + "\"><img src=\"" + d_rel3.thumb + "\"></img></a>";
+
+    document.getElementById("related_info_4").innerHTML = "<a href=\"../" + d_rel4.href + "\">" + d_rel4.title + "</a><br><b>Visualizações:</b> " + d_rel4.views;
+    document.getElementById("related_thumb_4").innerHTML = "<a href=\"../" + d_rel4.href + "\"><img src=\"" + d_rel4.thumb + "\"></img></a>";
+
+    document.getElementById("related_info_5").innerHTML = "<a href=\"../" + d_rel5.href + "\">" + d_rel5.title + "</a><br><b>Visualizações:</b> " + d_rel5.views;
+    document.getElementById("related_thumb_5").innerHTML = "<a href=\"../" + d_rel5.href + "\"><img src=\"" + d_rel5.thumb + "\"></img></a>";
+
+    document.getElementById("promoted_info_1").innerHTML = "<a href=\"../" + d_pro1.href + "\">" + d_pro1.title + "</a><br><b>Visualizações:</b> " + d_pro1.views;
+    document.getElementById("promoted_thumb_1").innerHTML = "<a href=\"../" + d_pro1.href + "\"><img src=\"" + d_pro1.thumb + "\"></img></a>";
+
+    document.getElementById("promoted_info_2").innerHTML = "<a href=\"../" + d_pro2.href + "\">" + d_pro2.title + "</a><br><b>Visualizações:</b> " + d_pro2.views;
+    document.getElementById("promoted_thumb_2").innerHTML = "<a href=\"../" + d_pro2.href + "\"><img src=\"" + d_pro2.thumb + "\"></img></a>";
+</script>
+
+<!-- Interactive Elements -->
+<div class="tag" id="ratings">
+  <label>
+    <input type="radio" name="stars" value="5">
+    <div class="tag" id="stars_5"></div>
+  </label>
+  <label>
+    <input type="radio" name="stars" value="4">
+    <div class="tag" id="stars_4"></div>
+  </label>
+  <label>
+    <input type="radio" name="stars" value="3" checked>
+    <div class="tag" id="stars_3"></div>
+  </label>
+  <label>
+    <input type="radio" name="stars" value="2">
+    <div class="tag" id="stars_2"></div>
+  </label>
+  <label>
+    <input type="radio" name="stars" value="1">
+    <div class="tag" id="stars_1"></div>
+  </label>
+</div>
+
+<div class="tag comment_thumbs" id="comment_thumbs_1">
+  <label>
+    <input type="radio" name="c1" value="-1">
+    <div class="tag thumb_down"></div>
+  </label>
+  <label>
+    <input type="radio" name="c1" value="+1">
+    <div class="tag thumb_up"></div>
+  </label>
+</div>
+
+<div class="tag comment_thumbs" id="comment_thumbs_2">
+  <label>
+    <input type="radio" name="c2" value="-1">
+    <div class="tag thumb_down"></div>
+  </label>
+  <label>
+    <input type="radio" name="c2" value="+1">
+    <div class="tag thumb_up"></div>
+  </label>
+</div>
+
+<div class="tag comment_thumbs" id="comment_thumbs_3">
+  <label>
+    <input type="radio" name="c3" value="-1">
+    <div class="tag thumb_down"></div>
+  </label>
+  <label>
+    <input type="radio" name="c3" value="+1">
+    <div class="tag thumb_up"></div>
+  </label>
+</div>
+
+<!-- Static Elements -->
+<div class="tag" id="logo_caption">Toobcast Yourself</div>
+<div class="tag" id="header_account"><b>Cadastre-se</b> | Lista Rápida (0) | Ajuda | Entrar</div>
+<div class="tag header_tab" id="header_tab_1">Início</div>
+<div class="tag header_tab" id="header_tab_2">Vídeos</div>
+<div class="tag header_tab" id="header_tab_3">Canais</div>
+<div class="tag header_tab" id="header_tab_4">Comunidade</div>
+<div class="tag" id="header_text_1">Vídeos</div>
+<div class="tag" id="header_text_2">Buscar</div>
+<div class="tag" id="header_text_3">Enviar</div>
+<div class="tag" id="info_text_1">Assinar</div>
+<div class="tag" id="info_text_2">URL</div>
+<div class="tag" id="info_text_3">Código</div>
+<div class="tag" id="info_text_4">http://emilyisaway.com/&#60;3/youtoob/</div>
+<div class="tag" id="info_text_5">&lt;object width="425" height="344"&gt;p</div>
+<div class="tag" id="promoted_text">Vídeos Recomendados</div>
+<div class="tag" id="player_text_1">Nota:</div>
+<div class="tag player_link" id="player_text_2">Divulgar</div>
+<div class="tag player_link" id="player_text_3">Favoritar</div>
+<div class="tag player_link" id="player_text_4">Playlists</div>
+<div class="tag player_link" id="player_text_5">Reportar</div>
+<div class="tag player_share" id="player_text_6">MySpace</div>
+<div class="tag player_share" id="player_text_7">Facenook</div>
+<div class="tag player_share" id="player_text_8">Digg</div>
+<div class="tag player_share" id="player_text_9">mais opções</div>
+<div class="tag" id="commentary_text_1">Comentários do Autor</div>
+<div class="tag" id="commentary_text_2">Estatísticas e Dados</div>
+<div class="tag" id="commentary_text_3">Respostas:</div>
+<div class="tag" id="commentary_text_4">&#60;3</div>
+<div class="tag" id="commentary_text_5">Comentários:</div>
+<div class="tag" id="commentary_text_6">1,337</div>
+
+<div class="tag autoplay_alert" id="autoplay">Ative o som com reprodução automática nas configurações do navegador para ter a melhor experiência no YouToob.</div>
+<div class="tag logo_butt" id="logo_button"></div>
+
+<!-- Video Player + UI -->
+<div class="tag" id="time1">00:00/</div>
+<div class="tag" id="time2">00:00</div>
+<div class="tag" id="seek_parent"><div id="seek_full"></div></div>
+<img class="content" src="../css/background.png"/>
+<div class="tag butt" id="main_button"></div>
+<input class="tag" type="range" id="seek_bar" value="0">
+<div class="tag butt" id="vol_button"></div>
+<div class="tag" id="offscreen">
+  <img src="../css/button_play.png"/>
+  <img src="../css/button_vol_0.png"/>
+  <img src="../css/button_vol_1.png"/>
+  <img src="../css/button_vol_3.png"/>
+</div>

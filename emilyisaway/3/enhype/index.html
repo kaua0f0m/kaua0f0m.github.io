@@ -1,0 +1,478 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR">
+
+<head>
+<meta charset="utf-8" />
+<title>Músicas Populares de Blogs de MP3 e Música</title>
+
+<link href="https://fonts.googleapis.com/css?family=Play:400,700" rel="stylesheet"> 
+<link rel="stylesheet" type="text/css" href="./css/style.css"/>
+<link rel="shortcut icon" type="image/x-icon" href="./css/favicon.ico"/> 
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<script src="./css/songlist.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=0.5, maximum-scale=0.75, user-scalable=yes"/>
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@emerz35">
+<meta name="twitter:creator" content="@KyleSeeley23">
+<meta name="twitter:title" content="Popular Songs from MP3 & Music Blogs">
+<meta name="twitter:description" content="It's 2008 and AIM is Dead. Better sign up for this Facenook thing everyone's talking about.">
+<meta name="twitter:image" content="https://kaua0f0m.github.io/emilyisaway/3/enhype/css/enhype_card.png">
+<style id="ajustes-pt">
+#bar5{left:296px;}
+#bar6{left:376px;}
+</style>
+</head>
+<body>
+<div class="header_block"><div class="bottom_block"></div></div>
+<div class="container" id="cont">
+<div class="songlist">
+  <div class="songrow">
+    <div class="songborder"></div>
+    <div class="songnumber"><div class="numtext">1</div></div>
+    <div class="songtitle"><a onclick="playIndex(0)">Grizzly Bear<span style="color:#cccccc"> - </span><span>Two Weeks</span></a>
+      <div class="songinter"></div>
+      <div class="songcaption">Ca Va Cool <span>“Graças às alegrias do peer-to-peer, Veckatimest, o novo do Grizzly Bear, já chegou à…”</span> em 15/03/2009</div>
+    </div>
+    <div class="songplay" onclick="playIndex(0)" id="playbutt_0"></div>
+  </div>
+  <div class="songrow" style="background-color:#f4f4f4;">
+    <div class="songborder"></div>
+    <div class="songnumber"><div class="numtext">2</div></div>
+    <div class="songtitle"><a onclick="playIndex(1)">Super Mash Bros.<span style="color:#cccccc"> - </span><span>Livin The Dream (I'm On A Float)</span></a>
+      <div class="songinter"></div>
+      <div class="songcaption">FMLY <span>“Vimos quanta gente está acessando nossos posts do Super Mash Bros, então…”</span> em 27/05/2009</div>
+    </div>
+    <div class="songplay" onclick="playIndex(1)" id="playbutt_1"></div>
+  </div>
+  <div class="songrow">
+    <div class="songborder"></div>
+    <div class="songnumber"><div class="numtext">3</div></div>
+    <div class="songtitle"><a onclick="playIndex(2)">Deadmau5<span style="color:#cccccc"> - </span><span>Moar Ghosts N Whatever</span></a>
+      <div class="songinter"></div>
+      <div class="songcaption">gottadancedirty <span>“• Deadmau5 - Moar Ghosts N Whatever A edição de "Ghosts N Stuff" que ele soltou…”</span> em 28/05/2009</div>
+    </div>
+    <div class="songplay" onclick="playIndex(2)" id="playbutt_2"></div>
+  </div>
+  <div class="songrow" style="background-color:#f4f4f4;">
+    <div class="songborder"></div>
+    <div class="songnumber"><div class="numtext">4</div></div>
+    <div class="songtitle"><a onclick="playIndex(3)">Radiohead<span style="color:#cccccc"> - </span><span>Everything in its Right Place Gigamesh Remix</span></a>
+      <div class="songinter"></div>
+      <div class="songcaption">Pretty Much Amazing! <span>“A pergunta da semana é fácil: você vai ao Coachella? Ou guarda o dinheiro para…”</span> em 23/01/2009</div>
+    </div>
+    <div class="songplay" onclick="playIndex(3)" id="playbutt_3"></div>
+  </div>
+  <div class="songrow">
+    <div class="songborder"></div>
+    <div class="songnumber"><div class="numtext">5</div></div>
+    <div class="songtitle"><a onclick="playIndex(4)">Lil' Wayne<span style="color:#cccccc"> - </span><span>U Ain't Neva Gotta Ask (feat. Kanye West, T.I., Jay-Z)</span></a>
+      <div class="songinter"></div>
+      <div class="songcaption">Persona Sauna <span>“Em resposta à foto acima, Kanye postou no blog: "FOTO FRESQUÍSSIMA…”</span> em 20/05/2009</div>
+    </div>
+    <div class="songplay" onclick="playIndex(4)" id="playbutt_4"></div>
+  </div>
+  <div class="songrow" style="background-color:#f4f4f4;">
+    <div class="songborder"></div>
+    <div class="songnumber"><div class="numtext">6</div></div>
+    <div class="songtitle"><a onclick="playIndex(5)">Phoenix<span style="color:#cccccc"> - </span><span>1901</span></a>
+      <div class="songinter"></div>
+      <div class="songcaption">Salacious Sound <span>“No sábado de manhã sentei com o Meech para falar de onde ele veio, onde…”</span> em 22/03/2009</div>
+    </div>
+    <div class="songplay" onclick="playIndex(5)" id="playbutt_5"></div>
+  </div>
+  <div class="songrow">
+    <div class="songborder"></div>
+    <div class="songnumber"><div class="numtext">7</div></div>
+    <div class="songtitle"><a onclick="playIndex(6)">Burial &amp; Four Tet<span style="color:#cccccc"> - </span><span>Moth</span></a>
+      <div class="songinter"></div>
+      <div class="songcaption">The Cold Cut <span>“Burial &amp; Four Tet - Moth (Link 2) Em 2008 o hype em torno do Burial virou…”</span> em 03/05/2009</div>
+    </div>
+    <div class="songplay" onclick="playIndex(6)" id="playbutt_6"></div>
+  </div>
+  <div class="songrow" style="background-color:#f4f4f4;">
+    <div class="songborder"></div>
+    <div class="songnumber"><div class="numtext">8</div></div>
+    <div class="songtitle"><a onclick="playIndex(7)">Dead Prez<span style="color:#cccccc"> - </span><span>Hip Hop Diplo Remix</span></a>
+      <div class="songinter"></div>
+      <div class="songcaption">IHEARTCOMIX! <span>“Nossos amigos da MAD DECENT montaram uma turnê foda no outono. DIPLO, ABE VIGODA…”</span> em 01/10/2008</div>
+    </div>
+    <div class="songplay" onclick="playIndex(7)" id="playbutt_7"></div>
+  </div>
+  <div class="songrow">
+    <div class="songborder"></div>
+    <div class="songnumber"><div class="numtext">9</div></div>
+    <div class="songtitle"><a onclick="playIndex(8)">Muse<span style="color:#cccccc"> - </span><span>Knights of Cydonia (Feed Me Remix)</span></a>
+      <div class="songinter"></div>
+      <div class="songcaption">ilictronix <span>“Primeiro, desculpem o blog lento nos últimos dias, mas pode crer…”</span> em 23/02/2009</div>
+    </div>
+    <div class="songplay" onclick="playIndex(8)" id="playbutt_8"></div>
+  </div>
+  <div class="songrow" style="background-color:#f4f4f4;">
+    <div class="songborder"></div>
+    <div class="songnumber"><div class="numtext">10</div></div>
+    <div class="songtitle"><a onclick="playIndex(9)">GRIMECRAFT<span style="color:#cccccc"> - </span><span>Stickerbrush Symphony Remixed</span></a>
+      <div class="songinter"></div>
+      <div class="songcaption">The Music Ninja <span>“Você deve ter visto em todas as playlists da TMN esta semana, mas…”</span> em 28/04/2009</div>
+    </div>
+    <div class="songplay" onclick="playIndex(9)" id="playbutt_9"></div>
+  </div>
+  <div class="songrow">
+    <div class="songborder"></div>
+    <div class="songnumber"><div class="numtext">11</div></div>
+    <div class="songtitle"><a onclick="playIndex(10)">The Hood Internet<span style="color:#cccccc"> - </span><span>Two Weeks Of Hip Hop (Dead Prez vs Grizzly Bear)</span></a>
+      <div class="songinter"></div>
+      <div class="songcaption">Gorilla Vs. Bear <span>“O novo do The Hood Internet junta "Two Weeks" com um clássico do hip-hop ; não exatamente…”</span> em 21/04/2009</div>
+    </div>
+    <div class="songplay" onclick="playIndex(10)" id="playbutt_10"></div>
+  </div>
+  <div class="songrow" style="background-color:#f4f4f4;">
+    <div class="songborder"></div>
+    <div class="songnumber"><div class="numtext">12</div></div>
+    <div class="songtitle"><a onclick="playIndex(11)">The Streets<span style="color:#cccccc"> - </span><span>Could well be in</span></a>
+      <div class="songinter"></div>
+      <div class="songcaption">Heart Attack Club <span>“Estou escrevendo uma matéria sobre álbuns conceituais de hip hop para a Snap! Magazine…”</span> em 15/05/2009</div>
+    </div>
+    <div class="songplay" onclick="playIndex(11)" id="playbutt_11"></div>
+  </div>
+  <div class="songrow">
+    <div class="songborder"></div>
+    <div class="songnumber"><div class="numtext">13</div></div>
+    <div class="songtitle"><a onclick="playIndex(12)">The Streets<span style="color:#cccccc"> - </span><span>Blinded By The Lights Nero Remix</span></a>
+      <div class="songinter"></div>
+      <div class="songcaption">88 Days In My Veins <span>“Brilhante. Falou-se muito dessa faixa, guardamos só pra nós por semanas…”</span> em 04/05/2009</div>
+    </div>
+    <div class="songplay" onclick="playIndex(12)" id="playbutt_12"></div>
+  </div>
+  <div class="songrow" style="background-color:#f4f4f4;">
+    <div class="songborder"></div>
+    <div class="songnumber"><div class="numtext">14</div></div>
+    <div class="songtitle"><a onclick="playIndex(13)">SEBWAX<span style="color:#cccccc"> - </span><span>Song 2 D.A.N.C.E.</span></a>
+      <div class="songinter"></div>
+      <div class="songcaption">Mashup of the Week Podcast <span>“Se você curte Justice, não está sozinho. Talvez porque eles pegaram o som francês e…”</span> em 24/03/2009</div>
+    </div>
+    <div class="songplay" onclick="playIndex(13)" id="playbutt_13"></div>
+  </div>
+  <div class="songrow">
+    <div class="songborder"></div>
+    <div class="songnumber"><div class="numtext">15</div></div>
+    <div class="songtitle"><a onclick="playIndex(14)">Florence + The Machine<span style="color:#cccccc"> - </span><span>Cosmic Love</span></a>
+      <div class="songinter"></div>
+      <div class="songcaption">MuuMuse <span>“Lembra do arrepio ao ouvir "Glass", do Bat For Lashes? Voltou. Esta é "Cosmic…”</span> em 01/06/2009</div>
+    </div>
+    <div class="songplay" onclick="playIndex(14)" id="playbutt_14"></div>
+  </div>
+  <div class="songrow" style="background-color:#f4f4f4;">
+    <div class="songborder"></div>
+    <div class="songnumber"><div class="numtext">16</div></div>
+    <div class="songtitle"><a onclick="playIndex(15)">Muse<span style="color:#cccccc"> - </span><span>Supermassive Black Hole Emre B remix</span></a>
+      <div class="songinter"></div>
+      <div class="songcaption">Sheena Beaston <span>“FINALMENTE, o aguardado vídeo da faixa do Yeah Yeah Yeahs que faz bater o pé, Heads…”</span> em 26/05/2009</div>
+    </div>
+    <div class="songplay" onclick="playIndex(15)" id="playbutt_15"></div>
+  </div>
+  <div class="songrow">
+    <div class="songborder"></div>
+    <div class="songnumber"><div class="numtext">17</div></div>
+    <div class="songtitle"><a onclick="playIndex(16)">The Verve Vs. Jay-Z<span style="color:#cccccc"> - </span><span>Brush Your Bitter Sweet Shoulders Off</span></a>
+      <div class="songinter"></div>
+      <div class="songcaption">Schitz Popinov <span>“AAAhhhh o Shit Mix, caso você não tenha tido a sorte de pegar um desses tornados…”</span> em 01/05/2008</div>
+    </div>
+    <div class="songplay" onclick="playIndex(16)" id="playbutt_16"></div>
+  </div>
+  <div class="songrow" style="background-color:#f4f4f4;">
+    <div class="songborder"></div>
+    <div class="songnumber"><div class="numtext">18</div></div>
+    <div class="songtitle"><a onclick="playIndex(17)">Timbaland<span style="color:#cccccc"> - </span><span>Miscommunication The Bloody Beetroots Remix</span></a>
+      <div class="songinter"></div>
+      <div class="songcaption">Gigantic <span>“Parte da equipe da Gigantic foi ao Transmission, na Button Factory, em Dublin…”</span> em 27/04/2009</div>
+    </div>
+    <div class="songplay" onclick="playIndex(17)" id="playbutt_17"></div>
+  </div>
+  <div class="songrow">
+    <div class="songborder"></div>
+    <div class="songnumber"><div class="numtext">19</div></div>
+    <div class="songtitle"><a onclick="playIndex(18)">Citizen Cope<span style="color:#cccccc"> - </span><span>Let The Drummer Kick</span></a>
+      <div class="songinter"></div>
+      <div class="songcaption">music is art <span>“"Quando eu era criança, eu era ouvinte. A música era algo que saía de um rádio…”</span> em 16/09/2008</div>
+    </div>
+    <div class="songplay" onclick="playIndex(18)" id="playbutt_18"></div>
+  </div>
+  <div class="songrow" style="background-color:#f4f4f4;">
+    <div class="songborder"></div>
+    <div class="songnumber"><div class="numtext">20</div></div>
+    <div class="songtitle"><a onclick="playIndex(19)">Michael Jackson<span style="color:#cccccc"> - </span><span>Thriller Louis La Roche Remix</span></a>
+      <div class="songinter"></div>
+      <div class="songcaption">ilictronix <span>“Tenho certeza de que todo mundo já ouviu falar daquele fantástico porém polêmico travesti racial (sem ofensa,…”</span> em 27/03/2009</div>
+    </div>
+    <div class="songplay" onclick="playIndex(19)" id="playbutt_19"></div>
+  </div>
+  <div class="songrow">
+    <div class="songborder"></div>
+    <div class="songnumber"><div class="numtext">21</div></div>
+    <div class="songtitle"><a onclick="playIndex(20)">Imogen Heap<span style="color:#cccccc"> - </span><span>Hide and Seek Enigma Remix</span></a>
+      <div class="songinter"></div>
+      <div class="songcaption">Rub-A-Dub-Dub! <span>“Este post é a calmaria antes da tempestade. Tem uns wobblers pesados chegando…”</span> em 26/04/2009</div>
+    </div>
+    <div class="songplay" onclick="playIndex(20)" id="playbutt_20"></div>
+  </div>
+  <div class="songrow" style="background-color:#f4f4f4;">
+    <div class="songborder"></div>
+    <div class="songnumber"><div class="numtext">22</div></div>
+    <div class="songtitle"><a onclick="playIndex(21)">Passion Pit<span style="color:#cccccc"> - </span><span>Sleepyhead Neo Tokyo Remix</span></a>
+      <div class="songinter"></div>
+      <div class="songcaption">Fancy Sounds <span>“A mais nova adição à sua coleção de remixes do Passion Pit. Esta vem de um dos meus favoritos,…”</span> em 02/05/2009</div>
+    </div>
+    <div class="songplay" onclick="playIndex(21)" id="playbutt_21"></div>
+  </div>
+  <div class="songrow">
+    <div class="songborder"></div>
+    <div class="songnumber"><div class="numtext">23</div></div>
+    <div class="songtitle"><a onclick="playIndex(22)">M83<span style="color:#cccccc"> - </span><span>We Own The Sky</span></a>
+      <div class="songinter"></div>
+      <div class="songcaption">blouse <span>“Como apreciador de música desde os anos 90, com dedos funcionando e um computador…”</span> em 16/08/2008</div>
+    </div>
+    <div class="songplay" onclick="playIndex(22)" id="playbutt_22"></div>
+  </div>
+  <div class="songrow" style="background-color:#f4f4f4;">
+    <div class="songborder"></div>
+    <div class="songnumber"><div class="numtext">24</div></div>
+    <div class="songtitle"><a onclick="playIndex(23)">Coldplay vs MGMT vs Daft Punk<span style="color:#cccccc"> - </span><span>Kids In Technicolor Knights Remix</span></a>
+      <div class="songinter"></div>
+      <div class="songcaption">Et Musique Pour Tous <span>“EMPT 360 por aqui! Um mashup ménage à trois para a sua manhã de terça… Agora…”</span> em 19/05/2009</div>
+    </div>
+    <div class="songplay" onclick="playIndex(23)" id="playbutt_23"></div>
+  </div>
+  <div class="songrow">
+    <div class="songborder"></div>
+    <div class="songnumber"><div class="numtext">25</div></div>
+    <div class="songtitle"><a onclick="playIndex(24)">Daft Punk<span style="color:#cccccc"> - </span><span>Tron Legacy Theme</span></a>
+      <div class="songinter"></div>
+      <div class="songcaption">CreamTeam <span>“Aqui na CreamTeam a gente fica muito empolgado com o futuro. Quando o trailer de Tron…”</span> em 02/06/2009</div>
+    </div>
+    <div class="songplay" onclick="playIndex(24)" id="playbutt_24"></div>
+  </div>
+</div>
+
+  <!-- Static -->
+  <div class="tag" id="bar1">recentes</div>
+  <div class="tag" id="bar2">hits</div>
+  <div class="tag" id="bar3">rádio</div>
+  <div class="tag" id="bar4">espiar</div>
+  <div class="tag" id="bar5">zeitgeist</div>
+  <div class="tag" id="bar6">loja</div>
+  <div class="tag" id="bar7">criar conta</div>
+  <div class="tag" id="bar8">entrar</div>
+  <div class="tag" id="bar9">Buscar Blogs</div>
+  <div class="tag" id="description">Todos os dias, <span style="color:#0063dc";>milhares de pessoas</span> do mundo todo escrevem sobre a música que amam — e tudo vai parar aqui.</div>
+  <div class="tag" id="songlist_header">MÚSICAS POPULARES</div>
+  <div class="tag" id="artistlist">
+    <span style="color:black;">ARTISTAS MAIS BLOGADOS</span><br>
+    <span style="font-size:26px;">Grizzly Bear &gt;&gt; </span><span style="font-size:24px;">Deadmau5 &gt;&gt; Radiohead &gt;&gt; Passion Pit &gt;&gt; </span><span style="font-size:22px;">Timbaland &gt;&gt; The Streets &gt;&gt; Muse &gt;&gt; Burial &amp; Four Tet &gt;&gt; Citizen Cope &gt;&gt; </span>Super Mash Bros. &gt;&gt; Phoenix &gt;&gt; Dead Prez &gt;&gt; SEBWAX &gt;&gt; Florence + The Machine &gt;&gt; The Hood Internet &gt;&gt; Michael Jackson &gt;&gt; Imogen Heap &gt;&gt; M83 &gt;&gt; GRIMECRAFT
+  </div>
+  <div class="tag" id="concertlist">
+    <span style="color:black; font-size:18px; font-weight:bold;">PRÓXIMOS SHOWS</span><br>
+    Phoenix, Cleveland, Baltimore, Toronto, Hollywood, Barcelona, Dortmund, Nashville, Chicago, Paris, Toronto, Milwaukee, Pula, Saint Paul, Hultsfred, Chicago, Kristianstad, Detroit, Cleveland, Columbus, Chicago, Boston, Nova York, Londres, Foxborough, Filadélfia, Chicago, Atlanta, Tampa, Buffalo, Albany, Dallas, San Antonio, Karlskoga, Gefle, Filadélfia, Filadélfia, Chicago, Oslo, Rejmyre, St-Herblain, Amneville, Grenoble, Toulouse, Paris, Moscou, Merksem, Zurique, Sheffield, Newcastle, Londres, Dublin, Seattle, Portland, Oakland, San Jose
+  </div>
+
+
+
+  <!-- Background -->
+  <img class="content" src="./css/background.png"/>
+
+  </div>
+
+<div class="footer">
+  <div class="footer_box">
+  	<div class="tag" id="player"></div>
+  	<div class="tag" id="blocker"></div>
+  	<div class="tag" id="time1">00:00</div>
+	<div class="tag" id="time2">00:00</div>
+	<div class="tag" id="title"> Grizzly Bear - Two Weeks </div>
+  	<div class="tag butt" id="back_button"></div>
+  	<div class="tag butt" id="play_button"></div>
+  	<div class="tag butt" id="next_button"></div>
+  	<div class="tag butt" id="vol_button"></div>
+  	<div class="tag" id="seek_background"></div>
+	<div class="tag" id="seek_parent"><div id="seek_full"></div></div>
+	<input class="tag" type="range" id="seek_bar" value="0">
+  </div>
+</div> 
+
+<a href="https://hypem.com/"><div class="source_header"><div class="source_text">ver<br>original</div></div></a>
+
+<script>
+  //setup the video player
+  var tag = document.createElement('script');
+
+  tag.src = "https://www.youtube.com/iframe_api";
+  var firstScriptTag = document.getElementsByTagName('script')[0];
+  firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+  var index = 0;
+  var player;
+  var isSeeking = false;
+  var volumeSetting = 2;
+  function onYouTubeIframeAPIReady() {
+    player = new YT.Player('player', {
+      height: '48',
+      width: '86',
+      videoId: 'tjecYugTbIQ',
+      playerVars: { 'autoplay': 0, 'iv_load_policy': 3, 'rel': 0, 'controls': 0, 'start': 0},
+      events: {
+        'onReady': onPlayerReady,
+        'onStateChange': onPlayerStateChange
+      }
+    });
+
+    document.getElementById("play_button").onclick = function () {
+    	var state = player.getPlayerState();
+    	if(state == 0 || state == 2 || state == -1) {
+    		player.playVideo();
+    		document.getElementById("play_button").style.backgroundImage = "url('./css/footer_pause.png')";
+    	} else if(state == 1) {
+    		player.pauseVideo();
+    		document.getElementById("play_button").style.backgroundImage = "url('./css/footer_play.png')";
+    	}
+    }
+
+    document.getElementById("vol_button").onclick = function () {
+      player.unMute();
+      volumeSetting = (volumeSetting+1)%3;
+
+      if(volumeSetting == 0) {
+        setVolume();
+      } else if(volumeSetting == 1) {
+        setVolume();
+      } else if(volumeSetting == 2) {
+        setVolume();
+      }
+    }
+
+    document.getElementById("back_button").onclick = function () {
+      playPrevious();
+    }
+
+    document.getElementById("next_button").onclick = function () {
+      playNext();
+    }
+
+    document.getElementById("seek_bar").addEventListener("change", function () {
+      var seconds = player.getDuration() * (document.getElementById("seek_bar").value/100);
+      player.seekTo(seconds);
+
+      var percent = (seconds / player.getDuration()) * 100;
+      document.getElementById("seek_full").style.width = percent + "%";
+    });
+
+    document.getElementById("seek_bar").addEventListener("mousedown", function() {
+      isSeeking = true;
+    });
+
+    document.getElementById("seek_bar").addEventListener("mouseup", function() {
+      isSeeking = false;
+    });
+  }
+
+  function setVolume() {
+    var button = document.getElementById("vol_button");
+
+    if(volumeSetting == 0) {
+        player.setVolume(0);
+        button.style.backgroundImage = "url('./css/footer_vol_0.png')";
+      } else if(volumeSetting == 1) {
+        player.setVolume(50);
+        button.style.backgroundImage = "url('./css/footer_vol_1.png')";
+      } else if(volumeSetting == 2) {
+        player.setVolume(100);
+        button.style.backgroundImage = "url('./css/footer_vol_2.png')";
+      }
+  }
+
+  function updateTime() {
+    var sec_num = parseInt(player.getCurrentTime(), 10);
+    var minutes = Math.floor(sec_num / 60);
+  	var seconds = sec_num - (minutes * 60);
+
+		if (minutes > 99) {
+        minutes = "99";
+        seconds = "99";
+    }
+  	if (minutes < 10) {minutes = "0"+minutes;}
+  	if (seconds < 10) {seconds = "0"+seconds;}
+  	document.getElementById("time1").innerHTML = minutes+':'+seconds;
+
+    sec_num = parseInt(player.getDuration(), 10);
+    minutes = Math.floor(sec_num / 60);
+    seconds = sec_num - (minutes * 60);
+    if (minutes > 99) {
+        minutes = "99";
+        seconds = "99";
+    }
+    if (minutes < 10) {minutes = "0"+minutes;}
+    if (seconds < 10) {seconds = "0"+seconds;}
+    document.getElementById("time2").innerHTML = minutes+':'+seconds;
+
+    if(player.getPlayerState() == 1 && !isSeeking) {
+      var percent = (player.getCurrentTime() / player.getDuration()) * 100;
+      document.getElementById("seek_bar").value = percent;
+      document.getElementById("seek_full").style.width = percent + "%";
+    }
+
+  	setTimeout(updateTime, 250);
+  }
+
+  function playIndex(i) {
+    var state = player.getPlayerState();
+    if(state == 1 && index == i) {
+      player.pauseVideo();
+    } else if(index == i) {
+      player.playVideo();
+    } else {
+      player.loadVideoById(songlist[i].href, songlist[i].start);
+      document.getElementById("title").innerHTML = songlist[i].title;
+
+      document.getElementById("playbutt_" + index).style.backgroundImage = "url('./css/button_play.png')";
+      index = i;
+    }
+  }
+
+  function playPrevious() {
+    if(index-1 < 0) {
+      playIndex(songlist.length-1);
+    } else {
+      playIndex(index - 1);
+    }
+  }
+
+  function playNext() {
+    if(index+1 >= songlist.length) {
+      playIndex(0);
+    } else {
+      playIndex(index + 1);
+    }
+  }
+
+  function onPlayerReady(event) {
+    player.playVideo();
+    player.unMute();
+    setVolume();
+    updateTime();
+  }
+
+  function onPlayerStateChange(event) {
+    if(event.data == YT.PlayerState.PAUSED) {
+      document.getElementById("play_button").style.backgroundImage = "url('./css/footer_play.png')";
+      document.getElementById("playbutt_" + index).style.backgroundImage = "url('./css/button_play.png')";
+    } else if(event.data == YT.PlayerState.PLAYING) {
+      document.getElementById("play_button").style.backgroundImage = "url('./css/footer_pause.png')";
+      document.getElementById("playbutt_" + index).style.backgroundImage = "url('./css/button_pause.png')";
+    } else if (event.data == YT.PlayerState.ENDED) {
+      playNext();
+    }
+  }
+
+</script>
+
+</body>

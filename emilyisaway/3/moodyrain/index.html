@@ -1,0 +1,55 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR">
+
+<head>
+<meta charset="utf-8" />
+<title>MoodyRain.com</title>
+
+<link href="https://fonts.googleapis.com/css?family=Play:400,700" rel="stylesheet"> 
+<link rel="stylesheet" type="text/css" href="./css/style.css"/>
+<link rel="shortcut icon" type="image/x-icon" href="./css/favicon.png"/> 
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=0.5, maximum-scale=0.75, user-scalable=yes"/>
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@emerz35">
+<meta name="twitter:creator" content="@KyleSeeley23">
+<meta name="twitter:title" content="Moody Rain">
+<meta name="twitter:description" content="Add gentle rain to your environment. Enhance your music. Sleep better. Relax.">
+<meta name="twitter:image" content="https://kaua0f0m.github.io/emilyisaway/3/moodyrain/css/moody_card.png">
+
+</head>
+<body>
+	<div class="background"></div>
+	<div class="tag logo">
+		<p>MOODY RAIN</p>
+	</div>
+	<div class="tag com">
+		<p>.COM</p>
+	</div>
+	<div class="tag play">
+		<button id="button" class="play" onclick="playAudio()"></button>
+		<audio id="player" loop="loop"><source src="audio.m4a" type="audio/mp4">
+			<source src="track.ogg" type="audio/ogg">
+			<source src="track.mp3" type="audio/mpeg">
+		</audio>
+		<script>
+			var rain = document.getElementById('player');
+			function playAudio() {
+				if (rain.paused) {
+					rain.play();
+					button.className = "";
+					button.className = "pause";
+				} else {
+					rain.pause();
+					button.className = "";
+					button.className = "play";
+				}
+			}
+		</script>
+	</div>
+	<div class="tag content">
+		<p>ADICIONE UMA CHUVA SUAVE AO SEU AMBIENTE.<br>REALCE SUA MÚSICA. DURMA MELHOR. RELAXE.</p>
+	</div>
+</body>

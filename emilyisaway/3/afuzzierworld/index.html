@@ -1,0 +1,88 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR">
+
+<head>
+<meta charset="utf-8" />
+<title>A Fuzzier World</title>
+
+<link href='https://fonts.googleapis.com/css?family=Autour+One' rel='stylesheet' type='text/css'>
+<link rel="stylesheet" type="text/css" href="./css/style.css"/>
+<link rel="shortcut icon" type="image/x-icon" href="./css/favicon.ico"/> 
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<script>
+	var index = 0;
+	var comics = [
+		'./comics/wishbone.html',
+		'./comics/point.html',
+		'./comics/pink.html',
+		'./comics/finn.html',
+		'./comics/soothsayer.html',
+		'./comics/cops.html',
+		'./comics/wail.html',
+		'./comics/alwayslovehim.html',
+		'./comics/admonish.html',
+		'./comics/vista.html',
+		'./comics/apocalypse.html',
+		'./comics/softerworld.html',
+	];
+
+	function loadComic() {
+		$('#combox').load(comics[index]);
+	};
+
+	$(document).ready(function() {
+    	document.getElementById("next_button").onclick = function () {
+			index++;
+			if(index >= comics.length) {
+				index = 0;
+			}
+			loadComic();
+		};
+
+		document.getElementById("back_button").onclick = function () {
+			index--;
+			if(index < 0) {
+				index = comics.length - 1;
+			}
+			loadComic();
+		};
+
+		loadComic();
+	});
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=0.5, maximum-scale=0.75, user-scalable=yes"/>
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@emerz35">
+<meta name="twitter:creator" content="@KyleSeeley23">
+<meta name="twitter:title" content="A Fuzzier World is every Friday">
+<meta name="twitter:description" content="It's 2008 and AIM is Dead. Better sign up for this Facenook thing everyone's talking about.">
+<meta name="twitter:image" content="https://kaua0f0m.github.io/emilyisaway/3/afuzzierworld/css/fuzzier_card.png">
+<style id="ajustes-pt">
+#share_nav,#next_button,#back_button{white-space:nowrap;}
+</style>
+</head>
+<body>
+	<div class="container" id="cont">
+		<div class="top_box">
+			<img src="./css/banner.jpg" width="774" height="96"/>
+			<img src="./css/bottom_border.png" style="margin-top:-4px"/>
+		</div>
+		<img src="./css/top_border.png"/>
+		<div class="comic_box" id="combox"></div>
+		<script>
+    		loadComic();
+  		</script>
+
+		<div class = "tag" id="comic_title">a fuzzier world</div>
+		<div class = "tag" id="comic_nav">arquivo / sobre / loja / nossos outros projetos / busca</div>
+		<div class = "tag" id="share_nav">divulgar:</div>
+
+		<div class="tag butt" id="back_button">&lt; voltar</div>
+		<div class="tag butt" id="next_button">próx. &gt;</div>
+		<a href="https://kaua0f0m.github.io/emilyisaway/3/dugg/"><div class="tag butt" id="share_button"><img src="./css/dugg.png" width="24"/> dugg</div></a>
+	</div>
+
+	<a href="https://www.asofterworld.com/"><div class="source_header"><div class="source_text">ver<br>original</div></div></a>
+</body>
