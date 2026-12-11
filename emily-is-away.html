@@ -788,7 +788,7 @@
 </script>
 <script>
 /* ===== Emily is Away <3 ===== */
-const TRES_LANCADO = false;   // lançar = trocar para true (troca o "Em breve" pelo botão de baixar)
+const TRES_LANCADO = true;   // lançar = trocar para true (troca o "Em breve" pelo botão de baixar)
 document.querySelectorAll('#mac [data-breve]').forEach(e => e.hidden = TRES_LANCADO);
 document.querySelectorAll('#mac [data-lancado]').forEach(e => e.hidden = !TRES_LANCADO);
 document.querySelectorAll('.conta[href="#tres"] small').forEach(s => { if (TRES_LANCADO){ s.textContent = '2008 · tradução disponível'; s.closest('.conta').classList.remove('breve'); } });
