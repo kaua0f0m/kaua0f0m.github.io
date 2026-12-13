@@ -218,19 +218,19 @@
   const list = $('projetos'), ROWS = [];
   // extras do cartão: série, logo, fundo (só cenário, sem personagem), ClassInd da Steam Brasil (DEJUS, dez/2026; Hush Hush fica 18 pelo conteúdo +18 da página, a Steam dá 16 ao jogo base; HuniePop 2 não tem lá) e data da página
   const EX = {
-    jackbox:{serie:'Jackbox Party Pack', logo:'jackbox/jbg-logo-horizontal.png', bg:'jackbox/job-fundo.webp', ci:'14', data:'2026-12-11'},
+    jackbox:{serie:'7, 8, 9 e 11 já disponíveis', logo:'jackbox/jbg-logo-horizontal.png', bg:'jackbox/job-fundo.webp', ci:'14', data:'2026-12-11'},
     unbeatable:{logo:'unbeatable/logo.png', ci:'12', data:'2026-11-19'},
-    katamari:{serie:'Katamari', logo:'katamari/logo.png', ci:'L', data:'2026-11-19'},
-    wlk:{serie:'Katamari', logo:'we-love-katamari/logo.webp', ci:'L', data:'2026-12-01'},
+    katamari:{logo:'katamari/logo.png', ci:'L', data:'2026-11-19'},
+    wlk:{logo:'we-love-katamari/logo.webp', ci:'L', data:'2026-12-01'},
     date:{logo:'date-everything/logo.png', ci:'14', data:'2026-11-19'},
     hush:{logo:'hush-hush/logo.webp', bg:'hush-hush/praia_tarde.jpg', ci:'18', data:'2026-11-19'},
     hunie2:{logo:'huniepop-2/logo.webp', ci:'18', data:'2026-11-19'},
-    emily:{serie:'Emily is Away', logo:'emily-is-away/aim_logo.png', bg:'emily-is-away/fundo.jpg', ci:'14', data:'2026-12-01'},
+    emily:{serie:'1, 2 e 3 já disponíveis', logo:'emily-is-away/aim_logo.png', bg:'emily-is-away/fundo.jpg', ci:'14', data:'2026-12-01'},
     monster:{logo:'monster-prom/logo.png', ci:'18', data:'2026-12-01'},
     niko:{logo:'here-comes-niko/logo.webp', ci:'L', data:'2026-11-26'},
     murder:{logo:'murder-by-numbers/logo.webp', bg:'murder-by-numbers/ferro_velho.jpg', ci:'14', data:'2026-12-01'},
     duck9:{logo:'duck-life-9/logo.webp', bg:'duck-life-9/ceu.jpg', ci:'L', data:'2026-12-02'},
-    kindergarten:{serie:'Kindergarten', logo:'kindergarten/logo1.png', bg:'kindergarten/fundo1.png', ci:'18', data:'2026-12-12'},
+    kindergarten:{serie:'1, 2 e 3 já disponíveis', logo:'kindergarten/logo1.png', bg:'kindergarten/fundo1.png', ci:'18', data:'2026-12-12'},
     voxstage:{logo:"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2210%203%2090%2086%22%20color%3D%22%23d4fb69%22%3E%3Cg%20transform%3D%22translate%28-3.5%20-12%29%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M26%2049L39%2078L52%2049%22/%3E%3Cpath%20d%3D%22M66%2049L84%2078M84%2049L66%2078%22/%3E%3C/g%3E%3Cg%20fill%3D%22currentColor%22%3E%3Ccircle%20cx%3D%2254%22%20cy%3D%2224%22%20r%3D%221.8%22%20opacity%3D%22.2%22/%3E%3Ccircle%20cx%3D%2261%22%20cy%3D%2224%22%20r%3D%222.3%22%20opacity%3D%22.4%22/%3E%3Ccircle%20cx%3D%2268%22%20cy%3D%2228%22%20r%3D%222.8%22%20opacity%3D%22.65%22/%3E%3Ccircle%20cx%3D%2275%22%20cy%3D%2235%22%20r%3D%224.5%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E", tema:'vox'},   // logo e materiais da própria página do VoxStage
     legado:{marca:'legado', ico:'cartucho'}, labs:{marca:'labs', ico:'engrenagem'},   // marca escrita na fonte do site, como o kauã. do topo
   };
@@ -256,7 +256,7 @@
     a.innerHTML = `<span class="tela" aria-hidden="true"><canvas class="ico"></canvas></span><span class="nm">${p.name}</span>
       <span class="pop" aria-hidden="true">${ex.bg ? `<span class="bg" style="background-image:url('${ex.bg}')"></span>` : ''}
         ${ex.logo ? `<span class="lg" style="background-image:url('${ex.logo}')"></span>` : ''}${ex.marca ? `<span class="marca">${ex.ico ? `<span class="mi">${ICO[ex.ico]}</span>` : ''}<span>${ex.marca}<i>.</i></span></span>` : ''}
-        ${ex.serie ? `<span class="serie mono">série · ${ex.serie}</span>` : ''}<span class="tl">${curta(p, pai)}</span>
+        ${ex.serie ? `<span class="serie mono">série: ${ex.serie}</span>` : ''}<span class="tl">${curta(p, pai)}</span>
         <span class="bd mono">${ex.ci && ex.ci !== 'x' ? `<b class="ci ci-${ex.ci}" title="Classificação indicativa">${ex.ci}</b>` : ''}${p.ai ? `<span class="ia">${iaTxt(p.ai)}</span>` : ''}${p.tags.filter(t => t !== '+18').map(t => `<span>${t}</span>`).join('')}</span>
       </span>`;
     if (ex.tema) a.querySelector('.pop').classList.add(ex.tema);
