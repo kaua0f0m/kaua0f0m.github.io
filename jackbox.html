@@ -158,6 +158,9 @@
   .info ol, .info ul{list-style:none}
   .info .passos{counter-reset:s}
   .info .passos li{counter-increment:s; position:relative; padding:9px 0 9px 32px; border-bottom:1px solid #5d5d5d}
+  .info .cred{margin:6px 0 14px; font-size:13px; line-height:1.4}
+  .info .cred dt{color:#9a9a9a; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; margin-top:8px}
+  .info .cred dd{margin:2px 0 0}
   .info .passos li::before{content:counter(s); position:absolute; left:0; top:9px; width:22px; height:22px; border-radius:50%; background:#2b2b2b; display:grid; place-items:center; font-size:12px; font-weight:900}
   .info .lista li{padding:8px 0 8px 18px; position:relative; border-bottom:1px solid #5d5d5d; font-size:14px}
   .info .lista li::before{content:"•"; position:absolute; left:2px}
@@ -270,6 +273,15 @@
    Para um pacote novo (11, 12…), copie um bloco e ponha as artes em jackbox/
    (k-fundo.webp, k-logo.webp e packN.webp), tiradas do Jackbox Megapicker.
    ====================================================================== */
+/* créditos da tradução oficial do TMP2, tirados do Credits_loc.html do The Jackbox Party Starter */
+const CRED_TMP2 = [
+  ['Redação e tradução', 'André Rosa, Flávia Assis, Gabriel Rios Borges, Marília Babberg Catapano, Michel Teixeira e Yuri Riccaldone'],
+  ['Gerência de projeto de localização', 'Michel Teixeira e André Rosa'],
+  ['Direção de voz', 'Marco Nepomuceno'],
+  ['Gravação', 'Rockets Audio'],
+  ['Apresentador', 'Pierre Bittencourt'],
+  ['Música dos créditos', 'letra de Gabriel Rios Borges, adaptação de Raphael Gazal, voz de Sergio Vedder'],
+];
 const PACKS = [
   { n:'8', nome:'The Jackbox Party Pack 8', status:'disponivel', appid:1552350, repo:'jackbox-party-pack-8-ptbr', instalador:'exe', versao:'18/11/2026', c:'#13806f', amostras:true,
     lead:'Os cinco jogos do pacote traduzidos e abrasileirados. Onde a piada dependia de trocadilho em inglês ou de referência americana demais, entrou uma nova, daqui: novela, futebol, padaria, festa junina.',
@@ -345,7 +357,7 @@ const PACKS = [
   { n:'6', nome:'The Jackbox Party Pack 6', status:'breve', appid:1005300, repo:'jackbox-party-pack-6-ptbr', instalador:'exe', c:'#2e2a24',
     lead:'Trivia Murder Party 2, Role Models e mais três jogos, traduzidos para o português do Brasil.',
     jogos:[
-      {k:'tmp2', id:'pp6-tmp2', nome:'Trivia Murder Party 2', j:'1 a 8', tr:'perguntas, minijogos, rodada final', nota:'O Trivia Murder Party 2 também já existe em português oficial, com dublagem, no The Jackbox Party Starter. Esta tradução usa o texto oficial e completa as perguntas que o Starter não tem.', d:'Trivia num hotel macabro: quem erra enfrenta minijogos para sobreviver.'},
+      {k:'tmp2', id:'pp6-tmp2', cred:CRED_TMP2, nome:'Trivia Murder Party 2', j:'1 a 8', tr:'perguntas, minijogos, rodada final', nota:'O Trivia Murder Party 2 também já existe em português oficial, com dublagem, no The Jackbox Party Starter. Esta tradução usa o texto oficial e completa as perguntas que o Starter não tem.', d:'Trivia num hotel macabro: quem erra enfrenta minijogos para sobreviver.'},
       {k:'role', nome:'Role Models', j:'3 a 6', tr:'perguntas, papéis, análises', d:'O grupo decide quem é quem em cada tema, como qual amigo seria o vilão do filme, e o jogo analisa o resultado.'},
       {k:'joke', nome:'Joke Boat', j:'3 a 8', tr:'temas, piadas para completar, interface', d:'Num cruzeiro, você monta piadas a partir de palavras que a sala escreveu e se apresenta no palco.'},
       {k:'dict', nome:'Dictionarium', j:'3 a 8', tr:'palavras inventadas, definições, sinônimos', d:'Você inventa a definição de uma palavra que não existe, e a sala vota na melhor.'},
@@ -373,7 +385,7 @@ const PACKS = [
     lead:'Três jogos clássicos atualizados, com voz, legendas e até as músicas dos créditos em português do Brasil, feitos pela própria Jackbox.',
     jogos:[
       {k:'quip', id:'starter-quip', nome:'Quiplash 3', j:'3 a 8', d:'Duas pessoas respondem à mesma pergunta e o resto da sala vota na resposta mais engraçada.'},
-      {k:'tmp2',  nome:'Trivia Murder Party 2', d:'Trivia num hotel macabro: quem erra enfrenta minijogos para sobreviver.'},
+      {k:'tmp2',  cred:CRED_TMP2, nome:'Trivia Murder Party 2', d:'Trivia num hotel macabro: quem erra enfrenta minijogos para sobreviver.'},
       {k:'teeko', nome:'Tee K.O.', desenho:true, d:'Você desenha e escreve frases, e a sala monta camisetas que se enfrentam na votação.'},
     ] },
   { n:'naughty', nome:'The Jackbox Naughty Pack', status:'oficial', appid:2652000, c:'#0d1730', adulto:true,
@@ -536,6 +548,7 @@ function abreJogo(k, origem){
       ${g.tr ? `<p><b>O que está traduzido:</b> ${g.tr}.</p>` : ''}
       ${g.p.status === 'oficial' ? '<p>Esse já vem em português do Brasil, com dublagem, direto da Jackbox. É só escolher o idioma no jogo.</p>' : ''}
       ${g.nota ? `<div class="alerta"><b>Ah, e…</b>${g.nota}</div>` : ''}
+      ${g.cred ? `<h4>${g.p.status === 'oficial' ? 'Créditos da tradução' : 'Créditos da tradução oficial'}</h4><dl class="cred">${g.cred.map(([f, q]) => `<dt>${f}</dt><dd>${q}</dd>`).join('')}</dl>` : ''}
       ${g.p.amostras && G[a] ? `<h4>Trecho da tradução</h4><div class="say" id="say"></div>` : ''}
       <p class="rot">Está no</p>
       <a href="#pp${g.p.n}" class="pk-link" data-pack="${g.p.n}"><img src="jackbox/pack${g.p.n}.webp" alt="${g.p.nome}: ver instalação"></a>
