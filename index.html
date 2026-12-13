@@ -217,10 +217,10 @@
   const list = $('projetos'), ROWS = [];
   // extras do cartão: série, logo, fundo (só cenário, sem personagem), ClassInd da Steam Brasil (DEJUS, dez/2026; Hush Hush fica 18 pelo conteúdo +18 da página, a Steam dá 16 ao jogo base; HuniePop 2 não tem lá) e data da página
   const EX = {
-    jackbox:{serie:'Jackbox', logo:'jackbox/jbg-logo-horizontal.png', bg:'jackbox/job-fundo.webp', ci:'14', data:'2026-12-11'},
+    jackbox:{logo:'jackbox/jbg-logo-horizontal.png', bg:'jackbox/job-fundo.webp', ci:'14', data:'2026-12-11'},
     unbeatable:{logo:'unbeatable/logo.png', ci:'12', data:'2026-11-19'},
-    katamari:{serie:'Katamari', logo:'katamari/logo.png', ci:'L', data:'2026-11-19'},
-    wlk:{serie:'Katamari', logo:'we-love-katamari/logo.webp', ci:'L', data:'2026-12-01'},
+    katamari:{logo:'katamari/logo.png', ci:'L', data:'2026-11-19'},
+    wlk:{logo:'we-love-katamari/logo.webp', ci:'L', data:'2026-12-01'},
     date:{logo:'date-everything/logo.png', ci:'14', data:'2026-11-19'},
     hush:{logo:'hush-hush/logo.webp', bg:'hush-hush/praia_tarde.jpg', ci:'18', data:'2026-11-19'},
     hunie2:{logo:'huniepop-2/logo.webp', ci:'18', data:'2026-11-19'},
@@ -265,11 +265,11 @@
   }
 
   // filtros
-  const F = {serie:'todas', ia:'todas', idade:'todas', ordem:'lancamento'};   // por padrão aparece tudo, +18 incluído
+  const F = {ia:'todas', idade:'todas', ordem:'lancamento'};   // por padrão aparece tudo, +18 incluído
   const IDADE = {L:0, '10':10, '12':12, '14':14, '16':16, '18':18};
   const IAS = [...new Set(TRAD.map(o => o.p.ai).filter(Boolean))];
-  const OPC = {serie:[['todas','Todas'],['Jackbox','Jackbox'],['Katamari','Katamari']], ia:[['todas','Todas'], ...IAS.map(x => [x, x])], idade:[['todas','Todas'],['16','até 16'],['14','até 14'],['12','até 12'],['10','até 10'],['L','Livre']], ordem:[['lancamento','Lançamento'],['az','A–Z']]};
-  const NOMES = {serie:'Série', ia:'IA', idade:'Classificação', ordem:'Ordem'};
+  const OPC = {ia:[['todas','Todas'], ...IAS.map(x => [x, x])], idade:[['todas','Todas'],['16','até 16'],['14','até 14'],['12','até 12'],['10','até 10'],['L','Livre']], ordem:[['lancamento','Lançamento'],['az','A–Z']]};
+  const NOMES = {ia:'IA', idade:'Classificação', ordem:'Ordem'};
   list.innerHTML = `<div class="barra"><h2 class="mono"><b>Traduções &amp; mods</b> · <span id="conta"></span></h2>
     <details class="filtros mono"><summary>Filtros <span class="n" id="nf" hidden></span> ▾</summary><div class="menu">
     ${Object.keys(OPC).map(k => `<div><p>${NOMES[k]}</p><div class="chips" data-k="${k}">${OPC[k].map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${F[k] === v}">${t}</button>`).join('')}</div></div>`).join('')}
@@ -280,14 +280,14 @@
   OUTROS.forEach(o => { o.el = tile(o); ROWS.push({el:o.el, p:o.p, item:B.byId['p-' + o.p.key]}); grade2.appendChild(o.el); });
 
   function aplicar(){
-    let vis = TRAD.filter(o => (F.serie === 'todas' || (EX[o.p.key] || {}).serie === F.serie) && (F.ia === 'todas' || o.p.ai === F.ia)
+    let vis = TRAD.filter(o => (F.ia === 'todas' || o.p.ai === F.ia)
       && (F.idade === 'todas' || !(o.p.key in EX) || EX[o.p.key].ci === 'x' || IDADE[EX[o.p.key].ci] <= IDADE[F.idade]));   // sem classificação ainda: continua visível
     vis = F.ordem === 'az' ? vis.sort((a, b) => a.p.name.localeCompare(b.p.name, 'pt'))
                            : vis.sort((a, b) => ((EX[b.p.key] || {}).data || '').localeCompare((EX[a.p.key] || {}).data || '') || a.i - b.i);
     grade.replaceChildren(...vis.map(o => o.el));
     if (!vis.length) grade.innerHTML = '<p class="vazio mono">nada com esses filtros</p>';
     $('conta').textContent = vis.length + (vis.length === 1 ? ' jogo' : ' jogos');
-    const at = ['serie', 'ia', 'idade'].filter(k => F[k] !== 'todas');
+    const at = ['ia', 'idade'].filter(k => F[k] !== 'todas');
     $('nf').hidden = !at.length; $('nf').textContent = at.length;
     $('ativos').innerHTML = at.map(k => `<button type="button" data-k="${k}">${NOMES[k]}: ${OPC[k].find(o => o[0] === F[k])[1]}</button>`).join('');
     list.querySelectorAll('.chips button').forEach(b => b.setAttribute('aria-pressed', F[b.parentNode.dataset.k] === b.dataset.v));
