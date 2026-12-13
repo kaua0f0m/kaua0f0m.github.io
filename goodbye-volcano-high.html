@@ -66,6 +66,21 @@
   .baixar:hover{outline:3px solid #fff; outline-offset:4px; box-shadow:0 0 0 9px rgba(120,99,241,.55)}
   .baixar[aria-disabled="true"]:hover{outline:0; box-shadow:none}
   .baixar[aria-disabled="true"]{opacity:.55; cursor:default; filter:none}
+  .baixar.avisado{background:var(--creme)}
+
+  /* aviso do francês: o mesmo cartão do aviso +18 das outras páginas (selo, título, texto e botões), só que preso ao botão de baixar,
+     sem escurecer a página. O primeiro clique em Baixar abre o aviso; o segundo baixa. */
+  .area-baixar{position:relative}
+  .aviso-fr{position:absolute; left:0; top:calc(100% + 12px); z-index:20; width:min(440px, calc(100vw - 52px)); background:#fff; color:var(--ameixa); border-radius:22px; padding:18px 20px 16px; text-align:center; box-shadow:0 18px 40px -12px rgba(0,0,0,.75)}
+  .aviso-fr::before{content:""; position:absolute; left:42px; top:-9px; width:18px; height:18px; background:#fff; transform:rotate(45deg); border-radius:3px}
+  .aviso-fr .selo{display:inline-grid; place-items:center; width:52px; height:52px; border-radius:14px; background:var(--vermelho); color:var(--creme); font:600 21px "Proxima Soft Cond", sans-serif; letter-spacing:.04em; margin-bottom:4px}
+  .aviso-fr h3{font:600 23px/1.15 "Proxima Soft Cond", sans-serif}
+  .aviso-fr p{margin-top:8px; font-size:15.5px; line-height:1.45}
+  .aviso-fr .bts{display:flex; justify-content:center; margin-top:12px}
+  .aviso-fr .ok{font:600 17px "Proxima Soft Cond", sans-serif; color:#fff; background:var(--roxo); border:0; border-radius:999px; padding:8px 22px; cursor:pointer}
+  .aviso-fr .ok:hover, .aviso-fr .ok:focus-visible{outline:3px solid var(--roxo); outline-offset:3px}
+  .debug{font:inherit; color:var(--muted); background:none; border:1px dashed rgba(255,255,255,.4); border-radius:6px; padding:2px 8px; cursor:pointer; margin-right:12px}
+  .debug:hover{color:#fff; border-color:#fff}
   .nota{font-size:15px; color:var(--muted); margin-top:8px}
   .passos{margin:12px 0 0 22px} .passos li{margin:5px 0}
   .ficha{display:flex; align-items:center; gap:8px; font-size:15px; color:var(--muted); margin-top:14px}
@@ -134,10 +149,19 @@
   <div>
     <h2>Instalar</h2>
     <div>
-      <span data-breve><a class="baixar" aria-disabled="true">Em breve</a>
-        <p class="nota">A tradução está feita. Falta revisar algumas falas e testar dentro do jogo.</p></span>
-      <span data-lancado hidden><a class="baixar" href="https://github.com/kaua0f0m/goodbye-volcano-high-ptbr/releases/latest" target="_blank" rel="noopener">Baixar a tradução</a>
-        <p class="nota">Achou texto cortado ou estranho? <a href="https://github.com/kaua0f0m/goodbye-volcano-high-ptbr/issues" target="_blank" rel="noopener">Abra uma issue</a> dizendo onde foi.</p></span>
+      <div class="area-baixar">
+        <span data-breve><a class="baixar" aria-disabled="true">Em breve</a></span>
+        <span data-lancado hidden><a class="baixar" id="baixar" href="https://github.com/kaua0f0m/goodbye-volcano-high-ptbr/releases/latest" target="_blank" rel="noopener">Baixar a tradução</a></span>
+        <div class="aviso-fr" id="aviso-fr" role="dialog" aria-labelledby="aviso-fr-t" hidden>
+          <span class="selo" aria-hidden="true">FR</span>
+          <h3 id="aviso-fr-t">Esta tradução fica no lugar do francês</h3>
+          <p>Diferente das outras traduções do site, esta não substitui o inglês: trocar o inglês dava erros no jogo. Depois de instalar, escolha <b>Português (BR)</b> em Configurações → Idioma.</p>
+          <p>Clique em <b>Baixar a tradução</b> de novo para baixar.</p>
+          <div class="bts"><button type="button" class="ok" id="aviso-fr-ok">Entendi</button></div>
+        </div>
+      </div>
+      <p class="nota" data-breve>A tradução está feita. Falta revisar algumas falas e testar dentro do jogo.</p>
+      <p class="nota" data-lancado hidden>Achou texto cortado ou estranho? <a href="https://github.com/kaua0f0m/goodbye-volcano-high-ptbr/issues" target="_blank" rel="noopener">Abra uma issue</a> dizendo onde foi.</p>
       <ol class="passos">
         <li>Baixe o <code>.zip</code> e extraia.</li>
         <li>Feche o jogo, abra o <code>Instalar-GoodbyeVolcanoHigh-PTBR.exe</code> e escolha <code>1</code> (Instalar).</li>
@@ -187,7 +211,7 @@
 
 <footer>
   <span>Tradução de fãs, sem fins lucrativos e sem vínculo com a KO_OP · feito com IA (Claude Code)</span>
-  <a href="index.html#projetos">voltar aos projetos</a>
+  <span><button type="button" class="debug" id="debug-fr" title="Esquece que o aviso já foi visto e mostra de novo">debug: aviso do francês</button><a href="index.html#projetos">voltar aos projetos</a></span>
 </footer>
 
 <script>
@@ -198,6 +222,18 @@
   document.querySelectorAll('[data-lancado]').forEach(e => e.hidden = !LANCADO);
   const est = document.getElementById('estado');
   if (LANCADO){ est.textContent = 'tradução disponível'; est.classList.add('ok'); }
+
+  /* ===== aviso do francês: o primeiro clique em Baixar só mostra o aviso; o segundo baixa ===== */
+  const aviso = document.getElementById('aviso-fr'), baixar = document.getElementById('baixar');
+  let avisado = false;
+  const abre = () => { aviso.hidden = false; document.getElementById('aviso-fr-ok').focus({preventScroll:true}); };
+  const fecha = () => { aviso.hidden = true; };
+  baixar.addEventListener('click', e => { if (avisado) return; e.preventDefault(); avisado = true; baixar.classList.add('avisado'); abre(); });
+  document.getElementById('aviso-fr-ok').addEventListener('click', () => { fecha(); baixar.focus({preventScroll:true}); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !aviso.hidden) fecha(); });
+  addEventListener('click', e => { if (!aviso.hidden && !aviso.contains(e.target) && e.target !== baixar && e.target.id !== 'debug-fr') fecha(); });
+  document.getElementById('debug-fr').addEventListener('click', () => { avisado = false; baixar.classList.remove('avisado');
+    document.getElementById('instalar').scrollIntoView({block:'center'}); abre(); });
 
   /* ===== a conversa com a LJ que abre o jogo, com o texto da tradução. [nome] vira o emoji do celular do jogo ===== */
   const P = 'goodbye-volcano-high/';
