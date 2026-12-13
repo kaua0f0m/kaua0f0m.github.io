@@ -74,10 +74,8 @@
   .cena{position:relative; aspect-ratio:2 / 1; background:#000 center/cover no-repeat; image-rendering:pixelated; border:4px solid #1d1b22; box-shadow:0 18px 40px -14px rgba(0,0,0,.8); overflow:hidden}
   .hud{position:absolute; left:10px; top:8px; display:flex; gap:10px; font:400 21px "Gamer", monospace; color:#fff; text-shadow:2px 2px 0 #000; letter-spacing:.04em}
   .hud span{background:rgba(0,0,0,.35); padding:0 8px}
-  .palco{position:absolute; inset:0; width:100%; height:100%; image-rendering:pixelated; cursor:default}
-  .palco.mao{cursor:pointer}
+  .palco{position:absolute; inset:0; width:100%; height:100%; image-rendering:pixelated; pointer-events:none}
   @keyframes fala{50%{background-position-x:-40px}}
-  .dica-cena{position:absolute; right:12px; top:10px; font:14px "Trebuchet MS", sans-serif; color:#fff; text-shadow:0 1px 2px #000}
 
   .lead{max-width:760px; margin:22px auto 0; text-align:center; color:#fff; font:400 24px/1.35 "Crayawn"; text-shadow:0 2px 0 #000}
   .grupo{margin-top:26px; scroll-margin-top:16px; display:grid; grid-template-columns:230px minmax(0,1fr); gap:28px; padding:16px 22px}
@@ -126,7 +124,6 @@
     .jogo{padding:12px 10px 24px}
     .topo nav{margin-left:0; width:100%}
     .cena{border-width:3px}
-    .dica-cena{display:none}
     .hud{font-size:17px}
     .creditos li{grid-template-columns:minmax(0,1fr); gap:0}
   }
@@ -224,7 +221,6 @@
       </div>
       <div class="cena" style="background-image:url('kindergarten/${J.fundo}')">
         <div class="hud"><span>${J.dia}</span><span>${J.hora}</span></div>
-        <span class="dica-cena">clique em alguém ou num item da mochila</span>
         <canvas class="palco" width="512" height="256" aria-hidden="true"></canvas>
       </div>
       <p class="lead">${J.lead}</p>
@@ -272,7 +268,7 @@
       const img = new Image(); img.src = `kindergarten/cabecas${c}.png`;
       img.onload = () => { const k = 40 / tam; e.style.backgroundSize = `${img.width * k}px ${img.height * k}px`; e.style.backgroundPosition = `0 ${-i * 40}px`; }; } });
 
-  /* ===== palco: a turma, os adultos e a mochila, com sprites tirados de cada jogo =====
+  /* ===== palco (só decorativo): a turma, os adultos e a mochila, com sprites tirados de cada jogo =====
      palco{n}.png junta as peças; PALCO diz onde cada uma está ([x, y, largura, altura]; gente e bichos têm 2 quadros) */
   const calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const PALCO = {"1":{"gente":[[[0,0,20,20],[21,0,20,20]],[[0,21,20,20],[21,21,20,20]],[[0,42,20,20],[21,42,20,20]],[[0,63,20,20],[21,63,20,20]],[[0,84,20,20],[21,84,20,20]],[[0,105,20,20],[21,105,20,20]],[[0,126,20,20],[21,126,20,20]],[[0,147,20,20],[21,147,20,20]],[[0,168,22,18],[23,168,22,18]],[[0,187,21,21],[22,187,21,21]]],"bichos":[],"itens":[[[0,209,12,14]],[[0,224,14,10]],[[0,235,12,16]],[[0,252,14,11]],[[0,264,16,10]],[[0,275,12,12]],[[0,288,13,10]],[[0,299,10,12]],[[0,312,12,12]],[[0,325,12,16]]]},"2":{"gente":[[[0,0,22,22],[23,0,22,22]],[[0,23,22,22],[23,23,22,22]],[[0,46,22,22],[23,46,22,22]],[[0,69,22,22],[23,69,22,22]],[[0,92,22,22],[23,92,22,22]],[[0,115,22,22],[23,115,22,22]],[[0,138,22,22],[23,138,22,22]],[[0,161,22,22],[23,161,22,22]],[[0,184,23,32],[24,184,23,32]],[[0,217,32,32],[33,217,32,32]],[[0,250,15,17],[16,250,15,17]]],"bichos":[],"itens":[[[0,268,12,14]],[[0,283,12,16]],[[0,300,14,14]],[[0,315,9,8]],[[0,324,16,11]],[[0,336,12,15]],[[0,352,16,13]],[[0,366,12,14]],[[0,381,10,13]],[[0,395,16,15]]]},"3":{"gente":[[[0,0,22,22],[23,0,22,22]],[[0,23,22,22],[23,23,22,22]],[[0,46,22,22],[23,46,22,22]],[[0,69,22,22],[23,69,22,22]],[[0,92,22,22],[23,92,22,22]],[[0,115,22,22],[23,115,22,22]],[[0,138,22,22],[23,138,22,22]],[[0,161,22,22],[23,161,22,22]],[[0,184,24,24],[25,184,24,24]],[[0,209,17,20],[18,209,17,20]]],"bichos":[[[0,230,21,16],[22,230,21,16]],[[0,247,36,16],[37,247,37,17]],[[0,265,12,14],[13,265,12,14]]],"itens":[[[0,280,12,12]],[[0,293,12,12]],[[0,306,14,14]],[[0,321,13,9]],[[0,331,14,12]],[[0,344,14,11]],[[0,356,12,11]],[[0,368,13,12]],[[0,381,10,12]],[[0,394,12,12]]]}};
@@ -291,33 +287,27 @@
     atores.forEach(a => { const [,, w, h] = a.q[0], k = 2; Object.assign(a, {k, w:w*k, h:h*k}); });
     const vao = (496 - atores.reduce((t, a) => t + a.w, 0)) / (atores.length + 1);
     let cx = vao + 8;
-    atores.forEach((a, i) => { Object.assign(a, {x:Math.round(cx), y:CHAO[n] - a.h - (i % 2 ? 6 : 0), t:-9, fase:Math.random()*6}); cx += a.w + vao; });
-    const itens = M.itens.map((q, i) => ({q, x:Math.round(256 - M.itens.length*15 + i*30 + (30 - q[0][2])/2), y:240 - Math.round(q[0][3]/2), t:-9}));
+    atores.forEach((a, i) => { Object.assign(a, {x:Math.round(cx), y:CHAO[n] - a.h - (i % 2 ? 6 : 0), fase:Math.random()*6}); cx += a.w + vao; });
+    const itens = M.itens.map((q, i) => ({q, x:Math.round(256 - M.itens.length*15 + i*30 + (30 - q[0][2])/2), y:240 - Math.round(q[0][3]/2)}));
     let agora = 0, rodando = false;
     function desenha(){
       g.clearRect(0, 0, 512, 256);
       for (const a of atores){
-        const d = agora - a.t, pulo = d < .45 ? Math.sin(d/.45*Math.PI) * 14 : 0;
+        // só os bichos do 3 se mexem: balançam de leve, e o jacaré abre e fecha a boca
         const bob = calma ? 0 : (a.bicho ? Math.round(Math.sin(agora*3 + a.fase)) : 0);
-        const q = a.q[(d < .45 || (a.bicho && a.w > 50 && !calma && Math.sin(agora*2 + a.fase) > .6)) ? 1 : 0];
-        g.fillStyle = 'rgba(0,0,0,.28)'; g.beginPath(); g.ellipse(a.x + a.w/2, CHAO[n] + 2, a.w*.42*(1 - pulo/40), 3, 0, 0, 7); g.fill();
-        g.drawImage(img, q[0], q[1], q[2], q[3], a.x, Math.round(a.y - pulo + bob), a.w, a.h);
+        const q = a.q[a.bicho && a.w > 50 && !calma && Math.sin(agora*2 + a.fase) > .6 ? 1 : 0];
+        g.fillStyle = 'rgba(0,0,0,.28)'; g.beginPath(); g.ellipse(a.x + a.w/2, CHAO[n] + 2, a.w*.42, 3, 0, 0, 7); g.fill();
+        g.drawImage(img, q[0], q[1], q[2], q[3], a.x, a.y + bob, a.w, a.h);
       }
       g.fillStyle = 'rgba(20,18,26,.72)'; g.fillRect(256 - M.itens.length*15 - 6, 226, M.itens.length*30 + 12, 30);
       for (const it of itens){
-        const d = agora - it.t, pulo = d < .5 ? Math.sin(d/.5*Math.PI) * 10 : 0, [x, y, w, h] = it.q[0];
-        g.drawImage(img, x, y, w, h, it.x, Math.round(it.y - pulo), w, h);
+        const [x, y, w, h] = it.q[0];
+        g.drawImage(img, x, y, w, h, it.x, it.y, w, h);
       }
     }
     function laco(ms){ agora = ms/1000; desenha(); if (rodando && !calma && cv.offsetParent) requestAnimationFrame(laco); else rodando = false; }   // para quando o jogo sai da tela
-    const toca = () => { if (!rodando){ rodando = true; requestAnimationFrame(laco); } };
-    const ponto = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 512, (e.clientY - r.top) / r.height * 256]; };
-    const acha = ([px, py]) => itens.find(o => px >= o.x - 4 && px <= o.x + o.q[0][2] + 4 && py >= o.y - 4 && py <= o.y + o.q[0][3] + 4)
-      || atores.find(o => px >= o.x && px <= o.x + o.w && py >= o.y - 4 && py <= CHAO[n] + 4);
-    cv.addEventListener('pointermove', e => cv.classList.toggle('mao', !!acha(ponto(e))));
-    cv.addEventListener('click', e => { const o = acha(ponto(e)); if (!o) return; o.t = performance.now()/1000;
-      if (calma){ agora = o.t; desenha(); setTimeout(() => { agora = o.t + 1; desenha(); }, 450); } else toca(); });
-    img.onload = () => { if (calma) desenha(); };
+    const toca = () => { if (!rodando && bichos.length){ rodando = true; requestAnimationFrame(laco); } };   // sem bichos, desenha uma vez só
+    img.onload = () => { if (cv.offsetParent) desenha(); };
     PALCOS[id] = {comeca(){ if (img.complete) desenha(); toca(); }};
   }
   Object.keys(JOGOS).forEach(preparaPalco);
