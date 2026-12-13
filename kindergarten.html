@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kindergarten — Kauã</title>
 <style>
-  /* Tudo aqui vem dos três jogos: a fonte Crayawn (com os acentos da tradução) e a Gamer, o logo da maçã com a minhoca,
+  /* Tudo aqui vem dos três jogos: a fonte Crayawn (com os acentos da tradução) e a Gamer, o letreiro do 1, a maçã com a minhoca do 2, o logo do 3,
      os pátios, as cabeças dos personagens (com a boca aberta que o jogo usa na fala), a borda desenhada do 1,
-     os painéis em pixel do 2, a caixa arredondada do 3 e o papel de caderno da agenda. */
+     os painéis em pixel do 2, a caixa arredondada do 3 */
   @font-face{font-family:"Crayawn"; src:url("kindergarten/Crayawn.woff2") format("woff2"); font-weight:400 700}
   @font-face{font-family:"Gamer"; src:url("kindergarten/Gamer.woff2") format("woff2"); font-weight:400 700}
   :root{ --tinta:#1d1b22; --muted:#5d5866; --amarelo:#ffe23a; --vermelho:#e8423a; --verde:#3f9e4a; }
@@ -33,9 +33,9 @@
   .escolha{min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:26px; padding:40px 20px 30px; color:#fff}
   body:not(.tela-escolha) .escolha{display:none}
   .marca{display:flex; align-items:center; gap:18px}
-  .marca img{width:110px; height:auto; filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}
-  .marca h1{font-size:clamp(44px, 9vw, 92px); line-height:.95}
-  .marca small{display:block; font:400 clamp(20px, 3.2vw, 30px) "Crayawn"; color:#fff; -webkit-text-stroke:0; text-shadow:0 2px 0 #1d1b22; margin-top:6px}
+  .marca h1{text-align:center}
+  .marca .logo1{display:block; width:min(560px, 86vw); height:auto; filter:drop-shadow(0 4px 0 #1d1b22) drop-shadow(0 0 10px rgba(0,0,0,.5))}
+  .marca small{display:block; font-size:clamp(22px, 3.4vw, 32px); font-weight:400; color:#fff; text-shadow:0 2px 0 #1d1b22; margin-top:4px}
   .ia-tag{display:inline-block; font:13px "Trebuchet MS", sans-serif; color:#d9d4c4; border:1px dashed #a9a290; padding:0 7px; border-radius:3px}
   .saves{list-style:none; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:22px; width:min(1060px, 100%)}
   .save{display:flex; flex-direction:column; gap:8px; height:100%; color:var(--tinta); text-decoration:none; padding:16px 18px 16px; transition:transform .12s}
@@ -56,8 +56,6 @@
   .m2{border:16px solid transparent; border-image:url("kindergarten/painel2.png") 9 fill / 16px stretch; image-rendering:pixelated}
   .m2b{border:16px solid transparent; border-image:url("kindergarten/painel2b.png") 9 fill / 16px stretch; image-rendering:pixelated}
   .m3{border:22px solid transparent; border-image:url("kindergarten/caixa3.png") 64 fill / 22px stretch}
-  .papel{background:#fbfbf7 url("kindergarten/papel.png") 0 0/64px 64px; image-rendering:pixelated}
-  .m1.papel{background:#fbfbf7 url("kindergarten/papel.png") 0 0/64px 64px padding-box}
 
   /* ---------- tela de cada jogo ---------- */
   .jogo{display:none; max-width:1120px; margin:0 auto; padding:18px 20px 30px}
@@ -65,9 +63,10 @@
   .topo{display:flex; align-items:center; gap:14px; flex-wrap:wrap; color:#fff; margin-bottom:14px}
   .topo a.ini{display:flex; align-items:center; gap:10px; color:#fff; text-decoration:none}
   .topo a.ini img{width:46px}
-  .topo a.ini img.logo3{width:auto}
+  .topo a.ini img.logo-jogo{width:auto}
+  .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
   .topo .nome{font-size:clamp(30px, 5vw, 46px); line-height:1}
-  .topo .logo3{height:clamp(40px, 7vw, 64px); width:auto}
+  .topo .logo-jogo{height:clamp(36px, 6vw, 56px); width:auto; filter:drop-shadow(0 3px 0 #1d1b22)}
   .topo nav{margin-left:auto; display:flex; gap:16px; flex-wrap:wrap}
   .topo nav a{color:#fff; font:400 21px "Crayawn"; text-decoration:none; text-shadow:0 2px 0 #000}
   .topo nav a:hover{color:var(--amarelo)}
@@ -94,27 +93,27 @@
   .opcoes .sys{font:italic 15px "Trebuchet MS", sans-serif; color:var(--muted)}
   .dica-cena{position:absolute; right:12px; top:10px; font:14px "Trebuchet MS", sans-serif; color:#fff; text-shadow:0 1px 2px #000}
 
-  .mesa{display:grid; grid-template-columns:minmax(0, 1.05fr) minmax(0, 1fr); gap:22px; margin-top:24px; align-items:start}
-  .bloco{padding:14px 18px 16px}
-  .bloco h2{font:400 30px/1.1 "Crayawn"; margin-bottom:6px}
-  .bloco h2 img{width:26px; vertical-align:-3px; margin-right:6px}
-  .bloco h3{font:400 23px "Crayawn"; margin:14px 0 2px}
-  .bloco p{margin-top:8px}
-  .bloco ol{margin:8px 0 0 22px} .bloco li{margin:3px 0}
-  .lista{list-style:none; margin-top:6px}
-  .lista li{padding:5px 0 5px 30px; position:relative}
-  .lista li::before{content:""; position:absolute; left:0; top:6px; width:22px; height:22px; background:url("kindergarten/check.png") center/contain no-repeat}
-  .baixar{display:inline-flex; align-items:center; gap:10px; margin-top:10px; font:400 26px "Crayawn"; color:#fff; text-decoration:none; background:var(--vermelho); border:3px solid #1d1b22; padding:6px 20px 4px; box-shadow:0 4px 0 #1d1b22; cursor:pointer}
-  .baixar img{width:26px}
+  .lead{max-width:760px; margin:22px auto 0; text-align:center; color:#fff; font:400 24px/1.35 "Crayawn"; text-shadow:0 2px 0 #000}
+  .grupo{margin-top:26px; scroll-margin-top:16px; display:grid; grid-template-columns:230px minmax(0,1fr); gap:28px; padding:16px 22px}
+  .grupo h2{font:400 32px/1.05 "Crayawn"; display:flex; flex-direction:column; gap:8px; align-items:flex-start}
+  .grupo h2 img{width:36px}
+  .grupo h2 .turma{margin-top:4px}
+  .passos{margin:12px 0 0 22px} .passos li{margin:4px 0}
+  .nota{font-size:15px; color:var(--muted); margin-top:8px}
+  .ficha{font-size:14px; color:var(--muted); margin-top:12px}
+  pre{font:14px Consolas, "Lucida Console", monospace; background:#f3f0e4; border:1px solid #cfc8b0; padding:8px 10px; margin-top:8px; overflow-x:auto}
+  .lista{list-style:none}
+  .lista li{padding:6px 0 6px 32px; position:relative}
+  .lista li + li{border-top:2px dashed rgba(29,27,34,.18)}
+  .lista li::before{content:""; position:absolute; left:0; top:8px; width:22px; height:22px; background:url("kindergarten/maca.png") center/contain no-repeat}
+  .baixar{display:inline-flex; align-items:center; gap:10px; font:400 26px "Crayawn"; color:#fff; text-decoration:none; background:var(--vermelho); border:3px solid #1d1b22; padding:6px 20px 4px; box-shadow:0 4px 0 #1d1b22; cursor:pointer}
   .baixar:hover{filter:brightness(1.08)}
   .baixar[aria-disabled="true"]{background:#d9d4c4; color:#6a6458; cursor:default; filter:none}
-  .ficha{display:grid; grid-template-columns:auto 1fr; gap:3px 12px; font-size:15px; margin-top:12px}
-  .ficha dt{color:var(--muted)}
-  .ci{display:inline-grid; place-items:center; width:26px; height:26px; border-radius:4px; background:#1d1b22; color:#fff; font:700 14px/1 "Trebuchet MS", sans-serif; margin-right:6px; vertical-align:middle}
-  .ci-18{background:#1d1b22}
-  .aviso{background:#fff4c9; border:2px dashed #c79a2a; padding:8px 10px; font-size:14px; margin-top:10px}
-  .creditos{display:grid; grid-template-columns:120px 1fr; gap:3px 12px; font-size:15px; margin-top:6px}
-  .creditos span:nth-child(odd){color:var(--muted)}
+  .ci{display:inline-grid; place-items:center; width:22px; height:22px; border-radius:4px; background:#1d1b22; color:#fff; font:700 12px/1 "Trebuchet MS", sans-serif; margin-right:6px; vertical-align:middle}
+  .creditos{list-style:none}
+  .creditos li{display:grid; grid-template-columns:130px 1fr; gap:12px; padding:6px 0}
+  .creditos li + li{border-top:2px dashed rgba(29,27,34,.18)}
+  .creditos span{color:var(--muted)}
 
   footer{max-width:1120px; margin:0 auto; padding:6px 20px 30px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:13px; color:#d9d4c4}
   footer a{color:#fff}
@@ -134,8 +133,10 @@
 
   @media (max-width:900px){
     .saves{grid-template-columns:minmax(0, 1fr); max-width:480px}
-    .marca img{width:74px}
-    .mesa{grid-template-columns:minmax(0, 1fr)}
+    .grupo{grid-template-columns:minmax(0,1fr); gap:10px; padding:10px 12px 12px}
+    .grupo h2{flex-direction:row; flex-wrap:wrap; align-items:center; font-size:28px}
+    .grupo h2 img{width:28px}
+    .lead{font-size:20px; margin-top:16px}
     .jogo{padding:12px 10px 24px}
     .topo nav{margin-left:0; width:100%}
     .cena{aspect-ratio:auto; display:flex; flex-direction:column; border-width:3px}
@@ -146,8 +147,7 @@
     .opcoes button{font-size:19px}
     .hud{font-size:17px}
     .dica-cena{display:none}
-    .bloco{padding:10px 12px 14px}
-    .creditos{grid-template-columns:minmax(0,1fr)}
+    .creditos li{grid-template-columns:minmax(0,1fr); gap:0}
   }
   @media (prefers-reduced-motion:reduce){ .seta, .save:hover .turma i:first-child{animation:none} .save{transition:none} }
 </style>
@@ -157,12 +157,11 @@
 
 <section class="escolha" aria-label="Escolha o jogo">
   <div class="marca">
-    <img class="px" src="kindergarten/logo.png" alt="">
-    <h1 class="crayon letreiro">Kindergarten<small>em português</small></h1>
+    <h1><img class="logo1" src="kindergarten/logo1.png" alt="Kindergarten"><small class="crayon">em português</small></h1>
   </div>
   <span class="ia-tag">feita com Claude Code</span>
   <ul class="saves">
-    <li><a class="save m1 papel" href="#segunda"><span class="dia">Segunda-feira #1</span><b>Kindergarten</b><span class="turma" data-cab="1" data-n="6"></span><span class="estado" data-estado="segunda"></span></a></li>
+    <li><a class="save m1" href="#segunda"><span class="dia">Segunda-feira #1</span><b>Kindergarten</b><span class="turma" data-cab="1" data-n="6"></span><span class="estado" data-estado="segunda"></span></a></li>
     <li><a class="save m2" href="#terca"><span class="dia">Terça-feira #1</span><b>Kindergarten 2</b><span class="turma" data-cab="2" data-n="6"></span><span class="estado" data-estado="terca"></span></a></li>
     <li><a class="save m3" href="#quarta"><span class="dia">Quarta-feira #1</span><b>Kindergarten 3</b><span class="turma" data-cab="3" data-n="6"></span><span class="estado" data-estado="quarta"></span></a></li>
   </ul>
@@ -194,15 +193,14 @@
   /* ===== os três jogos. Falas: texto da tradução; | separa as caixas (o ~ do jogo), [ ] é o trecho em destaque ===== */
   const JOGOS = {
     segunda: {
-      nome:'Kindergarten', dia:'Segunda-feira #1', hora:'Pátio', fundo:'fundo1.png', moldura:'m1', cab:1, logo:null,
+      nome:'Kindergarten', dia:'Segunda-feira #1', hora:'Pátio', fundo:'fundo1.png', moldura:'m1', cab:1, logo:'logo1.png',
       steam:'https://store.steampowered.com/app/589590/Kindergarten/', repo:'https://github.com/kaua0f0m/kindergarten-ptbr',
       app:'589590', depot:'589591', manifest:'4473152082461926354', build:'10444156', ano:'2017', estudio:'Con Man Games e SmashGames',
-      lead:'Você acabou de mudar de escola. A professora odeia criança, o diretor guarda segredos e um aluno, o Billy, sumiu sem deixar rastro. A mesma segunda-feira se repete: a cada volta você faz favores para os colegas, troca itens, descobre mais um pedaço do que acontece ali e tenta sobreviver até o fim da aula.',
+      lead:'A mesma segunda-feira se repete numa escola onde a professora odeia criança, o diretor guarda segredos e o Billy sumiu. A cada volta, você ajuda os colegas e descobre mais um pedaço do que acontece ali.',
       traduzido:[
-        'As conversas com toda a turma e os adultos da escola: Nugget, Cindy, Lily, Monty, Buggs, Jerome, a professora, o diretor, o zelador, a merendeira e o inspetor.',
-        'As cenas roteirizadas, como a Hora da Novidade da professora.',
-        'As missões da agenda, as dicas, os itens e as cartas Monstermon, com os nomes de paródia refeitos em português.',
-        'Os menus e a interface, e as fontes do jogo, que ganharam os acentos que faltavam.',
+        '<b>Todas as conversas</b>, da turma aos adultos da escola, e as cenas como a Hora da Novidade.',
+        '<b>Missões, dicas, itens e cartas Monstermon</b>, com as paródias refeitas em português.',
+        '<b>Menus e fontes.</b> O jogo não tinha acentos, e agora tem.',
       ],
       fala:{quem:'Nugget', inicio:0, nos:{
         0:{f:['Oi, meus amigos me chamam de Nugget...', 'ou chamariam, se eu tivesse algum. Nugget não conhece [amor] nem amizade desde que o Billy sumiu.'], o:[['Eu vou ser seu amigo.', 1], ['O que aconteceu com o Billy?', 19], ['Comigo você não vai ter.', null]]},
@@ -224,12 +222,11 @@
       nome:'Kindergarten 2', dia:'Terça-feira #1', hora:'Pátio', fundo:'fundo2.png', moldura:'m2', cab:2, logo:null,
       steam:'https://store.steampowered.com/app/1067850/Kindergarten_2/', repo:'https://github.com/kaua0f0m/kindergarten-2-ptbr',
       app:'1067850', depot:'1067851', manifest:'9111284029029028489', build:'10648165', ano:'2019', estudio:'Con Man Games',
-      lead:'Depois do que aconteceu na primeira escola, a turma foi transferida para outra, e agora quem se repete é a terça-feira. A escola nova tem uma diretora, uma sala dos inteligentes e uma sala dos burros, um professor de ciências bem suspeito e muito mais gente para ajudar, ou atrapalhar.',
+      lead:'Agora é a terça-feira que se repete, numa escola nova com uma diretora, uma sala dos burros e um professor de ciências bem suspeito.',
       traduzido:[
-        'As conversas com a turma nova e a antiga: Ozzy, Carla, Penny, Ted, Felix, Stevie, Bob, Agnes, Nugget, Cindy, Lily, Monty e companhia.',
-        'As telas de morte com as dicas, o mapa de missões, os nomes das roupas e dos cabelos.',
-        'As cartas Monstermon e o minijogo de cartas, com as regras e as jogadas em português.',
-        'Os menus, a interface e as fontes, inclusive a do minijogo, que não tinha nenhum acento.',
+        '<b>Todas as conversas</b>, com a turma nova e a antiga.',
+        '<b>Telas de morte, roupas, mapa de missões</b> e o minijogo de cartas Monstermon.',
+        '<b>Menus e fontes</b>, inclusive a do minijogo, que não tinha nenhum acento.',
       ],
       fala:{quem:'Nugget', inicio:0, nos:{
         0:{f:['SOCORRO!! Nugget está preeeeeeeeso!'], o:[['Como você foi parar aí embaixo?', 1], ['E o que você quer que eu faça?', 2], ['Isso com certeza não é problema meu.', null]]},
@@ -242,12 +239,11 @@
       nome:'Kindergarten 3', dia:'Quarta-feira #1', hora:'Antes da Aula', fundo:'fundo3.png', moldura:'m3', cab:3, logo:'logo3.png',
       steam:'https://store.steampowered.com/app/2695570/Kindergarten_3/', repo:'https://github.com/kaua0f0m/kindergarten-3-ptbr',
       app:'2695570', depot:'2695571', manifest:'8486506222689465568', build:'21043048', ano:'2025', estudio:'Con Man Games',
-      lead:'Mais uma escola, e agora o dia repetido é a quarta-feira. O diretor sumiu, quem dá as ordens não parece ser diretor de verdade e uma gosma verde está se espalhando pelo pátio. A professora nova só fala rimando, e um jacaré chamado Linda mora no lago.',
+      lead:'A quarta-feira se repete numa escola onde o diretor sumiu e uma gosma verde se espalha pelo pátio. A professora nova só fala rimando.',
       traduzido:[
-        'As conversas com a turma toda: Davey, Emmy, Alice, Austin, Regis, a enfermeira, o Sr. Scippio, a Ms. Applegate e os conhecidos dos outros jogos.',
-        'Os versos da Ms. Lovelett, que fala sempre rimando: na tradução, as rimas continuam rimando.',
-        'As tarefas, as telas de morte, as cartas Monstermon, os menus e os créditos.',
-        'As três fontes do jogo, com os acentos que faltavam.',
+        '<b>Todas as conversas</b>, e a Ms. Lovelett continua falando em rima.',
+        '<b>Tarefas, telas de morte, cartas Monstermon e créditos.</b>',
+        '<b>As três fontes do jogo</b>, com os acentos que faltavam.',
       ],
       fala:{quem:'Nugget', inicio:1, nos:{
         1:{f:['Gosma verde. Gosma verde. Nugget gosta da gosma verde.'], o:[['Hã... o que tá fazendo aí, Nugget?', 4], ['(Deixar ele com a gosma.)', null]]},
@@ -267,11 +263,11 @@
   const main = document.getElementById('jogos');
   for (const [id, J] of Object.entries(JOGOS)){
     const L = LANCADO[id];
-    const titulo = J.logo ? `<img class="logo3" src="kindergarten/${J.logo}" alt="${J.nome}">` : `<span class="nome crayon letreiro">${J.nome}</span>`;
+    const titulo = J.logo ? `<img class="logo-jogo" src="kindergarten/${J.logo}" alt="${J.nome}">` : `<img class="px" src="kindergarten/logo2.png" alt=""><span class="nome crayon letreiro">Kindergarten</span><span class="sr">2</span>`;
     main.insertAdjacentHTML('beforeend', `
     <section class="jogo" id="${id}" aria-label="${J.nome} em português">
       <div class="topo">
-        <a class="ini" href="#" title="Trocar de jogo"><img class="px" src="kindergarten/logo.png" alt="">${titulo}</a>
+        <a class="ini" href="#" title="Trocar de jogo">${titulo}</a>
         <span class="ia-tag">feita com Claude Code</span>
         <nav><a href="#${id}-leia">Leia-me</a><a href="#" class="trocar">trocar de jogo</a><a href="index.html#projetos">voltar aos projetos</a></nav>
       </div>
@@ -284,37 +280,37 @@
           <div class="opcoes"></div>
         </div>
       </div>
-      <div class="mesa">
-        <article class="bloco ${J.moldura} papel" id="${id}-leia">
-          <h2><img class="px" src="kindergarten/maca.png" alt="">${J.nome} em português</h2>
-          <p>${J.lead}</p>
-          <a class="baixar" ${L ? `href="${J.repo}/releases/latest" target="_blank" rel="noopener"` : 'aria-disabled="true"'}><img class="px" src="kindergarten/estrela.png" alt="">${L ? 'Baixar a tradução' : 'Em breve'}</a>
-          <dl class="ficha">
-            <dt>Jogo</dt><dd>${J.estudio}, ${J.ano}</dd>
-            <dt>Classificação</dt><dd><span class="ci ci-18" aria-hidden="true">18</span>Classificação indicativa: 18 anos</dd>
-            <dt>Tradução</dt><dd>${L ? 'disponível' : 'em breve'}</dd>
-          </dl>
-          <h3>Instalação</h3>
-          ${L ? '' : '<p>A tradução está pronta, mas ainda não saiu: falta testar tudo dentro do jogo. Quando sair, é assim:</p>'}
-          <ol><li>Baixe o <code>.zip</code> e extraia.</li><li>Feche o jogo.</li><li>Siga o <code>LEIA-ME</code> do pacote para copiar os arquivos traduzidos para a pasta do jogo.</li><li>Abra o jogo pela Steam.</li></ol>
-          <p>Você precisa do <a href="${J.steam}" target="_blank" rel="noopener">jogo original na Steam</a>. O pacote não traz o jogo, só os arquivos com o texto em português. Para voltar ao inglês, use <i>Propriedades → Arquivos instalados → Verificar integridade</i> na Steam.</p>
-          <h3>Se o jogo atualizar</h3>
-          <p>A tradução foi feita para a build <code>${J.build}</code> da Steam. Se uma atualização mudar os arquivos, dá para baixar essa versão de volta: abra <code>steam://open/console</code> no navegador, rode <code>download_depot ${J.app} ${J.depot} ${J.manifest}</code> e copie o que ele baixar por cima da pasta do jogo, antes de instalar a tradução.</p>
-        </article>
-        <article class="bloco ${J.moldura} papel">
-          <h2><img class="px" src="kindergarten/check.png" alt="">O que está traduzido</h2>
-          <ul class="lista">${J.traduzido.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-          <h3>Do jeito do original</h3>
-          <p>O humor é seco, e as crianças falam como crianças. O Nugget continua falando de si mesmo na terceira pessoa. Palavrão só aparece onde o inglês tem, com a mesma força: nada foi acrescentado nem suavizado. Os nomes das pessoas ficam como no original.</p>
-          <span class="turma" data-cab="${J.cab}" data-n="6" aria-hidden="true"></span>
-          <h3>Créditos</h3>
-          <div class="creditos">
-            <span>Criação</span><span>kaua0f0m</span>
-            <span>Tradução</span><span>Claude Code (Anthropic), com revisão do criador</span>
-            <span>Jogo original</span><span>${J.estudio} (as fontes, o logo, os cenários e os personagens desta página vêm do jogo)</span>
-          </div>
-        </article>
-      </div>
+      <p class="lead">${J.lead}</p>
+      <section class="grupo ${J.moldura}" id="${id}-leia">
+        <h2><img class="px" src="kindergarten/maca.png" alt="">Instalar</h2>
+        <div>
+          <a class="baixar" ${L ? `href="${J.repo}/releases/latest" target="_blank" rel="noopener"` : 'aria-disabled="true"'}>${L ? 'Baixar a tradução' : 'Em breve'}</a>
+          ${L ? '' : '<p class="nota">Pronta, falta o teste dentro do jogo.</p>'}
+          <ol class="passos"><li>Baixe o <code>.zip</code> e extraia.</li><li>Feche o jogo e siga o <code>LEIA-ME</code> do pacote.</li><li>Abra o jogo pela Steam.</li></ol>
+          <p class="nota">Precisa do <a href="${J.steam}" target="_blank" rel="noopener">jogo na Steam</a>. Para voltar ao inglês: <i>Verificar integridade dos arquivos</i>.</p>
+          <p class="ficha">${J.estudio}, ${J.ano} · <span class="ci" aria-hidden="true">18</span>Classificação indicativa: 18 anos</p>
+        </div>
+      </section>
+      <section class="grupo ${J.moldura}">
+        <h2><img class="px" src="kindergarten/check.png" alt="">O que está traduzido<span class="turma" data-cab="${J.cab}" data-n="4" aria-hidden="true"></span></h2>
+        <ul class="lista">${J.traduzido.map(t => `<li>${t}</li>`).join('')}<li><b>Do jeito do original:</b> palavrão só onde o inglês tem, e o Nugget segue falando de si na terceira pessoa.</li></ul>
+      </section>
+      <section class="grupo ${J.moldura}">
+        <h2>Se o jogo atualizar</h2>
+        <div>
+          <p>Feita para a build <code>${J.build}</code>. Se a Steam atualizar, abra <code>steam://open/console</code> no navegador e rode:</p>
+          <pre>download_depot ${J.app} ${J.depot} ${J.manifest}</pre>
+          <p class="nota">Copie o que baixar por cima da pasta do jogo e instale a tradução de novo.</p>
+        </div>
+      </section>
+      <section class="grupo ${J.moldura}">
+        <h2><img class="px" src="kindergarten/estrela.png" alt="">Créditos</h2>
+        <ul class="creditos">
+          <li><span>Criação</span>kaua0f0m</li>
+          <li><span>Tradução</span>Claude Code (Anthropic), com revisão do criador</li>
+          <li><span>Jogo original</span>${J.estudio}. Fontes, logos, cenários e personagens desta página vêm do jogo.</li>
+        </ul>
+      </section>
     </section>`);
   }
 
