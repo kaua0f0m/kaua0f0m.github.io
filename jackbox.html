@@ -190,6 +190,7 @@
   .s-weap small{display:block; font-family:"JetBrains Mono"; font-size:11px; text-transform:uppercase; color:#666; margin-top:10px}
   .s-weap em{color:#b0123f; font-style:italic}
 
+  footer .asterisco{flex-basis:100%; order:9; font-size:12px; color:#777}
   footer{margin:60px 0 0 144px; padding:22px 20px 28px; border-top:1px solid var(--linha); display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 24px; color:#8c8c8c; font-size:13px; font-weight:600; line-height:1.6}
   footer a{text-decoration:underline; text-underline-offset:3px} footer a:hover{color:#fff}
 
@@ -230,7 +231,7 @@
   <a href="#pacotes" data-v="pacotes"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="8" width="7" height="24" rx="1"/><rect x="15" y="8" width="7" height="24" rx="1"/><path d="m25 10 6-2 5 22-6 2z"/></svg>Pacotes</a>
   <hr>
   <a href="https://kaua0f0m.github.io/jackbox-lol" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="5" width="16" height="30" rx="3"/><path d="M18 30h4"/></svg>Controle</a>
-  <small>feito com Claude Code</small>
+  <small>feito com Claude Code*</small>
 </aside>
 
 <main>
@@ -250,7 +251,8 @@
 </main>
 
 <footer>
-  <span>Tradução feita por fã, sem vínculo com a Jackbox Games · feito com IA (Claude Code)</span>
+  <span>Tradução feita por fã, sem vínculo com a Jackbox Games · feito com IA (Claude Code)*</span>
+  <span class="asterisco">* Exceto os textos que já tinham tradução oficial da Jackbox e foram aproveitados, como as perguntas do Trivia Murder Party 2. Veja os créditos no painel de cada jogo.</span>
   <span>Logos e artes dos jogos: Jackbox Games, tirados do Jackbox Megapicker</span>
   <span><button type="button" class="debug" id="debug18" title="Apaga a confirmação salva e mostra o aviso de novo">debug: aviso +18</button> · <a href="index.html#projetos">voltar aos projetos</a></span>
 </footer>
@@ -491,7 +493,7 @@ addEventListener('resize', setas); setas();
 const CHIPS = [['todos','Todos os jogos'],['traduzidos','Tradução de fã'],['breve','Em breve'],['oficial','Oficial']].filter(([v]) => v !== 'breve' || PACKS.some(p => p.status === 'breve'));
 $('#chips').innerHTML = `<div class="grupo">${CHIPS.map(([v, t], i) => `<button type="button" class="chip" data-v="${v}" aria-pressed="${i === 0}">${t}</button>`).join('')}</div>`
   + `<label class="menu-pk"><select id="menu-pk" aria-label="Filtrar por pacote"><option value="">Todos os pacotes</option>${POR_NUMERO(PACKS.filter(p => p.status !== 'oficial')).map(p => `<option value="pp${p.n}">Party Pack ${p.n}${p.status === 'breve' ? ' (em breve)' : ''}</option>`).join('')}</select></label>`
-  + '<span class="ia">feita com Claude Code</span>';
+  + '<span class="ia">feita com Claude Code*</span>';
 let filtro = 'todos';
 function aplica(){
   const q = $('#busca').value.trim().toLowerCase(), pk = filtro.startsWith('pp') ? filtro.slice(2) : null; let algum = false;
