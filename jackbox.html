@@ -66,6 +66,13 @@
   .chip{flex:none; padding:8px 16px; border-radius:999px; font-size:12px; font-weight:900; text-transform:uppercase; color:#fff; line-height:1.1}
   .chip[aria-pressed="true"]{background:var(--amarelo); color:var(--ink)}
   .chip:not([aria-pressed="true"]):hover{color:var(--amarelo)}
+  .menu-pk{position:relative; flex:none; display:flex; align-items:center; border:3px solid #333; border-radius:999px}
+  .menu-pk select{appearance:none; -webkit-appearance:none; background:transparent; border:0; color:#fff; font:900 12px/1.1 inherit; font-family:inherit; text-transform:uppercase; padding:11px 38px 11px 18px; border-radius:999px; cursor:pointer}
+  .menu-pk select option{background:#1b1b1b; color:#fff; text-transform:none; font-weight:700}
+  .menu-pk::after{content:""; position:absolute; right:16px; top:50%; width:7px; height:7px; border:solid currentColor; border-width:0 2.5px 2.5px 0; transform:translateY(-70%) rotate(45deg); pointer-events:none; color:#fff}
+  .menu-pk:hover select, .menu-pk:hover::after{color:var(--amarelo)}
+  .menu-pk.on{background:var(--amarelo); border-color:var(--amarelo)} .menu-pk.on select, .menu-pk.on::after{color:var(--ink)}
+  .menu-pk select:focus-visible{outline:2px solid var(--amarelo); outline-offset:3px}
   .chips .ia{margin-left:auto; flex:none; font-family:"JetBrains Mono",monospace; font-size:11px; font-weight:500; color:#bbb; border:1px dashed #666; border-radius:6px; padding:4px 8px; text-transform:uppercase}
 
   /* ---------- fileiras ---------- */
@@ -392,6 +399,8 @@ const $ = s => document.querySelector(s);
 const JOGOS = PACKS.flatMap(p => (p.jogos || []).map(g => ({...g, id:g.id || g.k, p})));
 const LOGO = k => `jackbox/${k}-logo.webp`, FUNDO = k => `jackbox/${k}-fundo.webp`;
 const SEM_FUNDO = {talk:'#efe4cc', dodo:'#232a33'};
+/* pacotes numerados em ordem (6, 7, 8…); os sem número (Starter, Naughty…) vêm depois, na ordem da lista */
+const POR_NUMERO = ps => ps.map((p, i) => [p, i]).sort(([a, i], [b, j]) => ((+a.n || 1e3) - (+b.n || 1e3)) || i - j).map(([p]) => p);
 const L = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
 
 /* ---------- destaque ---------- */
@@ -440,8 +449,8 @@ const cartao = p => { const js = p.jogos || []; const f = js.filter(g => !SEM_FU
       <span class="mini" aria-hidden="true">${js.map(g => `<img src="${LOGO(g.k)}" alt="" loading="lazy">`).join('')}</span></span>
       <span class="st ${p.status}">${ROTULO[p.status]}</span></span>
   </button>`; };
-$('#pk-fa').innerHTML = PACKS.filter(p => p.status !== 'oficial').map(cartao).join('');
-$('#pk-of').innerHTML = PACKS.filter(p => p.status === 'oficial').map(cartao).join('');
+$('#pk-fa').innerHTML = POR_NUMERO(PACKS.filter(p => p.status !== 'oficial')).map(cartao).join('');
+$('#pk-of').innerHTML = POR_NUMERO(PACKS.filter(p => p.status === 'oficial')).map(cartao).join('');
 
 let vistaAtual = 'inicio';
 function vista(v){
@@ -469,7 +478,7 @@ addEventListener('resize', setas); setas();
 /* ---------- chips + busca ---------- */
 const CHIPS = [['todos','Todos os jogos'],['traduzidos','Tradução de fã'],['breve','Em breve'],['oficial','Oficial']].filter(([v]) => v !== 'breve' || PACKS.some(p => p.status === 'breve'));
 $('#chips').innerHTML = `<div class="grupo">${CHIPS.map(([v, t], i) => `<button type="button" class="chip" data-v="${v}" aria-pressed="${i === 0}">${t}</button>`).join('')}</div>`
-  + PACKS.filter(p => p.status !== 'oficial').map(p => `<button type="button" class="chip" data-v="pp${p.n}" aria-pressed="false">Pack ${p.n}</button>`).join('')
+  + `<label class="menu-pk"><select id="menu-pk" aria-label="Filtrar por pacote"><option value="">Todos os pacotes</option>${POR_NUMERO(PACKS.filter(p => p.status !== 'oficial')).map(p => `<option value="pp${p.n}">Party Pack ${p.n}${p.status === 'breve' ? ' (em breve)' : ''}</option>`).join('')}</select></label>`
   + '<span class="ia">feita com Claude Code</span>';
 let filtro = 'todos';
 function aplica(){
@@ -483,9 +492,10 @@ function aplica(){
   });
   $('#vazio').hidden = algum; setas();
 }
-document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
-  filtro = c.dataset.v; document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === c)); aplica();
-}));
+const menuPk = $('#menu-pk');
+function marca(v){ filtro = v; document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === v)); menuPk.value = v.startsWith('pp') ? v : ''; menuPk.parentNode.classList.toggle('on', !!menuPk.value); aplica(); }
+document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => marca(c.dataset.v)));
+menuPk.addEventListener('change', () => marca(menuPk.value || 'todos'));
 $('#busca').addEventListener('input', () => { if (vistaAtual !== 'inicio') location.hash = '#inicio'; aplica(); });
 
 /* ---------- painel de informações ---------- */
