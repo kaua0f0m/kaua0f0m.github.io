@@ -6,7 +6,7 @@
 <title>Kindergarten — Kauã</title>
 <style>
   /* Tudo aqui vem dos três jogos: a fonte Crayawn (com os acentos da tradução) e a Gamer, o letreiro do 1, a maçã com a minhoca do 2, o logo do 3,
-     os pátios, as cabeças dos personagens (com a boca aberta que o jogo usa na fala), a borda desenhada do 1,
+     os pátios, as cabeças dos personagens (com a boca aberta que o jogo usa na fala), os itens da mochila, os bichos do 3, a borda desenhada do 1,
      os painéis em pixel do 2, a caixa arredondada do 3 */
   @font-face{font-family:"Crayawn"; src:url("kindergarten/Crayawn.woff2") format("woff2"); font-weight:400 700}
   @font-face{font-family:"Gamer"; src:url("kindergarten/Gamer.woff2") format("woff2"); font-weight:400 700}
@@ -72,26 +72,11 @@
   .topo nav a:hover{color:var(--amarelo)}
 
   .cena{position:relative; aspect-ratio:2 / 1; background:#000 center/cover no-repeat; image-rendering:pixelated; border:4px solid #1d1b22; box-shadow:0 18px 40px -14px rgba(0,0,0,.8); overflow:hidden}
-  .cena.verde{filter:hue-rotate(55deg) saturate(1.4)}
   .hud{position:absolute; left:10px; top:8px; display:flex; gap:10px; font:400 21px "Gamer", monospace; color:#fff; text-shadow:2px 2px 0 #000; letter-spacing:.04em}
   .hud span{background:rgba(0,0,0,.35); padding:0 8px}
-  .caixa-fala{position:absolute; left:3%; right:3%; bottom:4%; display:grid; grid-template-columns:auto minmax(0,1fr); gap:4px 16px; padding:10px 14px; cursor:pointer; font:400 21px/1.35 "Crayawn", sans-serif}
-  .caixa-fala:focus-visible{outline:3px solid var(--amarelo); outline-offset:2px}
-  .rosto{grid-row:1 / span 2; width:84px; height:84px; background-repeat:no-repeat; image-rendering:pixelated; align-self:start}
-  .quem{font:400 18px "Gamer", monospace; letter-spacing:.06em; color:var(--muted); text-transform:uppercase}
-  .texto{min-height:2.7em}
-  .texto mark{background:none; color:#d08a00; text-shadow:0 0 0 #d08a00}
-  .m2 .texto mark, .m3 .texto mark{color:#c27400}
-  .seta{display:inline-block; margin-left:6px; animation:pisca .7s steps(1) infinite; color:var(--muted)}
-  @keyframes pisca{50%{opacity:0}}
+  .palco{position:absolute; inset:0; width:100%; height:100%; image-rendering:pixelated; cursor:default}
+  .palco.mao{cursor:pointer}
   @keyframes fala{50%{background-position-x:-40px}}
-  .opcoes{position:absolute; right:0; bottom:calc(100% + 8px); display:flex; flex-direction:column; gap:2px; align-items:stretch; max-width:min(440px, 100%); cursor:default}
-  .opcoes:empty{display:none}
-  .opcoes button{font:400 20px/1.25 "Crayawn", sans-serif; color:var(--tinta); background:none; border:0; cursor:pointer; text-align:left; padding:1px 4px 1px 22px; position:relative}
-  .opcoes button::before{content:""; position:absolute; left:2px; top:.38em; width:12px; height:12px; background:url("kindergarten/maca.png") center/contain no-repeat; opacity:0}
-  .opcoes button:hover, .opcoes button:focus-visible{background:#fff3a6; outline:0}
-  .opcoes button:hover::before, .opcoes button:focus-visible::before{opacity:1}
-  .opcoes .sys{font:italic 15px "Trebuchet MS", sans-serif; color:var(--muted)}
   .dica-cena{position:absolute; right:12px; top:10px; font:14px "Trebuchet MS", sans-serif; color:#fff; text-shadow:0 1px 2px #000}
 
   .lead{max-width:760px; margin:22px auto 0; text-align:center; color:#fff; font:400 24px/1.35 "Crayawn"; text-shadow:0 2px 0 #000}
@@ -140,16 +125,12 @@
     .lead{font-size:20px; margin-top:16px}
     .jogo{padding:12px 10px 24px}
     .topo nav{margin-left:0; width:100%}
-    .cena{aspect-ratio:auto; display:flex; flex-direction:column; border-width:3px}
-    .cena::before{content:""; display:block; aspect-ratio:2 / 1}
-    .caixa-fala{position:relative; left:auto; right:auto; bottom:auto; margin:0; min-height:0; font-size:19px; gap:4px 10px}
-    .rosto{width:60px; height:60px}
-    .opcoes button{font-size:19px}
-    .hud{font-size:17px}
+    .cena{border-width:3px}
     .dica-cena{display:none}
+    .hud{font-size:17px}
     .creditos li{grid-template-columns:minmax(0,1fr); gap:0}
   }
-  @media (prefers-reduced-motion:reduce){ .seta, .save:hover .turma i:first-child{animation:none} .save{transition:none} }
+  @media (prefers-reduced-motion:reduce){ .save:hover .turma i:first-child{animation:none} .save{transition:none} }
 </style>
 </head>
 <body class="tela-escolha">
@@ -190,7 +171,7 @@
   /* ===== lançamento: trocar para true quando cada tradução sair (liga o botão de baixar) ===== */
   const LANCADO = {segunda:true, terca:true, quarta:true};
 
-  /* ===== os três jogos. Falas: texto da tradução; | separa as caixas (o ~ do jogo), [ ] é o trecho em destaque ===== */
+  /* ===== os três jogos ===== */
   const JOGOS = {
     segunda: {
       nome:'Kindergarten', dia:'Segunda-feira #1', hora:'Pátio', fundo:'fundo1.png', moldura:'m1', cab:1, logo:'logo1.png',
@@ -202,21 +183,6 @@
         '<b>Missões, dicas, itens e cartas Monstermon</b>, com as paródias refeitas em português.',
         '<b>Menus e fontes.</b> O jogo não tinha acentos, e agora tem.',
       ],
-      fala:{quem:'Nugget', inicio:0, nos:{
-        0:{f:['Oi, meus amigos me chamam de Nugget...', 'ou chamariam, se eu tivesse algum. Nugget não conhece [amor] nem amizade desde que o Billy sumiu.'], o:[['Eu vou ser seu amigo.', 1], ['O que aconteceu com o Billy?', 19], ['Comigo você não vai ter.', null]]},
-        1:{f:['Qual é a sua oferenda?'], o:[['Só tenho amizade.', 12], ['Oferenda?', 2]]},
-        2:{f:['Você precisa oferecer algo para provar sua amizade ao Nugget.'], o:[['Só tenho amizade.', 12], ['Vai ver é por isso que você não tem mais amigos?', 3]]},
-        3:{f:['Talvez...', 'mas Nugget não faz as regras. Nugget só as segue. Agora, por favor, apresente sua oferenda ao Nugget.'], o:[['Só tenho amizade.', 12], ['Quem faz as regras?', 4]]},
-        4:{f:['Foi o diretor quem fez as regras do Nugget.'], o:[['Por que ele te deu essas regras?', 5]]},
-        5:{f:['Você faz perguntas demais. O diretor pediu que Nugget desse isto a quem fosse curioso assim.'], o:[['O que é?', 6]]},
-        6:{f:['Nugget não sabe.', 'O diretor é muito misterioso. Ele também disse para não falar com ninguém que estiver com isso. Tchauzinho.'], o:[['Tchau.', null]]},
-        12:{f:['Heh...', 'Talvez seja só disso que Nugget precisa. Pode ficar com o nugget do Nugget. Ele simboliza a nossa amizade.'], o:[['Hããã...valeu?', 13]]},
-        13:{f:['Não coma o nugget da amizade, pois, com a digestão dele, nossa amizade também será digerida.'], o:[['Não vou comer.', 14]]},
-        14:{f:['Ótimo. Nugget te vê depois...', 'amigo.'], o:[['Claro.', 11]]},
-        11:{f:['Chega de conversa agora. Xô.'], o:[['Tá bom.', null]]},
-        19:{f:['O Billy sumiu. O pobre Nugget sente falta do Billy, mas Nugget não pode mais ajudá-lo. É tarde demais.'], o:[['Você sabe onde ele está?', 20]]},
-        20:{f:['Nugget não sabe. Nugget sabe quem sabe.'], o:[['Quem sabe?', null]]},
-      }},
     },
     terca: {
       nome:'Kindergarten 2', dia:'Terça-feira #1', hora:'Pátio', fundo:'fundo2.png', moldura:'m2', cab:2, logo:null,
@@ -228,12 +194,6 @@
         '<b>Telas de morte, roupas, mapa de missões</b> e o minijogo de cartas Monstermon.',
         '<b>Menus e fontes</b>, inclusive a do minijogo, que não tinha nenhum acento.',
       ],
-      fala:{quem:'Nugget', inicio:0, nos:{
-        0:{f:['SOCORRO!! Nugget está preeeeeeeeso!'], o:[['Como você foi parar aí embaixo?', 1], ['E o que você quer que eu faça?', 2], ['Isso com certeza não é problema meu.', null]]},
-        1:{f:['Nugget estava procurando um lugar adequado para a nova Caverna do Nugget!'], o:[['Aí você entrou por uma grade de esgoto?', 5]]},
-        5:{f:['Não!', 'Nugget estava procurando um lugar adequado para cavar [perto da árvore do lado da rampa de acessibilidade.] O chão começou a tremer! A caverna desabou!'], o:[['E o que eu posso fazer quanto a isso?', 2]]},
-        2:{f:['Busque ajuda!', '[Peça à professora! Ou ao zelador! Ou à diretora!] Nugget não liga! Só tire o Nugget daqui!!!'], o:[['Tá! Tá!', null]]},
-      }},
     },
     quarta: {
       nome:'Kindergarten 3', dia:'Quarta-feira #1', hora:'Antes da Aula', fundo:'fundo3.png', moldura:'m3', cab:3, logo:'logo3.png',
@@ -245,15 +205,6 @@
         '<b>Tarefas, telas de morte, cartas Monstermon e créditos.</b>',
         '<b>As três fontes do jogo</b>, com os acentos que faltavam.',
       ],
-      fala:{quem:'Nugget', inicio:1, nos:{
-        1:{f:['Gosma verde. Gosma verde. Nugget gosta da gosma verde.'], o:[['Hã... o que tá fazendo aí, Nugget?', 4], ['(Deixar ele com a gosma.)', null]]},
-        4:{f:['Nugget está curtindo esta bela poça de gosma verde! Por favor, junte-se a Nugget!'], o:[['Hmmm... tá bom.', 15], ['Não, obrigado.', null]]},
-        15:{f:['Nugget teve uma ideia! O novo amigo de gosma de Nugget deveria comer a gosma!'], o:[['Parece gostoso.', 18], ['Parece nojento.', 23]]},
-        18:{f:['Sim, sim! Consuma a gosma como Nugget consumiu e-', 'Hã... o amigo de Nugget ficou verde.'], verde:1, o:[['Não tô me sentindo bem.', 21]]},
-        21:{f:['Talvez o amigo de Nugget não aguente a gosma como Nugget aguenta. Talvez o amigo de Nugget deva ver a enfermeira.'], o:[['Pode ser uma boa ideia.', null]]},
-        23:{f:['A gosma não é nojenta! A gosma daria um excelente molho de Nugget!'], o:[['Tá bom. Vou provar.', 18], ['Não vou comer isso.', 26]]},
-        26:{f:['Se o amigo de Nugget insiste. Mais gosma para Nugget.'], o:[['Bom proveito.', null]]},
-      }},
     },
   };
   const CAB = {1:20, 2:22, 3:22};   // tamanho de cada cabeça nas folhas (px)
@@ -273,12 +224,8 @@
       </div>
       <div class="cena" style="background-image:url('kindergarten/${J.fundo}')">
         <div class="hud"><span>${J.dia}</span><span>${J.hora}</span></div>
-        <span class="dica-cena">clique na caixa para avançar</span>
-        <div class="caixa-fala ${J.moldura === 'm1' ? 'm1' : J.moldura}" role="button" tabindex="0" aria-label="Conversa com o ${J.fala.quem}: clique ou aperte Enter para avançar">
-          <i class="rosto" aria-hidden="true"></i>
-          <div><div class="quem">${J.fala.quem}</div><div class="texto" aria-live="polite"></div></div>
-          <div class="opcoes ${J.moldura}"></div>
-        </div>
+        <span class="dica-cena">clique em alguém ou num item da mochila</span>
+        <canvas class="palco" width="512" height="256" aria-hidden="true"></canvas>
       </div>
       <p class="lead">${J.lead}</p>
       <section class="grupo ${J.moldura}" id="${id}-leia">
@@ -325,48 +272,55 @@
       const img = new Image(); img.src = `kindergarten/cabecas${c}.png`;
       img.onload = () => { const k = 40 / tam; e.style.backgroundSize = `${img.width * k}px ${img.height * k}px`; e.style.backgroundPosition = `0 ${-i * 40}px`; }; } });
 
-  /* ===== conversa: caixa de diálogo do jogo, letra por letra, com a boca abrindo ===== */
+  /* ===== palco: a turma, os adultos e a mochila, com sprites tirados de cada jogo =====
+     palco{n}.png junta as peças; PALCO diz onde cada uma está ([x, y, largura, altura]; gente e bichos têm 2 quadros) */
   const calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const CONV = {};
-  function preparaConversa(id){
-    const J = JOGOS[id], sec = document.getElementById(id), caixa = sec.querySelector('.caixa-fala'), rosto = caixa.querySelector('.rosto'),
-      texto = caixa.querySelector('.texto'), opc = caixa.querySelector('.opcoes'), cena = sec.querySelector('.cena'), tam = CAB[J.cab];
-    let fila = [], digitando = null, alvo = '', no = null;
-    // a folha tem duas colunas (parado, boca aberta) e uma linha por personagem; o Nugget é a primeira linha
-    const folha = new Image(); folha.src = `kindergarten/cabecas${J.cab}.png`; rosto.style.backgroundImage = `url("${folha.src}")`;
-    folha.onload = () => { rosto.style.backgroundSize = `200% ${folha.height / tam * 100}%`; };
-    const boca = aberta => { rosto.style.backgroundPosition = `${aberta ? 100 : 0}% 0%`; };
-    boca(false);
-    const html = s => esc(s).replace(/\[/g, '<mark>').replace(/\]/g, '</mark>');
-    function mostra(s){
-      alvo = s; let i = 0; opc.innerHTML = '';
-      clearInterval(digitando);
-      if (calma){ texto.innerHTML = html(s); fimPagina(); return; }
-      digitando = setInterval(() => { i++; texto.innerHTML = html(s.slice(0, i).replace(/\[[^\]]*$/, m => m + ']')); boca(i % 4 < 2 && i < s.length);
-        if (i >= s.length){ clearInterval(digitando); digitando = null; boca(false); fimPagina(); } }, 26);
+  const PALCO = {"1":{"gente":[[[0,0,20,20],[21,0,20,20]],[[0,21,20,20],[21,21,20,20]],[[0,42,20,20],[21,42,20,20]],[[0,63,20,20],[21,63,20,20]],[[0,84,20,20],[21,84,20,20]],[[0,105,20,20],[21,105,20,20]],[[0,126,20,20],[21,126,20,20]],[[0,147,20,20],[21,147,20,20]],[[0,168,22,18],[23,168,22,18]],[[0,187,21,21],[22,187,21,21]]],"bichos":[],"itens":[[[0,209,12,14]],[[0,224,14,10]],[[0,235,12,16]],[[0,252,14,11]],[[0,264,16,10]],[[0,275,12,12]],[[0,288,13,10]],[[0,299,10,12]],[[0,312,12,12]],[[0,325,12,16]]]},"2":{"gente":[[[0,0,22,22],[23,0,22,22]],[[0,23,22,22],[23,23,22,22]],[[0,46,22,22],[23,46,22,22]],[[0,69,22,22],[23,69,22,22]],[[0,92,22,22],[23,92,22,22]],[[0,115,22,22],[23,115,22,22]],[[0,138,22,22],[23,138,22,22]],[[0,161,22,22],[23,161,22,22]],[[0,184,23,32],[24,184,23,32]],[[0,217,32,32],[33,217,32,32]],[[0,250,15,17],[16,250,15,17]]],"bichos":[],"itens":[[[0,268,12,14]],[[0,283,12,16]],[[0,300,14,14]],[[0,315,9,8]],[[0,324,16,11]],[[0,336,12,15]],[[0,352,16,13]],[[0,366,12,14]],[[0,381,10,13]],[[0,395,16,15]]]},"3":{"gente":[[[0,0,22,22],[23,0,22,22]],[[0,23,22,22],[23,23,22,22]],[[0,46,22,22],[23,46,22,22]],[[0,69,22,22],[23,69,22,22]],[[0,92,22,22],[23,92,22,22]],[[0,115,22,22],[23,115,22,22]],[[0,138,22,22],[23,138,22,22]],[[0,161,22,22],[23,161,22,22]],[[0,184,24,24],[25,184,24,24]],[[0,209,17,20],[18,209,17,20]]],"bichos":[[[0,230,21,16],[22,230,21,16]],[[0,247,36,16],[37,247,37,17]],[[0,265,12,14],[13,265,12,14]]],"itens":[[[0,280,12,12]],[[0,293,12,12]],[[0,306,14,14]],[[0,321,13,9]],[[0,331,14,12]],[[0,344,14,11]],[[0,356,12,11]],[[0,368,13,12]],[[0,381,10,12]],[[0,394,12,12]]]}};
+  const CHAO = {1:212, 2:214, 3:214};
+  const KIDS = {1:8, 2:6, 3:4};   // linha do chão de cada pátio, na escala do fundo (512x256)
+  const PALCOS = {};
+  function preparaPalco(id){
+    const J = JOGOS[id], n = J.cab, M = PALCO[n], cv = document.querySelector(`#${id} .palco`), g = cv.getContext('2d');
+    const img = new Image(); img.src = `kindergarten/palco${n}.png`;
+    g.imageSmoothingEnabled = false;
+    // gente e bichos lado a lado no chão; a mochila embaixo
+    // as 8 primeiras peças de gente são crianças; no 2 e no 3 entram menos, para caber os adultos e os bichos
+    const adultos = M.gente.slice(8).map(q => ({q, bicho:false})), bichos = (M.bichos || []).map(q => ({q, bicho:true})), resto = [];
+    for (let i = 0; i < Math.max(adultos.length, bichos.length); i++) resto.push(...[bichos[i], adultos[i]].filter(Boolean));   // bicho, adulto, bicho...
+    const atores = [...M.gente.slice(0, KIDS[n]).map(q => ({q, bicho:false})), ...resto];
+    atores.forEach(a => { const [,, w, h] = a.q[0], k = 2; Object.assign(a, {k, w:w*k, h:h*k}); });
+    const vao = (496 - atores.reduce((t, a) => t + a.w, 0)) / (atores.length + 1);
+    let cx = vao + 8;
+    atores.forEach((a, i) => { Object.assign(a, {x:Math.round(cx), y:CHAO[n] - a.h - (i % 2 ? 6 : 0), t:-9, fase:Math.random()*6}); cx += a.w + vao; });
+    const itens = M.itens.map((q, i) => ({q, x:Math.round(256 - M.itens.length*15 + i*30 + (30 - q[0][2])/2), y:240 - Math.round(q[0][3]/2), t:-9}));
+    let agora = 0, rodando = false;
+    function desenha(){
+      g.clearRect(0, 0, 512, 256);
+      for (const a of atores){
+        const d = agora - a.t, pulo = d < .45 ? Math.sin(d/.45*Math.PI) * 14 : 0;
+        const bob = calma ? 0 : (a.bicho ? Math.round(Math.sin(agora*3 + a.fase)) : 0);
+        const q = a.q[(d < .45 || (a.bicho && a.w > 50 && !calma && Math.sin(agora*2 + a.fase) > .6)) ? 1 : 0];
+        g.fillStyle = 'rgba(0,0,0,.28)'; g.beginPath(); g.ellipse(a.x + a.w/2, CHAO[n] + 2, a.w*.42*(1 - pulo/40), 3, 0, 0, 7); g.fill();
+        g.drawImage(img, q[0], q[1], q[2], q[3], a.x, Math.round(a.y - pulo + bob), a.w, a.h);
+      }
+      g.fillStyle = 'rgba(20,18,26,.72)'; g.fillRect(256 - M.itens.length*15 - 6, 226, M.itens.length*30 + 12, 30);
+      for (const it of itens){
+        const d = agora - it.t, pulo = d < .5 ? Math.sin(d/.5*Math.PI) * 10 : 0, [x, y, w, h] = it.q[0];
+        g.drawImage(img, x, y, w, h, it.x, Math.round(it.y - pulo), w, h);
+      }
     }
-    function fimPagina(){
-      if (fila.length){ texto.insertAdjacentHTML('beforeend', '<span class="seta" aria-hidden="true">▼</span>'); return; }
-      opc.innerHTML = '';
-      no.o.forEach(([t, d]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t;
-        b.addEventListener('click', e => { e.stopPropagation(); escolhe(d); }); opc.appendChild(b); });
-    }
-    function avanca(){
-      if (digitando){ clearInterval(digitando); digitando = null; texto.innerHTML = html(alvo); boca(false); fimPagina(); return; }
-      if (fila.length) mostra(fila.shift());
-    }
-    function vai(n){ no = J.fala.nos[n]; if (no.verde) cena.classList.add('verde'); fila = [...no.f]; mostra(fila.shift()); }
-    function escolhe(d){
-      if (d === null){ clearInterval(digitando); texto.innerHTML = '<span class="sys">fim da amostra: o resto do dia fica para o jogo</span>'; opc.innerHTML = '';
-        const b = document.createElement('button'); b.type = 'button'; b.textContent = 'falar com o Nugget de novo';
-        b.addEventListener('click', e => { e.stopPropagation(); cena.classList.remove('verde'); vai(J.fala.inicio); }); opc.appendChild(b); return; }
-      vai(d);
-    }
-    caixa.addEventListener('click', avanca);
-    caixa.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === caixa){ e.preventDefault(); avanca(); } });
-    CONV[id] = {comeca(){ if (!no) vai(J.fala.inicio); }};
+    function laco(ms){ agora = ms/1000; desenha(); if (rodando && !calma && cv.offsetParent) requestAnimationFrame(laco); else rodando = false; }   // para quando o jogo sai da tela
+    const toca = () => { if (!rodando){ rodando = true; requestAnimationFrame(laco); } };
+    const ponto = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 512, (e.clientY - r.top) / r.height * 256]; };
+    const acha = ([px, py]) => itens.find(o => px >= o.x - 4 && px <= o.x + o.q[0][2] + 4 && py >= o.y - 4 && py <= o.y + o.q[0][3] + 4)
+      || atores.find(o => px >= o.x && px <= o.x + o.w && py >= o.y - 4 && py <= CHAO[n] + 4);
+    cv.addEventListener('pointermove', e => cv.classList.toggle('mao', !!acha(ponto(e))));
+    cv.addEventListener('click', e => { const o = acha(ponto(e)); if (!o) return; o.t = performance.now()/1000;
+      if (calma){ agora = o.t; desenha(); setTimeout(() => { agora = o.t + 1; desenha(); }, 450); } else toca(); });
+    img.onload = () => { if (calma) desenha(); };
+    PALCOS[id] = {comeca(){ if (img.complete) desenha(); toca(); }};
   }
-  Object.keys(JOGOS).forEach(preparaConversa);
+  Object.keys(JOGOS).forEach(preparaPalco);
 
   /* ===== aviso de +18 (o navegador lembra a resposta) ===== */
   const conf = () => { try { return localStorage.getItem('kg-18') === 'ok'; } catch(e){ return false; } };
@@ -385,7 +339,7 @@
     if (!conf()){ document.body.classList.add('portao-on'); document.getElementById('portao-ok').focus(); return; }
     if (h === '#' + t) scrollTo(0, 0);
     else { const el = document.getElementById(h.slice(1)); if (el) el.scrollIntoView(); }
-    CONV[t].comeca();
+    PALCOS[t].comeca();
   }
   addEventListener('hashchange', tela); tela();
   document.querySelectorAll('a[href="#"]:not(#portao-nao)').forEach(a => a.addEventListener('click', e => { e.preventDefault(); history.pushState(null, '', location.pathname); tela(); }));
