@@ -188,13 +188,13 @@
 <script>
 (() => {
   /* ===== lançamento: trocar para true quando cada tradução sair (liga o botão de baixar) ===== */
-  const LANCADO = {segunda:false, terca:false, quarta:false};
+  const LANCADO = {segunda:true, terca:true, quarta:true};
 
   /* ===== os três jogos. Falas: texto da tradução; | separa as caixas (o ~ do jogo), [ ] é o trecho em destaque ===== */
   const JOGOS = {
     segunda: {
       nome:'Kindergarten', dia:'Segunda-feira #1', hora:'Pátio', fundo:'fundo1.png', moldura:'m1', cab:1, logo:'logo1.png',
-      steam:'https://store.steampowered.com/app/589590/Kindergarten/', repo:'https://github.com/kaua0f0m/kindergarten-ptbr',
+      steam:'https://store.steampowered.com/app/589590/Kindergarten/', repo:'https://github.com/kaua0f0m/kindergarten-ptbr', exe:'Instalar-Kindergarten-PTBR.exe',
       app:'589590', depot:'589591', manifest:'4473152082461926354', build:'10444156', ano:'2017', estudio:'Con Man Games e SmashGames',
       lead:'A mesma segunda-feira se repete numa escola onde a professora odeia criança, o diretor guarda segredos e o Billy sumiu. A cada volta, você ajuda os colegas e descobre mais um pedaço do que acontece ali.',
       traduzido:[
@@ -220,7 +220,7 @@
     },
     terca: {
       nome:'Kindergarten 2', dia:'Terça-feira #1', hora:'Pátio', fundo:'fundo2.png', moldura:'m2', cab:2, logo:null,
-      steam:'https://store.steampowered.com/app/1067850/Kindergarten_2/', repo:'https://github.com/kaua0f0m/kindergarten-2-ptbr',
+      steam:'https://store.steampowered.com/app/1067850/Kindergarten_2/', repo:'https://github.com/kaua0f0m/kindergarten-2-ptbr', exe:'Instalar-Kindergarten2-PTBR.exe',
       app:'1067850', depot:'1067851', manifest:'9111284029029028489', build:'10648165', ano:'2019', estudio:'Con Man Games',
       lead:'Agora é a terça-feira que se repete, numa escola nova com uma diretora, uma sala dos burros e um professor de ciências bem suspeito.',
       traduzido:[
@@ -237,7 +237,7 @@
     },
     quarta: {
       nome:'Kindergarten 3', dia:'Quarta-feira #1', hora:'Antes da Aula', fundo:'fundo3.png', moldura:'m3', cab:3, logo:'logo3.png',
-      steam:'https://store.steampowered.com/app/2695570/Kindergarten_3/', repo:'https://github.com/kaua0f0m/kindergarten-3-ptbr',
+      steam:'https://store.steampowered.com/app/2695570/Kindergarten_3/', repo:'https://github.com/kaua0f0m/kindergarten-3-ptbr', exe:'Instalar-Kindergarten3-PTBR.exe',
       app:'2695570', depot:'2695571', manifest:'8486506222689465568', build:'21043048', ano:'2025', estudio:'Con Man Games',
       lead:'A quarta-feira se repete numa escola onde o diretor sumiu e uma gosma verde se espalha pelo pátio. A professora nova só fala rimando.',
       traduzido:[
@@ -285,9 +285,9 @@
         <h2><img class="px" src="kindergarten/maca.png" alt="">Instalar</h2>
         <div>
           <a class="baixar" ${L ? `href="${J.repo}/releases/latest" target="_blank" rel="noopener"` : 'aria-disabled="true"'}>${L ? 'Baixar a tradução' : 'Em breve'}</a>
-          ${L ? '' : '<p class="nota">Pronta, falta o teste dentro do jogo.</p>'}
-          <ol class="passos"><li>Baixe o <code>.zip</code> e extraia.</li><li>Feche o jogo e siga o <code>LEIA-ME</code> do pacote.</li><li>Abra o jogo pela Steam.</li></ol>
-          <p class="nota">Precisa do <a href="${J.steam}" target="_blank" rel="noopener">jogo na Steam</a>. Para voltar ao inglês: <i>Verificar integridade dos arquivos</i>.</p>
+          ${L ? `<p class="nota">Achou texto cortado ou estranho? <a href="${J.repo}/issues" target="_blank" rel="noopener">Abra uma issue</a> dizendo onde foi.</p>` : '<p class="nota">Pronta, falta o teste dentro do jogo.</p>'}
+          <ol class="passos"><li>Baixe o <code>.zip</code> e extraia.</li><li>Feche o jogo, abra o <code>${J.exe}</code> e escolha <code>1</code> (Instalar).</li><li>Abra o jogo pela Steam.</li></ol>
+          <p class="nota">Precisa do <a href="${J.steam}" target="_blank" rel="noopener">jogo na Steam</a>. Para voltar ao inglês, rode o instalador de novo e escolha <code>2</code> (Restaurar). O <code>.exe</code> não é assinado e o Windows pode avisar: <i>Mais informações → Executar assim mesmo</i>.</p>
           <p class="ficha">${J.estudio}, ${J.ano} · <span class="ci" aria-hidden="true">18</span>Classificação indicativa: 18 anos</p>
         </div>
       </section>
@@ -307,7 +307,7 @@
         <h2><img class="px" src="kindergarten/estrela.png" alt="">Créditos</h2>
         <ul class="creditos">
           <li><span>Criação</span>kaua0f0m</li>
-          <li><span>Tradução</span>Claude Code (Anthropic), com revisão do criador</li>
+          <li><span>Tradução</span>Claude Code (Anthropic)</li>
           <li><span>Jogo original</span>${J.estudio}. Fontes, logos, cenários e personagens desta página vêm do jogo.</li>
         </ul>
       </section>
