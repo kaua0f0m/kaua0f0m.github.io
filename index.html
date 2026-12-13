@@ -256,7 +256,7 @@
       <span class="pop" aria-hidden="true">${ex.bg ? `<span class="bg" style="background-image:url('${ex.bg}')"></span>` : ''}
         ${ex.logo ? `<span class="lg" style="background-image:url('${ex.logo}')"></span>` : ''}${ex.marca ? `<span class="marca">${ex.ico ? `<span class="mi">${ICO[ex.ico]}</span>` : ''}<span>${ex.marca}<i>.</i></span></span>` : ''}
         <span class="tl">${curta(p, pai)}</span>
-        <span class="bd mono">${ex.ci && ex.ci !== 'x' ? `<b class="ci ci-${ex.ci}" title="Classificação indicativa">${ex.ci}</b>` : ''}${p.ai ? `<span class="ia">${iaTxt(p.ai)}</span>` : ''}${ex.serie ? `<span>${ex.serie}</span>` : ''}${p.tags.filter(t => t !== '+18').map(t => `<span>${t}</span>`).join('')}</span>
+        <span class="bd mono">${ex.ci && ex.ci !== 'x' ? `<b class="ci ci-${ex.ci}" title="Classificação indicativa">${ex.ci}</b>` : ''}${p.ai ? `<span class="ia">${iaTxt(p.ai)}</span>` : ''}${p.tags.filter(t => t !== '+18').map(t => `<span>${t}</span>`).join('')}</span>
       </span>`;
     if (ex.tema) a.querySelector('.pop').classList.add(ex.tema);
     else if (!ex.bg) a.querySelector('.pop').style.background = `radial-gradient(120% 90% at 50% 20%, ${p.color}, #0a0a0a 75%)`;
