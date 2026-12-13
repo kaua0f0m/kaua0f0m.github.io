@@ -73,7 +73,9 @@
   .area-baixar{position:relative}
   .aviso-fr{position:absolute; left:0; top:calc(100% + 12px); z-index:20; width:min(440px, calc(100vw - 52px)); background:#fff; color:var(--ameixa); border-radius:22px; padding:18px 20px 16px; text-align:center; box-shadow:0 18px 40px -12px rgba(0,0,0,.75)}
   .aviso-fr::before{content:""; position:absolute; left:42px; top:-9px; width:18px; height:18px; background:#fff; transform:rotate(45deg); border-radius:3px}
-  .aviso-fr .selo{display:inline-grid; place-items:center; width:52px; height:52px; border-radius:14px; background:var(--vermelho); color:var(--creme); font:600 21px "Proxima Soft Cond", sans-serif; letter-spacing:.04em; margin-bottom:4px}
+  .aviso-fr .troca{display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:8px}
+  .aviso-fr .troca svg{display:block; width:48px; height:34px; border-radius:6px; box-shadow:0 0 0 1.5px rgba(46,20,51,.18)}
+  .aviso-fr .troca i{font:600 24px/1 "Proxima Soft", sans-serif; font-style:normal; color:var(--vermelho)}
   .aviso-fr h3{font:600 23px/1.15 "Proxima Soft Cond", sans-serif}
   .aviso-fr p{margin-top:8px; font-size:15.5px; line-height:1.45}
   .aviso-fr .bts{display:flex; justify-content:center; margin-top:12px}
@@ -153,7 +155,11 @@
         <span data-breve><a class="baixar" aria-disabled="true">Em breve</a></span>
         <span data-lancado hidden><a class="baixar" id="baixar" href="https://github.com/kaua0f0m/goodbye-volcano-high-ptbr/releases/latest" target="_blank" rel="noopener">Baixar a tradução</a></span>
         <div class="aviso-fr" id="aviso-fr" role="dialog" aria-labelledby="aviso-fr-t" hidden>
-          <span class="selo" aria-hidden="true">FR</span>
+          <span class="troca" aria-hidden="true">
+            <svg viewBox="0 0 3 2"><rect width="1" height="2" fill="#0055a4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ef4135"/></svg>
+            <i>→</i>
+            <svg viewBox="0 0 30 21"><rect width="30" height="21" fill="#009c3b"/><path d="M15 2.6 27.4 10.5 15 18.4 2.6 10.5Z" fill="#ffdf00"/><circle cx="15" cy="10.5" r="5.2" fill="#002776"/><path d="M10 9.6q5-1.4 10 1.6" stroke="#fff" stroke-width=".9" fill="none"/></svg>
+          </span>
           <h3 id="aviso-fr-t">Esta tradução fica no lugar do francês</h3>
           <p>Diferente das outras traduções do site, esta não substitui o inglês: trocar o inglês dava erros no jogo. Depois de instalar, escolha <b>Português (BR)</b> em Configurações → Idioma.</p>
           <p>Clique em <b>Baixar a tradução</b> de novo para baixar.</p>
