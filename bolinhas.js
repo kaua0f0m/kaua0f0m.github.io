@@ -74,6 +74,8 @@ const PROJETOS = [
       url:'murder-by-numbers.html' },
     { key:'duck9', name:'Duck Life 9: The Flock', ai:'Claude Code', desc:'Treine seu pato, monte um bando e encare os torneios da ilha', tags:['Python'], color:'#ffd43b', shape:'duck',
       url:'duck-life-9.html' },
+    { key:'kindergarten', name:'Kindergarten', ai:'Claude Code', desc:'Repita o mesmo dia de aula até descobrir o que essa escola esconde', tags:['Python','+18'], color:'#e8423a', shape:'apple', img:'kindergarten/maca.png',
+      url:'kindergarten.html' },
   ]},
   { title:'Standalone', items:[
     { key:'voxstage', name:'VoxStage', ai:'Codex', desc:'Karaokê local para Windows, Android e Google TV', tags:['JavaScript','app'], color:'#d4fb69', shape:'vx',
@@ -166,6 +168,7 @@ const SHAPES = {
   heart: n => fromDrawing(g => { g.beginPath(); for (let i = 0; i <= 120; i++){ const t = i/120*Math.PI*2, x = 16*Math.sin(t)**3, y = 13*Math.cos(t) - 5*Math.cos(2*t) - 2*Math.cos(3*t) - Math.cos(4*t); g.lineTo(x/14.5, -y/14.5 - .05); } g.fill(); }, n, .38),
   shh: n => OUTLINE.map(p => ({...p})).concat(textPoints('shh…', n - OUTLINE.length)),
   jackbox: n => fromImage('jackbox/jbg-icone-bolinhas.png', n).then(p => p || sphere(n)),   // o ícone da Jackbox Games (caixa com a cabeça)
+  apple: n => fromImage('kindergarten/maca.png', n).then(p => p || sphere(n)),   // a maçã do Kindergarten (sprite tirado do jogo)
   phone: n => fromDrawing(g => {
     g.beginPath(); g.roundRect(-.62,-1.08,1.24,2.16,.22); g.fill();
     g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.roundRect(-.5,-.86,1,1.6,.06); g.fill();
@@ -498,7 +501,7 @@ const add = (id, name, sub, cat, color, make, opt = {}) => ITEMS.push({id, name,
 // projetos: cada linha da lista (sem os menus) vira uma forma
 const LEAVES = [];
 PROJETOS.forEach(g => g.items.forEach(p => (p.children && !p.serie ? p.children : [p]).forEach(c => LEAVES.push(c))));
-const SUBS = {jackbox:'ícone da Jackbox Games', phone:'celular com o 8', proibido:'placa de proibido música', scout:'SCOUT', katamari:'bola com tralhas', heart:'coração', clock:'relógio', bell:'sino', cloud:'nuvem', duck:'patinho', sign:'placa de seta', chat:'janela de bate-papo', vx:'logo VX com o pontinho', floppy:'disquete', gear:'engrenagem'};
+const SUBS = {jackbox:'ícone da Jackbox Games', phone:'celular com o 8', proibido:'placa de proibido música', scout:'SCOUT', katamari:'bola com tralhas', heart:'coração', clock:'relógio', bell:'sino', cloud:'nuvem', duck:'patinho', apple:'maçã do Kindergarten', sign:'placa de seta', chat:'janela de bate-papo', vx:'logo VX com o pontinho', floppy:'disquete', gear:'engrenagem'};
 LEAVES.forEach(p => add('p-' + p.key, p.name, SUBS[p.art || p.shape] || '', 'proj', p.color,
   p.art ? n => pixelPoints(ART[p.art], n) : n => SHAPES[p.shape](n), {art:p.art, img:p.img, live:p.live && LIVE[p.live], front:!p.spin, spin:!!p.spin, project:p}));
 
@@ -538,7 +541,7 @@ const ptsOf = it => { if (!ptsCache.has(it.id)) ptsCache.set(it.id, Promise.reso
 /* ---------- configurações (escolhidas no Labs, valem para a inicial também) ---------- */
 // rotação padrão: saudação/forma, projeto, saudação/forma, projeto...
 const DEF = ['say-oi','p-jackbox','geo-cubo','p-unbeatable','geo-toro','p-katamari','p-wlk','geo-pirâmide','p-date','geo-hélice dupla','p-hush',
-             'geo-planeta','p-hunie2','p-niko','geo-estrela','p-emily','p-monster','p-murder','p-duck9','p-voxstage','geo-galáxia','p-legado','p-labs'];
+             'geo-planeta','p-hunie2','p-niko','geo-estrela','p-emily','p-monster','p-murder','p-duck9','p-kindergarten','p-voxstage','geo-galáxia','p-legado','p-labs'];
 const KEY = 'bolinhas-config-v2';
 const STYLES = {esferas:'Esferas', pixels:'Pixels', neon:'Neon'};
 const VIEWS = {bolinhas:'Bolinhas', monitor:'Monitor 8-bit'};

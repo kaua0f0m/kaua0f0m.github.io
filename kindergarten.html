@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kindergarten — Kauã</title>
+<style>
+  /* Tudo aqui vem dos três jogos: a fonte Crayawn (com os acentos da tradução) e a Gamer, o logo da maçã com a minhoca,
+     os pátios, as cabeças dos personagens (com a boca aberta que o jogo usa na fala), a borda desenhada do 1,
+     os painéis em pixel do 2, a caixa arredondada do 3 e o papel de caderno da agenda. */
+  @font-face{font-family:"Crayawn"; src:url("kindergarten/Crayawn.woff2") format("woff2"); font-weight:400 700}
+  @font-face{font-family:"Gamer"; src:url("kindergarten/Gamer.woff2") format("woff2"); font-weight:400 700}
+  :root{ --tinta:#1d1b22; --muted:#5d5866; --amarelo:#ffe23a; --vermelho:#e8423a; --verde:#3f9e4a; }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{overflow-x:clip; background:#151a26}
+  body{font:16px/1.55 "Trebuchet MS", Verdana, sans-serif; color:var(--tinta); min-height:100vh}
+  img.px, .px{image-rendering:pixelated}
+  a{color:#1f5fd0}
+  code{font:13px Consolas, "Lucida Console", monospace; background:#f3f0e4; border:1px solid #cfc8b0; padding:0 4px; word-break:break-word}
+  [hidden]{display:none !important}
+
+  .fundo{position:fixed; inset:0; z-index:-1; background:#151a26 center/cover no-repeat; image-rendering:pixelated}
+  .fundo::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(15,18,30,.55), rgba(15,18,30,.82))}
+  body.tela-escolha .fundo, body.tela-segunda .fundo{background-image:url("kindergarten/fundo1.png")}
+  body.tela-terca .fundo{background-image:url("kindergarten/fundo2.png")}
+  body.tela-quarta .fundo{background-image:url("kindergarten/fundo3.png")}
+
+  /* título em Crayawn, amarelo com contorno, como os letreiros do jogo */
+  .crayon{font-family:"Crayawn", "Trebuchet MS", sans-serif; font-weight:400; letter-spacing:.01em}
+  .letreiro{color:var(--amarelo); -webkit-text-stroke:2px #1d1b22; paint-order:stroke fill; text-shadow:0 4px 0 #1d1b22}
+
+  /* ---------- tela de escolha: os três "jogos salvos" ---------- */
+  .escolha{min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:26px; padding:40px 20px 30px; color:#fff}
+  body:not(.tela-escolha) .escolha{display:none}
+  .marca{display:flex; align-items:center; gap:18px}
+  .marca img{width:110px; height:auto; filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}
+  .marca h1{font-size:clamp(44px, 9vw, 92px); line-height:.95}
+  .marca small{display:block; font:400 clamp(20px, 3.2vw, 30px) "Crayawn"; color:#fff; -webkit-text-stroke:0; text-shadow:0 2px 0 #1d1b22; margin-top:6px}
+  .ia-tag{display:inline-block; font:13px "Trebuchet MS", sans-serif; color:#d9d4c4; border:1px dashed #a9a290; padding:0 7px; border-radius:3px}
+  .saves{list-style:none; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:22px; width:min(1060px, 100%)}
+  .save{display:flex; flex-direction:column; gap:8px; height:100%; color:var(--tinta); text-decoration:none; padding:16px 18px 16px; transition:transform .12s}
+  .save:hover, .save:focus-visible{transform:translateY(-4px) rotate(-.6deg); outline:0}
+  .save .dia{font:400 22px "Gamer", monospace; letter-spacing:.04em; color:var(--muted)}
+  .save b{font:400 31px/1 "Crayawn"; color:var(--tinta)}
+  .save .estado{font-size:14px; color:var(--muted); margin-top:auto}
+  .save .estado.ok{color:var(--verde); font-weight:700}
+  .save .estado.breve{color:#b4561f}
+  .turma{display:flex; flex-wrap:wrap; gap:4px; margin:2px 0 4px}
+  .turma i{width:40px; height:40px; background-repeat:no-repeat; image-rendering:pixelated}
+  .save:hover .turma i:first-child{animation:fala .25s steps(1) infinite}
+  .voltar{color:#fff; font:400 22px "Crayawn"; text-decoration:none; text-shadow:0 2px 0 #000}
+  .voltar:hover{color:var(--amarelo)}
+
+  /* molduras de cada jogo */
+  .m1{border:18px solid transparent; border-image:url("kindergarten/borda1.png") 22 / 18px stretch; background:#fff padding-box}
+  .m2{border:16px solid transparent; border-image:url("kindergarten/painel2.png") 9 fill / 16px stretch; image-rendering:pixelated}
+  .m2b{border:16px solid transparent; border-image:url("kindergarten/painel2b.png") 9 fill / 16px stretch; image-rendering:pixelated}
+  .m3{border:22px solid transparent; border-image:url("kindergarten/caixa3.png") 64 fill / 22px stretch}
+  .papel{background:#fbfbf7 url("kindergarten/papel.png") 0 0/64px 64px; image-rendering:pixelated}
+  .m1.papel{background:#fbfbf7 url("kindergarten/papel.png") 0 0/64px 64px padding-box}
+
+  /* ---------- tela de cada jogo ---------- */
+  .jogo{display:none; max-width:1120px; margin:0 auto; padding:18px 20px 30px}
+  body.tela-segunda #segunda, body.tela-terca #terca, body.tela-quarta #quarta{display:block}
+  .topo{display:flex; align-items:center; gap:14px; flex-wrap:wrap; color:#fff; margin-bottom:14px}
+  .topo a.ini{display:flex; align-items:center; gap:10px; color:#fff; text-decoration:none}
+  .topo a.ini img{width:46px}
+  .topo a.ini img.logo3{width:auto}
+  .topo .nome{font-size:clamp(30px, 5vw, 46px); line-height:1}
+  .topo .logo3{height:clamp(40px, 7vw, 64px); width:auto}
+  .topo nav{margin-left:auto; display:flex; gap:16px; flex-wrap:wrap}
+  .topo nav a{color:#fff; font:400 21px "Crayawn"; text-decoration:none; text-shadow:0 2px 0 #000}
+  .topo nav a:hover{color:var(--amarelo)}
+
+  .cena{position:relative; aspect-ratio:2 / 1; background:#000 center/cover no-repeat; image-rendering:pixelated; border:4px solid #1d1b22; box-shadow:0 18px 40px -14px rgba(0,0,0,.8); overflow:hidden}
+  .cena.verde{filter:hue-rotate(55deg) saturate(1.4)}
+  .hud{position:absolute; left:10px; top:8px; display:flex; gap:10px; font:400 21px "Gamer", monospace; color:#fff; text-shadow:2px 2px 0 #000; letter-spacing:.04em}
+  .hud span{background:rgba(0,0,0,.35); padding:0 8px}
+  .caixa-fala{position:absolute; left:3%; right:3%; bottom:4%; display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 16px; padding:10px 14px; min-height:42%; cursor:pointer; font:400 21px/1.35 "Crayawn", sans-serif}
+  .caixa-fala:focus-visible{outline:3px solid var(--amarelo); outline-offset:2px}
+  .rosto{grid-row:1 / span 2; width:84px; height:84px; background-repeat:no-repeat; image-rendering:pixelated; align-self:start}
+  .quem{font:400 18px "Gamer", monospace; letter-spacing:.06em; color:var(--muted); text-transform:uppercase}
+  .texto{min-height:3.9em}
+  .texto mark{background:none; color:#d08a00; text-shadow:0 0 0 #d08a00}
+  .m2 .texto mark, .m3 .texto mark{color:#c27400}
+  .seta{display:inline-block; margin-left:6px; animation:pisca .7s steps(1) infinite; color:var(--muted)}
+  @keyframes pisca{50%{opacity:0}}
+  @keyframes fala{50%{background-position-x:-40px}}
+  .opcoes{grid-column:2; display:flex; flex-direction:column; gap:4px; align-items:flex-start}
+  .opcoes button{font:400 20px/1.25 "Crayawn", sans-serif; color:var(--tinta); background:none; border:0; cursor:pointer; text-align:left; padding:1px 4px 1px 22px; position:relative}
+  .opcoes button::before{content:""; position:absolute; left:2px; top:.38em; width:12px; height:12px; background:url("kindergarten/maca.png") center/contain no-repeat; opacity:0}
+  .opcoes button:hover, .opcoes button:focus-visible{background:#fff3a6; outline:0}
+  .opcoes button:hover::before, .opcoes button:focus-visible::before{opacity:1}
+  .opcoes .sys{font:italic 15px "Trebuchet MS", sans-serif; color:var(--muted)}
+  .dica-cena{position:absolute; right:12px; top:10px; font:14px "Trebuchet MS", sans-serif; color:#fff; text-shadow:0 1px 2px #000}
+
+  .mesa{display:grid; grid-template-columns:minmax(0, 1.05fr) minmax(0, 1fr); gap:22px; margin-top:24px; align-items:start}
+  .bloco{padding:14px 18px 16px}
+  .bloco h2{font:400 30px/1.1 "Crayawn"; margin-bottom:6px}
+  .bloco h2 img{width:26px; vertical-align:-3px; margin-right:6px}
+  .bloco h3{font:400 23px "Crayawn"; margin:14px 0 2px}
+  .bloco p{margin-top:8px}
+  .bloco ol{margin:8px 0 0 22px} .bloco li{margin:3px 0}
+  .lista{list-style:none; margin-top:6px}
+  .lista li{padding:5px 0 5px 30px; position:relative}
+  .lista li::before{content:""; position:absolute; left:0; top:6px; width:22px; height:22px; background:url("kindergarten/check.png") center/contain no-repeat}
+  .baixar{display:inline-flex; align-items:center; gap:10px; margin-top:10px; font:400 26px "Crayawn"; color:#fff; text-decoration:none; background:var(--vermelho); border:3px solid #1d1b22; padding:6px 20px 4px; box-shadow:0 4px 0 #1d1b22; cursor:pointer}
+  .baixar img{width:26px}
+  .baixar:hover{filter:brightness(1.08)}
+  .baixar[aria-disabled="true"]{background:#d9d4c4; color:#6a6458; cursor:default; filter:none}
+  .ficha{display:grid; grid-template-columns:auto 1fr; gap:3px 12px; font-size:15px; margin-top:12px}
+  .ficha dt{color:var(--muted)}
+  .ci{display:inline-grid; place-items:center; width:26px; height:26px; border-radius:4px; background:#1d1b22; color:#fff; font:700 14px/1 "Trebuchet MS", sans-serif; margin-right:6px; vertical-align:middle}
+  .ci-18{background:#1d1b22}
+  .aviso{background:#fff4c9; border:2px dashed #c79a2a; padding:8px 10px; font-size:14px; margin-top:10px}
+  .creditos{display:grid; grid-template-columns:120px 1fr; gap:3px 12px; font-size:15px; margin-top:6px}
+  .creditos span:nth-child(odd){color:var(--muted)}
+
+  footer{max-width:1120px; margin:0 auto; padding:6px 20px 30px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:13px; color:#d9d4c4}
+  footer a{color:#fff}
+  .debug{font:inherit; color:#d9d4c4; background:none; border:1px dashed #8d8775; border-radius:5px; padding:2px 8px; cursor:pointer; margin-right:12px}
+  .debug:hover{color:#fff; border-color:#fff}
+
+  /* ---------- aviso de +18 ---------- */
+  .portao{position:fixed; inset:0; z-index:40; display:none; place-items:center; padding:20px; background:rgba(10,12,20,.82)}
+  body.portao-on .portao{display:grid}
+  .portao .m1{width:min(480px, 100%); padding:18px 22px 20px; text-align:center}
+  .portao h2{font:400 34px "Crayawn"}
+  .portao .selo{display:inline-grid; place-items:center; width:58px; height:58px; border:3px solid #1d1b22; background:var(--vermelho); color:#fff; font:700 22px "Trebuchet MS", sans-serif; margin-bottom:6px}
+  .portao p{margin-top:8px}
+  .portao .bts{display:flex; gap:16px; justify-content:center; align-items:center; margin-top:14px; flex-wrap:wrap}
+  .portao .baixar{margin-top:0}
+  .portao a.nao{font:400 22px "Crayawn"; color:var(--tinta)}
+
+  @media (max-width:900px){
+    .saves{grid-template-columns:minmax(0, 1fr); max-width:480px}
+    .marca img{width:74px}
+    .mesa{grid-template-columns:minmax(0, 1fr)}
+    .jogo{padding:12px 10px 24px}
+    .topo nav{margin-left:0; width:100%}
+    .cena{aspect-ratio:auto; display:flex; flex-direction:column; border-width:3px}
+    .cena::before{content:""; display:block; aspect-ratio:2 / 1}
+    .caixa-fala{position:relative; left:auto; right:auto; bottom:auto; margin:0; min-height:0; font-size:19px; gap:4px 10px}
+    .rosto{width:60px; height:60px}
+    .opcoes{grid-column:1 / -1}
+    .opcoes button{font-size:19px}
+    .hud{font-size:17px}
+    .dica-cena{display:none}
+    .bloco{padding:10px 12px 14px}
+    .creditos{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (prefers-reduced-motion:reduce){ .seta, .save:hover .turma i:first-child{animation:none} .save{transition:none} }
+</style>
+</head>
+<body class="tela-escolha">
+<div class="fundo" aria-hidden="true"></div>
+
+<section class="escolha" aria-label="Escolha o jogo">
+  <div class="marca">
+    <img class="px" src="kindergarten/logo.png" alt="">
+    <h1 class="crayon letreiro">Kindergarten<small>em português</small></h1>
+  </div>
+  <span class="ia-tag">feita com Claude Code</span>
+  <ul class="saves">
+    <li><a class="save m1 papel" href="#segunda"><span class="dia">Segunda-feira #1</span><b>Kindergarten</b><span class="turma" data-cab="1" data-n="6"></span><span class="estado" data-estado="segunda"></span></a></li>
+    <li><a class="save m2" href="#terca"><span class="dia">Terça-feira #1</span><b>Kindergarten 2</b><span class="turma" data-cab="2" data-n="6"></span><span class="estado" data-estado="terca"></span></a></li>
+    <li><a class="save m3" href="#quarta"><span class="dia">Quarta-feira #1</span><b>Kindergarten 3</b><span class="turma" data-cab="3" data-n="6"></span><span class="estado" data-estado="quarta"></span></a></li>
+  </ul>
+  <a class="voltar" href="index.html#projetos">voltar aos projetos</a>
+</section>
+
+<main id="jogos"></main>
+
+<footer>
+  <span>Tradução de fãs, sem fins lucrativos e sem vínculo com a Con Man Games · feito com IA (Claude Code)</span>
+  <span><button type="button" class="debug" id="debug18" title="Apaga a confirmação salva e mostra o aviso de novo">debug: aviso +18</button><a href="index.html#projetos">voltar aos projetos</a></span>
+</footer>
+
+<div class="portao" id="portao" role="dialog" aria-modal="true" aria-labelledby="portao-t">
+  <div class="m1">
+    <span class="selo">18</span>
+    <h2 id="portao-t">Antes de entrar: jogo para 18 anos</h2>
+    <p>Os três Kindergarten são humor negro: crianças morrem de jeitos absurdos, com sangue em pixel, e os adultos da escola são cruéis. Esta página só mostra o começo de cada jogo, sem cenas de morte.</p>
+    <p>Você tem 18 anos ou mais?</p>
+    <div class="bts"><button type="button" class="baixar" id="portao-ok">Tenho 18 anos, entrar</button><a href="#" class="nao" id="portao-nao">Voltar</a></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  /* ===== lançamento: trocar para true quando cada tradução sair (liga o botão de baixar) ===== */
+  const LANCADO = {segunda:false, terca:false, quarta:false};
+
+  /* ===== os três jogos. Falas: texto da tradução; | separa as caixas (o ~ do jogo), [ ] é o trecho em destaque ===== */
+  const JOGOS = {
+    segunda: {
+      nome:'Kindergarten', dia:'Segunda-feira #1', hora:'Pátio', fundo:'fundo1.png', moldura:'m1', cab:1, logo:null,
+      steam:'https://store.steampowered.com/app/589590/Kindergarten/', repo:'https://github.com/kaua0f0m/kindergarten-ptbr',
+      app:'589590', depot:'589591', manifest:'4473152082461926354', build:'10444156', ano:'2017', estudio:'Con Man Games e SmashGames',
+      lead:'Você acabou de mudar de escola. A professora odeia criança, o diretor guarda segredos e um aluno, o Billy, sumiu sem deixar rastro. A mesma segunda-feira se repete: a cada volta você faz favores para os colegas, troca itens, descobre mais um pedaço do que acontece ali e tenta sobreviver até o fim da aula.',
+      traduzido:[
+        'As conversas com toda a turma e os adultos da escola: Nugget, Cindy, Lily, Monty, Buggs, Jerome, a professora, o diretor, o zelador, a merendeira e o inspetor.',
+        'As cenas roteirizadas, como a Hora da Novidade da professora.',
+        'As missões da agenda, as dicas, os itens e as cartas Monstermon, com os nomes de paródia refeitos em português.',
+        'Os menus e a interface, e as fontes do jogo, que ganharam os acentos que faltavam.',
+      ],
+      fala:{quem:'Nugget', inicio:0, nos:{
+        0:{f:['Oi, meus amigos me chamam de Nugget...', 'ou chamariam, se eu tivesse algum. Nugget não conhece [amor] nem amizade desde que o Billy sumiu.'], o:[['Eu vou ser seu amigo.', 1], ['O que aconteceu com o Billy?', 19], ['Comigo você não vai ter.', null]]},
+        1:{f:['Qual é a sua oferenda?'], o:[['Só tenho amizade.', 12], ['Oferenda?', 2]]},
+        2:{f:['Você precisa oferecer algo para provar sua amizade ao Nugget.'], o:[['Só tenho amizade.', 12], ['Vai ver é por isso que você não tem mais amigos?', 3]]},
+        3:{f:['Talvez...', 'mas Nugget não faz as regras. Nugget só as segue. Agora, por favor, apresente sua oferenda ao Nugget.'], o:[['Só tenho amizade.', 12], ['Quem faz as regras?', 4]]},
+        4:{f:['Foi o diretor quem fez as regras do Nugget.'], o:[['Por que ele te deu essas regras?', 5]]},
+        5:{f:['Você faz perguntas demais. O diretor pediu que Nugget desse isto a quem fosse curioso assim.'], o:[['O que é?', 6]]},
+        6:{f:['Nugget não sabe.', 'O diretor é muito misterioso. Ele também disse para não falar com ninguém que estiver com isso. Tchauzinho.'], o:[['Tchau.', null]]},
+        12:{f:['Heh...', 'Talvez seja só disso que Nugget precisa. Pode ficar com o nugget do Nugget. Ele simboliza a nossa amizade.'], o:[['Hããã...valeu?', 13]]},
+        13:{f:['Não coma o nugget da amizade, pois, com a digestão dele, nossa amizade também será digerida.'], o:[['Não vou comer.', 14]]},
+        14:{f:['Ótimo. Nugget te vê depois...', 'amigo.'], o:[['Claro.', 11]]},
+        11:{f:['Chega de conversa agora. Xô.'], o:[['Tá bom.', null]]},
+        19:{f:['O Billy sumiu. O pobre Nugget sente falta do Billy, mas Nugget não pode mais ajudá-lo. É tarde demais.'], o:[['Você sabe onde ele está?', 20]]},
+        20:{f:['Nugget não sabe. Nugget sabe quem sabe.'], o:[['Quem sabe?', null]]},
+      }},
+    },
+    terca: {
+      nome:'Kindergarten 2', dia:'Terça-feira #1', hora:'Pátio', fundo:'fundo2.png', moldura:'m2', cab:2, logo:null,
+      steam:'https://store.steampowered.com/app/1067850/Kindergarten_2/', repo:'https://github.com/kaua0f0m/kindergarten-2-ptbr',
+      app:'1067850', depot:'1067851', manifest:'9111284029029028489', build:'10648165', ano:'2019', estudio:'Con Man Games',
+      lead:'Depois do que aconteceu na primeira escola, a turma foi transferida para outra, e agora quem se repete é a terça-feira. A escola nova tem uma diretora, uma sala dos inteligentes e uma sala dos burros, um professor de ciências bem suspeito e muito mais gente para ajudar, ou atrapalhar.',
+      traduzido:[
+        'As conversas com a turma nova e a antiga: Ozzy, Carla, Penny, Ted, Felix, Stevie, Bob, Agnes, Nugget, Cindy, Lily, Monty e companhia.',
+        'As telas de morte com as dicas, o mapa de missões, os nomes das roupas e dos cabelos.',
+        'As cartas Monstermon e o minijogo de cartas, com as regras e as jogadas em português.',
+        'Os menus, a interface e as fontes, inclusive a do minijogo, que não tinha nenhum acento.',
+      ],
+      fala:{quem:'Nugget', inicio:0, nos:{
+        0:{f:['SOCORRO!! Nugget está preeeeeeeeso!'], o:[['Como você foi parar aí embaixo?', 1], ['E o que você quer que eu faça?', 2], ['Isso com certeza não é problema meu.', null]]},
+        1:{f:['Nugget estava procurando um lugar adequado para a nova Caverna do Nugget!'], o:[['Aí você entrou por uma grade de esgoto?', 5]]},
+        5:{f:['Não!', 'Nugget estava procurando um lugar adequado para cavar [perto da árvore do lado da rampa de acessibilidade.] O chão começou a tremer! A caverna desabou!'], o:[['E o que eu posso fazer quanto a isso?', 2]]},
+        2:{f:['Busque ajuda!', '[Peça à professora! Ou ao zelador! Ou à diretora!] Nugget não liga! Só tire o Nugget daqui!!!'], o:[['Tá! Tá!', null]]},
+      }},
+    },
+    quarta: {
+      nome:'Kindergarten 3', dia:'Quarta-feira #1', hora:'Antes da Aula', fundo:'fundo3.png', moldura:'m3', cab:3, logo:'logo3.png',
+      steam:'https://store.steampowered.com/app/2695570/Kindergarten_3/', repo:'https://github.com/kaua0f0m/kindergarten-3-ptbr',
+      app:'2695570', depot:'2695571', manifest:'8486506222689465568', build:'21043048', ano:'2025', estudio:'Con Man Games',
+      lead:'Mais uma escola, e agora o dia repetido é a quarta-feira. O diretor sumiu, quem dá as ordens não parece ser diretor de verdade e uma gosma verde está se espalhando pelo pátio. A professora nova só fala rimando, e um jacaré chamado Linda mora no lago.',
+      traduzido:[
+        'As conversas com a turma toda: Davey, Emmy, Alice, Austin, Regis, a enfermeira, o Sr. Scippio, a Ms. Applegate e os conhecidos dos outros jogos.',
+        'Os versos da Ms. Lovelett, que fala sempre rimando: na tradução, as rimas continuam rimando.',
+        'As tarefas, as telas de morte, as cartas Monstermon, os menus e os créditos.',
+        'As três fontes do jogo, com os acentos que faltavam.',
+      ],
+      fala:{quem:'Nugget', inicio:1, nos:{
+        1:{f:['Gosma verde. Gosma verde. Nugget gosta da gosma verde.'], o:[['Hã... o que tá fazendo aí, Nugget?', 4], ['(Deixar ele com a gosma.)', null]]},
+        4:{f:['Nugget está curtindo esta bela poça de gosma verde! Por favor, junte-se a Nugget!'], o:[['Hmmm... tá bom.', 15], ['Não, obrigado.', null]]},
+        15:{f:['Nugget teve uma ideia! O novo amigo de gosma de Nugget deveria comer a gosma!'], o:[['Parece gostoso.', 18], ['Parece nojento.', 23]]},
+        18:{f:['Sim, sim! Consuma a gosma como Nugget consumiu e-', 'Hã... o amigo de Nugget ficou verde.'], verde:1, o:[['Não tô me sentindo bem.', 21]]},
+        21:{f:['Talvez o amigo de Nugget não aguente a gosma como Nugget aguenta. Talvez o amigo de Nugget deva ver a enfermeira.'], o:[['Pode ser uma boa ideia.', null]]},
+        23:{f:['A gosma não é nojenta! A gosma daria um excelente molho de Nugget!'], o:[['Tá bom. Vou provar.', 18], ['Não vou comer isso.', 26]]},
+        26:{f:['Se o amigo de Nugget insiste. Mais gosma para Nugget.'], o:[['Bom proveito.', null]]},
+      }},
+    },
+  };
+  const CAB = {1:20, 2:22, 3:22};   // tamanho de cada cabeça nas folhas (px)
+  const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
+
+  /* ===== monta as três telas ===== */
+  const main = document.getElementById('jogos');
+  for (const [id, J] of Object.entries(JOGOS)){
+    const L = LANCADO[id];
+    const titulo = J.logo ? `<img class="logo3" src="kindergarten/${J.logo}" alt="${J.nome}">` : `<span class="nome crayon letreiro">${J.nome}</span>`;
+    main.insertAdjacentHTML('beforeend', `
+    <section class="jogo" id="${id}" aria-label="${J.nome} em português">
+      <div class="topo">
+        <a class="ini" href="#" title="Trocar de jogo"><img class="px" src="kindergarten/logo.png" alt="">${titulo}</a>
+        <span class="ia-tag">feita com Claude Code</span>
+        <nav><a href="#${id}-leia">Leia-me</a><a href="#" class="trocar">trocar de jogo</a><a href="index.html#projetos">voltar aos projetos</a></nav>
+      </div>
+      <div class="cena" style="background-image:url('kindergarten/${J.fundo}')">
+        <div class="hud"><span>${J.dia}</span><span>${J.hora}</span></div>
+        <span class="dica-cena">clique na caixa para avançar</span>
+        <div class="caixa-fala ${J.moldura === 'm1' ? 'm1' : J.moldura}" role="button" tabindex="0" aria-label="Conversa com o ${J.fala.quem}: clique ou aperte Enter para avançar">
+          <i class="rosto" aria-hidden="true"></i>
+          <div><div class="quem">${J.fala.quem}</div><div class="texto" aria-live="polite"></div></div>
+          <div class="opcoes"></div>
+        </div>
+      </div>
+      <div class="mesa">
+        <article class="bloco ${J.moldura} papel" id="${id}-leia">
+          <h2><img class="px" src="kindergarten/maca.png" alt="">${J.nome} em português</h2>
+          <p>${J.lead}</p>
+          <a class="baixar" ${L ? `href="${J.repo}/releases/latest" target="_blank" rel="noopener"` : 'aria-disabled="true"'}><img class="px" src="kindergarten/estrela.png" alt="">${L ? 'Baixar a tradução' : 'Em breve'}</a>
+          <dl class="ficha">
+            <dt>Jogo</dt><dd>${J.estudio}, ${J.ano}</dd>
+            <dt>Classificação</dt><dd><span class="ci ci-18" aria-hidden="true">18</span>Classificação indicativa: 18 anos</dd>
+            <dt>Tradução</dt><dd>${L ? 'disponível' : 'em breve'}</dd>
+          </dl>
+          <h3>Instalação</h3>
+          ${L ? '' : '<p>A tradução está pronta, mas ainda não saiu: falta testar tudo dentro do jogo. Quando sair, é assim:</p>'}
+          <ol><li>Baixe o <code>.zip</code> e extraia.</li><li>Feche o jogo.</li><li>Siga o <code>LEIA-ME</code> do pacote para copiar os arquivos traduzidos para a pasta do jogo.</li><li>Abra o jogo pela Steam.</li></ol>
+          <p>Você precisa do <a href="${J.steam}" target="_blank" rel="noopener">jogo original na Steam</a>. O pacote não traz o jogo, só os arquivos com o texto em português. Para voltar ao inglês, use <i>Propriedades → Arquivos instalados → Verificar integridade</i> na Steam.</p>
+          <h3>Se o jogo atualizar</h3>
+          <p>A tradução foi feita para a build <code>${J.build}</code> da Steam. Se uma atualização mudar os arquivos, dá para baixar essa versão de volta: abra <code>steam://open/console</code> no navegador, rode <code>download_depot ${J.app} ${J.depot} ${J.manifest}</code> e copie o que ele baixar por cima da pasta do jogo, antes de instalar a tradução.</p>
+        </article>
+        <article class="bloco ${J.moldura} papel">
+          <h2><img class="px" src="kindergarten/check.png" alt="">O que está traduzido</h2>
+          <ul class="lista">${J.traduzido.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+          <h3>Do jeito do original</h3>
+          <p>O humor é seco, e as crianças falam como crianças. O Nugget continua falando de si mesmo na terceira pessoa. Palavrão só aparece onde o inglês tem, com a mesma força: nada foi acrescentado nem suavizado. Os nomes das pessoas ficam como no original.</p>
+          <span class="turma" data-cab="${J.cab}" data-n="6" aria-hidden="true"></span>
+          <h3>Créditos</h3>
+          <div class="creditos">
+            <span>Criação</span><span>kaua0f0m</span>
+            <span>Tradução</span><span>Claude Code (Anthropic), com revisão do criador</span>
+            <span>Jogo original</span><span>${J.estudio} (as fontes, o logo, os cenários e os personagens desta página vêm do jogo)</span>
+          </div>
+        </article>
+      </div>
+    </section>`);
+  }
+
+  /* estado de cada jogo na tela de escolha */
+  document.querySelectorAll('[data-estado]').forEach(s => { const ok = LANCADO[s.dataset.estado];
+    s.textContent = ok ? 'tradução disponível' : 'tradução em breve'; s.classList.add(ok ? 'ok' : 'breve'); });
+
+  /* a turma: cabeças tiradas das folhas de cada jogo */
+  document.querySelectorAll('.turma').forEach(t => { const c = +t.dataset.cab, tam = CAB[c];
+    for (let i = 0; i < +t.dataset.n; i++){ const e = document.createElement('i');
+      e.style.backgroundImage = `url("kindergarten/cabecas${c}.png")`; t.appendChild(e);
+      const img = new Image(); img.src = `kindergarten/cabecas${c}.png`;
+      img.onload = () => { const k = 40 / tam; e.style.backgroundSize = `${img.width * k}px ${img.height * k}px`; e.style.backgroundPosition = `0 ${-i * 40}px`; }; } });
+
+  /* ===== conversa: caixa de diálogo do jogo, letra por letra, com a boca abrindo ===== */
+  const calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const CONV = {};
+  function preparaConversa(id){
+    const J = JOGOS[id], sec = document.getElementById(id), caixa = sec.querySelector('.caixa-fala'), rosto = caixa.querySelector('.rosto'),
+      texto = caixa.querySelector('.texto'), opc = caixa.querySelector('.opcoes'), cena = sec.querySelector('.cena'), tam = CAB[J.cab];
+    let fila = [], digitando = null, alvo = '', no = null;
+    // a folha tem duas colunas (parado, boca aberta) e uma linha por personagem; o Nugget é a primeira linha
+    const folha = new Image(); folha.src = `kindergarten/cabecas${J.cab}.png`; rosto.style.backgroundImage = `url("${folha.src}")`;
+    folha.onload = () => { rosto.style.backgroundSize = `200% ${folha.height / tam * 100}%`; };
+    const boca = aberta => { rosto.style.backgroundPosition = `${aberta ? 100 : 0}% 0%`; };
+    boca(false);
+    const html = s => esc(s).replace(/\[/g, '<mark>').replace(/\]/g, '</mark>');
+    function mostra(s){
+      alvo = s; let i = 0; opc.innerHTML = '';
+      clearInterval(digitando);
+      if (calma){ texto.innerHTML = html(s); fimPagina(); return; }
+      digitando = setInterval(() => { i++; texto.innerHTML = html(s.slice(0, i).replace(/\[[^\]]*$/, m => m + ']')); boca(i % 4 < 2 && i < s.length);
+        if (i >= s.length){ clearInterval(digitando); digitando = null; boca(false); fimPagina(); } }, 26);
+    }
+    function fimPagina(){
+      if (fila.length){ texto.insertAdjacentHTML('beforeend', '<span class="seta" aria-hidden="true">▼</span>'); return; }
+      opc.innerHTML = '';
+      no.o.forEach(([t, d]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t;
+        b.addEventListener('click', e => { e.stopPropagation(); escolhe(d); }); opc.appendChild(b); });
+    }
+    function avanca(){
+      if (digitando){ clearInterval(digitando); digitando = null; texto.innerHTML = html(alvo); boca(false); fimPagina(); return; }
+      if (fila.length) mostra(fila.shift());
+    }
+    function vai(n){ no = J.fala.nos[n]; if (no.verde) cena.classList.add('verde'); fila = [...no.f]; mostra(fila.shift()); }
+    function escolhe(d){
+      if (d === null){ clearInterval(digitando); texto.innerHTML = '<span class="sys">fim da amostra: o resto do dia fica para o jogo</span>'; opc.innerHTML = '';
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = 'falar com o Nugget de novo';
+        b.addEventListener('click', e => { e.stopPropagation(); cena.classList.remove('verde'); vai(J.fala.inicio); }); opc.appendChild(b); return; }
+      vai(d);
+    }
+    caixa.addEventListener('click', avanca);
+    caixa.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === caixa){ e.preventDefault(); avanca(); } });
+    CONV[id] = {comeca(){ if (!no) vai(J.fala.inicio); }};
+  }
+  Object.keys(JOGOS).forEach(preparaConversa);
+
+  /* ===== aviso de +18 (o navegador lembra a resposta) ===== */
+  const conf = () => { try { return localStorage.getItem('kg-18') === 'ok'; } catch(e){ return false; } };
+  document.getElementById('portao-ok').addEventListener('click', () => { try { localStorage.setItem('kg-18', 'ok'); } catch(e){}
+    document.body.classList.remove('portao-on'); tela(); });
+  document.getElementById('portao-nao').addEventListener('click', e => { e.preventDefault(); document.body.classList.remove('portao-on'); history.pushState(null, '', location.pathname); tela(); });
+  document.getElementById('debug18').addEventListener('click', () => { try { localStorage.removeItem('kg-18'); } catch(e){} if (!document.body.classList.contains('tela-escolha')) document.body.classList.add('portao-on'); });
+
+  /* ===== série: sem endereço = escolha; #segunda, #terca, #quarta = cada jogo ===== */
+  function tela(){
+    const h = location.hash, t = h.startsWith('#segunda') ? 'segunda' : h.startsWith('#terca') ? 'terca' : h.startsWith('#quarta') ? 'quarta' : 'escolha';
+    document.body.classList.remove('tela-escolha', 'tela-segunda', 'tela-terca', 'tela-quarta');
+    document.body.classList.add('tela-' + t);
+    document.title = (t === 'escolha' ? 'Kindergarten' : JOGOS[t].nome) + ' — Kauã';
+    if (t === 'escolha'){ document.body.classList.remove('portao-on'); scrollTo(0, 0); return; }
+    if (!conf()){ document.body.classList.add('portao-on'); document.getElementById('portao-ok').focus(); return; }
+    if (h === '#' + t) scrollTo(0, 0);
+    else { const el = document.getElementById(h.slice(1)); if (el) el.scrollIntoView(); }
+    CONV[t].comeca();
+  }
+  addEventListener('hashchange', tela); tela();
+  document.querySelectorAll('a[href="#"]:not(#portao-nao)').forEach(a => a.addEventListener('click', e => { e.preventDefault(); history.pushState(null, '', location.pathname); tela(); }));
+})();
+</script>
+</body>
+</html>
