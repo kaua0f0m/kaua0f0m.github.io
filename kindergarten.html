@@ -75,17 +75,18 @@
   .cena.verde{filter:hue-rotate(55deg) saturate(1.4)}
   .hud{position:absolute; left:10px; top:8px; display:flex; gap:10px; font:400 21px "Gamer", monospace; color:#fff; text-shadow:2px 2px 0 #000; letter-spacing:.04em}
   .hud span{background:rgba(0,0,0,.35); padding:0 8px}
-  .caixa-fala{position:absolute; left:3%; right:3%; bottom:4%; display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 16px; padding:10px 14px; min-height:42%; cursor:pointer; font:400 21px/1.35 "Crayawn", sans-serif}
+  .caixa-fala{position:absolute; left:3%; right:3%; bottom:4%; display:grid; grid-template-columns:auto minmax(0,1fr); gap:4px 16px; padding:10px 14px; cursor:pointer; font:400 21px/1.35 "Crayawn", sans-serif}
   .caixa-fala:focus-visible{outline:3px solid var(--amarelo); outline-offset:2px}
   .rosto{grid-row:1 / span 2; width:84px; height:84px; background-repeat:no-repeat; image-rendering:pixelated; align-self:start}
   .quem{font:400 18px "Gamer", monospace; letter-spacing:.06em; color:var(--muted); text-transform:uppercase}
-  .texto{min-height:3.9em}
+  .texto{min-height:2.7em}
   .texto mark{background:none; color:#d08a00; text-shadow:0 0 0 #d08a00}
   .m2 .texto mark, .m3 .texto mark{color:#c27400}
   .seta{display:inline-block; margin-left:6px; animation:pisca .7s steps(1) infinite; color:var(--muted)}
   @keyframes pisca{50%{opacity:0}}
   @keyframes fala{50%{background-position-x:-40px}}
-  .opcoes{grid-column:2; display:flex; flex-direction:column; gap:4px; align-items:flex-start}
+  .opcoes{position:absolute; right:0; bottom:calc(100% + 8px); display:flex; flex-direction:column; gap:2px; align-items:stretch; max-width:min(440px, 100%); cursor:default}
+  .opcoes:empty{display:none}
   .opcoes button{font:400 20px/1.25 "Crayawn", sans-serif; color:var(--tinta); background:none; border:0; cursor:pointer; text-align:left; padding:1px 4px 1px 22px; position:relative}
   .opcoes button::before{content:""; position:absolute; left:2px; top:.38em; width:12px; height:12px; background:url("kindergarten/maca.png") center/contain no-repeat; opacity:0}
   .opcoes button:hover, .opcoes button:focus-visible{background:#fff3a6; outline:0}
@@ -143,7 +144,6 @@
     .cena::before{content:""; display:block; aspect-ratio:2 / 1}
     .caixa-fala{position:relative; left:auto; right:auto; bottom:auto; margin:0; min-height:0; font-size:19px; gap:4px 10px}
     .rosto{width:60px; height:60px}
-    .opcoes{grid-column:1 / -1}
     .opcoes button{font-size:19px}
     .hud{font-size:17px}
     .dica-cena{display:none}
@@ -277,7 +277,7 @@
         <div class="caixa-fala ${J.moldura === 'm1' ? 'm1' : J.moldura}" role="button" tabindex="0" aria-label="Conversa com o ${J.fala.quem}: clique ou aperte Enter para avançar">
           <i class="rosto" aria-hidden="true"></i>
           <div><div class="quem">${J.fala.quem}</div><div class="texto" aria-live="polite"></div></div>
-          <div class="opcoes"></div>
+          <div class="opcoes ${J.moldura}"></div>
         </div>
       </div>
       <p class="lead">${J.lead}</p>
