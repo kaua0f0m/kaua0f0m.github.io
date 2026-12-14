@@ -161,7 +161,7 @@
   .info .cred{margin:6px 0 14px; font-size:13px; line-height:1.4}
   .info .cred dt{color:#9a9a9a; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; margin-top:8px}
   .info .cred dd{margin:2px 0 0}
-  .info .cred-jogo{font-size:12px; font-weight:900; margin:14px 0 0} .info .cred-jogo a, .info .corpo p a[data-jogo]{color:var(--amarelo)}
+  .info .cred dd + dd{margin-top:0} .info .cred br + *{} .info .cred-de{color:#9a9a9a; font-size:12px} .info .cred-de a{color:var(--amarelo)}
   .info .passos li::before{content:counter(s); position:absolute; left:0; top:9px; width:22px; height:22px; border-radius:50%; background:#2b2b2b; display:grid; place-items:center; font-size:12px; font-weight:900}
   .info .lista li{padding:8px 0 8px 18px; position:relative; border-bottom:1px solid #5d5d5d; font-size:14px}
   .info .lista li::before{content:"•"; position:absolute; left:2px}
@@ -344,18 +344,20 @@ const naughtyCred = (apresentador, musica) => ({
   ],
 });
 /* créditos da localização em português do Brasil do The Jackbox Party Pack 10 (games/<jogo>/Credits.html) */
-const pp10Cred = (traducao, apresentacao, musica) => ({
+const pp10Cred = (traducao, apresentacao, canto) => ({
   texto:[
     ['Gerência de produção', 'Sergio Lopezosa e Carlos Cassemiro'],
     ['Coordenação de tradução', 'Blanca Rejas Martín e Silvia Pradini'],
-    ['Tradução', traducao],
+    ...['Fernando de Siqueira Rodrigues', 'Gabriel Rios Borges', ...traducao].map(n => ['Tradução', n]),
     ['Testes de localização (Keywords Studios)', 'Daniela Bavaresco e Gustavo Cymrot'],
   ],
   voz:[
     ['Coordenação de estúdio', 'Hugo Wifredo Serrano Ruiz'],
     ['Direção de voz', 'Marco Nepomuceno'],
-    [apresentacao[0], apresentacao[1]],
-    ['Música dos créditos', musica + '; direção musical de Raphael Gazal; letra de Raphael Gazal, Gabriel Rios Borges e Fernando de Siqueira Rodrigues'],
+    ['Apresentação', apresentacao],
+    ...canto.map(n => ['Música dos créditos: voz', n]),
+    ['Música dos créditos: letra', 'Raphael Gazal, Gabriel Rios Borges e Fernando de Siqueira Rodrigues'],
+    ['Direção musical', 'Raphael Gazal'],
     ['Direção de áudio', 'Cristiano Prazeres'],
     ['Engenharia de áudio', 'Raphael Gazal'],
     ['Voz do código da sala', 'Fernando Cabrera'],
@@ -454,11 +456,11 @@ const PACKS = [
   { n:'10', nome:'The Jackbox Party Pack 10', status:'oficial', appid:2216830, c:'#c2186b', destaque:true,
     lead:'O Party Pack 10 já vem em português do Brasil, com áudio, direto da Jackbox. Não precisa de tradução de fã: é só escolher o idioma no jogo.',
     jogos:[
-      {k:'teeko2',   cred:pp10Cred('Fernando de Siqueira Rodrigues, Gabriel Rios Borges e Marcelo Almeida', ['Apresentação do torneio', 'Alessandra Araújo'], 'voz de Maitê Cunha'), nome:'Tee K.O. 2', desenho:true, d:'Batalhas de camiseta: você desenha e escreve, e as estampas da sala se enfrentam na votação.'},
-      {k:'fixy',     cred:pp10Cred('Fernando de Siqueira Rodrigues, Gabriel Rios Borges, Evelyn Tesche, Marcelo Almeida e Mercia Costa', ['Apresentação', 'Bia Dellamonica'], 'vozes de Maitê Cunha e Ricardo Fabio'), nome:'FixyText', d:'Todo mundo escreve ao mesmo tempo no mesmo texto, numa disputa caótica de digitação.'},
-      {k:'timejinx', cred:pp10Cred('Fernando de Siqueira Rodrigues, Gabriel Rios Borges, Evelyn Tesche, Mercia Costa e Luísa Schaefer Trindade', ['Apresentação', 'Patt Souza'], 'voz de Maitê Cunha'), nome:'Timejinx', d:'Trivia de viagem no tempo: você chuta em que ano cada coisa aconteceu.'},
-      {k:'hypno',    cred:pp10Cred('Fernando de Siqueira Rodrigues, Gabriel Rios Borges, Evelyn Tesche, Mercia Costa, Marcelo Almeida, Maria Luisa Vanik, Ciro Guedes e Marília Babberg Catapano', ['Apresentação', 'Cassius Romero e Beatriz Meinberg'], 'voz de Ricardo Fabio'), nome:'Hypnotorious', d:'Identidades escondidas: descubra quem é do seu grupo sem se entregar.'},
-      {k:'dodo',     cred:pp10Cred('Fernando de Siqueira Rodrigues, Gabriel Rios Borges e Luísa Schaefer Trindade', ['Apresentação', 'Henrique Canales'], 'voz de Ricardo Fabio'), nome:'Dodo Re Mi', d:'A sala faz música junto, cada um tocando a sua parte no celular.'},
+      {k:'teeko2',   cred:pp10Cred(['Marcelo Almeida'], 'Alessandra Araújo', ['Maitê Cunha']), nome:'Tee K.O. 2', desenho:true, d:'Batalhas de camiseta: você desenha e escreve, e as estampas da sala se enfrentam na votação.'},
+      {k:'fixy',     cred:pp10Cred(['Evelyn Tesche', 'Marcelo Almeida', 'Mercia Costa'], 'Bia Dellamonica', ['Maitê Cunha', 'Ricardo Fabio']), nome:'FixyText', d:'Todo mundo escreve ao mesmo tempo no mesmo texto, numa disputa caótica de digitação.'},
+      {k:'timejinx', cred:pp10Cred(['Evelyn Tesche', 'Mercia Costa', 'Luísa Schaefer Trindade'], 'Patt Souza', ['Maitê Cunha']), nome:'Timejinx', d:'Trivia de viagem no tempo: você chuta em que ano cada coisa aconteceu.'},
+      {k:'hypno',    cred:pp10Cred(['Evelyn Tesche', 'Mercia Costa', 'Marcelo Almeida', 'Maria Luisa Vanik', 'Ciro Guedes', 'Marília Babberg Catapano'], 'Cassius Romero e Beatriz Meinberg', ['Ricardo Fabio']), nome:'Hypnotorious', d:'Identidades escondidas: descubra quem é do seu grupo sem se entregar.'},
+      {k:'dodo',     cred:pp10Cred(['Luísa Schaefer Trindade'], 'Henrique Canales', ['Ricardo Fabio']), nome:'Dodo Re Mi', d:'A sala faz música junto, cada um tocando a sua parte no celular.'},
     ] },
   { n:'starter', nome:'The Jackbox Party Starter', status:'oficial', appid:1755580, c:'#2a2410',
     lead:'Três jogos clássicos atualizados, com voz, legendas e até as músicas dos créditos em português do Brasil, feitos pela própria Jackbox.',
@@ -612,22 +614,27 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && info.classList.cont
 
 /* créditos de texto e de voz em blocos separados; fora do pacote oficial a dublagem só vale para quem tem o Party Starter */
 function creditos(g){
-  const lista = l => `<dl class="cred">${l.map(([f, q]) => `<dt>${f}</dt><dd>${q}</dd>`).join('')}</dl>`;
+  const lista = l => { const m = []; l.forEach(([f, q]) => { const x = m.find(y => y[0] === f); if (x) x[1].push(q); else m.push([f, [q]]); });
+    return `<dl class="cred">${m.map(([f, qs]) => `<dt>${f}</dt><dd>${qs.length > 1 ? qs.slice(0, -1).join(', ') + ' e ' + qs.at(-1) : qs[0]}</dd>`).join('')}</dl>`; };
   if (g.p.status !== 'oficial') return `<h4>Créditos do texto oficial aproveitado</h4>${lista(g.cred.texto)}<h4>Créditos da dublagem <small>(se você tiver o Party Starter)</small></h4>${lista(g.cred.voz)}`;
   return `<h4>Créditos da tradução: texto</h4>${lista(g.cred.texto)}<h4>Créditos da dublagem</h4>${lista(g.cred.voz)}`;
 }
-/* créditos no painel de um pacote oficial: o que é igual em todos os jogos aparece uma vez, e o que muda vem com o nome do jogo.
-   Quando até o texto muda de jogo para jogo (Party Pack 10), o painel só leva para o painel de cada jogo. */
+/* créditos no painel de um pacote oficial, juntos por função: o que é igual em todos os jogos aparece uma vez,
+   e o que muda vem com o jogo entre parênteses (ex.: Apresentação: Fulana (Jogo X), Beltrano (Jogo Y)) */
 function creditosPack(p){
   const js = (p.jogos || []).filter(g => g.cred); if (!js.length) return '';
-  const id = g => g.id || g.k, chave = ([f, q]) => f + '|' + q;
-  const lista = l => `<dl class="cred">${l.map(([f, q]) => `<dt>${f}</dt><dd>${q}</dd>`).join('')}</dl>`;
-  const textoIgual = js.every(g => JSON.stringify(g.cred.texto) === JSON.stringify(js[0].cred.texto));
-  if (!textoIgual) return `<h4>Créditos da localização</h4><p>A equipe muda de jogo para jogo. Veja os créditos de cada um: ${js.map(g => `<a href="#jogo-${id(g)}" data-jogo="${id(g)}">${g.nome}</a>`).join(', ').replace(/, ([^,]*)$/, ' e $1')}.</p>`;
-  const comum = js[0].cred.voz.filter(c => js.every(g => g.cred.voz.some(d => chave(d) === chave(c))));
-  const proprio = g => g.cred.voz.filter(c => !comum.some(d => chave(d) === chave(c)));
-  return `<h4>Créditos da tradução: texto</h4>${lista(js[0].cred.texto)}<h4>Créditos da dublagem</h4>${lista(comum)}`
-    + (js.length > 1 ? js.map(g => proprio(g).length ? `<h5 class="cred-jogo"><a href="#jogo-${id(g)}" data-jogo="${id(g)}">${g.nome}</a></h5>${lista(proprio(g))}` : '').join('') : '');
+  const id = g => g.id || g.k;
+  const junta = parte => {
+    const funcoes = [];
+    js.forEach(g => g.cred[parte].forEach(([f]) => { if (!funcoes.includes(f)) funcoes.push(f); }));
+    return `<dl class="cred">${funcoes.map(f => {
+      const valores = [];   // [valor, [jogos]]
+      js.forEach(g => g.cred[parte].filter(([h]) => h === f).forEach(([, q]) => { const v = valores.find(x => x[0] === q); if (v) v[1].push(g); else valores.push([q, [g]]); }));
+      const dd = valores.map(([q, gs]) => gs.length === js.length ? q : `${q} <span class="cred-de">(${gs.map(g => `<a href="#jogo-${id(g)}" data-jogo="${id(g)}">${g.nome}</a>`).join(', ')})</span>`).join('<br>');
+      return `<dt>${f}</dt><dd>${dd}</dd>`;
+    }).join('')}</dl>`;
+  };
+  return `<h4>Créditos da tradução: texto</h4>${junta('texto')}<h4>Créditos da dublagem</h4>${junta('voz')}`;
 }
 function botaoPack(p){
   if (p.status === 'disponivel') return `<a class="botao" href="https://github.com/kaua0f0m/${p.repo}/releases/latest" target="_blank" rel="noopener">Baixar tradução</a>`;
