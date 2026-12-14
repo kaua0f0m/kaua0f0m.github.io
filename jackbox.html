@@ -304,6 +304,25 @@ const CRED_QUIP3 = {texto:STARTER_TEXTO, voz:starterVoz([
 const CRED_TEEKO = {texto:STARTER_TEXTO, voz:starterVoz([
   ['Apresentador', 'Luiz Carlos de Moraes'],
 ])};
+/* créditos da localização em português do Brasil do The Jackbox Survey Scramble (games/BigSurvey/Credits.html) */
+const CRED_SURVEY = {
+  texto:[
+    ['Redação e tradução (líder)', 'Michel Teixeira'],
+    ['Redação e tradução', 'André Rosa, Juliana Moraes e Michel Teixeira'],
+    ['Revisão no jogo (LQA)', 'Lucas Alvim'],
+    ['Testes do português do Brasil', 'Valéria'],
+  ],
+  voz:[
+    ['Gravação', 'Rockets Audio'],
+    ['Gerência de produção', 'Carlos Cassemiro e Cristiano Prazeres'],
+    ['Escalação de elenco', 'Cristiano Prazeres'],
+    ['Direção de voz', 'Marco Nepomuceno'],
+    ['Voz', 'Milton Levy'],
+    ['Música dos créditos', 'letra de Juliana Moraes, adaptação de Raphael Gazal, voz de Ricardo Fabio'],
+    ['Engenharia de áudio', 'Tiago Brustoloni e Raphael Gazal'],
+    ['Controle de qualidade do áudio', 'Denise Cardoso'],
+  ],
+};
 const PACKS = [
   { n:'8', nome:'The Jackbox Party Pack 8', status:'disponivel', appid:1552350, repo:'jackbox-party-pack-8-ptbr', instalador:'exe', versao:'18/11/2026', c:'#13806f', amostras:true,
     lead:'Os cinco jogos do pacote traduzidos e abrasileirados. Onde a piada dependia de trocadilho em inglês ou de referência americana demais, entrou uma nova, daqui: novela, futebol, padaria, festa junina.',
@@ -420,7 +439,7 @@ const PACKS = [
   { n:'survey', nome:'The Jackbox Survey Scramble', status:'oficial', appid:2948640, c:'#141a33',
     lead:'Modos de jogo com respostas de uma palavra tiradas de pesquisas reais, já em português do Brasil pela Jackbox.',
     jogos:[
-      {k:'survey', nome:'The Jackbox Survey Scramble', d:'Adivinhe o que as pessoas responderam em pesquisas de uma palavra só.'},
+      {k:'survey', cred:CRED_SURVEY, nome:'The Jackbox Survey Scramble', d:'Adivinhe o que as pessoas responderam em pesquisas de uma palavra só.'},
     ] },
 ];
 PACKS.forEach(p => { if (p.status === 'oficial') p.loja = 'https://store.steampowered.com/app/' + p.appid + '/'; if (/^\d+$/.test(p.n)) p.destaque = true; });
