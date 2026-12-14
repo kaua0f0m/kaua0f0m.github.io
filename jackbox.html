@@ -324,6 +324,24 @@ const CRED_SURVEY = {
     ['Controle de qualidade do áudio', 'Denise Cardoso'],
   ],
 };
+/* créditos da localização em português do Brasil do The Jackbox Naughty Pack (games/<jogo>/Credits.html; o Let Me Finish fica na pasta CAPTCHA) */
+const naughtyCred = (apresentador, musica) => ({
+  texto:[
+    ['Redação e tradução (líderes)', 'Michel Teixeira e André Rosa'],
+    ['Redação e tradução', 'André Rosa, Flávia Assis, Fernando de Siqueira Rodrigues, Gabriel Rios Borges, Juliana Moraes, Marília Babberg Catapano, Michel Teixeira e Yuri Riccaldone'],
+    ['Revisão no jogo (LQA)', 'Lucas Alvim e Arthur Carreiro'],
+  ],
+  voz:[
+    ['Gravação', 'Rockets Audio'],
+    ['Gerência de produção', 'Carlos Cassemiro e Cristiano Prazeres'],
+    ['Escalação de elenco', 'Cristiano Prazeres'],
+    ['Direção de voz', 'Marco Nepomuceno'],
+    ['Apresentação', apresentador],
+    ['Música dos créditos', musica],
+    ['Engenharia de áudio', 'Tiago Brustoloni e Raphael Gazal'],
+    ['Controle de qualidade do áudio', 'João Gabriel Rizk'],
+  ],
+});
 const PACKS = [
   { n:'8', nome:'The Jackbox Party Pack 8', status:'disponivel', appid:1552350, repo:'jackbox-party-pack-8-ptbr', instalador:'exe', versao:'18/11/2026', c:'#13806f', amostras:true,
     lead:'Os cinco jogos do pacote traduzidos e abrasileirados. Onde a piada dependia de trocadilho em inglês ou de referência americana demais, entrou uma nova, daqui: novela, futebol, padaria, festa junina.',
@@ -433,9 +451,9 @@ const PACKS = [
   { n:'naughty', nome:'The Jackbox Naughty Pack', status:'oficial', appid:2652000, c:'#0d1730', adulto:true,
     lead:'Três jogos de festa para adultos, já em português do Brasil pela Jackbox.',
     jogos:[
-      {k:'fakin',  nome:"Fakin' It All Night Long", j:'3 a 8', d:'Todo mundo recebe uma tarefa secreta, menos o impostor, que tenta se misturar.'},
-      {k:'dirty',  nome:'Dirty Drawful', j:'3 a 8', desenho:true, d:'Drawful com temas apimentados: desenhe, invente títulos falsos e ache o verdadeiro.'},
-      {k:'letme',  nome:'Let Me Finish', j:'3 a 8', d:'Cada um defende a sua resposta para perguntas absurdas e apimentadas.'},
+      {k:'fakin',  cred:naughtyCred('Marcelo "Salsicha" Caodaglio', 'letra de Gabriel Rios Borges, adaptação de Raphael Gazal, voz de Ricardo Fabio'), nome:"Fakin' It All Night Long", j:'3 a 8', d:'Todo mundo recebe uma tarefa secreta, menos o impostor, que tenta se misturar.'},
+      {k:'dirty',  cred:naughtyCred('Denise Sperandelli', 'letra de Juliana Moraes, adaptação de Raphael Gazal, voz de Danilo Pereira Morais'), nome:'Dirty Drawful', j:'3 a 8', desenho:true, d:'Drawful com temas apimentados: desenhe, invente títulos falsos e ache o verdadeiro.'},
+      {k:'letme',  cred:naughtyCred('Alessandra Merz', 'letra de Gabriel Rios Borges, adaptação de Raphael Gazal, voz de Luiza Caspary'), nome:'Let Me Finish', j:'3 a 8', d:'Cada um defende a sua resposta para perguntas absurdas e apimentadas.'},
     ] },
   { n:'survey', nome:'The Jackbox Survey Scramble', status:'oficial', appid:2948640, c:'#141a33',
     lead:'Modos de jogo com respostas de uma palavra tiradas de pesquisas reais, já em português do Brasil pela Jackbox.',
