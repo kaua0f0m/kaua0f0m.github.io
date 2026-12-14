@@ -646,6 +646,7 @@ function abrePack(n, origem){
         ${p.instalador === 'exe' ? `<p style="margin-top:8px; font-size:13px">Prefere código aberto? ${L('https://github.com/kaua0f0m/' + p.repo, 'Use o instalar.bat com Python')}.</p>` : ''}` : ''}
       ${p.status !== 'oficial' ? `<h4>Controle no celular</h4><p>Na hora de entrar na sala, os jogadores abrem ${L('https://kaua0f0m.github.io/jackbox-lol', 'kaua0f0m.github.io/jackbox-lol')} e digitam o código normalmente. Pelo jackbox.tv também dá, mas o controle fica em inglês.</p>` : ''}
       ${p.limites ? `<h4>Limitações</h4><ul class="lista">${p.limites.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}
+      ${p.status !== 'oficial' ? (p.jogos || []).filter(g => g.cred).map(g => `<h4>Créditos do texto oficial do ${g.nome}</h4><dl class="cred">${g.cred.texto.map(([f, q]) => `<dt>${f}</dt><dd>${q}</dd>`).join('')}</dl>`).join('') : ''}
       ${p.status === 'disponivel' ? `<h4>Se o jogo atualizar</h4>
         <div class="alerta"><b>⚠ É um jogo online.</b> Depois de um update os servidores podem recusar a versão antiga. O caminho mais seguro é ${L('https://github.com/kaua0f0m/' + p.repo + '/fork', 'fazer um fork da tradução')} e atualizar os textos. Use o passo a passo abaixo só como último recurso.</div>
         <ul class="lista">
