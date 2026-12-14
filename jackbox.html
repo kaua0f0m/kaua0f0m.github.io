@@ -626,7 +626,7 @@ function creditosPack(p){
   const id = g => g.id || g.k;
   const junta = parte => {
     const funcoes = [];
-    js.forEach(g => g.cred[parte].forEach(([f]) => { if (!funcoes.includes(f)) funcoes.push(f); }));
+    js.forEach(g => { let ant = -1; g.cred[parte].forEach(([f]) => { const k = funcoes.indexOf(f); if (k >= 0) ant = k; else { funcoes.splice(ant + 1, 0, f); ant++; } }); });
     return `<dl class="cred">${funcoes.map(f => {
       const valores = [];   // [valor, [jogos]]
       js.forEach(g => g.cred[parte].filter(([h]) => h === f).forEach(([, q]) => { const v = valores.find(x => x[0] === q); if (v) v[1].push(g); else valores.push([q, [g]]); }));
