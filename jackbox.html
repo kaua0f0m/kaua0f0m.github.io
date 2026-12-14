@@ -161,6 +161,7 @@
   .info .cred{margin:6px 0 14px; font-size:13px; line-height:1.4}
   .info .cred dt{color:#9a9a9a; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; margin-top:8px}
   .info .cred dd{margin:2px 0 0}
+  .info .cred-jogo{font-size:12px; font-weight:900; margin:14px 0 0} .info .cred-jogo a, .info .corpo p a[data-jogo]{color:var(--amarelo)}
   .info .passos li::before{content:counter(s); position:absolute; left:0; top:9px; width:22px; height:22px; border-radius:50%; background:#2b2b2b; display:grid; place-items:center; font-size:12px; font-weight:900}
   .info .lista li{padding:8px 0 8px 18px; position:relative; border-bottom:1px solid #5d5d5d; font-size:14px}
   .info .lista li::before{content:"•"; position:absolute; left:2px}
@@ -254,7 +255,7 @@
 
 <footer>
   <span>Tradução feita por fã, sem vínculo com a Jackbox Games · feito com IA (Claude Code)<sup>*</sup></span>
-  <span class="asterisco"><sup>*</sup> Exceto os textos que já tinham tradução oficial da Jackbox e foram aproveitados, como as perguntas do Trivia Murder Party 2. Veja os créditos no painel de cada jogo.</span>
+  <span class="asterisco"><sup>*</sup> Exceto os jogos que já vêm em português oficial da Jackbox e os textos oficiais aproveitados nas minhas traduções, como as perguntas do Trivia Murder Party 2. Veja os créditos no painel de cada pacote e de cada jogo.</span>
   <span>Logos e artes dos jogos: Jackbox Games, tirados do Jackbox Megapicker</span>
   <span><button type="button" class="debug" id="debug18" title="Apaga a confirmação salva e mostra o aviso de novo">debug: aviso +18</button> · <a href="index.html#projetos">voltar aos projetos</a></span>
 </footer>
@@ -598,6 +599,7 @@ function abre(html, origem){
   if (origem){ origem.classList.add('aberto'); quemAbriu = origem; }
   info.querySelector('.fechar').addEventListener('click', fecha); info.focus();
   info.querySelectorAll('[data-pack]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); abrePack(b.dataset.pack); }));
+  info.querySelectorAll('[data-jogo]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); abreJogo(b.dataset.jogo); }));
 }
 function fecha(){
   clearInterval(ciclo); info.classList.remove('on'); velado.classList.remove('on');
@@ -613,6 +615,19 @@ function creditos(g){
   const lista = l => `<dl class="cred">${l.map(([f, q]) => `<dt>${f}</dt><dd>${q}</dd>`).join('')}</dl>`;
   if (g.p.status !== 'oficial') return `<h4>Créditos do texto oficial aproveitado</h4>${lista(g.cred.texto)}<h4>Créditos da dublagem <small>(se você tiver o Party Starter)</small></h4>${lista(g.cred.voz)}`;
   return `<h4>Créditos da tradução: texto</h4>${lista(g.cred.texto)}<h4>Créditos da dublagem</h4>${lista(g.cred.voz)}`;
+}
+/* créditos no painel de um pacote oficial: o que é igual em todos os jogos aparece uma vez, e o que muda vem com o nome do jogo.
+   Quando até o texto muda de jogo para jogo (Party Pack 10), o painel só leva para o painel de cada jogo. */
+function creditosPack(p){
+  const js = (p.jogos || []).filter(g => g.cred); if (!js.length) return '';
+  const id = g => g.id || g.k, chave = ([f, q]) => f + '|' + q;
+  const lista = l => `<dl class="cred">${l.map(([f, q]) => `<dt>${f}</dt><dd>${q}</dd>`).join('')}</dl>`;
+  const textoIgual = js.every(g => JSON.stringify(g.cred.texto) === JSON.stringify(js[0].cred.texto));
+  if (!textoIgual) return `<h4>Créditos da localização</h4><p>A equipe muda de jogo para jogo. Veja os créditos de cada um: ${js.map(g => `<a href="#jogo-${id(g)}" data-jogo="${id(g)}">${g.nome}</a>`).join(', ').replace(/, ([^,]*)$/, ' e $1')}.</p>`;
+  const comum = js[0].cred.voz.filter(c => js.every(g => g.cred.voz.some(d => chave(d) === chave(c))));
+  const proprio = g => g.cred.voz.filter(c => !comum.some(d => chave(d) === chave(c)));
+  return `<h4>Créditos da tradução: texto</h4>${lista(js[0].cred.texto)}<h4>Créditos da dublagem</h4>${lista(comum)}`
+    + (js.length > 1 ? js.map(g => proprio(g).length ? `<h5 class="cred-jogo"><a href="#jogo-${id(g)}" data-jogo="${id(g)}">${g.nome}</a></h5>${lista(proprio(g))}` : '').join('') : '');
 }
 function botaoPack(p){
   if (p.status === 'disponivel') return `<a class="botao" href="https://github.com/kaua0f0m/${p.repo}/releases/latest" target="_blank" rel="noopener">Baixar tradução</a>`;
@@ -664,6 +679,7 @@ function abrePack(n, origem){
         ${p.instalador === 'exe' ? `<p style="margin-top:8px; font-size:13px">Prefere código aberto? ${L('https://github.com/kaua0f0m/' + p.repo, 'Use o instalar.bat com Python')}.</p>` : ''}` : ''}
       ${p.status !== 'oficial' ? `<h4>Controle no celular</h4><p>Na hora de entrar na sala, os jogadores abrem ${L('https://kaua0f0m.github.io/jackbox-lol', 'kaua0f0m.github.io/jackbox-lol')} e digitam o código normalmente. Pelo jackbox.tv também dá, mas o controle fica em inglês.</p>` : ''}
       ${p.limites ? `<h4>Limitações</h4><ul class="lista">${p.limites.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}
+      ${p.status === 'oficial' ? creditosPack(p) : ''}
       ${p.status !== 'oficial' ? (p.jogos || []).filter(g => g.cred).map(g => `<h4>Créditos do texto oficial do ${g.nome}</h4><dl class="cred">${g.cred.texto.map(([f, q]) => `<dt>${f}</dt><dd>${q}</dd>`).join('')}</dl>`).join('') : ''}
       ${p.status === 'disponivel' ? `<h4>Se o jogo atualizar</h4>
         <div class="alerta"><b>⚠ É um jogo online.</b> Depois de um update os servidores podem recusar a versão antiga. O caminho mais seguro é ${L('https://github.com/kaua0f0m/' + p.repo + '/fork', 'fazer um fork da tradução')} e atualizar os textos. Use o passo a passo abaixo só como último recurso.</div>
