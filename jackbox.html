@@ -342,6 +342,24 @@ const naughtyCred = (apresentador, musica) => ({
     ['Controle de qualidade do áudio', 'João Gabriel Rizk'],
   ],
 });
+/* créditos da localização em português do Brasil do The Jackbox Party Pack 10 (games/<jogo>/Credits.html) */
+const pp10Cred = (traducao, apresentacao, musica) => ({
+  texto:[
+    ['Gerência de produção', 'Sergio Lopezosa e Carlos Cassemiro'],
+    ['Coordenação de tradução', 'Blanca Rejas Martín e Silvia Pradini'],
+    ['Tradução', traducao],
+    ['Testes de localização (Keywords Studios)', 'Daniela Bavaresco e Gustavo Cymrot'],
+  ],
+  voz:[
+    ['Coordenação de estúdio', 'Hugo Wifredo Serrano Ruiz'],
+    ['Direção de voz', 'Marco Nepomuceno'],
+    [apresentacao[0], apresentacao[1]],
+    ['Música dos créditos', musica + '; direção musical de Raphael Gazal; letra de Raphael Gazal, Gabriel Rios Borges e Fernando de Siqueira Rodrigues'],
+    ['Direção de áudio', 'Cristiano Prazeres'],
+    ['Engenharia de áudio', 'Raphael Gazal'],
+    ['Voz do código da sala', 'Fernando Cabrera'],
+  ],
+});
 const PACKS = [
   { n:'8', nome:'The Jackbox Party Pack 8', status:'disponivel', appid:1552350, repo:'jackbox-party-pack-8-ptbr', instalador:'exe', versao:'18/11/2026', c:'#13806f', amostras:true,
     lead:'Os cinco jogos do pacote traduzidos e abrasileirados. Onde a piada dependia de trocadilho em inglês ou de referência americana demais, entrou uma nova, daqui: novela, futebol, padaria, festa junina.',
@@ -435,11 +453,11 @@ const PACKS = [
   { n:'10', nome:'The Jackbox Party Pack 10', status:'oficial', appid:2216830, c:'#c2186b', destaque:true,
     lead:'O Party Pack 10 já vem em português do Brasil, com áudio, direto da Jackbox. Não precisa de tradução de fã: é só escolher o idioma no jogo.',
     jogos:[
-      {k:'teeko2',   nome:'Tee K.O. 2', desenho:true, d:'Batalhas de camiseta: você desenha e escreve, e as estampas da sala se enfrentam na votação.'},
-      {k:'fixy',     nome:'FixyText', d:'Todo mundo escreve ao mesmo tempo no mesmo texto, numa disputa caótica de digitação.'},
-      {k:'timejinx', nome:'Timejinx', d:'Trivia de viagem no tempo: você chuta em que ano cada coisa aconteceu.'},
-      {k:'hypno',    nome:'Hypnotorious', d:'Identidades escondidas: descubra quem é do seu grupo sem se entregar.'},
-      {k:'dodo',     nome:'Dodo Re Mi', d:'A sala faz música junto, cada um tocando a sua parte no celular.'},
+      {k:'teeko2',   cred:pp10Cred('Fernando de Siqueira Rodrigues, Gabriel Rios Borges e Marcelo Almeida', ['Apresentação do torneio', 'Alessandra Araújo'], 'voz de Maitê Cunha'), nome:'Tee K.O. 2', desenho:true, d:'Batalhas de camiseta: você desenha e escreve, e as estampas da sala se enfrentam na votação.'},
+      {k:'fixy',     cred:pp10Cred('Fernando de Siqueira Rodrigues, Gabriel Rios Borges, Evelyn Tesche, Marcelo Almeida e Mercia Costa', ['Apresentação', 'Bia Dellamonica'], 'vozes de Maitê Cunha e Ricardo Fabio'), nome:'FixyText', d:'Todo mundo escreve ao mesmo tempo no mesmo texto, numa disputa caótica de digitação.'},
+      {k:'timejinx', cred:pp10Cred('Fernando de Siqueira Rodrigues, Gabriel Rios Borges, Evelyn Tesche, Mercia Costa e Luísa Schaefer Trindade', ['Apresentação', 'Patt Souza'], 'voz de Maitê Cunha'), nome:'Timejinx', d:'Trivia de viagem no tempo: você chuta em que ano cada coisa aconteceu.'},
+      {k:'hypno',    cred:pp10Cred('Fernando de Siqueira Rodrigues, Gabriel Rios Borges, Evelyn Tesche, Mercia Costa, Marcelo Almeida, Maria Luisa Vanik, Ciro Guedes e Marília Babberg Catapano', ['Apresentação', 'Cassius Romero e Beatriz Meinberg'], 'voz de Ricardo Fabio'), nome:'Hypnotorious', d:'Identidades escondidas: descubra quem é do seu grupo sem se entregar.'},
+      {k:'dodo',     cred:pp10Cred('Fernando de Siqueira Rodrigues, Gabriel Rios Borges e Luísa Schaefer Trindade', ['Apresentação', 'Henrique Canales'], 'voz de Ricardo Fabio'), nome:'Dodo Re Mi', d:'A sala faz música junto, cada um tocando a sua parte no celular.'},
     ] },
   { n:'starter', nome:'The Jackbox Party Starter', status:'oficial', appid:1755580, c:'#2a2410',
     lead:'Três jogos clássicos atualizados, com voz, legendas e até as músicas dos créditos em português do Brasil, feitos pela própria Jackbox.',
