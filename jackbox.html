@@ -277,14 +277,18 @@
    (k-fundo.webp, k-logo.webp e packN.webp), tiradas do Jackbox Megapicker.
    ====================================================================== */
 /* créditos da tradução oficial do TMP2, tirados do Credits_loc.html do The Jackbox Party Starter */
-const CRED_TMP2 = [
-  ['Redação e tradução', 'André Rosa, Flávia Assis, Gabriel Rios Borges, Marília Babberg Catapano, Michel Teixeira e Yuri Riccaldone'],
-  ['Gerência de projeto de localização', 'Michel Teixeira e André Rosa'],
-  ['Direção de voz', 'Marco Nepomuceno'],
-  ['Gravação', 'Rockets Audio'],
-  ['Apresentador', 'Pierre Bittencourt'],
-  ['Música dos créditos', 'letra de Gabriel Rios Borges, adaptação de Raphael Gazal, voz de Sergio Vedder'],
-];
+const CRED_TMP2 = {
+  texto:[
+    ['Redação e tradução', 'André Rosa, Flávia Assis, Gabriel Rios Borges, Marília Babberg Catapano, Michel Teixeira e Yuri Riccaldone'],
+    ['Gerência de projeto de localização', 'Michel Teixeira e André Rosa'],
+  ],
+  voz:[
+    ['Direção de voz', 'Marco Nepomuceno'],
+    ['Gravação', 'Rockets Audio'],
+    ['Apresentador', 'Pierre Bittencourt'],
+    ['Música dos créditos', 'letra de Gabriel Rios Borges, adaptação de Raphael Gazal, voz de Sergio Vedder'],
+  ],
+};
 const PACKS = [
   { n:'8', nome:'The Jackbox Party Pack 8', status:'disponivel', appid:1552350, repo:'jackbox-party-pack-8-ptbr', instalador:'exe', versao:'18/11/2026', c:'#13806f', amostras:true,
     lead:'Os cinco jogos do pacote traduzidos e abrasileirados. Onde a piada dependia de trocadilho em inglês ou de referência americana demais, entrou uma nova, daqui: novela, futebol, padaria, festa junina.',
@@ -533,6 +537,12 @@ function fecha(){
 velado.addEventListener('click', fecha);
 addEventListener('keydown', e => { if (e.key === 'Escape' && info.classList.contains('on')) fecha(); });
 
+/* créditos de texto e de voz em blocos separados; fora do pacote oficial a voz continua em inglês, então só entra o texto */
+function creditos(g){
+  const lista = l => `<dl class="cred">${l.map(([f, q]) => `<dt>${f}</dt><dd>${q}</dd>`).join('')}</dl>`;
+  if (g.p.status !== 'oficial') return `<h4>Créditos do texto oficial aproveitado</h4>${lista(g.cred.texto)}`;
+  return `<h4>Créditos da tradução: texto</h4>${lista(g.cred.texto)}<h4>Créditos da dublagem</h4>${lista(g.cred.voz)}`;
+}
 function botaoPack(p){
   if (p.status === 'disponivel') return `<a class="botao" href="https://github.com/kaua0f0m/${p.repo}/releases/latest" target="_blank" rel="noopener">Baixar tradução</a>`;
   if (p.status === 'oficial') return `<a class="botao" href="${p.loja}" target="_blank" rel="noopener">Ver na Steam ↗</a>`;
@@ -551,7 +561,7 @@ function abreJogo(k, origem){
       ${g.tr ? `<p><b>O que está traduzido:</b> ${g.tr}.</p>` : ''}
       ${g.p.status === 'oficial' ? '<p>Esse já vem em português do Brasil, com dublagem, direto da Jackbox. É só escolher o idioma no jogo.</p>' : ''}
       ${g.nota ? `<div class="alerta"><b>Ah, e…</b>${g.nota}</div>` : ''}
-      ${g.cred ? `<h4>${g.p.status === 'oficial' ? 'Créditos da tradução' : 'Créditos da tradução oficial'}</h4><dl class="cred">${g.cred.map(([f, q]) => `<dt>${f}</dt><dd>${q}</dd>`).join('')}</dl>` : ''}
+      ${g.cred ? creditos(g) : ''}
       ${g.p.amostras && G[a] ? `<h4>Trecho da tradução</h4><div class="say" id="say"></div>` : ''}
       <p class="rot">Está no</p>
       <a href="#pp${g.p.n}" class="pk-link" data-pack="${g.p.n}"><img src="jackbox/pack${g.p.n}.webp" alt="${g.p.nome}: ver instalação"></a>
