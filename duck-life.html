@@ -12,6 +12,11 @@
   @font-face{font-family:"NiceSugar"; src:url("duck-life-9/NiceSugar.ttf")}
   @font-face{font-family:"Bonk"; src:url("duck-life-6/bonk.woff2") format("woff2")}
   @font-face{font-family:"HeyComic"; src:url("duck-life-6/heycomic.woff2") format("woff2")}
+  /* do 4: Chumbly e Hey Comic; do Retro Pack: Gotham Ultra e Apple Casual (todas com os acentos da tradução) */
+  @font-face{font-family:"Chumbly"; src:url("duck-life-4/chumbly.woff2") format("woff2")}
+  @font-face{font-family:"HeyComic4"; src:url("duck-life-4/heycomic.woff2") format("woff2")}
+  @font-face{font-family:"GothamUltra"; src:url("duck-life-retro/gotham-ultra.woff2") format("woff2")}
+  @font-face{font-family:"AppleCasual"; src:url("duck-life-retro/apple-casual.woff2") format("woff2")}
   :root{ --line:rgba(47,58,36,.13) }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth; overflow-x:clip}
@@ -21,7 +26,7 @@
   code{font-family:"JetBrains Mono"; font-size:13px; padding:1px 6px; border-radius:6px; word-break:break-word}
   [hidden]{display:none!important}
   /* cada jogo só aparece com o seu tema */
-  body[data-jogo="dl6"] .so-dl9, body[data-jogo="dl9"] .so-dl6{display:none!important}
+  body:not([data-jogo="retro"]) .so-retro, body:not([data-jogo="dl4"]) .so-dl4, body:not([data-jogo="dl6"]) .so-dl6, body:not([data-jogo="dl9"]) .so-dl9{display:none!important}
 
   /* ===== tema do 9: ilha, grama e madeira ===== */
   body[data-jogo="dl9"]{--tit:"NiceSugar"; --tinta:#2f3a24; --muted:#5f6b55; --papel:#f6fbef; --line:rgba(47,58,36,.13); --destaque:#3f8f25;
@@ -158,6 +163,84 @@
   .nota{color:var(--muted); font-size:15px; margin-top:10px}
   .ci{display:inline-grid; place-items:center; min-width:24px; height:24px; padding:0 4px; border-radius:5px; background:#0a9b48; color:#fff; font:700 13px/1 system-ui, sans-serif; margin-right:8px; vertical-align:-5px}
 
+
+  /* ===== tema do Retro Pack: o Flash clássico, céu liso, morro verde-limão e contorno preto ===== */
+  body[data-jogo="retro"]{--tit:"GothamUltra"; --tinta:#161616; --muted:#46505c; --papel:#cfeaff; --line:rgba(0,0,0,.14); --destaque:#1866c9;
+    background:#cfeaff; color:var(--tinta); font-family:"AppleCasual",system-ui,sans-serif}
+  body[data-jogo="retro"] code{background:rgba(0,0,0,.07)}
+  body[data-jogo="retro"] .fundo{background:linear-gradient(180deg,#6ea3ff 0,#bfe9ff 45%,#cfeaff 100%)}
+  body[data-jogo="retro"] header.solido{background:rgba(207,234,255,.92); box-shadow:0 2px 0 #000}
+  body[data-jogo="retro"] .capa{background:url("duck-life-retro/fazenda.jpg") 60% 100%/cover no-repeat}
+  body[data-jogo="retro"] .cartao, .so-retro .caixa, .so-retro .fala{background:#fff; border:5px solid #000; box-shadow:0 8px 0 #000}
+  body[data-jogo="retro"] h1{color:#ffe600; text-shadow:3px 3px 0 #000, -3px -3px 0 #000, 3px -3px 0 #000, -3px 3px 0 #000, 0 3px 0 #000, 0 -3px 0 #000, 3px 0 0 #000, -3px 0 0 #000; font-size:clamp(30px,3.6vw,44px)}
+  body[data-jogo="retro"] .lead{color:#222}
+  body[data-jogo="retro"] .fita a{background:rgba(255,255,255,.6)} body[data-jogo="retro"] .fita a[aria-current="true"]{background:#fff; border-color:#000; box-shadow:0 5px 0 #000}
+  body[data-jogo="retro"] .fita span{background:#7ac70c; color:#fff}
+  .tit-retro{display:inline-block; font:400 32px/1.1 "GothamUltra"; color:#fff; margin-bottom:18px; letter-spacing:.01em;
+    text-shadow:3px 3px 0 #000, -3px -3px 0 #000, 3px -3px 0 #000, -3px 3px 0 #000, 0 3px 0 #000, 0 -3px 0 #000, 3px 0 0 #000, -3px 0 0 #000, 0 7px 0 #000}
+  .so-retro .pista{border:5px solid #000; border-radius:18px; box-shadow:0 8px 0 #000; background:#6ea3ff}
+  .so-retro .aviso{background:rgba(0,0,0,.25)}
+  .so-retro .fala{color:#161616; border-radius:20px}
+  .so-retro .fala .titulo{font:400 26px/1.1 "GothamUltra"; color:#1866c9; margin-bottom:6px}
+  .so-retro .fala .grande{color:#1866c9; text-shadow:none; font-family:"GothamUltra"}
+  .so-retro .hud{font-family:"GothamUltra"; font-size:18px; text-shadow:2px 2px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000}
+  .so-retro .hud .barra{border:3px solid #000; background:#fff} .so-retro .hud .barra i{background:#ffe600; transition:none}
+  .so-retro .btn, .so-retro .btn-baixar{background:#ffe600; color:#000; border:4px solid #000; border-radius:14px; box-shadow:0 4px 0 #000; text-shadow:none; font-family:"GothamUltra"; font-size:19px}
+  .so-retro .caixa{border-radius:24px} .so-retro .caixa h2{color:#1866c9}
+  .so-retro .lista li::before{background-image:url("duck-life-retro/moeda.webp"); width:22px; height:22px; top:12px}
+
+  /* ===== tema do 4: céu turquesa com raios, morros verdes, painéis creme com borda marrom e botões laranja ===== */
+  body[data-jogo="dl4"]{--tit:"Chumbly"; --tinta:#3b2615; --muted:#7a5a3c; --papel:#e6fbf6; --line:rgba(122,59,27,.18); --destaque:#e2650a;
+    background:#e6fbf6; color:var(--tinta); font-family:"HeyComic4",system-ui,sans-serif}
+  body[data-jogo="dl4"] code{background:rgba(122,59,27,.09)}
+  body[data-jogo="dl4"] .fundo{opacity:.6; background:radial-gradient(circle at 30% 30%, rgba(29,214,196,.18) 0 7px, transparent 8px) 0 0/64px 64px, #e6fbf6}
+  body[data-jogo="dl4"] header.solido{background:rgba(230,251,246,.92); box-shadow:0 2px 0 rgba(122,59,27,.25)}
+  body[data-jogo="dl4"] .capa{background:url("duck-life-4/ceu.jpg") 50% 30%/cover no-repeat}
+  .morros{position:absolute; left:0; right:0; bottom:0; height:min(26vw,300px); z-index:1; pointer-events:none;
+    background:url("duck-life-4/morro-escuro.webp") 50% 100%/max(1600px,110%) auto no-repeat, url("duck-life-4/morro-claro.webp") 50% 30%/max(1600px,110%) auto no-repeat}
+  .heroi{position:absolute; right:max(3vw, calc(50% - 560px)); bottom:20px; width:min(380px,34vw); height:auto; z-index:1; filter:drop-shadow(0 14px 18px rgba(0,60,50,.35)); animation:pula 2.6s ease-in-out infinite}
+  @keyframes pula{0%,100%{transform:translateY(0)} 45%{transform:translateY(-22px) rotate(-2deg)} 55%{transform:translateY(-22px) rotate(-2deg)}}
+  body[data-jogo="dl4"] .cartao, .so-dl4 .caixa{background:#fff6dc; border:5px solid #7a3b1b; box-shadow:0 8px 0 #7a3b1b}
+  body[data-jogo="dl4"] h1{color:#ff8a00; text-shadow:0 3px 0 #7a3b1b, 2px 0 0 #7a3b1b, -2px 0 0 #7a3b1b, 0 -2px 0 #7a3b1b}
+  body[data-jogo="dl4"] .lead{color:#4a3220}
+  body[data-jogo="dl4"] .fita a{background:rgba(255,255,255,.55)} body[data-jogo="dl4"] .fita a[aria-current="true"]{background:#fff6dc; border-color:#7a3b1b; box-shadow:0 5px 0 #7a3b1b}
+  body[data-jogo="dl4"] .fita span{background:#ff8a00; color:#fff}
+  .alerta4{margin-top:14px; padding:12px 14px; border-radius:16px; background:#ffe9b0; border:3px dashed #c46a1b; font-size:15.5px; line-height:1.45}
+  .alerta4 b{font-weight:400; color:#c0410a}
+  .tit4{display:inline-block; font:400 30px/1.1 "Chumbly"; color:#fff; padding:12px 28px 14px; margin-bottom:18px; border-radius:18px;
+    background:linear-gradient(180deg,#ffb52e,#ff7a00); border:4px solid #fff; box-shadow:0 0 0 4px #7a3b1b, 0 7px 0 4px #7a3b1b; text-shadow:0 3px 0 #a84a00}
+  .so-dl4 .btn, .so-dl4 .btn-baixar{background:linear-gradient(180deg,#ffb52e,#ff7a00); border:3px solid #fff; border-radius:16px; box-shadow:0 0 0 3px #7a3b1b, 0 5px 0 3px #7a3b1b; text-shadow:0 2px 0 #a84a00; font-family:"Chumbly"; letter-spacing:.03em}
+  .so-dl4 .btn:disabled{filter:grayscale(.8); opacity:.6; cursor:not-allowed; transform:none}
+  .so-dl4 .caixa h2{color:#e2650a}
+  .so-dl4 .lista li::before{background-image:url("duck-life-4/moeda.webp")}
+  /* a loja: vitrine turquesa com o pato e a prateleira na tábua de madeira do jogo */
+  .loja{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:22px; align-items:stretch}
+  .vitrine{position:relative; border-radius:28px; border:5px solid #7a3b1b; box-shadow:0 8px 0 #7a3b1b; overflow:hidden; min-height:440px;
+    background:url("duck-life-4/morro-claro.webp") 50% 100%/180% auto no-repeat, url("duck-life-4/ceu.jpg") 50% 20%/cover}
+  .vitrine .placa4{position:absolute; left:50%; top:14px; transform:translateX(-50%); font:400 22px/1 "Chumbly"; color:#fff; white-space:nowrap; padding:8px 18px 10px; border-radius:14px; background:#7a3b1b; letter-spacing:.03em}
+  .balao{position:absolute; left:16px; right:16px; top:62px; background:#fff6dc; border:3px solid #7a3b1b; border-radius:18px; padding:10px 14px; font-size:16px; line-height:1.35; text-align:center}
+  .balao::after{content:""; position:absolute; left:50%; bottom:-13px; width:20px; height:20px; background:#fff6dc; border-right:3px solid #7a3b1b; border-bottom:3px solid #7a3b1b; transform:translateX(-50%) rotate(45deg)}
+  .palco{position:absolute; left:50%; bottom:6px; width:260px; height:309px; transform:translateX(-50%)}
+  .palco img{position:absolute; inset:0; width:100%; height:100%}
+  .palco img[hidden]{display:none}
+  .carteira{position:absolute; right:14px; bottom:14px; display:flex; gap:6px; align-items:center; font:400 22px "Chumbly"; color:#fff; background:rgba(122,59,27,.85); border-radius:999px; padding:4px 14px 4px 6px}
+  .carteira img{width:28px; height:28px}
+  .prateleira{border-radius:28px; padding:18px; border:5px solid #7a3b1b; box-shadow:0 8px 0 #7a3b1b; background:url("duck-life-4/painel.webp") center/100% 100%; display:flex; flex-direction:column; gap:12px}
+  .abas{display:flex; gap:10px}
+  .abas button{font:400 20px "Chumbly"; color:#7a3b1b; background:#fff6dc; border:3px solid #7a3b1b; border-radius:14px; padding:6px 16px 8px; cursor:pointer}
+  .abas button[aria-selected="true"]{background:#7a3b1b; color:#fff}
+  .itens{display:grid; grid-template-columns:repeat(auto-fill,minmax(78px,1fr)); gap:10px}
+  .itens button{position:relative; aspect-ratio:1; background:#fff6dc; border:3px solid #c98a4a; border-radius:16px; cursor:pointer; padding:6px}
+  .itens button img{width:100%; height:100%; object-fit:contain}
+  .itens button[aria-pressed="true"]{border-color:#ff7a00; box-shadow:0 0 0 3px #ff7a00}
+  .itens button .tem{position:absolute; right:-6px; top:-6px; width:22px; height:22px; border-radius:50%; background:#2fae4e; border:2px solid #fff; color:#fff; font:700 12px/18px system-ui; text-align:center}
+  .detalhe{margin-top:auto; background:#fff6dc; border:3px solid #7a3b1b; border-radius:18px; padding:12px 14px}
+  .detalhe strong{display:block; font:400 22px/1.15 "Chumbly"; color:#e2650a; font-weight:400}
+  .detalhe p{font-size:15.5px; margin:4px 0 10px; min-height:2.8em}
+  .detalhe .linha{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap}
+  .preco{display:flex; align-items:center; gap:6px; font:400 20px "Chumbly"} .preco img{width:24px; height:24px} .preco.caro{color:#c0261b}
+  .btn-baixar[aria-disabled="true"]{filter:grayscale(1); opacity:.6; cursor:default}
+
   footer{margin-top:110px; padding:24px 44px 30px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; color:var(--muted); border-top:1px solid var(--line)}
 
   @media (max-width:980px){
@@ -166,6 +249,10 @@
     .capa .dentro{padding:78px 16px 140px}
     .astronauta{width:min(300px,62vw); right:-30px; bottom:20px; opacity:.9}
     body[data-jogo="dl6"] .capa .dentro{padding-bottom:230px}
+    body[data-jogo="dl4"] .capa .dentro{padding-bottom:210px}
+    .heroi{width:min(190px,46vw); right:12px; bottom:14px}
+    .loja{grid-template-columns:minmax(0,1fr)} .vitrine{min-height:420px}
+    .tit-retro{font-size:25px} .tit4{font-size:24px; padding:10px 20px 12px}
     .fita{gap:10px} .fita a{width:calc(50% - 5px); padding:8px 6px 7px} .fita img{height:48px} .fita span{font-size:9px; letter-spacing:.02em; white-space:nowrap; padding:2px 7px}
     .cartao{padding:16px 18px 20px; width:100%}
     .wrap{padding:0 16px}
@@ -195,12 +282,29 @@
 </header>
 
 <section class="capa">
+  <div class="morros so-dl4" aria-hidden="true"></div>
+  <img class="heroi so-dl4" src="duck-life-4/pato-heroi.webp" alt="" width="420" height="440">
   <img class="astronauta so-dl6" src="duck-life-6/astronauta.webp" alt="" width="560" height="396">
   <div class="dentro">
     <nav class="fita" aria-label="Jogos da série">
+      <a href="#retro" data-id="retro"><img src="duck-life-retro/logo.webp" alt="Duck Life: Retro Pack" width="640" height="218"><span>tradução disponível</span></a>
+      <a href="#dl4" data-id="dl4"><img src="duck-life-4/logo.webp" alt="Duck Life 4" width="639" height="111"><span>tradução disponível</span></a>
       <a href="#dl6" data-id="dl6"><img src="duck-life-6/logo.webp" alt="Duck Life 6: Space" width="640" height="268"><span>tradução disponível</span></a>
       <a href="#dl9" data-id="dl9"><img src="duck-life-9/logo.webp" alt="Duck Life 9: The Flock" width="445" height="323"><span>tradução disponível</span></a>
     </nav>
+    <div class="cartao so-retro">
+      <p class="kicker mono"><span class="ia-tag">feita com Claude Code</span></p>
+      <img class="logo" src="duck-life-retro/logo.webp" alt="Duck Life: Retro Pack" width="640" height="218">
+      <h1>em português!</h1>
+      <p class="lead">Os três primeiros Duck Life numa coletânea só, com o visual dos tempos do navegador: o patinho que treina para salvar a fazenda, a volta ao mundo atrás do título de campeão e os cruzamentos de patos do terceiro jogo.</p>
+    </div>
+    <div class="cartao so-dl4">
+      <p class="kicker mono"><span class="ia-tag">feita com Claude Code</span></p>
+      <img class="logo" src="duck-life-4/logo.webp" alt="Duck Life 4" width="639" height="111">
+      <h1>em português!</h1>
+      <p class="lead">O Duck Life 4 refeito: crie o seu patinho, treine em minijogos por seis regiões, enfeite o pato com chapéus e penteados e encare o campeão que está literalmente pegando fogo.</p>
+      <p class="alerta4">Esta tradução é do <b>Duck Life 4 refeito</b>, de 2020. O <b>Duck Life 4 Classic</b> já vem em português, assim como o Duck Life 7: Battle e o Duck Life 8: Adventure, e por isso eles não estão nesta página. O Duck Life 5 saiu só para celular.</p>
+    </div>
     <div class="cartao so-dl6">
       <p class="kicker mono"><span class="ia-tag">feita com Claude Code</span></p>
       <img class="logo" src="duck-life-6/logo.webp" alt="Duck Life 6: Space" width="640" height="268">
@@ -216,11 +320,121 @@
   </div>
 </section>
 
+<!-- ======================= Duck Life: Retro Pack (1, 2 e 3) ======================= -->
+<main class="wrap so-retro">
+  <section class="treino" id="treino-retro">
+    <h2 class="tit-retro">Treino de Natação</h2>
+    <p>Uma amostra do treino de natação dos clássicos: pule por cima ou mergulhe por baixo do que vem pela água e pegue as moedas antes de a energia acabar. As moedas vão para a <a href="#dl4">loja do 4</a>.</p>
+    <div class="pista" id="nado" role="application" aria-label="Treino de natação. Seta para cima pula, seta para baixo mergulha, setas para os lados movem o pato.">
+      <canvas id="nado-tela" width="960" height="440"></canvas>
+      <div class="hud" aria-hidden="true">
+        <span class="xp"><span class="nv">Energia</span> <span class="barra"><i id="nado-en"></i></span></span>
+        <span class="moedas"><img src="duck-life-retro/moeda.webp" alt=""><span id="nado-moedas">0</span></span>
+      </div>
+      <div class="aviso" id="nado-aviso">
+        <div class="fala">
+          <div id="nado-fala" aria-live="polite"></div>
+          <button class="btn" id="nado-btn" type="button">Clique para começar</button>
+        </div>
+      </div>
+    </div>
+    <p class="dica">Teclado: <code>↑</code> pula, <code>↓</code> mergulha, <code>←</code> <code>→</code> movem. No celular, deslize o dedo na pista para cima, para baixo ou para os lados.</p>
+  </section>
+
+  <div class="caixas" id="instalar-retro">
+    <div class="caixa">
+      <h2>Instalar a tradução</h2>
+      <a class="btn-baixar" href="https://github.com/kaua0f0m/duck-life-retro-pack-ptbr/releases/latest" target="_blank" rel="noopener">Baixar a tradução</a>
+      <ol class="passos">
+        <li>Baixe o <code>.zip</code> da última versão e extraia.</li>
+        <li>Feche o jogo.</li>
+        <li>Abra o instalador e escolha <b>Instalar</b>.</li>
+        <li>Abra o jogo normalmente pela Steam.</li>
+      </ol>
+      <p class="txt-p">Para voltar ao inglês, rode o instalador de novo e escolha <b>Restaurar</b>. Você precisa do <a href="https://store.steampowered.com/app/1433950/" target="_blank" rel="noopener">jogo original na Steam</a>; o instalador não traz nenhum arquivo do jogo. A tradução vale para os três jogos da coletânea. Se a Steam atualizar o jogo, instale a tradução de novo.</p>
+      <p class="txt-p">Achou texto cortado ou estranho? <a href="https://github.com/kaua0f0m/duck-life-retro-pack-ptbr/issues" target="_blank" rel="noopener">Abra uma issue</a> dizendo onde foi.</p>
+      <p class="nota"><span class="ci" aria-hidden="true">L</span>Classificação indicativa: Livre</p>
+    </div>
+    <div class="caixa">
+      <h2>O que está traduzido</h2>
+      <ul class="lista">
+        <li>Os três jogos: menus, história, treinos, corridas, torneios e a loja de chapéus e tintas.</li>
+        <li>As instruções de todos os treinos, nas versões de teclado e de toque, e as patentes, de Patinho Bebê a Deus dos Patos.</li>
+        <li>Textos desenhados que entraram na tradução: o jornal da abertura, as boas-vindas às ligas de Londres e da Ilha de Páscoa e o “Clique para pegar” das máquinas de sementes.</li>
+        <li>Continuam em inglês: as dicas desenhadas do menu, a tabela de corridas e a etiqueta “HELLO” da tela de título.</li>
+      </ul>
+      <h2 style="margin-top:26px">Créditos</h2>
+      <ul class="credits">
+        <li><span>Criação</span>kaua0f0m</li>
+        <li><span>Tradução</span>Claude Code (Anthropic), com revisão do criador</li>
+        <li><span>Jogo original</span>Wix Games (logo, cenários, patos, obstáculos e as fontes desta parte vêm do jogo)</li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<!-- ======================= Duck Life 4 (o remake) ======================= -->
+<main class="wrap so-dl4">
+  <section class="treino" id="treino-dl4">
+    <h2 class="tit4">Loja da Pradaria</h2>
+    <p>Uma amostra da primeira loja do jogo: experimente os cabelos e os chapéus no seu pato. Você começa com 20 moedas, e as que pegar no <a href="#dl6">voo do 6</a> e na <a href="#retro">natação do Retro Pack</a> também vêm para cá. Nomes, descrições e botões são os da tradução.</p>
+    <div class="loja">
+      <div class="vitrine">
+        <div class="placa4">LOJA DA PRADARIA</div>
+        <div class="balao">Bom dia, boas-vindas à minha lojinha! Fique à vontade para olhar</div>
+        <div class="palco" aria-hidden="true"><img src="duck-life-4/pato.webp" alt=""><img id="l4-cab" alt="" hidden><img id="l4-cha" alt="" hidden></div>
+        <div class="carteira"><img src="duck-life-4/moeda.webp" alt="moedas"><span id="l4-moedas">20</span></div>
+      </div>
+      <div class="prateleira">
+        <div class="abas" role="tablist"><button type="button" role="tab" data-aba="cabelo" aria-selected="true">Cabelos</button><button type="button" role="tab" data-aba="chapeu" aria-selected="false">Chapéus</button></div>
+        <div class="itens" id="l4-itens"></div>
+        <div class="detalhe" aria-live="polite">
+          <strong id="l4-nome"></strong>
+          <p id="l4-det"></p>
+          <div class="linha"><span class="preco" id="l4-preco"><img src="duck-life-4/moeda.webp" alt=""><b></b></span><button class="btn" id="l4-btn" type="button">COMPRAR</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="caixas" id="instalar-dl4">
+    <div class="caixa">
+      <h2>Instalar a tradução</h2>
+      <a class="btn-baixar" href="https://github.com/kaua0f0m/duck-life-4-ptbr/releases/latest" target="_blank" rel="noopener">Baixar a tradução</a>
+      <ol class="passos">
+        <li>Baixe o <code>.zip</code> da última versão e extraia.</li>
+        <li>Feche o jogo.</li>
+        <li>Abra o instalador e escolha <b>Instalar</b>.</li>
+        <li>Abra o jogo normalmente pela Steam.</li>
+      </ol>
+      <p class="txt-p">Para voltar ao inglês, rode o instalador de novo e escolha <b>Restaurar</b>. Você precisa do <a href="https://store.steampowered.com/app/1461200/" target="_blank" rel="noopener">jogo original na Steam</a>; o instalador não traz nenhum arquivo do jogo. Se a Steam atualizar o jogo, instale a tradução de novo.</p>
+      <p class="txt-p">Achou texto cortado ou estranho? <a href="https://github.com/kaua0f0m/duck-life-4-ptbr/issues" target="_blank" rel="noopener">Abra uma issue</a> dizendo onde foi.</p>
+      <p class="nota"><span class="ci" aria-hidden="true">L</span>Classificação indicativa: Livre</p>
+    </div>
+    <div class="caixa">
+      <h2>O que está traduzido</h2>
+      <ul class="lista">
+        <li>As falas dos treinadores, dos rivais e dos lojistas de cada região.</li>
+        <li>Nomes e descrições de todos os cabelos, chapéus, fantasias e ovos, com os trocadilhos adaptados.</li>
+        <li>As instruções dos minijogos, nas versões de teclado e de toque, e o fim de cada treino (“ESCALADA : NV 5”).</li>
+        <li>Menus, corridas e o torneio, inclusive as telas desenhadas “Escolha seus 3 corredores” e “Digite o nome da sua equipe”.</li>
+        <li>Continuam em inglês: os logos e os ícones desenhados da loja.</li>
+      </ul>
+      <h2 style="margin-top:26px">Créditos</h2>
+      <ul class="credits">
+        <li><span>Criação</span>kaua0f0m</li>
+        <li><span>Tradução</span>Claude Code (Anthropic), com revisão do criador</li>
+        <li><span>Jogo original</span>Wix Games (logo, cenários, peças do pato, chapéus, cabelos e as fontes desta parte vêm do jogo)</li>
+      </ul>
+    </div>
+  </div>
+</main>
+
 <!-- ======================= Duck Life 6: Space ======================= -->
 <main class="wrap so-dl6">
   <section class="treino" id="treino-dl6">
     <h2 class="faixa"><img src="duck-life-6/foguete.webp" alt="">Treino de Voo 1</h2>
-    <p>Uma amostra do primeiro treino de voo: cada semente rosa que o pato come dá um impulso para cima. Leve o pato de uma semente para a outra e não deixe ele cair.</p>
+    <p>Uma amostra do primeiro treino de voo: cada semente rosa que o pato come dá um impulso para cima. Leve o pato de uma semente para a outra e não deixe ele cair. As moedas vão para a <a href="#dl4">loja do 4</a>.</p>
     <div class="pista" id="voo" role="application" aria-label="Treino de voo. Use as setas, ou toque e segure de um lado da tela, para levar o pato até as sementes.">
       <canvas id="voo-tela" width="960" height="500"></canvas>
       <div class="hud" aria-hidden="true">
@@ -255,10 +469,10 @@
       <ol class="passos">
         <li>Baixe o <code>.zip</code> da última versão e extraia.</li>
         <li>Feche o jogo.</li>
-        <li>Abra o instalador e escolha <b>Instalar</b>.</li>
+        <li>Abra o <code>Instalar-DuckLife6-PTBR.exe</code> e escolha a opção <code>1</code> (Instalar). Leva cerca de um minuto.</li>
         <li>Abra o jogo normalmente pela Steam.</li>
       </ol>
-      <p class="txt-p">Para voltar ao inglês, rode o instalador de novo e escolha <b>Restaurar</b>. Você precisa do <a href="https://store.steampowered.com/app/606490/" target="_blank" rel="noopener">jogo original na Steam</a>; o instalador não traz nenhum arquivo do jogo. Se a Steam atualizar o jogo, instale a tradução de novo.</p>
+      <p class="txt-p">Para desfazer, rode de novo e escolha a opção <code>2</code> (Restaurar). O instalador guarda os originais (cerca de 50 MB) na pasta do jogo. O <code>.exe</code> não é assinado e o Windows pode avisar: clique em <b>Mais informações → Executar assim mesmo</b>. Você precisa do <a href="https://store.steampowered.com/app/606490/" target="_blank" rel="noopener">jogo original na Steam</a>; o instalador não traz nenhum arquivo do jogo. Se a Steam atualizar o jogo, instale a tradução de novo.</p>
       <p class="txt-p">Achou texto cortado ou estranho? <a href="https://github.com/kaua0f0m/duck-life-6-ptbr/issues" target="_blank" rel="noopener">Abra uma issue</a> dizendo onde foi.</p>
       <p class="nota"><span class="ci" aria-hidden="true">L</span>Classificação indicativa: Livre</p>
     </div>
@@ -352,7 +566,7 @@
   addEventListener('scroll', () => topo.classList.toggle('solido', scrollY > 40), {passive:true});
 
   /* ===== a série: #dl6 e #dl9 trocam o jogo, o tema e o título ===== */
-  const NOMES = {dl6:'Duck Life 6: Space', dl9:'Duck Life 9: The Flock'};
+  const NOMES = {retro:'Duck Life: Retro Pack', dl4:'Duck Life 4', dl6:'Duck Life 6: Space', dl9:'Duck Life 9: The Flock'};
   const IDS = Object.keys(NOMES);
   let atual = 'dl6';
   function escolher(id, porHash){
@@ -370,6 +584,232 @@
   }));
   const ativo = id => atual === id;
   const marca = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*([^*]+)\*/g, '<b>$1</b>');
+
+
+  /* ======================================================================
+     Carteira compartilhada: as moedas pegas no voo do 6 e na natação do Retro Pack
+     vão para a Loja da Pradaria do 4. Fica guardada neste navegador.
+     ====================================================================== */
+  const CARTEIRA = (() => {
+    const K = 'duckLife.moedas', ler = () => { try { const v = parseInt(localStorage.getItem(K), 10); return Number.isFinite(v) ? v : 20; } catch { return 20; } };
+    let saldo = ler();
+    const salvar = () => { try { localStorage.setItem(K, saldo); } catch {} dispatchEvent(new CustomEvent('carteira', {detail:saldo})); };
+    addEventListener('storage', e => { if (e.key === K){ saldo = ler(); dispatchEvent(new CustomEvent('carteira', {detail:saldo})); } });
+    return { saldo:() => saldo, somar:n => { saldo += n; salvar(); }, gastar:n => { if (n > saldo) return false; saldo -= n; salvar(); return true; } };
+  })();
+
+  /* ======================================================================
+     Duck Life 4: a Loja da Pradaria (amostra). Itens, preços e textos da primeira loja do jogo traduzido.
+     ====================================================================== */
+  (() => {
+    const ITENS = {
+      cabelo:[
+        {id:1, nome:'Cabelo ao Vento', det:'A aerodinâmica pode ajudar você a vencer corridas!', preco:30},
+        {id:2, nome:'Cabelo Tufo', det:'Perfeito para bagunçar!', preco:30},
+        {id:3, nome:'Cabelo Espetado Casual', det:'O cabelo despreocupado que combina com sua atitude despreocupada', preco:30},
+        {id:4, nome:'Cabelo Arrogante', det:'Tomara que ninguém ache você tão arrogante quanto o seu cabelo!', preco:30},
+        {id:5, nome:'Cabelo de Cama', det:'Fique com cara de quem acabou de acordar!', preco:30},
+      ],
+      chapeu:[
+        {id:1, nome:'Chapéu de Robin Hood', det:'Roube dos ricos (você) e dê aos pobres (eu) comprando este chapéu!', preco:1},
+        {id:2, nome:'Chapéu de Vaqueiro', det:'Upa, cavalinho! Compre este chapéu!', preco:1},
+        {id:19, nome:'Chapéu de Pirata', det:'Arrr! Ocê vai querer comprar este chapéu?', preco:1},
+        {id:28, nome:'Chapéu de Abelha', det:'Um chapéu de abelhinha ocupada para um pato ocupado', preco:1},
+        {id:29, nome:'Chapéu de Folhão', det:"Ninguém vai deixar você em paz, vai ser um verdadeiro 'folhagem'... digo, folia, se comprar este chapéu!", preco:50},
+        {id:12, nome:'Chapéu de Emergência', det:'Sempre quis parecer uma viatura de polícia? Agora pode!', preco:50},
+      ],
+    };
+    const $ = id => document.getElementById(id);
+    const lista = $('l4-itens'), nome = $('l4-nome'), det = $('l4-det'), preco = $('l4-preco'), btn = $('l4-btn'), carteira = $('l4-moedas');
+    const camada = {cabelo:$('l4-cab'), chapeu:$('l4-cha')};
+    let aba = 'cabelo', sel = null;
+    const tem = new Set(), veste = {cabelo:null, chapeu:null}, KL = 'duckLife.loja4';
+    try {
+      const g = JSON.parse(localStorage.getItem(KL) || '{}');
+      (g.tem || []).forEach(k => tem.add(k));
+      for (const t of ['cabelo', 'chapeu']) veste[t] = ITENS[t].find(it => g.veste && g.veste[t] === it.id) || null;
+    } catch {}
+    const guardar = () => { try { localStorage.setItem(KL, JSON.stringify({tem:[...tem], veste:{cabelo:veste.cabelo && veste.cabelo.id, chapeu:veste.chapeu && veste.chapeu.id}})); } catch {} };
+    const moedasTxt = () => { carteira.textContent = CARTEIRA.saldo(); };
+    const chave = (t, it) => t + it.id;
+    // o que aparece no pato: o item escolhido (para provar) ou o que ele está vestindo
+    function mostrarPato(){
+      for (const t of ['cabelo', 'chapeu']){
+        const it = (sel && sel.t === t) ? sel.it : veste[t];
+        camada[t].hidden = !it; if (it) camada[t].src = `duck-life-4/${t}${it.id}.webp`;
+      }
+    }
+    function montar(){
+      document.querySelectorAll('.abas button').forEach(b => b.setAttribute('aria-selected', b.dataset.aba === aba));
+      lista.innerHTML = ITENS[aba].map((it, i) => `<button type="button" data-i="${i}" aria-pressed="${!!(sel && sel.t === aba && sel.it === it)}" aria-label="${it.nome}"><img src="duck-life-4/mini-${aba}${it.id}.webp" alt="">${tem.has(chave(aba, it)) ? '<span class="tem" aria-hidden="true">✓</span>' : ''}</button>`).join('');
+      detalhe();
+    }
+    function detalhe(){
+      const it = sel && sel.it, t = sel && sel.t;
+      if (!it){ nome.textContent = 'LOJA DA PRADARIA'; det.textContent = 'Escolha um item para provar no seu pato.'; preco.hidden = true; btn.hidden = true; return; }
+      nome.textContent = it.nome; det.textContent = it.det; btn.hidden = false;
+      const comprado = tem.has(chave(t, it));
+      preco.hidden = comprado; preco.querySelector('b').textContent = it.preco; preco.classList.toggle('caro', !comprado && it.preco > CARTEIRA.saldo());
+      btn.textContent = comprado ? (veste[t] === it ? 'REMOVER' : 'ESCOLHER') : 'COMPRAR';
+      btn.disabled = !comprado && it.preco > CARTEIRA.saldo();
+    }
+    lista.addEventListener('click', e => {
+      const b = e.target.closest('button[data-i]'); if (!b) return;
+      const it = ITENS[aba][+b.dataset.i]; sel = (sel && sel.it === it) ? null : {t:aba, it};
+      montar(); mostrarPato();
+    });
+    document.querySelector('.abas').addEventListener('click', e => {
+      const b = e.target.closest('button[data-aba]'); if (!b || b.dataset.aba === aba) return;
+      aba = b.dataset.aba; montar();
+    });
+    btn.addEventListener('click', () => {
+      if (!sel) return; const {t, it} = sel, k = chave(t, it);
+      if (!tem.has(k)){ if (!CARTEIRA.gastar(it.preco)) return; tem.add(k); veste[t] = it; }
+      else veste[t] = veste[t] === it ? null : it;
+      if (!veste[t]) sel = null;
+      guardar(); montar(); mostrarPato();
+    });
+    addEventListener('carteira', () => { moedasTxt(); detalhe(); });
+    moedasTxt(); montar(); mostrarPato();
+  })();
+
+  /* ======================================================================
+     Retro Pack: treino de natação (amostra). Textos como ficaram no jogo traduzido.
+     ====================================================================== */
+  (() => {
+    const toque = matchMedia('(pointer:coarse)').matches;
+    const INSTR = toque
+      ? ['Deslize para cima para pular', 'e para baixo para mergulhar', '', 'Arraste para os lados para se mover', '', 'Desvie dos obstáculos', 'Tente coletar as moedas', 'Não saia da tela!']
+      : ['Aperte a seta para cima para pular', 'e a seta para baixo para mergulhar', '', 'Use as setas esquerda e direita para se mover', '', 'Desvie dos obstáculos', 'Tente coletar as moedas', 'Não saia da tela!'];
+    const cv = document.getElementById('nado-tela'), cx = cv.getContext('2d'), pista = document.getElementById('nado');
+    const aviso = document.getElementById('nado-aviso'), fala = document.getElementById('nado-fala'), btn = document.getElementById('nado-btn');
+    const hEn = document.getElementById('nado-en'), hMo = document.getElementById('nado-moedas');
+    const img = n => { const i = new Image(); i.src = 'duck-life-retro/' + n; i.onload = () => desenhar(); return i; };
+    const PATO = img('pato.webp'), MOE = img('moeda.webp'), NUV = img('nuvem.webp'), GRA = img('grama.webp'), AGUA = img('agua.webp');
+    // obstáculos: o que fica em cima d'água pede mergulho; o iceberg, que é quase todo submerso, pede pulo
+    const TIPOS = {
+      boia:   {im:img('boia.webp'),    w:56,  h:118, afunda:22},
+      veleiro:{im:img('veleiro.webp'), w:104, h:150, afunda:16},
+      navio:  {im:img('navio.webp'),   w:260, h:119, afunda:30},
+      iceberg:{im:img('iceberg.webp'), w:92,  h:161, afunda:132},
+    };
+    let W = 960, H = 440, MAR = 250;
+    function medir(){
+      const alto = pista.clientWidth > 0 && pista.clientWidth < 700;
+      const w = alto ? 600 : 960, h = alto ? 640 : 440;
+      if (w !== cv.width || h !== cv.height){ cv.width = W = w; cv.height = H = h; MAR = Math.round(H * .57); desenhar(); }
+    }
+    let estado = 'oi', raf = 0, ultimo = 0, t = 0;
+    let x = 0, y = 0, vy = 0, dir = 0, energia = 100, moedas = 0, coisas = [], prox = 0, dist = 0, piscar = 0;
+    const VEL = 250;
+    function mostrar(html, botao){ fala.innerHTML = html; btn.textContent = botao; aviso.hidden = false; }
+    const telaInicial = () => mostrar(`<div class="titulo">Treino de Natação</div><p>${INSTR.map(l => l || '&nbsp;').join('<br>')}</p>`, 'Clique para começar');
+    function iniciar(){
+      aviso.hidden = true; estado = 'nadando';
+      x = W * .25; y = 0; vy = 0; dir = 0; energia = 100; moedas = 0; coisas = []; prox = W * .7; dist = 0; piscar = 0; t = 0;
+      hud(); ultimo = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(quadro);
+    }
+    function hud(){ hEn.style.width = Math.max(0, energia) + '%'; hMo.textContent = moedas; }
+    function gerar(){
+      while (prox < dist + W + 200){
+        const nomes = ['boia', 'veleiro', 'iceberg', 'boia', 'navio', 'veleiro', 'iceberg'];
+        const tipo = nomes[Math.floor(Math.random() * nomes.length)];
+        coisas.push({tipo, wx:prox, ok:false});
+        // moedas: em cima (pulo) ou embaixo (mergulho), entre um obstáculo e outro
+        const meio = prox + TIPOS[tipo].w / 2 + 150 + Math.random() * 60;
+        if (Math.random() < .7) coisas.push({tipo:'moeda', wx:meio, alto:Math.random() < .5 ? -90 : 90, ok:false});
+        prox += TIPOS[tipo].w + 300 + Math.random() * 180;
+      }
+    }
+    // o mergulho é um pulo ao contrário: o pato desce com o mesmo impulso e a água empurra ele de volta
+    const pular = () => { if (estado === 'nadando' && y === 0 && !vy) vy = -560; };
+    const mergulhar = () => { if (estado === 'nadando' && y === 0 && !vy) vy = 560; };
+    function quadro(now){
+      const dt = Math.min(.033, (now - ultimo) / 1000); ultimo = now; t += dt;
+      dist += VEL * dt; energia -= 3.2 * dt; piscar = Math.max(0, piscar - dt);
+      x = Math.max(40, Math.min(W - 40, x + dir * 260 * dt));
+      // pulo: a gravidade traz o pato de volta; mergulho: a água empurra ele para cima
+      if (vy || y){
+        const antes = y; vy += (y < 0 || (y === 0 && vy < 0) ? 1500 : -1500) * dt; y += vy * dt;
+        if ((antes < 0 && y >= 0) || (antes > 0 && y <= 0)){ y = 0; vy = 0; }   // voltou à superfície
+      }
+      gerar();
+      const py = MAR + y - 18;   // centro do pato
+      for (const c of coisas){
+        if (c.ok) continue;
+        const sx = c.wx - dist;
+        if (c.tipo === 'moeda'){
+          if (Math.abs(sx - x) < 34 && Math.abs(MAR + c.alto - py) < 38){ c.ok = true; moedas++; CARTEIRA.somar(1); }
+          continue;
+        }
+        const T = TIPOS[c.tipo], topo = MAR - (T.h - T.afunda), fundo = MAR + T.afunda;
+        if (!piscar && sx - T.w / 2 + 12 < x + 22 && sx + T.w / 2 - 12 > x - 22 && py + 22 > topo + 8 && py - 22 < fundo - 4){ energia -= 18; piscar = 1.1; }
+      }
+      coisas = coisas.filter(c => c.wx - dist > -320);
+      hud();
+      if (energia <= 0){
+        estado = 'fim'; energia = 0; hud(); desenhar();
+        mostrar(`<div class="titulo">Fim do Treino</div><p>Sua energia acabou!</p><p class="grande">XP Ganho: ${Math.round(dist / 40) + moedas * 5}</p>`, 'Clique para começar'); return;
+      }
+      desenhar(); raf = requestAnimationFrame(quadro);
+    }
+    function desenhar(){
+      // céu liso, nuvens rosadas, morros verde-limão e o mar: tudo do próprio jogo
+      const g = cx.createLinearGradient(0, 0, 0, MAR); g.addColorStop(0, '#5f97ff'); g.addColorStop(1, '#c4f1ff');
+      cx.fillStyle = g; cx.fillRect(0, 0, W, MAR);
+      if (NUV.complete && NUV.naturalWidth) for (let i = 0; i < 4; i++){ const nx = ((i * 330 - dist * .1) % (W + 300) + W + 300) % (W + 300) - 200; cx.drawImage(NUV, nx, 20 + (i % 2) * 50, 150, 100); }
+      if (GRA.complete && GRA.naturalWidth){ const gw = 1600, off = -((dist * .25) % gw); for (let gx = off; gx < W; gx += gw) cx.drawImage(GRA, gx, MAR - 60, gw, 147); }
+      const m = cx.createLinearGradient(0, MAR, 0, H); m.addColorStop(0, '#5b6ff0'); m.addColorStop(1, '#4a1f8f');
+      cx.fillStyle = m; cx.fillRect(0, MAR, W, H - MAR);
+      const desenhaCoisa = c => {
+        const sx = c.wx - dist;
+        if (c.tipo === 'moeda'){ if (MOE.complete) cx.drawImage(MOE, sx - 18, MAR + c.alto - 18, 36, 36); return; }
+        const T = TIPOS[c.tipo]; if (!T.im.complete || !T.im.naturalWidth) return;
+        cx.drawImage(T.im, sx - T.w / 2, MAR - (T.h - T.afunda) + Math.sin(t * 2 + c.wx) * 2, T.w, T.h);
+      };
+      for (const c of coisas) if (!c.ok) desenhaCoisa(c);
+      // o pato, balançando na água (some e volta quando bate)
+      if (PATO.complete && PATO.naturalWidth && !(piscar && Math.floor(piscar * 12) % 2)){
+        const px = estado === 'oi' ? W * .25 : x, bal = y === 0 ? Math.sin(t * 5) * 2 : 0;
+        cx.save(); cx.translate(px, MAR + y - 40 + bal); cx.rotate(y < 0 ? (vy < 0 ? -.15 : .1) : y > 0 ? (vy > 0 ? .3 : -.2) : 0);
+        cx.drawImage(PATO, -30, -40, 60, 80); cx.restore();
+      }
+      // a superfície por cima, para o pato parecer dentro d'água quando mergulha
+      cx.globalAlpha = y > 4 ? .55 : .85;
+      if (AGUA.complete && AGUA.naturalWidth){ const aw = 960, off = -((dist * .9) % aw); for (let ax = off; ax < W; ax += aw) cx.drawImage(AGUA, ax, MAR - 6, aw, 16); }
+      cx.globalAlpha = 1;
+      if (y > 4){ cx.fillStyle = 'rgba(70,60,200,.35)'; cx.fillRect(0, MAR + 6, W, H - MAR - 6); }
+    }
+    btn.addEventListener('click', e => { e.stopPropagation(); iniciar(); });
+    const teclas = new Set();
+    addEventListener('keydown', e => {
+      if (!ativo('retro') || estado !== 'nadando') return;
+      const k = e.code; if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyS', 'KeyA', 'KeyD'].includes(k)) return;
+      e.preventDefault();
+      if (k === 'ArrowUp' || k === 'KeyW') pular();
+      else if (k === 'ArrowDown' || k === 'KeyS') mergulhar();
+      else { const d = (k === 'ArrowLeft' || k === 'KeyA') ? -1 : 1; teclas.add(d); dir = d; }
+    });
+    addEventListener('keyup', e => {
+      const k = e.code;
+      const d = (k === 'ArrowLeft' || k === 'KeyA') ? -1 : (k === 'ArrowRight' || k === 'KeyD') ? 1 : 0;
+      if (d){ teclas.delete(d); dir = teclas.size ? [...teclas].pop() : 0; }
+    });
+    // toque: deslizar para cima pula, para baixo mergulha; arrastar para os lados move o pato
+    let ini = null;
+    pista.addEventListener('pointerdown', e => { if (e.target.closest('.fala') || estado !== 'nadando') return; e.preventDefault(); ini = {x:e.clientX, y:e.clientY, px:x, feito:false}; pista.setPointerCapture(e.pointerId); });
+    pista.addEventListener('pointermove', e => {
+      if (!ini) return; const r = pista.getBoundingClientRect(), esc = W / r.width, dx = e.clientX - ini.x, dy = e.clientY - ini.y;
+      x = Math.max(40, Math.min(W - 40, ini.px + dx * esc));
+      if (!ini.feito && Math.abs(dy) > 28 && Math.abs(dy) > Math.abs(dx)){ ini.feito = true; if (dy < 0) pular(); else mergulhar(); }
+    });
+    const solta = () => { ini = null; };
+    pista.addEventListener('pointerup', solta); pista.addEventListener('pointercancel', solta);
+    addEventListener('hashchange', () => { if (!ativo('retro') && estado === 'nadando'){ cancelAnimationFrame(raf); estado = 'oi'; telaInicial(); } });
+    telaInicial(); hud();
+    medir(); addEventListener('resize', medir);
+    desenhar();
+  })();
 
   /* ======================================================================
      Duck Life 6: treino de voo 1 (amostra). Textos como ficaram no jogo traduzido.
@@ -441,7 +881,7 @@
         const [w, h] = TAM[c.tipo];
         if (Math.abs(c.x - x) < (w + 70) / 2 - 12 && Math.abs(c.wy - wy) < (h + 50) / 2 - 6){
           c.ok = true;
-          if (c.tipo === 'sem') vy = IMPULSO; else moedas++;
+          if (c.tipo === 'sem') vy = IMPULSO; else { moedas++; CARTEIRA.somar(1); }
         }
       }
       coisas = coisas.filter(c => !c.ok && c.wy > cam - BASE - 80);
