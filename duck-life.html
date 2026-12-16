@@ -220,8 +220,8 @@
 <main class="wrap so-dl6">
   <section class="treino" id="treino-dl6">
     <h2 class="faixa"><img src="duck-life-6/foguete.webp" alt="">Treino de Voo 1</h2>
-    <p>Uma amostra do primeiro treino de voo: o pato sobe sozinho e você o leva para os lados. Coma as sementes rosa para não ficar sem energia e desvie dos asteroides e dos satélites.</p>
-    <div class="pista" id="voo" role="application" aria-label="Treino de voo. Use as setas, ou toque e segure de um lado da tela, para mover o pato.">
+    <p>Uma amostra do primeiro treino de voo: cada semente rosa que o pato come dá um impulso para cima. Leve o pato de uma semente para a outra e não deixe ele cair.</p>
+    <div class="pista" id="voo" role="application" aria-label="Treino de voo. Use as setas, ou toque e segure de um lado da tela, para levar o pato até as sementes.">
       <canvas id="voo-tela" width="960" height="500"></canvas>
       <div class="hud" aria-hidden="true">
         <span id="voo-alt">0 m</span>
@@ -386,7 +386,7 @@
     const aviso = document.getElementById('voo-aviso'), fala = document.getElementById('voo-fala'), btn = document.getElementById('voo-btn');
     const hAlt = document.getElementById('voo-alt'), hEn = document.getElementById('voo-en'), hMo = document.getElementById('voo-moedas');
     const img = n => { const i = new Image(); i.src = 'duck-life-6/' + n; i.onload = () => desenhar(); return i; };
-    const PATO = img('pato-voo.webp'), AST = img('asteroide.webp'), SAT = img('satelite.webp'), SEM = img('semente.webp'), MOE = img('moeda.webp');
+    const PATO = img('pato-voo.webp'), SEM = img('semente.webp'), MOE = img('moeda.webp');
     const CEU = [img('voo-ceu1.png'), img('voo-ceu2.png'), img('voo-ceu3.png')];
 
     let W = 960, H = 500;
@@ -395,9 +395,10 @@
       const w = alto ? 600 : 960, h = alto ? 820 : 500;
       if (w !== cv.width || h !== cv.height){ cv.width = W = w; cv.height = H = h; desenhar(); }
     }
-    const M = 12;   // pixels por metro
+    // como no jogo: cada semente comida dá um impulso para cima; sem semente, o pato cai
+    const M = 12, G = 1500, IMPULSO = 960, BASE = 70;   // pixels por metro, gravidade, impulso da semente, altura do pato no começo
     let estado = 'oi', passo = 0, raf = 0, ultimo = 0, t = 0;
-    let x = 0, vx = 0, dir = 0, olha = -1, energia = 100, alt = 0, moedas = 0, coisas = [], proxY = 0, piscar = 0, estrelas = [], nuvens = [];
+    let x = 0, vx = 0, dir = 0, olha = -1, wy = 0, vy = 0, cam = 0, alt = 0, moedas = 0, coisas = [], proxY = 0, proxX = 0, estrelas = [], nuvens = [];
     // nuvens fofas só no começo da subida, antes do céu escurecer
     const fazNuvens = () => Array.from({length:14}, (_, i) => ({x:Math.random() * W, y:i * 150 + Math.random() * 60, s:.6 + Math.random() * .7}));
     nuvens = fazNuvens();
@@ -408,51 +409,51 @@
     }
     function iniciar(){
       aviso.hidden = true; estado = 'voando';
-      x = W / 2; vx = 0; dir = 0; energia = 100; alt = 0; moedas = 0; coisas = []; proxY = 0; piscar = 0; t = 0;
+      x = proxX = W / 2; vx = 0; dir = 0; wy = 0; vy = IMPULSO; cam = 0; alt = 0; moedas = 0; coisas = []; proxY = 40; t = 0;
       nuvens = fazNuvens(); estrelas = Array.from({length:70}, () => ({x:Math.random() * W, y:Math.random() * H * 3, r:Math.random() * 1.6 + .4}));
       gerar(); hud(); ultimo = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(quadro);
     }
-    // coisas nascem acima da tela, em "metros de mundo"; mais alto, mais asteroide
+    // sementes em escada, sempre alcançáveis a partir da anterior; moedas no meio do caminho
     function gerar(){
-      while (proxY < alt * M + H * 1.6){
-        proxY += 120 + Math.random() * 70;
-        const r = Math.random(), perigo = Math.min(.42, .16 + alt / 900);
-        const tipo = r < .30 ? 'sem' : r < .30 + perigo ? (Math.random() < .35 && alt > 60 ? 'sat' : 'ast') : 'moe';
-        coisas.push({tipo, wy:proxY + H, x:50 + Math.random() * (W - 100), ok:false, giro:Math.random() * 6});
+      while (proxY < cam + H * 1.6){
+        const passoY = Math.min(200, 140 + proxY / 150) + Math.random() * 40;
+        const nx = Math.max(60, Math.min(W - 60, proxX + (Math.random() * 2 - 1) * Math.min(220, W * .32, 110 + proxY / 80)));
+        if (Math.random() < .45) coisas.push({tipo:'moe', wy:proxY + passoY / 2, x:(proxX + nx) / 2 + (Math.random() * 2 - 1) * 60, ok:false, giro:Math.random() * 6});
+        proxY += passoY; proxX = nx;
+        coisas.push({tipo:'sem', wy:proxY, x:nx, ok:false, giro:Math.random() * 6});
       }
     }
+    const tela = y => H - BASE - (y - cam);   // altura no mundo → y na tela
     function hud(){
-      hAlt.textContent = Math.floor(alt) + ' m'; hEn.style.width = Math.max(0, energia) + '%'; hMo.textContent = moedas;
+      hAlt.textContent = Math.floor(alt) + ' m'; hEn.style.width = Math.max(0, Math.min(1, vy / IMPULSO)) * 100 + '%'; hMo.textContent = moedas;
     }
-    const TAM = {sem:[66, 53], moe:[38, 38], ast:[76, 70], sat:[120, 69]};
+    const TAM = {sem:[66, 53], moe:[38, 38]};
     function quadro(now){
       const dt = Math.min(.033, (now - ultimo) / 1000); ultimo = now; t += dt;
       // lados: tecla ou dedo; o pato desliza com um pouco de embalo
       vx += (dir * 1900 - vx * 4.2) * dt; x = Math.max(50, Math.min(W - 50, x + vx * dt));
       if (dir) olha = dir;
-      const sobe = 9 + energia * .09;              // metros por segundo: energia cheia, sobe mais rápido
-      alt += sobe * dt; energia -= 8.5 * dt; piscar = Math.max(0, piscar - dt);
+      vy -= G * dt; wy += vy * dt;
+      cam = Math.max(cam, wy - H * .45); alt = Math.max(alt, wy / M);
       gerar();
-      const py = H * .64, cam = alt * M;
       for (const c of coisas){
         if (c.ok) continue;
-        const sy = py - (c.wy - H - cam), [w, h] = TAM[c.tipo];
-        if (Math.abs(c.x - x) < (w + 70) / 2 - 14 && Math.abs(sy - py) < (h + 50) / 2 - 10){
-          if (c.tipo === 'sem'){ c.ok = true; energia = Math.min(100, energia + 28); }
-          else if (c.tipo === 'moe'){ c.ok = true; moedas++; }
-          else if (!piscar){ c.ok = true; energia -= 30; piscar = 1; }
+        const [w, h] = TAM[c.tipo];
+        if (Math.abs(c.x - x) < (w + 70) / 2 - 12 && Math.abs(c.wy - wy) < (h + 50) / 2 - 6){
+          c.ok = true;
+          if (c.tipo === 'sem') vy = IMPULSO; else moedas++;
         }
       }
-      coisas = coisas.filter(c => c.wy - H - cam > -H);
+      coisas = coisas.filter(c => !c.ok && c.wy > cam - BASE - 80);
       hud();
-      if (energia <= 0){
-        estado = 'fim'; energia = 0; hud(); desenhar();
+      if (tela(wy) > H + 60){
+        estado = 'fim'; vy = 0; hud(); desenhar();
         mostrar({html:`<p class="grande">!! SUA ENERGIA ACABOU !!</p><p>${Math.floor(alt)} m · ${moedas} ${moedas === 1 ? 'moeda' : 'moedas'}</p>`}, 'TENTAR DE NOVO'); return;
       }
       desenhar(); raf = requestAnimationFrame(quadro);
     }
     function desenhar(){
-      const cam = alt * M, BANDA = 1500;
+      const BANDA = 1500;
       // o céu do jogo: azul embaixo, roxo no meio, espaço escuro em cima
       cx.fillStyle = '#0b0820'; cx.fillRect(0, 0, W, H);
       for (let i = 0; i < 3; i++){
@@ -463,7 +464,7 @@
       for (const n of nuvens){
         const sy = H - n.y + cam * .7; if (sy < -60 || sy > H + 60) continue;
         cx.fillStyle = 'rgba(255,255,255,.55)'; cx.beginPath();
-        for (const [dx, dy, r] of [[-46, 6, 26], [-14, -10, 36], [26, -2, 30], [56, 8, 22], [0, 10, 30]]) cx.ellipse(n.x + dx * n.s, sy + dy * n.s, r * n.s * 1.2, r * n.s, 0, 0, 7);
+        for (const [dx, dy, r] of [[-46, 6, 26], [-14, -10, 36], [26, -2, 30], [56, 8, 22], [0, 10, 30]]){ cx.moveTo(n.x + dx * n.s + r * n.s * 1.2, sy + dy * n.s); cx.ellipse(n.x + dx * n.s, sy + dy * n.s, r * n.s * 1.2, r * n.s, 0, 0, 7); }
         cx.fill();
       }
       // estrelas aparecem conforme sobe
@@ -472,25 +473,22 @@
         cx.fillStyle = `rgba(255,255,255,${brilho * .9})`;
         for (const s of estrelas){ const sy = ((s.y + cam * .25) % (H * 3)) - H; if (sy < 0 || sy > H) continue; cx.beginPath(); cx.arc(s.x, sy, s.r, 0, 7); cx.fill(); }
       }
-      const py = H * .64;
       for (const c of coisas){
         if (c.ok) continue;
-        const sy = py - (c.wy - H - cam); if (sy < -100 || sy > H + 100) continue;
-        const [w, h] = TAM[c.tipo], im = {sem:SEM, moe:MOE, ast:AST, sat:SAT}[c.tipo];
+        const sy = tela(c.wy); if (sy < -100 || sy > H + 100) continue;
+        const [w, h] = TAM[c.tipo], im = c.tipo === 'sem' ? SEM : MOE;
         if (!im.complete || !im.naturalWidth) continue;
         cx.save(); cx.translate(c.x, sy);
-        if (c.tipo === 'ast') cx.rotate(c.giro + t * .8);
         if (c.tipo === 'moe') cx.scale(Math.abs(Math.cos(t * 3 + c.giro)) * .8 + .2, 1);
-        if (c.tipo === 'sem') cx.translate(0, Math.sin(t * 4 + c.giro) * 4);
+        else cx.translate(0, Math.sin(t * 4 + c.giro) * 4);
         cx.drawImage(im, -w / 2, -h / 2, w, h); cx.restore();
       }
-      // o pato batendo as asas (o sprite do jogo olha para a esquerda)
+      // o pato: bate as asas rápido subindo, devagar caindo (o sprite do jogo olha para a esquerda)
       if (PATO.complete && PATO.naturalWidth){
-        const q = Math.floor((estado === 'voando' ? t * 16 : 0)) % 8, px = estado === 'oi' ? W / 2 : x;
-        if (!(piscar && Math.floor(piscar * 12) % 2)){
-          cx.save(); cx.translate(px, py); if (olha > 0) cx.scale(-1, 1);
-          cx.drawImage(PATO, q * 140, 0, 140, 100, -63, -45, 126, 90); cx.restore();
-        }
+        const q = estado === 'voando' ? Math.floor(t * (vy > 0 ? 18 : 7)) % 8 : 0, px = estado === 'oi' ? W / 2 : x;
+        cx.save(); cx.translate(px, estado === 'oi' ? tela(0) : tela(wy)); if (olha > 0) cx.scale(-1, 1);
+        if (estado === 'voando') cx.rotate(Math.max(-.25, Math.min(.25, -vx / 1800)) * (olha > 0 ? -1 : 1));
+        cx.drawImage(PATO, q * 140, 0, 140, 100, -63, -45, 126, 90); cx.restore();
       }
     }
     function avancar(){
