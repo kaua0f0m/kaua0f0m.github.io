@@ -27,15 +27,15 @@
      para o texto ler bem; no fim da página, o chão da praia e o Papanete pulando (no 4, o Dadish Jr) */
   .fundo{position:fixed; inset:0; z-index:-3; pointer-events:none; image-rendering:pixelated;
          background:linear-gradient(180deg, rgb(var(--veu)) 0, rgba(var(--veu),.85) 18%, rgba(var(--veu),.3) 55%, rgba(var(--veu),.12) 100%), var(--bg)}
-  body{--veu:126,206,244; --bg:url("dadish/fundo-d1.png") 0 0/552px 552px repeat; --anda:url("dadish/dadish-anda.png")}
-  body[data-jogo="d2"]{--veu:150,180,236; --bg:url("dadish/fundo-d2.png") 0 0/468px 464px repeat; --rosa:#3558b0}
-  body[data-jogo="d3"]{--veu:160,238,200; --bg:url("dadish/fundo-d3.png") 0 0/904px 626px repeat; --rosa:#178a52}
-  body[data-jogo="d4"]{--veu:190,228,248; --bg:url("dadish/fundo-d4.png") left bottom/760px 520px repeat-x, #aadcf5; --rosa:#7b4fe0; --anda:url("dadish/jr-anda.png")}
-  body[data-jogo="d3d"]{--veu:185,222,228; --bg:url("dadish/fundo-d3d.png") left bottom/754px 950px repeat-x, #97cdd6; --rosa:#1d8ea3}
-  body[data-jogo="daily"]{--veu:255,205,180; --bg:url("dadish/fundo-daily.png") 0 0/552px 552px repeat; --rosa:#d6532e}
-  body[data-jogo="collection"]{--veu:205,215,240; --bg:url("dadish/fundo-collection.png") left top/930px 340px repeat-x, #dce8f6; --rosa:#c2407a}
+  body{--veu:126,206,244; --bg:url("dadish/fundo-d1.png") 0 0/552px 552px repeat; --anda:url("dadish/dadish-anda.png"); --chao:url("dadish/chao-d1.png")}
+  body[data-jogo="d2"]{--veu:150,180,236; --bg:url("dadish/fundo-d2.png") 0 0/468px 464px repeat; --rosa:#3558b0; --chao:url("dadish/chao-d2.png")}
+  body[data-jogo="d3"]{--veu:160,238,200; --bg:url("dadish/fundo-d3.png") 0 0/904px 626px repeat; --rosa:#178a52; --chao:url("dadish/chao-d3.png")}
+  body[data-jogo="d4"]{--veu:190,228,248; --bg:url("dadish/fundo-d4.png") left bottom/760px 520px repeat-x, #aadcf5; --rosa:#7b4fe0; --anda:url("dadish/jr-anda.png"); --chao:url("dadish/chao-d4.png")}
+  body[data-jogo="d3d"]{--veu:185,222,228; --bg:url("dadish/fundo-d3d.png") left bottom/754px 950px repeat-x, #97cdd6; --rosa:#1d8ea3; --chao:url("dadish/chao-d3d.png")}
+  body[data-jogo="daily"]{--veu:255,205,180; --bg:url("dadish/fundo-daily.png") 0 0/552px 552px repeat; --rosa:#d6532e; --chao:url("dadish/chao-daily.png")}
+  body[data-jogo="collection"]{--veu:205,215,240; --bg:url("dadish/fundo-collection.png") left top/930px 340px repeat-x, #dce8f6; --rosa:#c2407a; --chao:url("dadish/chao-collection.png")}
   /* o chão e o Papanete ficam no fim da página: só aparecem quando você rola até o fundo */
-  .chao{position:absolute; left:0; right:0; bottom:0; height:80px; z-index:-1; pointer-events:none; background:url("dadish/chao.png") 0 0/64px 192px repeat-x; image-rendering:pixelated}
+  .chao{position:absolute; left:0; right:0; bottom:0; height:80px; z-index:-1; pointer-events:none; background:var(--chao) 0 0/64px 192px repeat-x; image-rendering:pixelated}
   .papa{position:absolute; left:0; bottom:76px; width:76px; height:84px; z-index:-1; pointer-events:none; animation:anda 16s linear infinite}
   .papa i{display:block; width:100%; height:100%; background:var(--anda) 0 0/760px 84px; image-rendering:pixelated; animation:quadro .9s steps(10) infinite, pulo .9s infinite}
   @keyframes anda{0%{transform:translateX(-90px)} 49.99%{transform:translateX(100vw)} 50%{transform:translateX(100vw) scaleX(-1)} 100%{transform:translateX(-90px) scaleX(-1)}}
