@@ -324,11 +324,11 @@
 <main class="wrap so-retro">
   <section class="treino" id="treino-retro">
     <h2 class="tit-retro">Treino de Natação</h2>
-    <p>Uma amostra do treino de natação dos clássicos: pule por cima ou mergulhe por baixo do que vem pela água e pegue as moedas antes de a energia acabar. As moedas vão para a <a href="#dl4">loja do 4</a>.</p>
+    <p>Uma amostra do treino de natação dos clássicos: pule por cima ou mergulhe por baixo do que vem pela água. Cada milissegundo sem bater vale um ponto, e o treino acaba na primeira batida. As moedas vão para a <a href="#dl4">loja do 4</a>.</p>
     <div class="pista" id="nado" role="application" aria-label="Treino de natação. Seta para cima pula, seta para baixo mergulha, setas para os lados movem o pato.">
       <canvas id="nado-tela" width="960" height="440"></canvas>
       <div class="hud" aria-hidden="true">
-        <span class="xp"><span class="nv">Energia</span> <span class="barra"><i id="nado-en"></i></span></span>
+        <span class="xp"><span class="nv">Pontos</span> <span id="nado-pts">0</span></span>
         <span class="moedas"><img src="duck-life-retro/moeda.webp" alt=""><span id="nado-moedas">0</span></span>
       </div>
       <div class="aviso" id="nado-aviso">
@@ -683,7 +683,7 @@
       : ['Aperte a seta para cima para pular', 'e a seta para baixo para mergulhar', '', 'Use as setas esquerda e direita para se mover', '', 'Desvie dos obstáculos', 'Tente coletar as moedas', 'Não saia da tela!'];
     const cv = document.getElementById('nado-tela'), cx = cv.getContext('2d'), pista = document.getElementById('nado');
     const aviso = document.getElementById('nado-aviso'), fala = document.getElementById('nado-fala'), btn = document.getElementById('nado-btn');
-    const hEn = document.getElementById('nado-en'), hMo = document.getElementById('nado-moedas');
+    const hPts = document.getElementById('nado-pts'), hMo = document.getElementById('nado-moedas');
     const img = n => { const i = new Image(); i.src = 'duck-life-retro/' + n; i.onload = () => desenhar(); return i; };
     const PATO = img('pato.webp'), MOE = img('moeda.webp'), NUV = img('nuvem.webp'), GRA = img('grama.webp'), AGUA = img('agua.webp');
     // obstáculos: o que fica em cima d'água pede mergulho; o iceberg, que é quase todo submerso, pede pulo
@@ -700,17 +700,17 @@
       if (w !== cv.width || h !== cv.height){ cv.width = W = w; cv.height = H = h; MAR = Math.round(H * .5); desenhar(); }
     }
     let estado = 'oi', raf = 0, ultimo = 0, t = 0;
-    let x = 0, y = 0, vy = 0, dir = 0, energia = 100, moedas = 0, coisas = [], prox = 0, dist = 0, piscar = 0;
+    let x = 0, y = 0, vy = 0, dir = 0, pontos = 0, moedas = 0, coisas = [], prox = 0, dist = 0;
     // como no jogo, a água vai ficando mais rápida aos poucos
     const VEL0 = 250, VELMAX = 520; let vel = VEL0;
     function mostrar(html, botao){ fala.innerHTML = html; btn.textContent = botao; aviso.hidden = false; }
     const telaInicial = () => mostrar(`<div class="titulo">Treino de Natação</div><p>${INSTR.map(l => l || '&nbsp;').join('<br>')}</p>`, 'Clique para começar');
     function iniciar(){
       aviso.hidden = true; estado = 'nadando';
-      x = W * .25; y = 0; vy = 0; dir = 0; energia = 100; moedas = 0; coisas = []; prox = W * .7; dist = 0; piscar = 0; t = 0;
+      x = W * .25; y = 0; vy = 0; dir = 0; pontos = 0; moedas = 0; coisas = []; prox = W * .7; dist = 0; t = 0;
       hud(); ultimo = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(quadro);
     }
-    function hud(){ hEn.style.width = Math.max(0, energia) + '%'; hMo.textContent = moedas; }
+    function hud(){ hPts.textContent = pontos.toLocaleString('pt-BR'); hMo.textContent = moedas; }
     function gerar(){
       while (prox < dist + W + 200){
         const nomes = ['boia', 'veleiro', 'iceberg', 'boia', 'navio', 'veleiro', 'iceberg'];
@@ -727,7 +727,7 @@
     const mergulhar = () => { if (estado === 'nadando' && y === 0 && !vy) vy = 620; };
     function quadro(now){
       const dt = Math.min(.033, (now - ultimo) / 1000); ultimo = now; t += dt;
-      vel = Math.min(VELMAX, VEL0 + t * 7); dist += vel * dt; energia -= 3.2 * dt; piscar = Math.max(0, piscar - dt);
+      vel = Math.min(VELMAX, VEL0 + t * 7); dist += vel * dt; pontos = Math.floor(t * 1000);   // um ponto por milissegundo nadando
       x = Math.max(40, Math.min(W - 40, x + dir * 260 * dt));
       // pulo: a gravidade traz o pato de volta; mergulho: a água empurra ele para cima
       if (vy || y){
@@ -737,7 +737,7 @@
         if ((antes < 0 && y >= 0) || (antes > 0 && y <= 0)){ y = 0; vy = 0; }   // voltou à superfície
       }
       gerar();
-      const py = MAR + y - 18;   // centro do pato
+      const py = MAR + y - 18; let bateu = false;   // centro do pato
       for (const c of coisas){
         if (c.ok) continue;
         const sx = c.wx - dist;
@@ -746,13 +746,13 @@
           continue;
         }
         const T = TIPOS[c.tipo], topo = MAR - (T.h - T.afunda), fundo = MAR + T.afunda;
-        if (!piscar && sx - T.w / 2 + 12 < x + 22 && sx + T.w / 2 - 12 > x - 22 && py + 22 > topo + 8 && py - 22 < fundo - 4){ energia -= 18; piscar = 1.1; }
+        if (sx - T.w / 2 + 12 < x + 22 && sx + T.w / 2 - 12 > x - 22 && py + 22 > topo + 8 && py - 22 < fundo - 4){ bateu = true; break; }
       }
       coisas = coisas.filter(c => c.wx - dist > -320);
       hud();
-      if (energia <= 0){
-        estado = 'fim'; energia = 0; hud(); desenhar();
-        mostrar(`<div class="titulo">Fim do Treino</div><p>Sua energia acabou!</p><p class="grande">XP Ganho: ${Math.round(dist / 40) + moedas * 5}</p>`, 'Clique para começar'); return;
+      if (bateu){
+        estado = 'fim'; hud(); desenhar();
+        mostrar(`<div class="titulo">Fim do Treino</div><p class="grande">XP Ganho: ${pontos.toLocaleString('pt-BR')}</p>`, 'Clique para começar'); return;
       }
       desenhar(); raf = requestAnimationFrame(quadro);
     }
@@ -772,7 +772,7 @@
       };
       for (const c of coisas) if (!c.ok) desenhaCoisa(c);
       // o pato, balançando na água (some e volta quando bate)
-      if (PATO.complete && PATO.naturalWidth && !(piscar && Math.floor(piscar * 12) % 2)){
+      if (PATO.complete && PATO.naturalWidth){
         const px = estado === 'oi' ? W * .25 : x, bal = y === 0 ? Math.sin(t * 5) * 2 : 0;
         cx.save(); cx.translate(px, MAR + y - 40 + bal); cx.rotate(y < 0 ? (vy < 0 ? -.15 : .1) : y > 0 ? (vy > 0 ? .3 : -.2) : 0);
         cx.drawImage(PATO, -30, -40, 60, 80); cx.restore();
