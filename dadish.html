@@ -77,6 +77,8 @@
   .fc .fita a[aria-current="true"] img{transform:scale(1.08)}
   .fc .fita .est{font-size:12.5px; text-align:center}
   .fc .caixa{margin-top:6px}
+  /* o logo do 3 é branco sem contorno: contorno preto só na exibição (o arquivo do logo fica como veio do jogo) */
+  img[src$="logo-d3.png"]{filter:drop-shadow(2px 0 0 #000) drop-shadow(-2px 0 0 #000) drop-shadow(0 2px 0 #000) drop-shadow(0 -2px 0 #000)}
 
   /* ---------- nomes ---------- */
   .nomes{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px}
