@@ -60,8 +60,8 @@
 
   /* a fita dos jogos: um logo para cada um, o escolhido fica em cima */
   .fita{display:flex; gap:14px; margin-bottom:22px; flex-wrap:wrap}
-  .fita a{display:flex; flex-direction:column; align-items:center; gap:6px; text-decoration:none; width:184px; padding:10px 12px 9px; border-radius:22px; transition:transform .15s, background .2s, border-color .2s; border:3px solid transparent}
-  .fita img{height:62px; width:auto; max-width:100%; object-fit:contain; filter:drop-shadow(0 3px 0 rgba(0,0,0,.18))}
+  .fita a{display:flex; flex-direction:column; align-items:center; gap:6px; text-decoration:none; flex:1 1 0; min-width:0; justify-content:space-between; padding:14px 14px 11px; border-radius:22px; transition:transform .15s, background .2s, border-color .2s; border:3px solid transparent}
+  .fita img{height:84px; width:100%; object-fit:contain; filter:drop-shadow(0 3px 0 rgba(0,0,0,.18))}
   .fita span{font-family:"JetBrains Mono",monospace; font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; border-radius:999px; padding:2px 9px}
   .fita a:hover{transform:translateY(-2px)}
   body[data-jogo="dl9"] .fita a{background:rgba(255,255,255,.55)} body[data-jogo="dl9"] .fita a[aria-current="true"]{background:#fff; border-color:#fff; box-shadow:0 10px 24px -14px rgba(20,60,20,.6)}
@@ -253,7 +253,7 @@
     .heroi{width:min(190px,46vw); right:12px; bottom:14px}
     .loja{grid-template-columns:minmax(0,1fr)} .vitrine{min-height:420px}
     .tit-retro{font-size:25px} .tit4{font-size:24px; padding:10px 20px 12px}
-    .fita{gap:10px} .fita a{width:calc(50% - 5px); padding:8px 6px 7px} .fita img{height:48px} .fita span{font-size:9px; letter-spacing:.02em; white-space:nowrap; padding:2px 7px}
+    .fita{gap:10px} .fita a{flex:0 0 calc(50% - 5px); padding:8px 6px 7px} .fita img{height:56px} .fita span{font-size:9px; letter-spacing:.02em; white-space:nowrap; padding:2px 7px}
     .cartao{padding:16px 18px 20px; width:100%}
     .wrap{padding:0 16px}
     .placa{font-size:24px; padding:10px 26px 12px 22px}
