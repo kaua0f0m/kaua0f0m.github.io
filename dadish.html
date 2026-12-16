@@ -7,16 +7,15 @@
 <style>
   /* Tudo aqui vem dos jogos: as fontes de pixel do Dadish 1 já com os acentos da tradução (texto e títulos),
      o Papanete, a placa, a estrela, as nuvens e os painéis com rebite; os logos em pixel saem do data.win do Dadish 4
-     e do Daily Dadish; do Dunkadillo, a fonte Orange Kid. O logo do 3D e o fundo do Dunkadillo vêm da Steam. */
+     e do Daily Dadish. O logo do 3D vem da Steam. */
   @font-face{font-family:"Dadish Dialogo"; src:url("dadish/dadish-dialogo.woff2") format("woff2"); font-weight:400 800}
   @font-face{font-family:"Dadish Titulo"; src:url("dadish/dadish-titulo.woff2") format("woff2"); font-weight:400 800}
-  @font-face{font-family:"Orange Kid"; src:url("dadish/orange-kid.woff2") format("woff2"); font-weight:400 800}
   :root{ --tinta:#211c2b; --muted:#5f566b; --rosa:#ef4f6e; --verde:#1f8a4c; --areia:#ffe58c; --ceu:#7ecef4; }
   *{box-sizing:border-box; margin:0; padding:0}
   html{overflow-x:clip; background:var(--ceu)}
+  body{background:none}
   /* a fonte de diálogo do jogo em todo o texto (25 px = 1 pixel do desenho por pixel da tela; 18,75 nas notas) */
-  body{font:400 25px/1.25 "Dadish Dialogo", "Trebuchet MS", sans-serif; color:var(--tinta); min-height:100vh;
-       background:linear-gradient(180deg, #7ecef4 0, #c4ecfa 620px, #c4ecfa 100%)}
+  body{font:400 25px/1.25 "Dadish Dialogo", "Trebuchet MS", sans-serif; color:var(--tinta); min-height:100vh; padding-bottom:170px}
   .px{image-rendering:pixelated}
   a{color:#1f5fd0}
   b{font-weight:400; color:var(--rosa)}
@@ -24,8 +23,16 @@
   code{padding:0 4px} pre{padding:8px 10px; margin-top:8px; overflow-x:auto}
   [hidden]{display:none !important}
 
-  /* nuvens do jogo passando no céu */
-  .ceu{position:absolute; left:0; right:0; top:0; height:560px; overflow:hidden; pointer-events:none; z-index:-1}
+  /* fundo: a floresta do Dadish 1 (o bloco se repete sem emenda) sob o céu, nuvens, o chão da praia e o Papanete pulando */
+  .fundo{position:fixed; inset:0; z-index:-3; pointer-events:none; image-rendering:pixelated;
+         background:linear-gradient(180deg, #7ecef4 0, rgba(126,206,244,.9) 18%, rgba(126,206,244,.3) 55%, rgba(126,206,244,.15) 100%), url("dadish/floresta.png") 0 0/552px 552px repeat}
+  .chao{position:fixed; left:0; right:0; bottom:0; height:80px; z-index:-1; pointer-events:none; background:url("dadish/chao.png") 0 0/64px 192px repeat-x; image-rendering:pixelated}
+  .papa{position:fixed; left:0; bottom:76px; width:76px; height:84px; z-index:-1; pointer-events:none; animation:anda 46s linear infinite}
+  .papa i{display:block; width:100%; height:100%; background:url("dadish/dadish-anda.png") 0 0/760px 84px; image-rendering:pixelated; animation:quadro .9s steps(10) infinite, pulo .9s infinite}
+  @keyframes anda{0%{transform:translateX(-90px)} 49.99%{transform:translateX(100vw)} 50%{transform:translateX(100vw) scaleX(-1)} 100%{transform:translateX(-90px) scaleX(-1)}}
+  @keyframes quadro{to{background-position:-760px 0}}
+  @keyframes pulo{0%, 20%{transform:none} 50%{transform:translateY(-46px); animation-timing-function:ease-in} 85%, 100%{transform:none}}
+  .ceu{position:fixed; left:0; right:0; top:0; height:60vh; overflow:hidden; pointer-events:none; z-index:-2}
   .ceu i{position:absolute; width:96px; height:42px; background:url("dadish/nuvem.png") 0 0/100% 100%; image-rendering:pixelated; opacity:.75; animation:nuvem linear infinite}
   .ceu i:nth-child(2n){background-image:url("dadish/nuvem2.png")}
   @keyframes nuvem{from{transform:translateX(-140px)} to{transform:translateX(calc(100vw + 40px))}}
@@ -87,15 +94,6 @@
   .nomes s{color:var(--muted); text-decoration:none; font-size:12.5px}
   .nomes p{font-size:18.75px; margin-top:4px}
 
-  /* ---------- Dunkadillo: outra fonte, outro céu ---------- */
-  .dunk{margin-top:40px; border:4px solid var(--tinta); background:#21b4f2 url("dadish/dunkadillo-fundo.webp") center bottom/cover no-repeat; padding:22px; min-height:240px; display:flex; flex-direction:column; align-items:flex-start; box-shadow:0 8px 0 rgba(33,28,43,.35); scroll-margin-top:12px}
-  .dunk .cab{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
-  .dunk h2{font:400 clamp(44px, 6vw, 64px)/.9 "Orange Kid", sans-serif; color:#fff; text-shadow:0 4px 0 #1b2f8a, 3px 0 0 #1b2f8a, -3px 0 0 #1b2f8a, 0 -3px 0 #1b2f8a}
-  .dunk .cab span, .dunk p{font:400 24px/1.15 "Orange Kid", sans-serif; color:#fff; background:rgba(27,47,138,.85); padding:3px 10px}
-  .dunk p{margin-top:10px; max-width:640px}
-  .dunk p.rodape{margin-top:auto}
-  .dunk a{color:#fff}
-
   .creditos{list-style:none; font-size:18.75px}
   .creditos li{display:grid; grid-template-columns:150px 1fr; gap:12px; padding:6px 0}
   .creditos li + li{border-top:2px dashed rgba(33,28,43,.15)}
@@ -115,17 +113,19 @@
     .ficha .lado img{max-width:200px}
     .nomes{grid-template-columns:minmax(0,1fr)}
     .creditos li{grid-template-columns:minmax(0,1fr); gap:0}
-    .dunk{padding:16px 14px 20px}
   }
-  @media (prefers-reduced-motion:reduce){ .ceu i{animation:none} }
+  @media (prefers-reduced-motion:reduce){ .ceu i, .papa, .papa i{animation:none} .papa{left:40px} }
 </style>
 </head>
 <body>
+<div class="fundo" aria-hidden="true"></div>
+<div class="chao" aria-hidden="true"></div>
+<div class="papa" aria-hidden="true"><i></i></div>
 <div class="ceu" aria-hidden="true"><i style="top:40px; animation-duration:90s; animation-delay:-20s"></i><i style="top:130px; animation-duration:120s; animation-delay:-70s"></i><i style="top:230px; animation-duration:100s; animation-delay:-40s"></i><i style="top:330px; animation-duration:140s; animation-delay:-110s"></i></div>
 
 <header class="topo">
   <a class="marca" href="#"><img src="dadish/logo-d1.png" alt="Dadish"><div><h1>em português</h1><span class="ia-tag">feita com Claude Code</span></div></a>
-  <nav><a href="#nomes">os nomes</a><a href="#dunkadillo">bônus: Dunkadillo</a><a href="index.html#projetos">voltar aos projetos</a></nav>
+  <nav><a href="#nomes">os nomes</a><a href="index.html#projetos">voltar aos projetos</a></nav>
 </header>
 
 <div class="pagina">
@@ -139,18 +139,12 @@
     <div class="caixa"><strong>Ladramburguer</strong><s>Burgurgular</s><p>Ladrão + hambúrguer.</p></div>
   </div>
 
-  <section class="dunk" id="dunkadillo" aria-label="Dunkadillo">
-    <div class="cab"><h2>Dunkadillo</h2><span>jogo bônus · do mesmo criador</span></div>
-    <p>Do Thomas K. Young, o criador do Dadish: aqui o tatu é a bola de basquete.</p>
-    <p class="rodape" id="dk-estado"></p>
-  </section>
-
   <section class="bloco caixa">
     <h2 class="sec"><img class="px" src="dadish/estrela.png" alt="" style="width:34px; height:34px; object-fit:cover; object-position:left">Créditos</h2>
     <ul class="creditos">
       <li><span>Criação</span>kaua0f0m</li>
       <li><span>Tradução</span>Claude Code (Anthropic)</li>
-      <li><span>Jogos originais</span>Thomas K. Young. Fontes, logos, personagens e painéis desta página vêm dos jogos; o logo do Dadish 3D e o fundo do Dunkadillo, da Steam.</li>
+      <li><span>Jogos originais</span>Thomas K. Young. Fontes, logos, personagens e painéis desta página vêm dos jogos; o logo do Dadish 3D, da Steam.</li>
     </ul>
   </section>
 </div>
@@ -163,7 +157,7 @@
 <script>
 (() => {
   /* ===== lançamento: tudo junto; trocar para true quando sair (liga o botão de baixar) ===== */
-  const LANCADO = {d1:false, d2:false, d3:false, d4:false, d3d:false, daily:false, collection:false, dunkadillo:false};
+  const LANCADO = {d1:false, d2:false, d3:false, d4:false, d3d:false, daily:false, collection:false};
 
   /* ===== os jogos (Steam Brasil, dez/2026; a Steam mostra "6" em alguns, faixa que a ClassInd não tem) ===== */
   const JOGOS = {
@@ -187,7 +181,6 @@
       traduzido:['Os remakes do Dadish 1, 2 e 3 usam <b>as mesmas falas</b> das traduções de cada jogo.', 'O que é só da coletânea (seleção de jogos e menus) foi traduzido à parte.']},
   };
   const IDS = Object.keys(JOGOS);
-  const DUNK = {app:'3946070', estado:'Tradução em breve, junto com a série.'};
   const ciTxt = c => c === 'L' ? 'Livre' : c + ' anos';
   const estTxt = id => LANCADO[id] ? 'tradução disponível' : 'tradução em breve';
 
@@ -218,7 +211,6 @@
   addEventListener('hashchange', () => { const h = location.hash.slice(1); if (IDS.includes(h)){ atual = h; monta(); } });
   monta();
 
-  document.getElementById('dk-estado').innerHTML = `${LANCADO.dunkadillo ? 'Tradução disponível.' : DUNK.estado} · <a href="https://store.steampowered.com/app/${DUNK.app}/" target="_blank" rel="noopener">Steam</a> · Classificação indicativa: 6 anos`;
 })();
 </script>
 </body>

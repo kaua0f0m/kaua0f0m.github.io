@@ -151,10 +151,6 @@
   .pop .bd span{font-size:10.5px; border-radius:999px; padding:3px 9px; background:rgba(0,0,0,.55); border:1px solid rgba(255,255,255,.25)}
   .pop .bd .ia{border-style:dashed}
   .pop .serie{position:absolute; left:12px; top:12px; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; border-radius:999px; padding:3px 9px; background:rgba(0,0,0,.6); border:1px solid var(--c); z-index:1}   /* a série do jogo, no canto do cartão */
-  .pop .etq{position:absolute; left:12px; right:12px; top:12px; z-index:1; display:flex; flex-direction:column; align-items:flex-start; gap:5px}   /* série + segunda etiqueta (ex.: o Dunkadillo bônus da série Dadish), uma embaixo da outra */
-  .pop .etq .serie{position:static}
-  .pop:has(.etq) .lg{top:25%; height:38%}
-  .pop .serie.extra{background:#fff; color:#000; border-color:#fff}
   .ci{display:inline-grid; place-items:center; min-width:24px; height:24px; border-radius:5px; font:800 12px "Inter Tight",sans-serif; color:#fff; padding:0 4px}
   .ci-L{background:#0c9447} .ci-10{background:#0f7dc2} .ci-12{background:#e0b412; color:#000} .ci-14{background:#e67824} .ci-16{background:#db2827} .ci-18{background:#1d1815; border:1px solid #555}
   .ci-x{background:transparent; border:1px dashed #888; color:#bbb}
@@ -172,7 +168,7 @@
     .grade, .outros .grade{grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px}
     .pop{width:calc(200% + 8px); height:calc(200% + 8px)}
     .tile .nm{font-size:11px}
-    .pop{padding:10px} .pop .lg{top:6%; height:34%} .pop:has(.etq) .lg{top:33%; height:20%} .pop .tl{font-size:13px} .pop .bd{margin-top:6px}
+    .pop{padding:10px} .pop .lg{top:6%; height:34%} .pop .tl{font-size:13px} .pop .bd{margin-top:6px}
   }
 </style>
 </head>
@@ -236,7 +232,7 @@
     duck9:{logo:'duck-life-9/logo.webp', bg:'duck-life-9/ceu.jpg', ci:'L', data:'2026-12-02'},
     kindergarten:{serie:'1, 2 e 3 já disponíveis', logo:'kindergarten/logo1.png', bg:'kindergarten/fundo1.png', ci:'18', data:'2026-12-12'},
     gvh:{logo:'goodbye-volcano-high/logo.webp', bg:'goodbye-volcano-high/quarto.webp', ci:'14', data:'2026-12-13'},
-    dadish:{serie:'1, 2, 3, 4, 3D, Daily e Collection', extra:'bônus: Dunkadillo', logo:'dadish/logo-d1.png', bg:'dadish/fundo-card.webp', ci:'10', data:'2026-12-15'},   // extra: segunda etiqueta, embaixo da série (aprovada pelo Kauã em 15/12/2026); lança tudo junto, então a série já vai completa
+    dadish:{serie:'1, 2, 3, 4, 3D, Daily e Collection', logo:'dadish/logo-d1.png', bg:'dadish/fundo-card.webp', ci:'10', data:'2026-12-15'},   // lança tudo junto, então a série já vai completa
     voxstage:{logo:"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2210%203%2090%2086%22%20color%3D%22%23d4fb69%22%3E%3Cg%20transform%3D%22translate%28-3.5%20-12%29%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M26%2049L39%2078L52%2049%22/%3E%3Cpath%20d%3D%22M66%2049L84%2078M84%2049L66%2078%22/%3E%3C/g%3E%3Cg%20fill%3D%22currentColor%22%3E%3Ccircle%20cx%3D%2254%22%20cy%3D%2224%22%20r%3D%221.8%22%20opacity%3D%22.2%22/%3E%3Ccircle%20cx%3D%2261%22%20cy%3D%2224%22%20r%3D%222.3%22%20opacity%3D%22.4%22/%3E%3Ccircle%20cx%3D%2268%22%20cy%3D%2228%22%20r%3D%222.8%22%20opacity%3D%22.65%22/%3E%3Ccircle%20cx%3D%2275%22%20cy%3D%2235%22%20r%3D%224.5%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E", tema:'vox'},   // logo e materiais da própria página do VoxStage
     legado:{marca:'legado', ico:'cartucho'}, labs:{marca:'labs', ico:'engrenagem'},   // marca escrita na fonte do site, como o kauã. do topo
   };
@@ -262,7 +258,7 @@
     a.innerHTML = `<span class="tela" aria-hidden="true"><canvas class="ico"></canvas></span><span class="nm">${p.name}</span>
       <span class="pop" aria-hidden="true">${ex.bg ? `<span class="bg" style="background-image:url('${ex.bg}')"></span>` : ''}
         ${ex.logo ? `<span class="lg" style="background-image:url('${ex.logo}')"></span>` : ''}${ex.marca ? `<span class="marca">${ex.ico ? `<span class="mi">${ICO[ex.ico]}</span>` : ''}<span>${ex.marca}<i>.</i></span></span>` : ''}
-        ${ex.extra ? `<span class="etq"><span class="serie mono">série: ${ex.serie}</span><span class="serie extra mono">${ex.extra}</span></span>` : ex.serie ? `<span class="serie mono">série: ${ex.serie}</span>` : ''}<span class="tl">${curta(p, pai)}</span>
+        ${ex.serie ? `<span class="serie mono">série: ${ex.serie}</span>` : ''}<span class="tl">${curta(p, pai)}</span>
         <span class="bd mono">${ex.ci && ex.ci !== 'x' ? `<b class="ci ci-${ex.ci}" title="Classificação indicativa">${ex.ci}</b>` : ''}${p.ai ? `<span class="ia">${iaTxt(p.ai)}</span>` : ''}${p.tags.filter(t => t !== '+18').map(t => `<span>${t}</span>`).join('')}</span>
       </span>`;
     if (ex.tema) a.querySelector('.pop').classList.add(ex.tema);
