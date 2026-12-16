@@ -5,24 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dadish — Kauã</title>
 <style>
-  /* Tudo aqui vem dos jogos: as fontes de pixel do Dadish 1 já com os acentos da tradução (diálogo e títulos),
-     o Papanete, o filhote, os tiles da Praia Strando, a estrela, as nuvens, a caixa de diálogo e os painéis com rebite;
-     do Dunkadillo, a fonte Orange Kid e as cartas colecionáveis. Logos e o fundo do Dunkadillo vêm da Steam. */
+  /* Tudo aqui vem dos jogos: as fontes de pixel do Dadish 1 já com os acentos da tradução (texto e títulos),
+     o Papanete, a placa, a estrela, as nuvens e os painéis com rebite; os logos em pixel saem do data.win do Dadish 4
+     e do Daily Dadish; do Dunkadillo, a fonte Orange Kid. O logo do 3D e o fundo do Dunkadillo vêm da Steam. */
   @font-face{font-family:"Dadish Dialogo"; src:url("dadish/dadish-dialogo.woff2") format("woff2"); font-weight:400 800}
   @font-face{font-family:"Dadish Titulo"; src:url("dadish/dadish-titulo.woff2") format("woff2"); font-weight:400 800}
   @font-face{font-family:"Orange Kid"; src:url("dadish/orange-kid.woff2") format("woff2"); font-weight:400 800}
-  :root{ --tinta:#211c2b; --muted:#6a6175; --rosa:#ef4f6e; --verde:#2c9c5a; --areia:#ffe58c; --ceu:#7ecef4; --roxo:#3d3550; }
+  :root{ --tinta:#211c2b; --muted:#5f566b; --rosa:#ef4f6e; --verde:#1f8a4c; --areia:#ffe58c; --ceu:#7ecef4; }
   *{box-sizing:border-box; margin:0; padding:0}
   html{overflow-x:clip; background:var(--ceu)}
-  body{font:16px/1.55 "Trebuchet MS", Verdana, sans-serif; color:var(--tinta); min-height:100vh;
+  /* a fonte de diálogo do jogo em todo o texto (25 px = 1 pixel do desenho por pixel da tela; 18,75 nas notas) */
+  body{font:400 25px/1.25 "Dadish Dialogo", "Trebuchet MS", sans-serif; color:var(--tinta); min-height:100vh;
        background:linear-gradient(180deg, #7ecef4 0, #c4ecfa 620px, #c4ecfa 100%)}
   .px{image-rendering:pixelated}
   a{color:#1f5fd0}
-  code{font:13px Consolas, "Lucida Console", monospace; background:#fff6d6; border:1px solid #e3c98a; padding:0 4px; word-break:break-word}
-  pre{font:14px Consolas, "Lucida Console", monospace; background:#fff6d6; border:1px solid #e3c98a; padding:8px 10px; margin-top:8px; overflow-x:auto}
+  b{font-weight:400; color:var(--rosa)}
+  code, pre{font:14px/1.4 Consolas, "Lucida Console", monospace; background:#fff6d6; border:1px solid #e3c98a; word-break:break-word}
+  code{padding:0 4px} pre{padding:8px 10px; margin-top:8px; overflow-x:auto}
   [hidden]{display:none !important}
-  .pixel{font-family:"Dadish Dialogo", "Trebuchet MS", sans-serif; font-weight:400}
-  .titulo{font-family:"Dadish Titulo", "Trebuchet MS", sans-serif; font-weight:400}
 
   /* nuvens do jogo passando no céu */
   .ceu{position:absolute; left:0; right:0; top:0; height:560px; overflow:hidden; pointer-events:none; z-index:-1}
@@ -30,291 +30,249 @@
   .ceu i:nth-child(2n){background-image:url("dadish/nuvem2.png")}
   @keyframes nuvem{from{transform:translateX(-140px)} to{transform:translateX(calc(100vw + 40px))}}
 
-  .pagina{max-width:1120px; margin:0 auto; padding:18px 20px 30px; position:relative}
-  .topo{display:flex; align-items:center; gap:16px; flex-wrap:wrap}
-  .topo .marca{display:flex; align-items:flex-end; gap:14px; flex-wrap:wrap}
-  .topo .marca img{width:clamp(180px, 26vw, 300px); height:auto; display:block}
-  .topo .marca h1{font-size:clamp(26px, 3.4vw, 36px); line-height:1; color:#fff; text-shadow:0 3px 0 var(--tinta), 2px 0 0 var(--tinta), -2px 0 0 var(--tinta), 0 -2px 0 var(--tinta); padding-bottom:10px}
-  .ia-tag{display:inline-block; font:13px "Trebuchet MS", sans-serif; color:var(--tinta); border:1px dashed var(--tinta); padding:0 7px; border-radius:3px; background:rgba(255,255,255,.4)}
-  .topo nav{margin-left:auto; display:flex; gap:16px; flex-wrap:wrap}
-  .topo nav a{font-size:22px; color:var(--tinta); text-decoration:none}
+  /* ---------- topo, no canto da tela ---------- */
+  .topo{display:flex; align-items:center; gap:14px 28px; flex-wrap:wrap; padding:16px 24px 0}
+  .topo .marca{display:flex; align-items:center; gap:14px; text-decoration:none}
+  .topo .marca img{width:150px; height:auto; display:block; image-rendering:pixelated}
+  .topo .marca div{display:flex; flex-direction:column; align-items:flex-start; gap:6px}
+  .topo h1{font:400 21px/1 "Dadish Titulo", sans-serif; color:#fff; text-shadow:0 2px 0 var(--tinta), 2px 0 0 var(--tinta), -2px 0 0 var(--tinta), 0 -2px 0 var(--tinta)}
+  .ia-tag{display:inline-block; font:400 12.5px/1.4 "Dadish Dialogo", sans-serif; color:var(--tinta); border:1px dashed var(--tinta); padding:1px 7px; border-radius:3px; background:rgba(255,255,255,.45)}
+  .topo nav{margin-left:auto; display:flex; gap:4px 22px; flex-wrap:wrap}
+  .topo nav a{color:var(--tinta); text-decoration:none}
   .topo nav a:hover{color:var(--rosa)}
 
-  /* ---------- cena: o Papanete conversa com um filhote, na praia ---------- */
-  .cena{position:relative; max-width:900px; margin:16px auto 0; border:4px solid var(--tinta); background:var(--ceu); box-shadow:0 8px 0 rgba(33,28,43,.35)}
-  .cena canvas{display:block; width:100%; height:auto; image-rendering:pixelated; cursor:pointer}
-  .fala{position:absolute; left:3%; right:3%; top:5%; min-height:28%; border:12px solid transparent; border-image:url("dadish/caixa.png") 12 fill / 12px stretch; image-rendering:pixelated;
-        color:#fff; padding:6px 14px 8px; font-size:clamp(17px, 2.3vw, 26px); line-height:1.25; cursor:pointer; user-select:none}
-  .fala .quem{display:inline-block; font-size:.78em; color:var(--areia); margin-bottom:2px}
-  .fala .seta{position:absolute; right:6px; bottom:0; color:var(--areia); animation:pisca .6s steps(1) infinite}
-  @keyframes pisca{50%{opacity:0}}
-  .cena-bts{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:12px}
-  .botao{display:inline-flex; align-items:center; gap:8px; font:400 21px "Dadish Dialogo", sans-serif; color:#fff; background:var(--rosa); border:3px solid var(--tinta); box-shadow:inset 0 -5px 0 #c8344f; padding:4px 16px 8px; cursor:pointer; text-decoration:none}
-  .botao:hover{filter:brightness(1.06)}
-  .botao.azul{background:#4a63c9; box-shadow:inset 0 -5px 0 #3346a0}
-  .botao[aria-disabled="true"]{background:#cfc6b8; color:#6a6175; box-shadow:inset 0 -5px 0 #b3a998; cursor:default; filter:none}
-
-  /* ---------- os jogos: painéis com rebite, como a seleção de fases ---------- */
-  h2.sec{font-family:"Dadish Titulo", sans-serif; font-weight:400; font-size:clamp(28px, 3.6vw, 38px); line-height:1.05; margin:34px 0 14px; display:flex; align-items:center; gap:12px; flex-wrap:wrap}
-  h2.sec img{width:34px}
+  .pagina{max-width:1000px; margin:0 auto; padding:22px 20px 30px}
+  h2.sec{font:400 42px/1 "Dadish Titulo", sans-serif; margin:40px 0 14px; display:flex; align-items:center; gap:12px}
+  h2.sec:first-child{margin-top:0}
+  h2.sec img{width:34px; height:auto; transform:translateY(-.2em)}
+  .nota{font-size:18.75px; color:var(--muted); margin-top:8px}
+  .caixa{background:#fff; border:4px solid var(--tinta); box-shadow:0 8px 0 rgba(33,28,43,.3)}
   .rebite{border:14px solid transparent; border-image:url("dadish/painel.png") 14 fill / 14px stretch; image-rendering:pixelated; color:#fff}
-  .jogos{list-style:none; display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px}
-  .jogos a{display:flex; flex-direction:column; align-items:center; gap:6px; height:100%; padding:4px 4px 6px; text-decoration:none; color:#fff; text-align:center; transition:transform .12s}
-  .jogos a:hover, .jogos a:focus-visible, .jogos a[aria-current="true"]{transform:translateY(-4px); outline:0}
-  .jogos a[aria-current="true"]{filter:drop-shadow(0 0 0 #fff) drop-shadow(0 4px 0 var(--rosa))}
-  .jogos .lg{height:72px; width:100%; display:grid; place-items:center}
-  .jogos .lg img{max-height:72px; max-width:100%; width:auto}
-  .jogos .lg b{font:400 30px/1 "Dadish Titulo"; color:var(--areia)}
-  .jogos .nm{font:400 19px/1.1 "Dadish Dialogo"}
-  .jogos .est{font-size:13px; color:#f2c8d1; margin-top:auto}
-  .jogos .est.ok{color:#9be7b5; font-weight:700}
 
-  .ficha-jogo{margin-top:20px; display:grid; grid-template-columns:260px minmax(0,1fr); gap:24px; background:#fff; border:4px solid var(--tinta); padding:18px 22px; box-shadow:0 8px 0 rgba(33,28,43,.35); scroll-margin-top:12px}
-  .ficha-jogo .lado img{width:100%; height:auto}
-  .ficha-jogo .lado .nome{font:400 34px/1 "Dadish Titulo"; color:var(--rosa); text-shadow:2px 2px 0 var(--tinta)}
-  .ficha-jogo h3{font:400 24px/1.1 "Dadish Dialogo"; margin:16px 0 6px; display:flex; align-items:center; gap:8px}
-  .ficha-jogo h3:first-child{margin-top:0}
-  .ficha-jogo h3 img{width:22px}
-  .lista{list-style:none}
-  .lista li{padding:5px 0 5px 28px; position:relative}
+  .botao{display:inline-flex; align-items:center; gap:8px; font:inherit; color:#fff; background:var(--rosa); border:3px solid var(--tinta); box-shadow:inset 0 -5px 0 #c8344f; padding:2px 16px 7px; cursor:pointer; text-decoration:none}
+  .botao[aria-disabled="true"]{background:#cfc6b8; color:#6a6175; box-shadow:inset 0 -5px 0 #b3a998; cursor:default}
+  .est{color:var(--muted); font-size:18.75px}
+  .est.ok{color:var(--verde)}
+
+  /* ---------- ficha de um jogo ---------- */
+  .ficha{display:grid; grid-template-columns:200px minmax(0,1fr); gap:22px; padding:18px 22px; align-items:start}
+  .ficha .lado img{width:100%; height:auto; image-rendering:pixelated}
+  .ficha h3{font:400 25px/1.1 "Dadish Titulo", sans-serif; margin:18px 0 6px; display:flex; align-items:center; gap:8px}
+  .ficha h3:first-child{margin-top:0}
+  .ficha h3 img{width:22px; transform:translateY(-.15em)}
+  .ficha p{font-size:18.75px}
+  .lista{list-style:none; font-size:18.75px}
+  .lista li{padding:4px 0 4px 26px; position:relative}
   .lista li + li{border-top:2px dashed rgba(33,28,43,.15)}
-  .lista li::before{content:""; position:absolute; left:0; top:9px; width:18px; height:18px; background:url("dadish/estrela.png") 0 0/200% 100% no-repeat; image-rendering:pixelated}
-  .passos{margin:10px 0 0 22px} .passos li{margin:4px 0}
-  .nota{font-size:15px; color:var(--muted); margin-top:8px}
+  .lista li::before{content:""; position:absolute; left:0; top:7px; width:16px; height:16px; background:url("dadish/estrela.png") 0 0/200% 100% no-repeat; image-rendering:pixelated}
   .ci{display:inline-grid; place-items:center; min-width:24px; height:22px; border-radius:4px; background:var(--tinta); color:#fff; font:700 12px/1 "Trebuchet MS", sans-serif; margin-right:6px; padding:0 4px; vertical-align:middle}
   .ci-L{background:#0c9447} .ci-10{background:#0f7dc2}
 
-  .nomes{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; margin-top:6px}
-  .nomes div{background:#fff; border:4px solid var(--tinta); padding:10px 14px; box-shadow:0 6px 0 rgba(33,28,43,.3)}
-  .nomes b{display:block; font:400 26px/1.1 "Dadish Titulo"; color:var(--rosa)}
-  .nomes s{color:var(--muted); text-decoration:none; font-size:14px}
-  .nomes p{font-size:15px; margin-top:4px}
+  /* ---------- formato A: lista em linhas (a ficha abre embaixo da linha) ---------- */
+  .fa{display:grid; gap:10px}
+  .fa .linha{display:grid; grid-template-columns:120px minmax(0,1fr) auto 24px; align-items:center; gap:18px; padding:6px 16px; width:100%; font:inherit; color:inherit; text-align:left; background:#fff; border:4px solid var(--tinta); box-shadow:0 6px 0 rgba(33,28,43,.3); cursor:pointer}
+  .fa .linha:hover{background:#fff8e0}
+  .fa .linha > span{line-height:1}
+  .fa .linha img{height:52px; width:120px; object-fit:contain; image-rendering:pixelated}
+  .fa .linha .seta{transition:transform .2s; text-align:center}
+  .fa .item.aberto .linha{background:var(--areia)}
+  .fa .item.aberto .seta{transform:rotate(180deg)}
+  .fa .item .ficha{border:4px solid var(--tinta); border-top:0; background:#fff; margin:0 10px}
+
+  /* ---------- formato B: lista de fases (duas colunas numeradas) e a ficha ao lado ---------- */
+  .fb{display:grid; grid-template-columns:300px minmax(0,1fr); gap:22px; align-items:start}
+  .fb ol{list-style:none; padding:10px 12px}
+  .fb li a{display:grid; grid-template-columns:34px 1fr; align-items:center; gap:10px; padding:4px 8px; color:#fff; text-decoration:none}
+  .fb li a .n{display:grid; place-items:center; width:34px; height:34px; background:url("dadish/painel.png") 0 0/100% 100%; image-rendering:pixelated; font-size:18.75px}
+  .fb li a .e{display:block; font-size:12.5px; color:#f2c8d1}
+  .fb li a:hover, .fb li a[aria-current="true"]{background:rgba(255,255,255,.16); color:var(--areia)}
+  .fb li a[aria-current="true"]::after{content:"◀"; position:absolute; right:12px; color:var(--areia)}
+  .fb li{position:relative}
+
+  /* ---------- formato C: fita de logos ---------- */
+  .fc .fita{display:flex; gap:6px; overflow-x:auto; padding:8px 4px 14px; scrollbar-width:thin}
+  .fc .fita a{flex:0 0 auto; display:flex; flex-direction:column; align-items:center; gap:4px; width:128px; padding:6px 4px; text-decoration:none; color:var(--tinta); border-bottom:4px solid transparent}
+  .fc .fita a img{height:64px; width:120px; object-fit:contain; image-rendering:pixelated; transition:transform .12s}
+  .fc .fita a:hover img{transform:translateY(-3px)}
+  .fc .fita a[aria-current="true"]{border-color:var(--rosa)}
+  .fc .fita a[aria-current="true"] img{transform:scale(1.08)}
+  .fc .fita .est{font-size:12.5px; text-align:center}
+  .fc .caixa{margin-top:6px}
+
+  /* ---------- nomes ---------- */
+  .nomes{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px}
+  .nomes div{padding:10px 14px}
+  .nomes strong{display:block; font:400 25px/1.1 "Dadish Titulo"; color:var(--rosa)}
+  .nomes s{color:var(--muted); text-decoration:none; font-size:12.5px}
+  .nomes p{font-size:18.75px; margin-top:4px}
 
   /* ---------- Dunkadillo: outra fonte, outro céu ---------- */
-  .dunk{margin-top:40px; border:4px solid var(--tinta); background:#21b4f2 url("dadish/dunkadillo-fundo.webp") center bottom/cover no-repeat; padding:22px 22px 26px; position:relative; overflow:hidden; box-shadow:0 8px 0 rgba(33,28,43,.35); scroll-margin-top:12px}
-  .dunk .ok-font{font-family:"Orange Kid", "Trebuchet MS", sans-serif}
-  .dunk .cab{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
-  .dunk .cab h2{font:400 clamp(44px, 6vw, 64px)/.9 "Orange Kid", sans-serif; color:#fff; text-shadow:0 4px 0 #1b2f8a, 3px 0 0 #1b2f8a, -3px 0 0 #1b2f8a, 0 -3px 0 #1b2f8a; letter-spacing:.02em}
-  .dunk .cab span{font:400 24px "Orange Kid"; color:#fff; background:#1b2f8a; padding:0 10px}
-  .dunk .txt{max-width:640px; margin-top:10px; font:400 24px/1.15 "Orange Kid"; color:#fff; background:rgba(27,47,138,.82); padding:6px 12px; display:inline-block}
-  .mesa{display:flex; justify-content:center; gap:clamp(6px, 1.6vw, 18px); margin:30px 0 6px; perspective:900px; flex-wrap:wrap; row-gap:30px}
-  .carta{width:clamp(92px, 13vw, 146px); aspect-ratio:106/159; position:relative; transform-style:preserve-3d; transition:transform .5s cubic-bezier(.2,.8,.2,1); cursor:pointer; border:0; background:none; padding:0}
-  .carta:hover{transform:translateY(-6px)}
-  .carta.virada{transform:rotateY(180deg)}
-  .carta.virada:hover{transform:rotateY(180deg) translateY(-6px)}
-  .carta .f, .carta .v{position:absolute; inset:0; backface-visibility:hidden; image-rendering:pixelated}
-  .carta .v{display:grid; place-items:center; background:repeating-linear-gradient(45deg, #ffd23a 0 8px, #ffbf1a 8px 16px); border:5px solid #1b2f8a; border-radius:6px; font:400 46px "Orange Kid"; color:#1b2f8a}
-  .carta .f{transform:rotateY(180deg); background:center/100% 100% no-repeat}
-  .carta .selo{position:absolute; left:50%; top:-13px; transform:translateX(-50%) rotateY(180deg); white-space:nowrap; font:400 17px "Orange Kid"; background:var(--rosa); color:#fff; padding:0 8px; border:2px solid var(--tinta); backface-visibility:hidden}
-  .dunk .rodape{display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:22px; color:#fff; font:400 22px "Orange Kid"}
-  .dunk .rodape span{background:rgba(27,47,138,.82); padding:2px 10px}
-  .dunk .botao{font-family:"Orange Kid"; font-size:24px}
+  .dunk{margin-top:40px; border:4px solid var(--tinta); background:#21b4f2 url("dadish/dunkadillo-fundo.webp") center bottom/cover no-repeat; padding:22px; min-height:240px; display:flex; flex-direction:column; align-items:flex-start; box-shadow:0 8px 0 rgba(33,28,43,.35); scroll-margin-top:12px}
+  .dunk .cab{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+  .dunk h2{font:400 clamp(44px, 6vw, 64px)/.9 "Orange Kid", sans-serif; color:#fff; text-shadow:0 4px 0 #1b2f8a, 3px 0 0 #1b2f8a, -3px 0 0 #1b2f8a, 0 -3px 0 #1b2f8a}
+  .dunk .cab span, .dunk p{font:400 24px/1.15 "Orange Kid", sans-serif; color:#fff; background:rgba(27,47,138,.85); padding:3px 10px}
+  .dunk p{margin-top:10px; max-width:640px}
+  .dunk p.rodape{margin-top:auto}
+  .dunk a{color:#fff}
 
-  .creditos{list-style:none}
-  .creditos li{display:grid; grid-template-columns:130px 1fr; gap:12px; padding:6px 0}
+  .creditos{list-style:none; font-size:18.75px}
+  .creditos li{display:grid; grid-template-columns:150px 1fr; gap:12px; padding:6px 0}
   .creditos li + li{border-top:2px dashed rgba(33,28,43,.15)}
   .creditos span{color:var(--muted)}
-  .bloco{margin-top:34px; background:#fff; border:4px solid var(--tinta); padding:16px 22px; box-shadow:0 8px 0 rgba(33,28,43,.35)}
+  .bloco{margin-top:40px; padding:16px 22px}
 
-  footer{max-width:1120px; margin:0 auto; padding:6px 20px 30px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:13px; color:var(--muted)}
+  footer{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:6px 24px 26px; font-size:12.5px; color:var(--muted)}
+  footer button{font:inherit; color:var(--muted); background:none; border:1px dashed var(--muted); border-radius:4px; padding:1px 8px; cursor:pointer; margin-left:4px}
+  footer button[aria-pressed="true"]{background:var(--tinta); color:#fff; border-color:var(--tinta)}
 
   @media (max-width:900px){
-    .pagina{padding:12px 12px 24px}
-    .topo nav{margin-left:0; width:100%; gap:6px 14px}
-    .topo nav a{font-size:17px}
-    .jogos{grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px}
-    .jogos .lg, .jogos .lg img{height:auto; max-height:56px}
-    .jogos .nm{font-size:16px}
-    .ficha-jogo{grid-template-columns:minmax(0,1fr); gap:10px; padding:14px}
-    .ficha-jogo .lado img{max-width:240px}
+    body{font-size:18.75px}
+    .topo{padding:12px 12px 0}
+    .topo .marca img{width:120px}
+    .topo nav{margin-left:0; width:100%; gap:4px 16px}
+    .pagina{padding:16px 12px 24px}
+    h2.sec{font-size:28px; gap:8px} h2.sec img{width:26px}
+    .ficha{grid-template-columns:minmax(0,1fr); gap:10px; padding:14px}
+    .ficha .lado img{max-width:200px}
+    .fa .linha{grid-template-columns:84px minmax(0,1fr) 20px; gap:10px; padding:6px 10px}
+    .fa .linha img{width:84px; height:40px}
+    .fa .linha .est{grid-column:2; grid-row:2; margin-top:-6px}
+    .fa .linha .seta{grid-column:3; grid-row:1 / 3}
+    .fa .item .ficha{margin:0 4px}
+    .fb{grid-template-columns:minmax(0,1fr)}
     .nomes{grid-template-columns:minmax(0,1fr)}
-    .fala{border-width:8px; border-image-width:8px; padding:2px 8px 4px; min-height:0}
     .creditos li{grid-template-columns:minmax(0,1fr); gap:0}
     .dunk{padding:16px 14px 20px}
-    .cena{border-width:3px}
   }
-  @media (prefers-reduced-motion:reduce){ .ceu i{animation:none} .carta{transition:none} .fala .seta{animation:none} }
+  @media (prefers-reduced-motion:reduce){ .ceu i{animation:none} }
 </style>
 </head>
 <body>
 <div class="ceu" aria-hidden="true"><i style="top:40px; animation-duration:90s; animation-delay:-20s"></i><i style="top:130px; animation-duration:120s; animation-delay:-70s"></i><i style="top:230px; animation-duration:100s; animation-delay:-40s"></i><i style="top:330px; animation-duration:140s; animation-delay:-110s"></i></div>
 
-<div class="pagina">
-  <header class="topo">
-    <div class="marca"><img src="dadish/logo-d1.webp" alt="Dadish"><h1 class="titulo">em português</h1></div>
-    <span class="ia-tag">feita com Claude Code</span>
-    <nav class="pixel"><a href="#jogos">os jogos</a><a href="#dunkadillo">bônus: Dunkadillo</a><a href="index.html#projetos">voltar aos projetos</a></nav>
-  </header>
+<header class="topo">
+  <a class="marca" href="#"><img src="dadish/logo-d1.png" alt="Dadish"><div><h1>em português</h1><span class="ia-tag">feita com Claude Code</span></div></a>
+  <nav><a href="#jogos">os jogos</a><a href="#nomes">os nomes</a><a href="#dunkadillo">bônus: Dunkadillo</a><a href="index.html#projetos">voltar aos projetos</a></nav>
+</header>
 
-  <section class="cena" aria-label="Conversa do Papanete com um filhote, em português">
-    <canvas id="tela" width="480" height="240" class="px" aria-hidden="true"></canvas>
-    <div class="fala pixel" id="fala" role="button" tabindex="0" aria-live="polite"><span class="quem" id="quem"></span><div id="txt"></div><span class="seta" id="seta" aria-hidden="true">▼</span></div>
-  </section>
-  <div class="cena-bts"><button type="button" class="botao" id="outra">outro filhote</button></div>
+<div class="pagina">
+  <h2 class="sec" id="jogos"><img class="px" src="dadish/placa.png" alt="">Os jogos</h2>
+  <div id="escolha"></div>
 
   <h2 class="sec" id="nomes"><img class="px" src="dadish/rabanete.png" alt="">Os nomes em português</h2>
   <div class="nomes">
-    <div><b>Papanete</b><s>Dadish</s><p>Papai + rabanete. No jogo ele explica que o nome é uma palavra-valise, e agora a piada funciona. Os títulos dos jogos continuam Dadish.</p></div>
-    <div><b>Tomãete</b><s>Momato</s><p>Tomate + mãe, com o mesmo final do Papanete. Ela chama o Papanete de Papi.</p></div>
-    <div><b>Ladramburguer</b><s>Burgurgular</s><p>Ladrão + hambúrguer.</p></div>
+    <div class="caixa"><strong>Papanete</strong><s>Dadish</s><p>Papai + rabanete. No jogo ele explica que o nome é uma palavra-valise, e agora a piada funciona. Os títulos dos jogos continuam Dadish.</p></div>
+    <div class="caixa"><strong>Tomãete</strong><s>Momato</s><p>Tomate + mãe, com o mesmo final do Papanete. Ela chama o Papanete de Papi.</p></div>
+    <div class="caixa"><strong>Ladramburguer</strong><s>Burgurgular</s><p>Ladrão + hambúrguer.</p></div>
   </div>
-
-  <h2 class="sec" id="jogos"><img class="px" src="dadish/placa.png" alt="">Os jogos</h2>
-  <ul class="jogos" id="lista"></ul>
-  <section class="ficha-jogo" id="ficha" aria-live="polite"></section>
 
   <section class="dunk" id="dunkadillo" aria-label="Dunkadillo">
     <div class="cab"><h2>Dunkadillo</h2><span>jogo bônus · do mesmo criador</span></div>
-    <p class="txt">Do Thomas K. Young, o criador do Dadish: aqui o tatu é a bola de basquete. As cartas colecionáveis trazem a turma do Dadish. Clique numa carta para virar.</p>
-    <div class="mesa" id="mesa"></div>
-    <div class="rodape"><button type="button" class="botao azul" id="embaralha">embaralhar</button><span id="dk-estado"></span></div>
+    <p>Do Thomas K. Young, o criador do Dadish: aqui o tatu é a bola de basquete.</p>
+    <p class="rodape" id="dk-estado"></p>
   </section>
 
-  <section class="bloco">
-    <h2 class="sec" style="margin-top:0"><img class="px" src="dadish/estrela.png" alt="" style="width:34px; height:34px; object-fit:cover; object-position:left">Créditos</h2>
+  <section class="bloco caixa">
+    <h2 class="sec"><img class="px" src="dadish/estrela.png" alt="" style="width:34px; height:34px; object-fit:cover; object-position:left">Créditos</h2>
     <ul class="creditos">
       <li><span>Criação</span>kaua0f0m</li>
       <li><span>Tradução</span>Claude Code (Anthropic)</li>
-      <li><span>Jogos originais</span>Thomas K. Young. Fontes, personagens, tiles, painéis e cartas desta página vêm dos jogos; logos e o fundo do Dunkadillo, da Steam.</li>
+      <li><span>Jogos originais</span>Thomas K. Young. Fontes, logos, personagens e painéis desta página vêm dos jogos; o logo do Dadish 3D e o fundo do Dunkadillo, da Steam.</li>
     </ul>
   </section>
 </div>
 
 <footer>
   <span>Tradução de fãs, sem fins lucrativos e sem vínculo com Thomas K. Young · feito com IA (Claude Code)</span>
+  <span id="formatos">debug: formato <button type="button" data-f="a">A lista</button><button type="button" data-f="b">B fases</button><button type="button" data-f="c">C fita</button></span>
   <a href="index.html#projetos">voltar aos projetos</a>
 </footer>
 
 <script>
 (() => {
-  /* ===== lançamento: trocar para true quando cada tradução sair (liga o botão de baixar) ===== */
-  const LANCADO = {d1:false, d2:false, d3:false, d4:false, daily:false, collection:false, d3d:false, dunkadillo:false};
+  /* ===== lançamento: tudo junto; trocar para true quando sair (liga o botão de baixar) ===== */
+  const LANCADO = {d1:false, d2:false, d3:false, d4:false, d3d:false, daily:false, collection:false, dunkadillo:false};
 
   /* ===== os jogos (Steam Brasil, dez/2026; a Steam mostra "6" em alguns, faixa que a ClassInd não tem) ===== */
   const JOGOS = {
-    d1:{nome:'Dadish', logo:'logo-d1.webp', ano:'2021', app:'1522950', depot:'1522951', manifest:'6830104636544287851', build:'6506697', ci:'L', repo:'dadish-ptbr',
+    d1:{nome:'Dadish', logo:'logo-d1.png', ano:'2021', app:'1522950', depot:'1522951', manifest:'6830104636544287851', build:'6506697', ci:'L', repo:'dadish-ptbr',
       estado:'Tradução pronta, falta o teste dentro do jogo.',
       traduzido:['<b>Todas as conversas</b> com os filhotes e com os chefes.', '<b>Menus, seleção de fases e créditos.</b>']},
-    d2:{nome:'Dadish 2', logo:'logo-d2.webp', ano:'2021', app:'1525320', depot:'1525321', manifest:'8256917003029504723', build:'6506247', ci:'L', repo:'dadish-2-ptbr',
+    d2:{nome:'Dadish 2', logo:'logo-d2.png', ano:'2021', app:'1525320', depot:'1525321', manifest:'8256917003029504723', build:'6506247', ci:'L', repo:'dadish-2-ptbr',
       estado:'Tradução pronta, falta o teste dentro do jogo.',
       traduzido:['<b>Todas as conversas</b>, inclusive as dos chefes.', '<b>Menus, seleção de fases e créditos.</b>', 'Os botões desenhados (Continuar, Ir, Vibrar, Fim).']},
-    d3:{nome:'Dadish 3', logo:'logo-d3.webp', ano:'2022', app:'1969830', depot:'1969831', manifest:'6685674234074485093', build:'8990480', ci:'10', repo:'dadish-3-ptbr',
+    d3:{nome:'Dadish 3', logo:'logo-d3.png', ano:'2022', app:'1969830', depot:'1969831', manifest:'6685674234074485093', build:'8990480', ci:'10', repo:'dadish-3-ptbr',
       estado:'Tradução pronta, falta o teste dentro do jogo.',
       traduzido:['<b>Todas as conversas e a interface.</b>', 'As placas do tutorial e os botões desenhados (Espaço, Ou, Restaurar Compras).']},
-    d4:{nome:'Dadish 4', logo:null, ano:'2025', app:'4184320', depot:'4184321', manifest:'3366613899878822507', build:'21250223', ci:'6', repo:'dadish-4-ptbr',
+    d4:{nome:'Dadish 4', logo:'logo-d4.png', ano:'2025', app:'4184320', depot:'4184321', manifest:'3366613899878822507', build:'21250223', ci:'6', repo:'dadish-4-ptbr',
       estado:'Em tradução.', traduzido:[]},
     d3d:{nome:'Dadish 3D', logo:'logo-d3d.webp', ano:'2024', app:'2888870', depot:'2888871', manifest:'8798075660612613222', build:'14139760', ci:'6', repo:'dadish-3d-ptbr',
       estado:'A tradução ainda não começou.', traduzido:[]},
-    daily:{nome:'Daily Dadish', logo:'logo-daily.webp', ano:'2023', app:'2274700', depot:'2274701', manifest:'4352710090740215184', build:'10761996', ci:'10', repo:'daily-dadish-ptbr',
+    daily:{nome:'Daily Dadish', logo:'logo-daily.png', ano:'2023', app:'2274700', depot:'2274701', manifest:'4352710090740215184', build:'10761996', ci:'10', repo:'daily-dadish-ptbr',
       estado:'Em tradução.', traduzido:[]},
-    collection:{nome:'Dadish Collection', logo:'logo-collection.webp', ano:'2024', app:'3112100', depot:'3112101', manifest:'7109279804138562634', build:'15047387', ci:'6', repo:'dadish-collection-ptbr',
+    collection:{nome:'Dadish Collection', logo:'logo-collection.png', ano:'2024', app:'3112100', depot:'3112101', manifest:'7109279804138562634', build:'15047387', ci:'6', repo:'dadish-collection-ptbr',
       estado:'Tradução pronta, falta o teste dentro do jogo.',
       traduzido:['Os remakes do Dadish 1, 2 e 3 usam <b>as mesmas falas</b> das traduções de cada jogo.', 'O que é só da coletânea (seleção de jogos e menus) foi traduzido à parte.']},
   };
+  const IDS = Object.keys(JOGOS);
   const DUNK = {app:'3946070', estado:'Tradução em breve, junto com a série.'};
   const ciTxt = c => c === 'L' ? 'Livre' : c + ' anos';
+  const estTxt = id => LANCADO[id] ? 'tradução disponível' : 'tradução em breve';
 
-  /* ===== lista e ficha de cada jogo (#d1, #d2...) ===== */
-  const lista = document.getElementById('lista'), ficha = document.getElementById('ficha');
-  for (const [id, J] of Object.entries(JOGOS)){
-    lista.insertAdjacentHTML('beforeend', `<li><a class="rebite" href="#${id}" data-id="${id}">
-      <span class="lg">${J.logo ? `<img src="dadish/${J.logo}" alt="">` : `<b>${J.nome}</b>`}</span>
-      <span class="nm">${J.nome}</span><span class="est${LANCADO[id] ? ' ok' : ''}">${LANCADO[id] ? 'tradução disponível' : 'tradução em breve'}</span></a></li>`);
-  }
-  function mostra(id, rolar){
+  function ficha(id){
     const J = JOGOS[id], L = LANCADO[id], repo = 'https://github.com/kaua0f0m/' + J.repo, steam = `https://store.steampowered.com/app/${J.app}/`;
-    lista.querySelectorAll('a').forEach(a => a.setAttribute('aria-current', a.dataset.id === id));
-    ficha.innerHTML = `
-      <div class="lado">${J.logo ? `<img src="dadish/${J.logo}" alt="${J.nome}">` : `<p class="nome">${J.nome}</p>`}
-        <p class="nota">Thomas K. Young, ${J.ano} · <span class="ci ci-${J.ci}" aria-hidden="true">${J.ci}</span>Classificação indicativa: ${ciTxt(J.ci)}</p></div>
+    return `<div class="lado"><img src="dadish/${J.logo}" alt="${J.nome}">
+        <p class="nota">Thomas K. Young, ${J.ano}</p><p class="nota"><span class="ci ci-${J.ci}" aria-hidden="true">${J.ci}</span>Classificação indicativa: ${ciTxt(J.ci)}</p></div>
       <div>
         <h3><img class="px" src="dadish/rabanete.png" alt="">Instalar</h3>
         <a class="botao" ${L ? `href="${repo}/releases/latest" target="_blank" rel="noopener"` : 'aria-disabled="true"'}>${L ? 'Baixar a tradução' : 'Em breve'}</a>
-        <p class="nota">${L ? `Achou texto cortado ou estranho? <a href="${repo}/issues" target="_blank" rel="noopener">Abra uma issue</a> dizendo onde foi.` : J.estado}</p>
-        ${L ? `<ol class="passos"><li>Baixe o <code>.zip</code> da página da tradução e extraia.</li><li>Feche o jogo e siga o LEIA-ME do pacote.</li><li>Abra o jogo pela Steam.</li></ol>` : ''}
-        <p class="nota">Precisa do <a href="${steam}" target="_blank" rel="noopener">jogo na Steam</a>.</p>
+        <p class="nota">${L ? `Achou texto cortado ou estranho? <a href="${repo}/issues" target="_blank" rel="noopener">Abra uma issue</a> dizendo onde foi.` : J.estado} Precisa do <a href="${steam}" target="_blank" rel="noopener">jogo na Steam</a>.</p>
         ${J.traduzido.length ? `<h3><img class="px" src="dadish/estrela.png" alt="" style="object-fit:cover; object-position:left; height:22px">O que está traduzido</h3><ul class="lista">${J.traduzido.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}
         <h3>Se o jogo atualizar</h3>
         <p>Feita para a build <code>${J.build}</code>. Se a Steam atualizar, abra <code>steam://open/console</code> no navegador e rode:</p>
         <pre>download_depot ${J.app} ${J.depot} ${J.manifest}</pre>
         <p class="nota">Copie o que baixar por cima da pasta do jogo e instale a tradução de novo.</p>
       </div>`;
-    if (rolar) ficha.scrollIntoView({block:'start'});
   }
-  function rota(){
-    const h = location.hash.slice(1);
-    if (JOGOS[h]){ mostra(h, true); document.title = JOGOS[h].nome + ' — Kauã'; }
-    else { if (!ficha.innerHTML) mostra('d1', false); document.title = 'Dadish — Kauã'; if (h){ const el = document.getElementById(h); if (el) el.scrollIntoView(); } }
-  }
-  addEventListener('hashchange', rota); rota();
 
-  /* ===== a cena: praia do Dadish 1 em 480x240 (tiles de 32 px), o Papanete e um filhote ===== */
-  const cv = document.getElementById('tela'), g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
-  const img = n => { const i = new Image(); i.src = 'dadish/' + n; return i; };
-  const I = {praia:img('praia.png'), pai:img('dadish-parado.png'), filho:img('filhote.png'), nuvem:img('nuvem.png'), nuvem2:img('nuvem2.png'), estrela:img('estrela.png')};
-  const tile = (cx, cy, x, y) => g.drawImage(I.praia, cx*32, cy*32, 32, 32, x, y, 32, 32);
-  let t = 0, falando = 'filho';
-  function desenha(){
-    const W = 480, H = 240, chao = 176;
-    const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#7ecef4'); gr.addColorStop(1, '#c4ecfa'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
-    [[0, 96, I.nuvem], [.4, 128, I.nuvem2], [.7, 104, I.nuvem]].forEach(([o, y, n]) => { const x = ((t*.15 + o*W) % (W + 60)) - 40; g.drawImage(n, Math.round(x), y); });
-    for (let x = -16; x < W; x += 32){ tile(1, 1, x, chao); tile(1, 2, x, chao + 32); tile(1, 2, x, chao + 64); }
-    tile(4, 0, 40, chao - 32); tile(6, 0, 410, chao - 32); tile(5, 5, 352, chao - 88);
-    const fe = (t/14|0) % 2; g.drawImage(I.estrela, fe*32, 0, 32, 32, 352, chao - 122 + Math.round(Math.sin(t/16)*2), 32, 32);
-    // Papanete (quadros de 38x42 numa folha 3x2, 5 quadros); balança mais quando fala
-    const fp = falando === 'pai' ? (t/7|0) % 5 : (t/18|0) % 5;
-    g.drawImage(I.pai, (fp%3)*38, (fp/3|0)*42, 38, 42, 170, chao - 42, 38, 42);
-    // filhote (32x32, folha 2x2), virado para o pai
-    const ff = falando === 'filho' ? (t/7|0) % 4 : (t/20|0) % 2;
-    g.save(); g.translate(290 + 32, 0); g.scale(-1, 1); g.drawImage(I.filho, (ff%2)*32, (ff/2|0)*32, 32, 32, 0, chao - 32, 32, 32); g.restore();
+  /* ===== os três formatos da lista de jogos (escolha no rodapé; depois fica só um) ===== */
+  const box = document.getElementById('escolha');
+  let formato = (new URLSearchParams(location.search).get('formato') || localStorage.getItem('dadish-formato') || 'a');
+  let atual = IDS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'd1';
+  function monta(){
+    document.querySelectorAll('#formatos button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === formato));
+    if (formato === 'a'){
+      box.className = 'fa';
+      box.innerHTML = IDS.map(id => `<div class="item${id === atual ? ' aberto' : ''}" id="item-${id}">
+        <button type="button" class="linha" data-id="${id}" aria-expanded="${id === atual}"><img src="dadish/${JOGOS[id].logo}" alt=""><span>${JOGOS[id].nome}</span><span class="est${LANCADO[id] ? ' ok' : ''}">${estTxt(id)}</span><span class="seta" aria-hidden="true">▾</span></button>
+        <div class="ficha"${id === atual ? '' : ' hidden'}>${ficha(id)}</div></div>`).join('');
+    } else if (formato === 'b'){
+      box.className = 'fb';
+      box.innerHTML = `<ol class="rebite">${IDS.map((id, i) => `<li><a href="#${id}" data-id="${id}" aria-current="${id === atual}"><span class="n">${i + 1}</span><span>${JOGOS[id].nome}<span class="e">${estTxt(id)}</span></span></a></li>`).join('')}</ol>
+        <div class="ficha caixa">${ficha(atual)}</div>`;
+    } else {
+      box.className = 'fc';
+      box.innerHTML = `<div class="fita">${IDS.map(id => `<a href="#${id}" data-id="${id}" aria-current="${id === atual}"><img src="dadish/${JOGOS[id].logo}" alt="${JOGOS[id].nome}"><span class="est${LANCADO[id] ? ' ok' : ''}">${estTxt(id)}</span></a>`).join('')}</div>
+        <div class="ficha caixa">${ficha(atual)}</div>`;
+    }
   }
-  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  (function loop(){ if (!reduz || t === 0) { t++; desenha(); } requestAnimationFrame(loop); })();
-  Object.values(I).forEach(i => i.addEventListener('load', desenha));
+  box.addEventListener('click', e => {
+    const l = e.target.closest('.linha');
+    if (l){   // formato A: abre/fecha a linha
+      const it = l.parentNode, ab = !it.classList.contains('aberto');
+      it.classList.toggle('aberto', ab); l.setAttribute('aria-expanded', ab); it.querySelector('.ficha').hidden = !ab;
+      if (ab){ atual = l.dataset.id; history.replaceState(null, '', '#' + atual); }
+    }
+  });
+  document.getElementById('formatos').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+    formato = b.dataset.f; try { localStorage.setItem('dadish-formato', formato); } catch(_){} monta(); });
+  addEventListener('hashchange', () => { const h = location.hash.slice(1);
+    if (IDS.includes(h)){ atual = h; monta(); document.title = JOGOS[h].nome + ' — Kauã';
+      if (formato === 'a') document.getElementById('item-' + h).scrollIntoView({block:'start'}); } });
+  monta();
+  if (IDS.includes(location.hash.slice(1))) document.title = JOGOS[atual].nome + ' — Kauã';
 
-  /* ===== as conversas: falas reais da tradução do Dadish 1 (o filhote fala primeiro, depois alterna) ===== */
-  const CONVERSAS = [
-    'Estou tendo um ótimo dia na praia!|Essa é a praia mais perigosa que eu já vi.|Essa é a praia mais EMOCIONANTE que eu já vi!',
-    'Oi, Pai! Esse lugar não é demais?|Sei lá... é cheio de coisas pontudas e perigosas.|EU SEI! QUE LEGAL!',
-    'Eu vi um iéti!|Não viu nada.|Tá, não vi.',
-    'Essa caverna é meu novo lar, eu moro aqui agora.|Não mora.|Moro sim.|Não mora.|Tá, desculpa.',
-    'O que você está fazendo aqui?|ME DIVERTINDO COMO NUNCA!|Tá, que bom, eu acho, mas já está na hora de ir para casa.|Tá bom, tudo bem... se divertir como nunca é exaustivo.',
-  ];
-  // na última, quem pergunta é o pai
-  const COMECA = [0, 0, 0, 0, 1];
-  const fala = document.getElementById('fala'), quem = document.getElementById('quem'), txt = document.getElementById('txt'), seta = document.getElementById('seta');
-  let c = 0, l = 0, letra = 0, timer = null;
-  function linha(){
-    const ls = CONVERSAS[c].split('|'), s = ls[l]; falando = (l + COMECA[c]) % 2 ? 'pai' : 'filho';
-    quem.textContent = falando === 'pai' ? 'Papanete' : 'Filhote'; seta.hidden = true; letra = 0; clearInterval(timer);
-    if (reduz){ txt.textContent = s; seta.hidden = false; return; }
-    timer = setInterval(() => { letra++; txt.textContent = s.slice(0, letra); if (letra >= s.length){ clearInterval(timer); timer = null; seta.hidden = false; } }, 28);
-  }
-  function avanca(){
-    const ls = CONVERSAS[c].split('|');
-    if (timer){ clearInterval(timer); timer = null; txt.textContent = ls[l]; seta.hidden = false; return; }   // primeiro clique completa a frase
-    if (l < ls.length - 1){ l++; linha(); } else { c = (c + 1) % CONVERSAS.length; l = 0; linha(); }
-  }
-  fala.addEventListener('click', avanca); cv.addEventListener('click', avanca);
-  fala.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); avanca(); } });
-  document.getElementById('outra').addEventListener('click', () => { c = (c + 1) % CONVERSAS.length; l = 0; linha(); });
-  linha();
-
-  /* ===== Dunkadillo: cartas colecionáveis (sprites do jogo, ainda em inglês) ===== */
-  const CARTAS = [3,4,5,6,7,8,9,11,12,13,14,15,16,17,18,19,21,22,23,24,25,26,27,28,29,31,32,34,35,36,37,38,39,41,42,43,44,45,46,47,49];   // sem Madish (33) e Lord Durnak (48): seriam spoiler
-  const DA_SERIE = new Set([22, 23, 32, 46]);   // Dadish, Burgurgular, Momato, O Golfinho O Golfinho
-  const mesa = document.getElementById('mesa');
-  CARTAS.forEach(n => { const i = new Image(); i.src = `dadish/cartas/${n}.png`; });   // pré-carrega
-  function embaralha(){
-    const serie = [...DA_SERIE].sort(() => Math.random() - .5).slice(0, 3), resto = CARTAS.filter(n => !DA_SERIE.has(n)).sort(() => Math.random() - .5).slice(0, 2);
-    const mao = [...serie, ...resto].sort(() => Math.random() - .5);
-    mesa.innerHTML = mao.map(n => `<button type="button" class="carta" aria-label="Virar carta"><span class="v" aria-hidden="true">?</span>
-      <span class="f" style="background-image:url('dadish/cartas/${n}.png')"></span>${DA_SERIE.has(n) ? '<span class="selo">da série Dadish</span>' : ''}</button>`).join('');
-  }
-  mesa.addEventListener('click', e => { const b = e.target.closest('.carta'); if (b){ b.classList.toggle('virada'); b.setAttribute('aria-label', b.classList.contains('virada') ? 'Desvirar carta' : 'Virar carta'); } });
-  document.getElementById('embaralha').addEventListener('click', embaralha);
-  embaralha();
-  document.getElementById('dk-estado').innerHTML = `${LANCADO.dunkadillo ? 'Tradução disponível.' : DUNK.estado} · <a href="https://store.steampowered.com/app/${DUNK.app}/" target="_blank" rel="noopener" style="color:#fff">Steam</a> · Classificação indicativa: 6 anos`;
+  document.getElementById('dk-estado').innerHTML = `${LANCADO.dunkadillo ? 'Tradução disponível.' : DUNK.estado} · <a href="https://store.steampowered.com/app/${DUNK.app}/" target="_blank" rel="noopener">Steam</a> · Classificação indicativa: 6 anos`;
 })();
 </script>
 </body>
