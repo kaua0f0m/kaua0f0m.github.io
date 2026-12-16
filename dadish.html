@@ -68,28 +68,7 @@
   .ci{display:inline-grid; place-items:center; min-width:24px; height:22px; border-radius:4px; background:var(--tinta); color:#fff; font:700 12px/1 "Trebuchet MS", sans-serif; margin-right:6px; padding:0 4px; vertical-align:middle}
   .ci-L{background:#0c9447} .ci-10{background:#0f7dc2}
 
-  /* ---------- formato A: lista em linhas (a ficha abre embaixo da linha) ---------- */
-  .fa{display:grid; gap:10px}
-  .fa .linha{display:grid; grid-template-columns:120px minmax(0,1fr) auto 24px; align-items:center; gap:18px; padding:6px 16px; width:100%; font:inherit; color:inherit; text-align:left; background:#fff; border:4px solid var(--tinta); box-shadow:0 6px 0 rgba(33,28,43,.3); cursor:pointer}
-  .fa .linha:hover{background:#fff8e0}
-  .fa .linha > span{line-height:1}
-  .fa .linha img{height:52px; width:120px; object-fit:contain; image-rendering:pixelated}
-  .fa .linha .seta{transition:transform .2s; text-align:center}
-  .fa .item.aberto .linha{background:var(--areia)}
-  .fa .item.aberto .seta{transform:rotate(180deg)}
-  .fa .item .ficha{border:4px solid var(--tinta); border-top:0; background:#fff; margin:0 10px}
-
-  /* ---------- formato B: lista de fases (duas colunas numeradas) e a ficha ao lado ---------- */
-  .fb{display:grid; grid-template-columns:300px minmax(0,1fr); gap:22px; align-items:start}
-  .fb ol{list-style:none; padding:10px 12px}
-  .fb li a{display:grid; grid-template-columns:34px 1fr; align-items:center; gap:10px; padding:4px 8px; color:#fff; text-decoration:none}
-  .fb li a .n{display:grid; place-items:center; width:34px; height:34px; background:url("dadish/painel.png") 0 0/100% 100%; image-rendering:pixelated; font-size:18.75px}
-  .fb li a .e{display:block; font-size:12.5px; color:#f2c8d1}
-  .fb li a:hover, .fb li a[aria-current="true"]{background:rgba(255,255,255,.16); color:var(--areia)}
-  .fb li a[aria-current="true"]::after{content:"◀"; position:absolute; right:12px; color:var(--areia)}
-  .fb li{position:relative}
-
-  /* ---------- formato C: fita de logos ---------- */
+  /* ---------- os jogos: fita de logos, como uma seleção de fase ---------- */
   .fc .fita{display:flex; gap:6px; overflow-x:auto; padding:8px 4px 14px; scrollbar-width:thin}
   .fc .fita a{flex:0 0 auto; display:flex; flex-direction:column; align-items:center; gap:4px; width:128px; padding:6px 4px; text-decoration:none; color:var(--tinta); border-bottom:4px solid transparent}
   .fc .fita a img{height:64px; width:120px; object-fit:contain; image-rendering:pixelated; transition:transform .12s}
@@ -122,8 +101,6 @@
   .bloco{margin-top:40px; padding:16px 22px}
 
   footer{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:6px 24px 26px; font-size:12.5px; color:var(--muted)}
-  footer button{font:inherit; color:var(--muted); background:none; border:1px dashed var(--muted); border-radius:4px; padding:1px 8px; cursor:pointer; margin-left:4px}
-  footer button[aria-pressed="true"]{background:var(--tinta); color:#fff; border-color:var(--tinta)}
 
   @media (max-width:900px){
     body{font-size:18.75px}
@@ -134,12 +111,6 @@
     h2.sec{font-size:28px; gap:8px} h2.sec img{width:26px}
     .ficha{grid-template-columns:minmax(0,1fr); gap:10px; padding:14px}
     .ficha .lado img{max-width:200px}
-    .fa .linha{grid-template-columns:84px minmax(0,1fr) 20px; gap:10px; padding:6px 10px}
-    .fa .linha img{width:84px; height:40px}
-    .fa .linha .est{grid-column:2; grid-row:2; margin-top:-6px}
-    .fa .linha .seta{grid-column:3; grid-row:1 / 3}
-    .fa .item .ficha{margin:0 4px}
-    .fb{grid-template-columns:minmax(0,1fr)}
     .nomes{grid-template-columns:minmax(0,1fr)}
     .creditos li{grid-template-columns:minmax(0,1fr); gap:0}
     .dunk{padding:16px 14px 20px}
@@ -157,7 +128,7 @@
 
 <div class="pagina">
   <h2 class="sec" id="jogos"><img class="px" src="dadish/placa.png" alt="">Os jogos</h2>
-  <div id="escolha"></div>
+  <div class="fc" id="escolha"></div>
 
   <h2 class="sec" id="nomes"><img class="px" src="dadish/rabanete.png" alt="">Os nomes em português</h2>
   <div class="nomes">
@@ -184,7 +155,6 @@
 
 <footer>
   <span>Tradução de fãs, sem fins lucrativos e sem vínculo com Thomas K. Young · feito com IA (Claude Code)</span>
-  <span id="formatos">debug: formato <button type="button" data-f="a">A lista</button><button type="button" data-f="b">B fases</button><button type="button" data-f="c">C fita</button></span>
   <a href="index.html#projetos">voltar aos projetos</a>
 </footer>
 
@@ -235,42 +205,16 @@
       </div>`;
   }
 
-  /* ===== os três formatos da lista de jogos (escolha no rodapé; depois fica só um) ===== */
+  /* ===== a fita de logos e a ficha do jogo escolhido (#d1, #d2...) ===== */
   const box = document.getElementById('escolha');
-  let formato = (new URLSearchParams(location.search).get('formato') || localStorage.getItem('dadish-formato') || 'a');
   let atual = IDS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'd1';
   function monta(){
-    document.querySelectorAll('#formatos button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === formato));
-    if (formato === 'a'){
-      box.className = 'fa';
-      box.innerHTML = IDS.map(id => `<div class="item${id === atual ? ' aberto' : ''}" id="item-${id}">
-        <button type="button" class="linha" data-id="${id}" aria-expanded="${id === atual}"><img src="dadish/${JOGOS[id].logo}" alt=""><span>${JOGOS[id].nome}</span><span class="est${LANCADO[id] ? ' ok' : ''}">${estTxt(id)}</span><span class="seta" aria-hidden="true">▾</span></button>
-        <div class="ficha"${id === atual ? '' : ' hidden'}>${ficha(id)}</div></div>`).join('');
-    } else if (formato === 'b'){
-      box.className = 'fb';
-      box.innerHTML = `<ol class="rebite">${IDS.map((id, i) => `<li><a href="#${id}" data-id="${id}" aria-current="${id === atual}"><span class="n">${i + 1}</span><span>${JOGOS[id].nome}<span class="e">${estTxt(id)}</span></span></a></li>`).join('')}</ol>
-        <div class="ficha caixa">${ficha(atual)}</div>`;
-    } else {
-      box.className = 'fc';
-      box.innerHTML = `<div class="fita">${IDS.map(id => `<a href="#${id}" data-id="${id}" aria-current="${id === atual}"><img src="dadish/${JOGOS[id].logo}" alt="${JOGOS[id].nome}"><span class="est${LANCADO[id] ? ' ok' : ''}">${estTxt(id)}</span></a>`).join('')}</div>
-        <div class="ficha caixa">${ficha(atual)}</div>`;
-    }
+    box.innerHTML = `<div class="fita">${IDS.map(id => `<a href="#${id}" data-id="${id}" aria-current="${id === atual}"><img src="dadish/${JOGOS[id].logo}" alt="${JOGOS[id].nome}"><span class="est${LANCADO[id] ? ' ok' : ''}">${estTxt(id)}</span></a>`).join('')}</div>
+      <div class="ficha caixa" aria-live="polite">${ficha(atual)}</div>`;
+    document.title = (IDS.includes(location.hash.slice(1)) ? JOGOS[atual].nome : 'Dadish') + ' — Kauã';
   }
-  box.addEventListener('click', e => {
-    const l = e.target.closest('.linha');
-    if (l){   // formato A: abre/fecha a linha
-      const it = l.parentNode, ab = !it.classList.contains('aberto');
-      it.classList.toggle('aberto', ab); l.setAttribute('aria-expanded', ab); it.querySelector('.ficha').hidden = !ab;
-      if (ab){ atual = l.dataset.id; history.replaceState(null, '', '#' + atual); }
-    }
-  });
-  document.getElementById('formatos').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
-    formato = b.dataset.f; try { localStorage.setItem('dadish-formato', formato); } catch(_){} monta(); });
-  addEventListener('hashchange', () => { const h = location.hash.slice(1);
-    if (IDS.includes(h)){ atual = h; monta(); document.title = JOGOS[h].nome + ' — Kauã';
-      if (formato === 'a') document.getElementById('item-' + h).scrollIntoView({block:'start'}); } });
+  addEventListener('hashchange', () => { const h = location.hash.slice(1); if (IDS.includes(h)){ atual = h; monta(); } });
   monta();
-  if (IDS.includes(location.hash.slice(1))) document.title = JOGOS[atual].nome + ' — Kauã';
 
   document.getElementById('dk-estado').innerHTML = `${LANCADO.dunkadillo ? 'Tradução disponível.' : DUNK.estado} · <a href="https://store.steampowered.com/app/${DUNK.app}/" target="_blank" rel="noopener">Steam</a> · Classificação indicativa: 6 anos`;
 })();
