@@ -52,12 +52,8 @@ const PROJETOS = [
     ]},
     { key:'unbeatable', name:'UNBEATABLE', ai:'Claude Code', desc:'Música é ilegal e você comete crimes', tags:['C#'], color:'#ff4d6d', art:'proibido',
       url:'unbeatable.html' },
-    { key:'katamari-serie', name:'Katamari', desc:'O Rei do Cosmos manda, o Príncipe rola e o mundo inteiro gruda', tags:['C#','Python'], color:'#7ddc5a', shape:'katamari', spin:true, children:[
-      { key:'katamari', name:'Katamari Damacy REROLL', ai:'Codex', desc:'Role uma bola, grude o mundo nela e devolva as estrelas pro céu', tags:['C#','mod'], color:'#7ddc5a', shape:'katamari', spin:true,
-        url:'katamari.html' },
-      { key:'wlk', name:'We Love Katamari REROLL+ Royal Reverie', ai:'Claude Code', desc:'O Rei ficou famoso, e agora cada fã quer o seu katamari', tags:['Python'], color:'#f06fa8', shape:'katamari', spin:true,
-        url:'we-love-katamari.html' },
-    ]},
+    { key:'katamari', name:'Katamari', ai:['Codex','Claude Code'], desc:'O Rei do Cosmos manda, o Príncipe rola e o mundo inteiro gruda', tags:['C#','Python'], color:'#7ddc5a', shape:'katamari', spin:true,
+      url:'katamari.html' },
     { key:'date', name:'Date Everything!', ai:'Codex', desc:'Uns óculos transformam cada objeto da sua casa em gente. Onde isso vai parar?', tags:['Python'], color:'#ff7eb6', shape:'heart',
       url:'date-everything.html' },
     { key:'hush', name:'Hush Hush', ai:'Claude Code', desc:'Um romance de visual novel com segredos bem mais sombrios do que parece', tags:['Python','+18'], color:'#d0193a', shape:'clock',
@@ -550,7 +546,7 @@ const ptsOf = it => { if (!ptsCache.has(it.id)) ptsCache.set(it.id, Promise.reso
 
 /* ---------- configurações (escolhidas no Labs, valem para a inicial também) ---------- */
 // rotação padrão: saudação/forma, projeto, saudação/forma, projeto...
-const DEF = ['say-oi','p-jackbox','geo-cubo','p-unbeatable','geo-toro','p-katamari','p-wlk','geo-pirâmide','p-date','geo-hélice dupla','p-hush',
+const DEF = ['say-oi','p-jackbox','geo-cubo','p-unbeatable','geo-toro','p-katamari','geo-pirâmide','p-date','geo-hélice dupla','p-hush',
              'geo-planeta','p-hunie2','p-niko','geo-estrela','p-emily','p-monster','p-murder','p-duck9','p-kindergarten','p-gvh','p-dadish','p-voxstage','geo-galáxia','p-legado','p-labs'];
 const KEY = 'bolinhas-config-v2';
 const STYLES = {esferas:'Esferas', pixels:'Pixels', neon:'Neon'};
@@ -560,9 +556,9 @@ function loadConfig(){
   let c = null; try { c = JSON.parse(localStorage.getItem(KEY)); } catch(e){}
   const d = defaults();
   if (!c || !Array.isArray(c.order)) return d;
-  const ren = id => id === 'p-jackbox8' ? 'p-jackbox' : id;   // o Jackbox virou uma forma só, da série
-  c.order = c.order.map(ren).filter(id => byId[id]); ITEMS.forEach(i => { if (!c.order.includes(i.id)) c.order.push(i.id); });
-  c.on = (Array.isArray(c.on) ? c.on : d.on).map(ren).filter(id => byId[id]);
+  const ren = id => id === 'p-jackbox8' ? 'p-jackbox' : id === 'p-wlk' ? 'p-katamari' : id;   // Jackbox e Katamari viraram uma forma só, da série
+  c.order = c.order.map(ren).filter((id, i, l) => byId[id] && l.indexOf(id) === i); ITEMS.forEach(i => { if (!c.order.includes(i.id)) c.order.push(i.id); });
+  c.on = (Array.isArray(c.on) ? c.on : d.on).map(ren).filter((id, i, l) => byId[id] && l.indexOf(id) === i);
   if (!(c.speed >= 1.2 && c.speed <= 8)) c.speed = d.speed;
   if (!STYLES[c.style]) c.style = d.style;
   if (!VIEWS[c.view]) c.view = d.view;
@@ -915,7 +911,7 @@ const PIX = {
     return b.outline(T.ol).done(); },
 };
 // qual desenho cada item usa no monitor (as saudações viram balões com o texto em fonte de pixel)
-const PIXOF = {'old-phone':'phone', 'p-katamari':'katamari', 'p-wlk':'katamari', 'p-date':'heart', 'p-hush':'clock', 'p-hunie2':'bell', 'p-voxstage':'vx', 'p-niko':'cloud', 'p-monster':'sign', 'p-murder':'scout', 'p-duck9':'duck', 'p-legado':'floppy', 'p-labs':'gear',
+const PIXOF = {'old-phone':'phone', 'p-katamari':'katamari', 'p-date':'heart', 'p-hush':'clock', 'p-hunie2':'bell', 'p-voxstage':'vx', 'p-niko':'cloud', 'p-monster':'sign', 'p-murder':'scout', 'p-duck9':'duck', 'p-legado':'floppy', 'p-labs':'gear',
   'old-cassette':'cassette', 'old-notes':'notes', 'old-shh':'shh', 'old-gem':'gem', 'old-mic':'mic',
   'geo-cubo':'cube', 'geo-toro':'torus', 'geo-pirâmide':'pyramid', 'geo-hélice dupla':'helix', 'geo-planeta':'planet', 'geo-estrela':'star', 'geo-galáxia':'galaxy',
   'new-esfera':'sphere', 'new-mobius':'mobius', 'new-onda':'wave', 'new-dado':'dice'};

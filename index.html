@@ -188,7 +188,7 @@
       <span class="w" style="animation-delay:.33s">Kauã!</span>
     </h1>
     <p class="lead">Traduzo jogos para o <b>português do Brasil</b>, faço mods e crio apps.</p>
-    <p class="novidade mono"><b>atualização 16/12/2026</b> <a href="duck-life.html#retro">Duck Life Retro Pack</a> · <a href="duck-life.html#dl4">Duck Life 4</a> · <a href="duck-life.html#dl6">Duck Life 6: Space</a> · <a href="dadish.html">Dadish</a></p>
+    <p class="novidade mono"><b>atualização 16/12/2026</b> <a href="duck-life.html#retro">Duck Life Retro Pack</a> · <a href="duck-life.html#dl4">Duck Life 4</a> · <a href="duck-life.html#dl6">Duck Life 6: Space</a> · <a href="dadish.html">Dadish</a> · <a href="katamari.html">Katamari</a></p>
 
     <div id="projetos"></div>
   </section>
@@ -206,7 +206,7 @@
   <span class="soc"><a href="labs.html">Labs</a><a href="https://github.com/kaua0f0m" target="_blank" rel="noopener">GitHub</a></span>
 </footer>
 
-<script src="bolinhas.js?v=20261216131330"></script>
+<script src="bolinhas.js?v=20261216203000"></script>
 <script>
 /* Os projetos, as formas e o motor ficam em bolinhas.js (o mesmo arquivo do Labs). */
 (() => {
@@ -220,8 +220,7 @@
   const EX = {
     jackbox:{serie:'5, 6, 7, 8, 9 e 11 já disponíveis', logo:'jackbox/jbg-logo-horizontal.png', bg:'jackbox/job-fundo.webp', ci:'14', data:'2026-12-11'},
     unbeatable:{logo:'unbeatable/logo.png', bg:'unbeatable/fundo-card.webp', ci:'12', data:'2026-11-19'},
-    katamari:{logo:'katamari/logo.png', bg:'katamari/fundo-card.webp', ci:'L', data:'2026-11-19'},
-    wlk:{logo:'we-love-katamari/logo.webp', bg:'we-love-katamari/fundo-card.webp', ci:'L', data:'2026-12-01'},
+    katamari:{serie:'REROLL e We Love Katamari disponíveis', logo:'katamari/logo.png', bg:'katamari/fundo-card.webp', ci:'L', data:'2026-12-16'},
     date:{logo:'date-everything/logo.png', bg:'date-everything/fundo-card.webp', ci:'14', data:'2026-11-19'},
     hush:{logo:'hush-hush/logo.webp', bg:'hush-hush/praia_tarde.jpg', ci:'18', data:'2026-11-19'},
     hunie2:{logo:'huniepop-2/logo.webp', bg:'huniepop-2/fundo-card.webp', ci:'18', data:'2026-11-19'},
@@ -247,7 +246,7 @@
     cv.width = B.GW; cv.height = B.GH; const g = cv.getContext('2d');
     B.gridOf(it).then(gr => { gr.forEach((c, n) => { if (c){ g.fillStyle = c; g.fillRect(n % B.GW, (n / B.GW)|0, 1, 1); } }); });
   }
-  const iaTxt = ai => ai === 'sem IA' ? 'feito sem IA' : ai ? 'IA · ' + ai : '';
+  const iaTxt = ai => ai === 'sem IA' ? 'feito sem IA' : ai ? 'IA · ' + [].concat(ai).join(' e ') : '';   // a série Katamari tem duas IAs
   const ICO = {
     cartucho:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M14 6h30l6 6v46H14z"/><rect x="20" y="14" width="24" height="20" rx="2" fill="currentColor" fill-opacity=".18"/><path d="M20 44h24M20 50h24"/><path d="M22 58v-4M28 58v-4M34 58v-4M40 58v-4" stroke-width="2.4"/></svg>',
     engrenagem:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M28 6h8l1.6 7.2a19 19 0 0 1 5.3 2.2l6.2-4 5.7 5.7-4 6.2a19 19 0 0 1 2.2 5.3L60 28v8l-7.2 1.6a19 19 0 0 1-2.2 5.3l4 6.2-5.7 5.7-6.2-4a19 19 0 0 1-5.3 2.2L36 60h-8l-1.6-7.2a19 19 0 0 1-5.3-2.2l-6.2 4-5.7-5.7 4-6.2a19 19 0 0 1-2.2-5.3L4 36v-8l7.2-1.6a19 19 0 0 1 2.2-5.3l-4-6.2 5.7-5.7 6.2 4a19 19 0 0 1 5.3-2.2z"/><circle cx="32" cy="32" r="8" fill="currentColor" fill-opacity=".18"/></svg>',
@@ -270,7 +269,7 @@
   // filtros
   const F = {ia:'todas', idade:'todas', ordem:'lancamento'};   // por padrão aparece tudo, +18 incluído
   const IDADE = {L:0, '10':10, '12':12, '14':14, '16':16, '18':18};
-  const IAS = [...new Set(TRAD.map(o => o.p.ai).filter(Boolean))];
+  const IAS = [...new Set(TRAD.flatMap(o => [].concat(o.p.ai || [])))];
   const OPC = {ia:[['todas','Todas'], ...IAS.map(x => [x, x])], idade:[['todas','Todas'],['16','até 16'],['14','até 14'],['12','até 12'],['10','até 10'],['L','Livre']], ordem:[['lancamento','Lançamento'],['az','A–Z']]};
   const NOMES = {ia:'IA', idade:'Classificação', ordem:'Ordem'};
   list.innerHTML = `<div class="barra"><h2 class="mono"><b>Traduções &amp; mods</b> · <span id="conta"></span></h2>
@@ -283,7 +282,7 @@
   OUTROS.forEach(o => { o.el = tile(o); ROWS.push({el:o.el, p:o.p, item:B.byId['p-' + o.p.key]}); grade2.appendChild(o.el); });
 
   function aplicar(){
-    let vis = TRAD.filter(o => (F.ia === 'todas' || o.p.ai === F.ia)
+    let vis = TRAD.filter(o => (F.ia === 'todas' || [].concat(o.p.ai).includes(F.ia))
       && (F.idade === 'todas' || !(o.p.key in EX) || EX[o.p.key].ci === 'x' || IDADE[EX[o.p.key].ci] <= IDADE[F.idade]));   // sem classificação ainda: continua visível
     vis = F.ordem === 'az' ? vis.sort((a, b) => a.p.name.localeCompare(b.p.name, 'pt'))
                            : vis.sort((a, b) => ((EX[b.p.key] || {}).data || '').localeCompare((EX[a.p.key] || {}).data || '') || a.i - b.i);
