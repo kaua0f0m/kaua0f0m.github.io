@@ -697,7 +697,7 @@
     function medir(){
       const alto = pista.clientWidth > 0 && pista.clientWidth < 700;
       const w = alto ? 600 : 960, h = alto ? 640 : 440;
-      if (w !== cv.width || h !== cv.height){ cv.width = W = w; cv.height = H = h; MAR = Math.round(H * .66); desenhar(); }
+      if (w !== cv.width || h !== cv.height){ cv.width = W = w; cv.height = H = h; MAR = Math.round(H * .5); desenhar(); }
     }
     let estado = 'oi', raf = 0, ultimo = 0, t = 0;
     let x = 0, y = 0, vy = 0, dir = 0, energia = 100, moedas = 0, coisas = [], prox = 0, dist = 0, piscar = 0;
@@ -718,13 +718,13 @@
         coisas.push({tipo, wx:prox, ok:false});
         // moedas: em cima (pulo) ou embaixo (mergulho), entre um obstáculo e outro
         const meio = prox + TIPOS[tipo].w / 2 + 150 + Math.random() * 60;
-        if (Math.random() < .7) coisas.push({tipo:'moeda', wx:meio, alto:Math.random() < .5 ? -130 : 90, ok:false});
+        if (Math.random() < .7) coisas.push({tipo:'moeda', wx:meio, alto:Math.random() < .5 ? -90 : 125, ok:false});
         prox += TIPOS[tipo].w + 300 + Math.random() * 180;
       }
     }
     // o mergulho é um pulo ao contrário: o pato desce com o mesmo impulso e a água empurra ele de volta
-    const pular = () => { if (estado === 'nadando' && y === 0 && !vy) vy = -660; };
-    const mergulhar = () => { if (estado === 'nadando' && y === 0 && !vy) vy = 560; };
+    const pular = () => { if (estado === 'nadando' && y === 0 && !vy) vy = -560; };
+    const mergulhar = () => { if (estado === 'nadando' && y === 0 && !vy) vy = 660; };
     function quadro(now){
       const dt = Math.min(.033, (now - ultimo) / 1000); ultimo = now; t += dt;
       vel = Math.min(VELMAX, VEL0 + t * 7); dist += vel * dt; energia -= 3.2 * dt; piscar = Math.max(0, piscar - dt);
@@ -732,8 +732,8 @@
       // pulo: a gravidade traz o pato de volta; mergulho: a água empurra ele para cima
       if (vy || y){
         const antes = y; const noAr = y < 0 || (y === 0 && vy < 0);
-        // no alto do pulo o pato flutua um instante antes de cair
-        vy += (noAr ? (Math.abs(vy) < 170 ? 380 : 1500) : -1500) * dt; y += vy * dt;
+        // no fundo do mergulho o pato fica um instante parado antes de a água empurrar ele de volta
+        vy += (noAr ? 1500 : (Math.abs(vy) < 170 ? -380 : -1500)) * dt; y += vy * dt;
         if ((antes < 0 && y >= 0) || (antes > 0 && y <= 0)){ y = 0; vy = 0; }   // voltou à superfície
       }
       gerar();
