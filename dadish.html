@@ -169,26 +169,29 @@
 <script>
 (() => {
   /* ===== lançamento: tudo junto; trocar para true quando sair (liga o botão de baixar) ===== */
-  const LANCADO = {d1:false, d2:false, d3:false, d4:false, d3d:false, daily:false, collection:false};
+  const LANCADO = {d1:true, d2:true, d3:true, d4:true, d3d:true, daily:true, collection:true};
 
   /* ===== os jogos (Steam Brasil, dez/2026; a Steam mostra "6" em alguns, faixa que a ClassInd não tem) ===== */
   const JOGOS = {
     d1:{nome:'Dadish', logo:'logo-d1.png', ano:'2021', app:'1522950', depot:'1522951', manifest:'6830104636544287851', build:'6506697', ci:'L', repo:'dadish-ptbr',
       estado:'Tradução pronta, falta o teste dentro do jogo.',
       traduzido:['<b>Todas as conversas</b> com os filhotes e com os chefes.', '<b>Menus, seleção de fases e créditos.</b>']},
-    d2:{nome:'Dadish 2', logo:'logo-d2.png', ano:'2021', app:'1525320', depot:'1525321', manifest:'8256917003029504723', build:'6506247', ci:'L', repo:'dadish-2-ptbr',
+    d2:{nome:'Dadish 2', logo:'logo-d2.png', ano:'2021', app:'1525320', depot:'1525321', manifest:'8256917003029504723', build:'6506247', ci:'L', repo:'dadish-ptbr',
       estado:'Tradução pronta, falta o teste dentro do jogo.',
       traduzido:['<b>Todas as conversas</b>, inclusive as dos chefes.', '<b>Menus, seleção de fases e créditos.</b>', 'Os botões desenhados (Continuar, Ir, Vibrar, Fim).']},
-    d3:{nome:'Dadish 3', logo:'logo-d3.png', ano:'2022', app:'1969830', depot:'1969831', manifest:'6685674234074485093', build:'8990480', ci:'10', repo:'dadish-3-ptbr',
+    d3:{nome:'Dadish 3', logo:'logo-d3.png', ano:'2022', app:'1969830', depot:'1969831', manifest:'6685674234074485093', build:'8990480', ci:'10', repo:'dadish-ptbr',
       estado:'Tradução pronta, falta o teste dentro do jogo.',
       traduzido:['<b>Todas as conversas e a interface.</b>', 'As placas do tutorial e os botões desenhados (Espaço, Ou, Restaurar Compras).']},
-    d4:{nome:'Dadish 4', logo:'logo-d4.png', ano:'2025', app:'4184320', depot:'4184321', manifest:'3366613899878822507', build:'21250223', ci:'6', repo:'dadish-4-ptbr',
-      estado:'Em tradução.', traduzido:[]},
-    d3d:{nome:'Dadish 3D', logo:'logo-d3d.webp', ano:'2024', app:'2888870', depot:'2888871', manifest:'8798075660612613222', build:'14139760', ci:'6', repo:'dadish-3d-ptbr',
-      estado:'A tradução ainda não começou.', traduzido:[]},
-    daily:{nome:'Daily Dadish', logo:'logo-daily.png', ano:'2023', app:'2274700', depot:'2274701', manifest:'4352710090740215184', build:'10761996', ci:'10', repo:'daily-dadish-ptbr',
-      estado:'Em tradução.', traduzido:[]},
-    collection:{nome:'Dadish Collection', logo:'logo-collection.png', ano:'2024', app:'3112100', depot:'3112101', manifest:'7109279804138562634', build:'15047387', ci:'6', repo:'dadish-collection-ptbr',
+    d4:{nome:'Dadish 4', logo:'logo-d4.png', ano:'2025', app:'4184320', depot:'4184321', manifest:'3366613899878822507', build:'21250223', ci:'6', repo:'dadish-ptbr',
+      estado:'Tradução pronta, falta o teste dentro do jogo.',
+      traduzido:['<b>Todas as conversas</b> (os novos do 4 e as de Dadish 1, 2 e 3 reaproveitadas) e a interface.', 'Botões desenhados (Modo Papanete, Modo Galinha, Espaço, Ou, Fim) e o cartão "Tedioso Corporation".']},
+    d3d:{nome:'Dadish 3D', logo:'logo-d3d.webp', ano:'2024', app:'2888870', depot:'2888871', manifest:'8798075660612613222', build:'14139760', ci:'6', repo:'dadish-ptbr',
+      estado:'Tradução pronta, falta o teste dentro do jogo.',
+      traduzido:['<b>Todas as conversas, menus, mundos, fases e créditos.</b>', 'Menu de pausa, as placas do tutorial (Andar, Olhar, Espaço) e as fontes com acentos.']},
+    daily:{nome:'Daily Dadish', logo:'logo-daily.png', ano:'2023', app:'2274700', depot:'2274701', manifest:'4352710090740215184', build:'10761996', ci:'10', repo:'dadish-ptbr',
+      estado:'Tradução pronta, falta o teste dentro do jogo.',
+      traduzido:['<b>Os 366 diálogos diários</b>, os nomes das fases, o tutorial e os menus.', 'Calendário (meses e dias), os títulos grandes ("Mandou bem!", "Ajustes") e os botões desenhados.']},
+    collection:{nome:'Dadish Collection', logo:'logo-collection.png', ano:'2024', app:'3112100', depot:'3112101', manifest:'7109279804138562634', build:'15047387', ci:'6', repo:'dadish-ptbr',
       estado:'Tradução pronta, falta o teste dentro do jogo.',
       traduzido:['Os remakes do Dadish 1, 2 e 3 usam <b>as mesmas falas</b> das traduções de cada jogo.', 'O que é só da coletânea (seleção de jogos e menus) foi traduzido à parte.']},
   };
