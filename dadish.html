@@ -36,9 +36,13 @@
   body[data-jogo="collection"]{--veu:205,215,240; --bg:url("dadish/fundo-collection.png") left top/930px 340px repeat-x, #dce8f6; --rosa:#c2407a; --chao:url("dadish/chao-collection.png")}
   /* o chão e o Papanete ficam no fim da página: só aparecem quando você rola até o fundo */
   .chao{position:absolute; left:0; right:0; bottom:0; height:80px; z-index:-1; pointer-events:none; background:var(--chao) 0 0/64px 192px repeat-x; image-rendering:pixelated}
-  .papa{position:absolute; left:0; bottom:var(--pe, 76px); width:76px; height:84px; z-index:-1; pointer-events:none; animation:anda 16s linear infinite}
-  .papa i{display:block; width:100%; height:100%; background:var(--anda) 0 0/760px 84px; image-rendering:pixelated; animation:quadro .9s steps(10) infinite}   /* o pulinho já vem nos quadros do jogo */
-  @keyframes anda{0%{transform:translateX(-90px)} 49.99%{transform:translateX(100vw)} 50%{transform:translateX(100vw) scaleX(-1)} 100%{transform:translateX(-90px) scaleX(-1)}}
+  .papa{position:absolute; left:0; bottom:var(--pe, 76px); width:76px; height:84px; z-index:-1; pointer-events:none; animation:anda 8s linear infinite alternate}
+  .papa b{display:block; width:100%; height:100%}
+  .papa.volta b{transform:scaleX(-1)}
+  .papa i{display:block; width:100%; height:100%; background:var(--anda) 0 0/760px 84px; image-rendering:pixelated; animation:quadro .9s steps(10) infinite}
+  .papa.pula i{animation:quadro .9s steps(10) infinite, pulo .9s infinite}   /* umas travessias andando (só o pulinho dos quadros), outras pulando alto */
+  @keyframes anda{from{transform:translateX(-90px)} to{transform:translateX(100vw)}}
+  @keyframes pulo{0%, 20%{transform:none} 50%{transform:translateY(-46px); animation-timing-function:ease-in} 85%, 100%{transform:none}}
   @keyframes quadro{to{background-position:-760px 0}}
   .ceu{position:fixed; left:0; right:0; top:0; height:60vh; overflow:hidden; pointer-events:none; z-index:-2}
   .ceu i{position:absolute; width:96px; height:42px; background:url("dadish/nuvem.png") 0 0/100% 100%; image-rendering:pixelated; opacity:.75; animation:nuvem linear infinite}
@@ -128,7 +132,7 @@
 <body>
 <div class="fundo" aria-hidden="true"></div>
 <div class="chao" aria-hidden="true"></div>
-<div class="papa" aria-hidden="true"><i></i></div>
+<div class="papa" aria-hidden="true"><b><i></i></b></div>
 <div class="ceu" aria-hidden="true"><i style="top:40px; animation-duration:90s; animation-delay:-20s"></i><i style="top:130px; animation-duration:120s; animation-delay:-70s"></i><i style="top:230px; animation-duration:100s; animation-delay:-40s"></i><i style="top:330px; animation-duration:140s; animation-delay:-110s"></i></div>
 
 <header class="topo">
@@ -219,6 +223,11 @@
   }
   addEventListener('hashchange', () => { const h = location.hash.slice(1); if (IDS.includes(h)){ atual = h; monta(); } });
   monta();
+
+  // a cada travessia ele vira; o padrão andando → pulando ← pulando → andando ← mistura os dois nos dois sentidos
+  const papa = document.querySelector('.papa'); let volta = 0;
+  papa.addEventListener('animationiteration', e => { if (e.target !== papa) return; volta++;
+    papa.classList.toggle('volta', volta % 2 === 1); papa.classList.toggle('pula', volta % 4 === 1 || volta % 4 === 2); });
 
 })();
 </script>
