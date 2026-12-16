@@ -23,13 +23,21 @@
   code{padding:0 4px} pre{padding:8px 10px; margin-top:8px; overflow-x:auto}
   [hidden]{display:none !important}
 
-  /* fundo: a floresta do Dadish 1 (o bloco se repete sem emenda) sob o céu, nuvens, o chão da praia e o Papanete pulando */
+  /* fundo: um cenário de cada jogo, trocado junto com o jogo escolhido na fita (body[data-jogo]), sob um véu claro
+     para o texto ler bem; no fim da página, o chão da praia e o Papanete pulando (no 4, o Dadish Jr) */
   .fundo{position:fixed; inset:0; z-index:-3; pointer-events:none; image-rendering:pixelated;
-         background:linear-gradient(180deg, #7ecef4 0, rgba(126,206,244,.9) 18%, rgba(126,206,244,.3) 55%, rgba(126,206,244,.15) 100%), url("dadish/floresta.png") 0 0/552px 552px repeat}
+         background:linear-gradient(180deg, rgb(var(--veu)) 0, rgba(var(--veu),.85) 18%, rgba(var(--veu),.3) 55%, rgba(var(--veu),.12) 100%), var(--bg)}
+  body{--veu:126,206,244; --bg:url("dadish/fundo-d1.png") 0 0/552px 552px repeat; --anda:url("dadish/dadish-anda.png")}
+  body[data-jogo="d2"]{--veu:150,180,236; --bg:url("dadish/fundo-d2.png") 0 0/468px 464px repeat; --rosa:#3558b0}
+  body[data-jogo="d3"]{--veu:160,238,200; --bg:url("dadish/fundo-d3.png") 0 0/904px 626px repeat; --rosa:#178a52}
+  body[data-jogo="d4"]{--veu:190,228,248; --bg:url("dadish/fundo-d4.png") left bottom/760px 520px repeat-x, #aadcf5; --rosa:#7b4fe0; --anda:url("dadish/jr-anda.png")}
+  body[data-jogo="d3d"]{--veu:185,222,228; --bg:url("dadish/fundo-d3d.png") left bottom/754px 950px repeat-x, #97cdd6; --rosa:#1d8ea3}
+  body[data-jogo="daily"]{--veu:255,205,180; --bg:url("dadish/fundo-daily.png") 0 0/552px 552px repeat; --rosa:#d6532e}
+  body[data-jogo="collection"]{--veu:205,215,240; --bg:url("dadish/fundo-collection.png") left top/930px 340px repeat-x, #dce8f6; --rosa:#c2407a}
   /* o chão e o Papanete ficam no fim da página: só aparecem quando você rola até o fundo */
   .chao{position:absolute; left:0; right:0; bottom:0; height:80px; z-index:-1; pointer-events:none; background:url("dadish/chao.png") 0 0/64px 192px repeat-x; image-rendering:pixelated}
   .papa{position:absolute; left:0; bottom:76px; width:76px; height:84px; z-index:-1; pointer-events:none; animation:anda 16s linear infinite}
-  .papa i{display:block; width:100%; height:100%; background:url("dadish/dadish-anda.png") 0 0/760px 84px; image-rendering:pixelated; animation:quadro .9s steps(10) infinite, pulo .9s infinite}
+  .papa i{display:block; width:100%; height:100%; background:var(--anda) 0 0/760px 84px; image-rendering:pixelated; animation:quadro .9s steps(10) infinite, pulo .9s infinite}
   @keyframes anda{0%{transform:translateX(-90px)} 49.99%{transform:translateX(100vw)} 50%{transform:translateX(100vw) scaleX(-1)} 100%{transform:translateX(-90px) scaleX(-1)}}
   @keyframes quadro{to{background-position:-760px 0}}
   @keyframes pulo{0%, 20%{transform:none} 50%{transform:translateY(-46px); animation-timing-function:ease-in} 85%, 100%{transform:none}}
@@ -57,7 +65,7 @@
   .caixa{background:#fff; border:4px solid var(--tinta); box-shadow:0 8px 0 rgba(33,28,43,.3)}
   .rebite{border:14px solid transparent; border-image:url("dadish/painel.png") 14 fill / 14px stretch; image-rendering:pixelated; color:#fff}
 
-  .botao{display:inline-flex; align-items:center; gap:8px; font:inherit; color:#fff; background:var(--rosa); border:3px solid var(--tinta); box-shadow:inset 0 -5px 0 #c8344f; padding:2px 16px 7px; cursor:pointer; text-decoration:none}
+  .botao{display:inline-flex; align-items:center; gap:8px; font:inherit; color:#fff; background:var(--rosa); border:3px solid var(--tinta); box-shadow:inset 0 -5px 0 rgba(0,0,0,.22); padding:2px 16px 7px; cursor:pointer; text-decoration:none}
   .botao[aria-disabled="true"]{background:#cfc6b8; color:#6a6175; box-shadow:inset 0 -5px 0 #b3a998; cursor:default}
   .est{color:var(--muted); font-size:18.75px}
   .est.ok{color:var(--verde)}
@@ -145,7 +153,7 @@
     <ul class="creditos">
       <li><span>Criação</span>kaua0f0m</li>
       <li><span>Tradução</span>Claude Code (Anthropic)</li>
-      <li><span>Jogos originais</span>Thomas K. Young. Fontes, logos, personagens e painéis desta página vêm dos jogos; o logo do Dadish 3D, da Steam.</li>
+      <li><span>Jogos originais</span>Thomas K. Young. Fontes, logos, cenários, personagens e painéis desta página vêm dos jogos; o logo do Dadish 3D, da Steam.</li>
     </ul>
   </section>
 </div>
@@ -205,6 +213,7 @@
   const box = document.getElementById('escolha');
   let atual = IDS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'd1';
   function monta(){
+    document.body.dataset.jogo = atual;   // troca o fundo, a cor e quem anda no chão
     box.innerHTML = `<div class="fita">${IDS.map(id => `<a href="#${id}" data-id="${id}" aria-current="${id === atual}"><img src="dadish/${JOGOS[id].logo}" alt="${JOGOS[id].nome}"><span class="est${LANCADO[id] ? ' ok' : ''}">${estTxt(id)}</span></a>`).join('')}</div>
       <div class="ficha caixa" aria-live="polite">${ficha(atual)}</div>`;
     document.title = (IDS.includes(location.hash.slice(1)) ? JOGOS[atual].nome : 'Dadish') + ' — Kauã';
