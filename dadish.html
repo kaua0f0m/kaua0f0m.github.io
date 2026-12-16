@@ -227,7 +227,10 @@
   // a cada travessia ele vira; o padrão andando → pulando ← pulando → andando ← mistura os dois nos dois sentidos
   const papa = document.querySelector('.papa'); let volta = 0;
   papa.addEventListener('animationiteration', e => { if (e.target !== papa) return; volta++;
-    papa.classList.toggle('volta', volta % 2 === 1); papa.classList.toggle('pula', volta % 4 === 1 || volta % 4 === 2); });
+    papa.classList.toggle('volta', volta % 2 === 1); papa.classList.toggle('pula', volta % 4 === 1 || volta % 4 === 2);
+    // o salto entra no meio da animação dos quadros: acerta o relógio dele com o dos quadros, senão o salto sai fora do passo
+    const an = papa.querySelector('i').getAnimations(), q = an.find(x => x.animationName === 'quadro'), pl = an.find(x => x.animationName === 'pulo');
+    if (q && pl) pl.currentTime = q.currentTime; });
 
 })();
 </script>
