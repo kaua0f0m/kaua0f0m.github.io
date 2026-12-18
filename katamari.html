@@ -6,12 +6,12 @@
 <title>Katamari — Kauã</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   /* A série Katamari numa página só. Cada jogo mantém o tema dele, trocado pela fita de logos (body[data-jogo]):
      REROLL: céu, nuvens, arco-íris e as fontes do jogo (Rocko e King Talk).
      We Love Katamari: papel com bolinhas do logo, a Seurat da interface, a Humming dos balões dos fãs e a moldura do Rei.
-     Once Upon a KATAMARI: só o logo, em breve.
+     Once Upon a KATAMARI: gramado claro com as cores das letras do logo e a Fredoka, de formas redondas como as do logo.
      No topo, o logo da série: o do Rolling LIVE sem o "Rolling LIVE". */
   @font-face{font-family:"King Talk"; src:url("katamari/KingTalk.otf") format("opentype"); font-display:swap}
   @font-face{font-family:"Rocko"; src:url("katamari/Rocko.ttf") format("truetype"); font-weight:400; font-display:swap}
@@ -24,7 +24,7 @@
   a{color:inherit; text-decoration:none}
   [hidden]{display:none!important}
   /* cada jogo só aparece com o seu tema */
-  body:not([data-jogo="reroll"]) .so-reroll, body:not([data-jogo="wlk"]) .so-wlk{display:none!important}
+  body:not([data-jogo="reroll"]) .so-reroll, body:not([data-jogo="wlk"]) .so-wlk, body:not([data-jogo="once"]) .so-once{display:none!important}
 
   /* ===== tema do REROLL ===== */
   body[data-jogo="reroll"]{ --blue:#0f75bb; --yellow:#ffd400; --red:#ee2a24; --orange:#ffa629; --green:#39b54a; --purple:#7b3f98; --navy:#1a2a63; --cream:#fff9e6; --muted:#56649a; --soft:#2c3a74;
@@ -36,10 +36,15 @@
   body[data-jogo="wlk"]{ --ceu:#8fd3f4; --grama:#8bd450; --rosa:#f06fa8; --roxo:#9b6ad8; --ouro:#ffd23f; --azul:#3aa0e8; --tinta:#33224a; --muted:#6e5f86; --papel:#fffaf2; --line:rgba(51,34,74,.12);
     color:var(--tinta); font-family:"Seurat",system-ui,sans-serif; font-size:17px; line-height:1.55; background:var(--papel)}
   body[data-jogo="wlk"] .mono{font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.04em; text-transform:uppercase}
+  /* ===== tema do Once Upon a KATAMARI ===== */
+  body[data-jogo="once"]{ --verde:#00793d; --grama:#9acd32; --laranja:#f5a300; --vermelho:#ee3d0f; --rosa:#f2647f; --azul:#22a8e6; --teal:#00b09b; --roxo:#a14a9d; --tinta:#173a29; --muted:#55705f; --papel:#f6fbef; --line:rgba(23,58,41,.13);
+    color:var(--tinta); font-family:"Fredoka",system-ui,sans-serif; font-size:17px; line-height:1.55; background:var(--papel)}
+  body[data-jogo="once"] .mono{font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.04em; text-transform:uppercase}
 
   /* ---------- topo ---------- */
   header{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:16px 48px; position:fixed; inset:0 0 auto; z-index:20; transition:background .3s}
   body[data-jogo="reroll"] header{background:var(--cream); border-bottom:5px solid transparent; border-image:var(--arco) 1}
+  body[data-jogo="once"] header.solido{background:rgba(246,251,239,.9); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); box-shadow:0 1px 0 var(--line)}
   body[data-jogo="wlk"] header.solido{background:rgba(255,250,242,.9); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); box-shadow:0 1px 0 var(--line)}
   .voltar{display:flex; gap:10px; align-items:center}
   .voltar span{color:var(--muted); transition:transform .2s}
@@ -48,7 +53,7 @@
   header nav{display:flex; gap:24px}
   header nav a{color:var(--muted); transition:color .2s}
   body[data-jogo="reroll"] header nav a:hover{color:var(--red)}
-  body[data-jogo="wlk"] header nav a:hover{color:var(--tinta)}
+  body[data-jogo="wlk"] header nav a:hover, body[data-jogo="once"] header nav a:hover{color:var(--tinta)}
 
   /* ---------- a fita da série: um logo por jogo, o escolhido fica marcado ---------- */
   .serie{position:relative; z-index:3; max-width:1180px; margin:0 auto; padding:96px 48px 26px}
@@ -61,16 +66,16 @@
   .fita .t-reroll span{background:#1a2a63}
   .fita .t-wlk{background:#fff}
   .fita .t-wlk span{background:#f06fa8}
-  .fita .t-once{background:rgba(255,255,255,.85)}
-  .fita .t-once img{opacity:.85}
-  .fita .t-once span{background:#4a9a2f}
+  .fita .t-once{background:#fff}
+  .fita .t-once span{background:#00793d}
   .fita a:hover{transform:translateY(-3px)}
   .fita a[aria-current="false"] img{opacity:.78}
   body[data-jogo="reroll"] .fita a[aria-current="true"]{border-color:#1a2a63; box-shadow:0 7px 0 #1a2a63}
   body[data-jogo="reroll"] .fita a[aria-current="false"]{box-shadow:0 5px 0 rgba(26,42,99,.25)}
   body[data-jogo="wlk"] .fita a[aria-current="true"]{border-color:#33224a; box-shadow:7px 7px 0 #9b6ad8}
   body[data-jogo="wlk"] .fita > *{box-shadow:0 10px 26px -18px rgba(51,34,74,.5)}
-  body[data-jogo="wlk"] .fita .t-once{background:#fff}
+  body[data-jogo="once"] .fita a[aria-current="true"]{border-color:#173a29; box-shadow:7px 7px 0 #9acd32}
+  body[data-jogo="once"] .fita > *{box-shadow:0 10px 26px -18px rgba(23,58,41,.5)}
 
   /* =====================================================================
      Katamari Damacy REROLL
@@ -233,12 +238,48 @@
   .j-wlk .credits li:last-child{border-bottom:0}
   .j-wlk .credits span{color:var(--muted)}
 
+  /* =====================================================================
+     Once Upon a KATAMARI
+     ===================================================================== */
+  .j-once code{font-family:"JetBrains Mono"; font-size:13px; background:rgba(23,58,41,.07); padding:1px 6px; border-radius:6px; word-break:break-word}
+  .j-once a{text-decoration:underline}
+  .j-once .capa{position:relative; padding:110px 0 70px; overflow:hidden;
+    background:radial-gradient(circle at 12% 30%, rgba(245,163,0,.22) 0 90px, transparent 91px), radial-gradient(circle at 88% 20%, rgba(34,168,230,.2) 0 120px, transparent 121px), radial-gradient(circle at 80% 85%, rgba(242,100,127,.2) 0 80px, transparent 81px), radial-gradient(circle at 20% 90%, rgba(0,176,155,.18) 0 100px, transparent 101px), linear-gradient(180deg,#d9f0b8,var(--papel))}
+  .j-once .capa .dentro{width:min(1180px,100%); margin:0 auto; padding:0 44px}
+  .j-once .placa{width:min(520px,92%); padding:22px 28px 24px; background:rgba(255,255,255,.9); border-radius:34px; box-shadow:0 18px 40px -18px rgba(23,58,41,.45)}
+  .j-once .placa .logo{display:block; width:100%; height:auto}
+  .j-once .kicker{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px; color:var(--muted)}
+  .j-once .ia-tag{border:1px dashed currentColor; border-radius:5px; padding:0 6px}
+  .j-once h1{font:700 clamp(34px,4vw,50px)/1.05 "Fredoka"; margin:20px 0 10px}
+  .j-once h1 span:nth-child(7n+1){color:var(--vermelho)} .j-once h1 span:nth-child(7n+2){color:var(--laranja)} .j-once h1 span:nth-child(7n+3){color:var(--grama)} .j-once h1 span:nth-child(7n+4){color:var(--rosa)} .j-once h1 span:nth-child(7n+5){color:var(--azul)} .j-once h1 span:nth-child(7n+6){color:var(--teal)} .j-once h1 span:nth-child(7n){color:var(--roxo)}
+  .j-once .lead{max-width:640px; color:#2f5240}
+  .j-once .wrap{max-width:1180px; margin:0 auto; padding:0 44px}
+  .j-once h2{font:700 30px/1.1 "Fredoka"; margin-bottom:16px; color:var(--verde)}
+  .j-once .caixas{display:grid; grid-template-columns:1fr 1fr; gap:22px; scroll-margin-top:90px}
+  .j-once .caixa{background:#fff; border-radius:30px; padding:28px; box-shadow:0 18px 40px -26px rgba(23,58,41,.4); border:3px solid var(--line)}
+  .j-once .caixa.status{border-color:var(--grama); background:linear-gradient(180deg,#fff,#f3fae6)}
+  .j-once .btn-baixar{display:inline-flex; align-items:center; gap:10px; margin:4px 0 12px; font:700 19px "Fredoka"; color:#fff; background:var(--verde); border-radius:999px; padding:12px 26px; text-decoration:none; box-shadow:0 4px 0 #004f27; transition:transform .15s}
+  .j-once .btn-baixar:hover{transform:translateY(-2px)}
+  .j-once .passos{margin:6px 0 12px 22px} .j-once .passos li{margin:6px 0}
+  .j-once .lista{list-style:none}
+  .j-once .lista li{position:relative; padding:10px 0 10px 34px; border-bottom:2px dotted var(--line)}
+  .j-once .lista li:last-child{border-bottom:0}
+  .j-once .lista li::before{content:""; position:absolute; left:2px; top:13px; width:20px; height:20px; border-radius:50%;
+    background:conic-gradient(var(--vermelho) 0 16%, var(--laranja) 0 33%, var(--grama) 0 50%, var(--rosa) 0 66%, var(--azul) 0 83%, var(--teal) 0)}
+  .j-once .txt-p + .txt-p{margin-top:10px}
+  .j-once .credits{list-style:none; margin-top:8px}
+  .j-once .credits li{display:grid; grid-template-columns:150px 1fr; gap:12px; padding:8px 0; border-bottom:2px dotted var(--line)}
+  .j-once .credits li:last-child{border-bottom:0}
+  .j-once .credits span{color:var(--muted)}
+
   /* ---------- rodapé ---------- */
   footer{margin-top:110px; padding:30px 48px 34px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
   body[data-jogo="reroll"] footer{background:var(--navy); color:var(--cream); border-top:10px solid transparent; border-image:var(--arco) 1}
   body[data-jogo="reroll"] footer a:hover{color:var(--yellow)}
   body[data-jogo="wlk"] footer{color:var(--muted); border-top:1px solid var(--line)}
   body[data-jogo="wlk"] footer a:hover{color:var(--tinta)}
+  body[data-jogo="once"] footer{color:var(--muted); border-top:1px solid var(--line)}
+  body[data-jogo="once"] footer a:hover{color:var(--tinta)}
 
   @media (max-width:980px){
     header{padding:12px 14px} header nav{gap:12px; font-size:11px}
@@ -251,6 +292,14 @@
     .fita .lg{display:none}
     body[data-jogo="reroll"] .fita a[aria-current="true"]{box-shadow:0 5px 0 #1a2a63}
     body[data-jogo="wlk"] .fita a[aria-current="true"]{box-shadow:4px 4px 0 #9b6ad8}
+    body[data-jogo="once"] .fita a[aria-current="true"]{box-shadow:4px 4px 0 #9acd32}
+    .j-once .capa{padding:84px 0 40px}
+    .j-once .capa .dentro{padding:0 16px}
+    .j-once .placa{padding:16px 18px 18px; width:100%}
+    .j-once .wrap{padding:0 16px}
+    .j-once .caixas{grid-template-columns:minmax(0,1fr)}
+    .j-once .caixa{padding:22px 18px}
+    .j-once .credits li{grid-template-columns:1fr; gap:0}
 
     .j-reroll .hero{height:clamp(200px,52vw,320px)}
     .j-reroll .folha{margin-top:-44px; border-radius:36px 36px 0 0}
@@ -296,6 +345,7 @@
   <a class="voltar marca-kaua" href="index.html#projetos"><span>←</span> kauã<i>.</i></a>
   <nav class="mono so-reroll"><a href="#baixar">Baixar</a><a href="#traducao">Tradução</a><a href="https://github.com/kaua0f0m/katamari-mods" target="_blank" rel="noopener">GitHub</a></nav>
   <nav class="mono so-wlk"><a href="#instalar">Instalar</a><a href="#fas">Fãs</a><a href="https://github.com/kaua0f0m/we-love-katamari-ptbr" target="_blank" rel="noopener">GitHub</a></nav>
+  <nav class="mono so-once"><a href="#instalar-once">Instalar</a><a href="https://github.com/kaua0f0m/once-upon-a-katamari-ptbr" target="_blank" rel="noopener">GitHub</a></nav>
 </header>
 
 <div class="j-reroll so-reroll" aria-hidden="true"><div class="nuvens">
@@ -311,7 +361,7 @@
   <nav class="fita" aria-label="Jogos da série Katamari">
     <a class="t-reroll" href="#reroll" data-id="reroll"><img src="katamari/logo.png" alt="Katamari Damacy REROLL" width="640" height="217"><span><i class="lg">tradução </i>disponível</span></a>
     <a class="t-wlk" href="#wlk" data-id="wlk"><img src="we-love-katamari/logo.webp" alt="We Love Katamari REROLL+ Royal Reverie" width="524" height="354"><span><i class="lg">tradução </i>disponível</span></a>
-    <a class="t-once" href="once-upon-a-katamari.html"><img src="once-upon-a-katamari/logo.webp" alt="Once Upon a KATAMARI" width="640" height="234"><span><i class="lg">tradução </i>disponível</span></a>
+    <a class="t-once" href="#once" data-id="once"><img src="once-upon-a-katamari/logo.webp" alt="Once Upon a KATAMARI" width="640" height="234"><span><i class="lg">tradução </i>disponível</span></a>
   </nav>
 </section>
 
@@ -474,15 +524,62 @@
 </main>
 </div>
 
+<!-- ======================= Once Upon a KATAMARI ======================= -->
+<div class="j-once so-once" data-de="once">
+<section class="capa">
+  <div class="dentro">
+    <div class="placa">
+      <p class="kicker mono"><span class="ia-tag">feita com Claude Code</span></p>
+      <img class="logo" src="once-upon-a-katamari/logo.webp" alt="Once Upon a KATAMARI">
+    </div>
+    <h1 aria-label="em português!"><span>e</span><span>m</span> <span>p</span><span>o</span><span>r</span><span>t</span><span>u</span><span>g</span><span>u</span><span>ê</span><span>s</span><span>!</span></h1>
+    <p class="lead">O katamari rola pelo passado e pelo presente. A tradução cobre as falas do Rei, os objetivos, os nomes e as descrições dos objetos, num total de 14.173 textos.</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="caixas" id="instalar-once">
+    <div class="caixa status">
+      <h2>Instalar a tradução <em style="font-size:.6em">v1.0</em></h2>
+      <a class="btn-baixar" href="https://github.com/kaua0f0m/once-upon-a-katamari-ptbr/releases/latest" target="_blank" rel="noopener">Baixar a tradução</a>
+      <ol class="passos">
+        <li>Baixe o <code>.zip</code> da última versão e extraia.</li>
+        <li>Feche o jogo.</li>
+        <li>Clique com o botão direito em <code>Instalar.ps1</code> e escolha <b>Executar com o PowerShell</b>.</li>
+        <li>Abra o jogo pela Steam e escolha o idioma <b>English</b> nas opções. A tradução fica no lugar do inglês.</li>
+      </ol>
+      <p class="txt-p">Para desfazer, rode <code>Restaurar.ps1</code> ou use <i>Verificar integridade dos arquivos</i> na Steam. Você precisa do <a href="https://store.steampowered.com/app/1880620/" target="_blank" rel="noopener">jogo original na Steam</a>; o instalador não traz arquivos do jogo, só os textos traduzidos.</p>
+      <p class="txt-p">O instalador confere os arquivos do jogo e não altera nada se a versão for outra. Se ele não achar o jogo: <code>.\Instalar.ps1 -GameDir 'C:\caminho\do\jogo'</code>. <a href="https://github.com/kaua0f0m/once-upon-a-katamari-ptbr" target="_blank" rel="noopener">Código-fonte</a>.</p>
+    </div>
+    <div class="caixa">
+      <h2>O que está traduzido</h2>
+      <ul class="lista">
+        <li>As falas do Rei, os objetivos e os resultados das fases.</li>
+        <li>Nomes e descrições dos objetos.</li>
+        <li>Menus e textos da interface.</li>
+        <li>Títulos de músicas, álbuns e artistas ficam em inglês, como no jogo.</li>
+        <li>O menu de idioma ("Language", "English", "日本語"), texturas e vídeos continuam originais.</li>
+      </ul>
+      <h2 style="margin-top:26px">Créditos</h2>
+      <ul class="credits">
+        <li><span>Criação</span>kaua0f0m</li>
+        <li><span>Tradução</span>Claude Code (Anthropic)</li>
+        <li><span>Jogo original</span>Bandai Namco (o logo desta página vem do jogo)</li>
+      </ul>
+    </div>
+  </div>
+</main>
+</div>
+
 <footer class="mono">
-  <span>Traduções de fãs, sem fins lucrativos e sem vínculo com a Bandai Namco · feitas com IA (<span class="so-reroll">Codex</span><span class="so-wlk">Claude Code</span>)</span>
+  <span>Traduções de fãs, sem fins lucrativos e sem vínculo com a Bandai Namco · feitas com IA (<span class="so-reroll">Codex</span><span class="so-wlk">Claude Code</span><span class="so-once">Claude Code</span>)</span>
   <a href="index.html#projetos">voltar aos projetos</a>
 </footer>
 
 <script>
-/* ===== a série: #reroll e #wlk trocam o jogo e o tema; links antigos (#baixar, #traducao, #instalar, #fas) abrem o jogo certo ===== */
+/* ===== a série: #reroll, #wlk e #once trocam o jogo e o tema; links antigos (#baixar, #traducao, #instalar, #fas) abrem o jogo certo ===== */
 (() => {
-  const NOMES = {reroll:'Katamari Damacy REROLL', wlk:'We Love Katamari REROLL+ Royal Reverie'};
+  const NOMES = {reroll:'Katamari Damacy REROLL', wlk:'We Love Katamari REROLL+ Royal Reverie', once:'Once Upon a KATAMARI'};
   const topo = document.getElementById('topo');
   addEventListener('scroll', () => topo.classList.toggle('solido', scrollY > 40), {passive:true});
   function escolher(id, comNome){
