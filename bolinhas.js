@@ -76,6 +76,8 @@ const PROJETOS = [
       url:'goodbye-volcano-high.html' },
     { key:'dadish', name:'Dadish', ai:'Claude Code', desc:'Ele é pai, é rabanete e precisa achar os filhotes que fugiram', tags:['Python'], color:'#ef4f6e', shape:'rabanete', img:'dadish/rabanete.png',
       url:'dadish.html' },
+    { key:'golf', name:'Normal Golf Game', ai:'Gemini', desc:'Um jogo de golfe bem normal — com taxa de US$ 100.000 e um criador te vigiando', tags:['Python','C#'], color:'#44f680', shape:'golf',
+      url:'normal-golf-game.html' },
   ]},
   { title:'Standalone', items:[
     { key:'voxstage', name:'VoxStage', ai:'Codex', desc:'Karaokê local para Windows, Android e Google TV', tags:['JavaScript','app'], color:'#d4fb69', shape:'vx',
@@ -294,6 +296,15 @@ const SHAPES = {
     g.beginPath(); for (let i = 0; i < 40; i++){ const a = i/40*Math.PI*2 - Math.PI/2, r = i % 4 < 2 ? 1.02 : .8; g.lineTo(Math.cos(a)*r, Math.sin(a)*r); }
     g.closePath(); g.fill(); g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(0, 0, .34, 0, Math.PI*2); g.fill();
   }, n, .2),
+  golf: n => { // bandeira de buraco de golfe + bolinha
+    const base = fromDrawing(g => {
+      g.beginPath(); g.ellipse(0, .72, .85, .18, 0, 0, Math.PI*2); g.fill();
+      g.fillRect(-.18, -.92, .08, 1.64);
+      g.beginPath(); g.moveTo(-.1, -.9); g.lineTo(.78, -.55); g.lineTo(-.1, -.2); g.closePath(); g.fill();
+    }, Math.floor(n * .72), .12, '#44f680');
+    const ball = sphere(n - base.length, .22).map(p => ({x:p.x + .42, y:p.y + .54, z:p.z, c:'#ffffff'}));
+    return base.concat(ball);
+  },
   katamari: n => { // bola 3D com objetos grudados
     const core = sphere(Math.floor(n*.55), .72), out = [...core]; let left = n - core.length;
     while (left > 0){
@@ -507,7 +518,7 @@ const add = (id, name, sub, cat, color, make, opt = {}) => ITEMS.push({id, name,
 // projetos: cada linha da lista (sem os menus) vira uma forma
 const LEAVES = [];
 PROJETOS.forEach(g => g.items.forEach(p => (p.children && !p.serie ? p.children : [p]).forEach(c => LEAVES.push(c))));
-const SUBS = {jackbox:'ícone da Jackbox Games', phone:'celular com o 8', proibido:'placa de proibido música', picross:'picross com o rosto do SCOUT', katamari:'bola com tralhas', heart:'coração', clock:'relógio', bell:'sino', cloud:'nuvem', duck:'patinho', apple:'maçã do Kindergarten', orbita:'órbita do menu de afinidade do jogo', rabanete:'o Dadish, sprite do jogo', sign:'placa de seta', chat:'janela de bate-papo', vx:'logo VX com o pontinho', floppy:'disquete', gear:'engrenagem'};
+const SUBS = {jackbox:'ícone da Jackbox Games', phone:'celular com o 8', proibido:'placa de proibido música', picross:'picross com o rosto do SCOUT', katamari:'bola com tralhas', heart:'coração', clock:'relógio', bell:'sino', cloud:'nuvem', duck:'patinho', apple:'maçã do Kindergarten', orbita:'órbita do menu de afinidade do jogo', rabanete:'o Dadish, sprite do jogo', golf:'bandeira e bolinha de golfe', sign:'placa de seta', chat:'janela de bate-papo', vx:'logo VX com o pontinho', floppy:'disquete', gear:'engrenagem'};
 LEAVES.forEach(p => add('p-' + p.key, p.name, SUBS[p.art || p.shape] || '', 'proj', p.color,
   p.art ? n => pixelPoints(ART[p.art], n) : n => SHAPES[p.shape](n), {art:p.art, img:p.img, live:p.live && LIVE[p.live], front:!p.spin, spin:!!p.spin, fixo:!!p.fixo, project:p}));
 
