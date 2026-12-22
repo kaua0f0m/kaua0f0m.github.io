@@ -10,7 +10,7 @@
 <!-- só os caracteres das saudações em japonês e chinês -->
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@800&family=Noto+Sans+SC:wght@800&text=%E3%81%93%E3%82%93%E3%81%AB%E3%81%A1%E3%81%AF%E4%BD%A0%E5%A5%BD&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="bolinhas.css?v=20261202141349">
-<script src="festas.js?v=20261222d"></script>
+<script src="festas.js?v=20261222f"></script>
 <style>
   :root{ --bg:#000; --text:#f4f4f4; --muted:#6e6e6e; --line:#1d1d1d; }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -21,15 +21,25 @@
   a{color:inherit; text-decoration:none}
   [hidden]{display:none !important}
 
-  /* ---------- natal (festas.js liga de 1º a 30/12) ---------- */
-  .natal-so{display:none}
-  .natal .natal-so{display:inline}
-  .natal .logo{position:relative}
-  .natal .logo::before{content:""; position:absolute; left:-9px; top:-13px; width:26px; height:20px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cpath d='M4 24 C8 10 18 2 30 6 C34 8 36 14 35 19 L31 18 C30 13 26 11 22 12 C16 14 14 20 13 24Z' fill='%23e0262b'/%3E%3Crect x='1' y='21' width='24' height='7' rx='3.5' fill='%23fff'/%3E%3Ccircle cx='34' cy='21' r='4' fill='%23fff'/%3E%3C/svg%3E") no-repeat center/contain; transform:rotate(-14deg); pointer-events:none}
-  .natal h1 .w:last-child{background:linear-gradient(100deg, #f4f4f4 40%, #ff4b4b 60%, #3fd27a 80%); background-size:300% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:in 1s cubic-bezier(.2,.8,.2,1) forwards, natal-brilho 7s 1.4s ease-in-out infinite}
-  @keyframes natal-brilho{0%,100%{background-position:0 0} 50%{background-position:100% 0}}
-  .natal footer .festas{color:#ff4b4b}
-  .natal footer .festas b{color:#3fd27a; font-weight:500}
+  /* ---------- festas (festas.js põe .festa-natal, .festa-anonovo, .festa-halloween ou .festa-aniversario no <html>) ---------- */
+  .so{display:none}
+  .festa-natal .so-natal, .festa-anonovo .so-anonovo, .festa-halloween .so-halloween, .festa-aniversario .so-aniversario{display:inline}
+  [class*="festa-"] .logo{position:relative}
+  [class*="festa-"] .logo::before{content:""; position:absolute; left:-9px; top:-13px; width:26px; height:20px; background:var(--chapeu) no-repeat center/contain; transform:rotate(-14deg); pointer-events:none}
+  .festa-natal{--chapeu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cpath d='M4 24 C8 10 18 2 30 6 C34 8 36 14 35 19 L31 18 C30 13 26 11 22 12 C16 14 14 20 13 24Z' fill='%23e0262b'/%3E%3Crect x='1' y='21' width='24' height='7' rx='3.5' fill='%23fff'/%3E%3Ccircle cx='34' cy='21' r='4' fill='%23fff'/%3E%3C/svg%3E"); --f1:#ff4b4b; --f2:#3fd27a}
+  .festa-halloween{--chapeu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 30'%3E%3Cpath d='M6 25 L19 2 C21 6 24 9 30 10 C25 11 23 14 23 25Z' fill='%232a1240'/%3E%3Cpath d='M12 21 L26 21 L25 25 L12 25Z' fill='%23ff7a1a'/%3E%3Cellipse cx='19' cy='26' rx='18' ry='3.2' fill='%232a1240'/%3E%3C/svg%3E"); --f1:#ff7a1a; --f2:#a259ff}
+  .festa-aniversario{--chapeu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 32'%3E%3Cpath d='M6 30 L15 3 L24 30Z' fill='%23ff8ac2'/%3E%3Cpath d='M9.5 20 L20.5 20 L22 25 L8 25Z M12.7 11 L17.3 11 L18.6 15 L11.4 15Z' fill='%235ab0ff'/%3E%3Ccircle cx='15' cy='3.5' r='3.5' fill='%23ffd23f'/%3E%3C/svg%3E"); --f1:#ff8ac2; --f2:#5ab0ff}
+  .festa-anonovo{--chapeu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 28'%3E%3Crect x='9' y='2' width='18' height='20' rx='1.5' fill='%23111' stroke='%23ffd23f' stroke-width='1'/%3E%3Crect x='9' y='15' width='18' height='4' fill='%23ffd23f'/%3E%3Cellipse cx='18' cy='23' rx='16' ry='3' fill='%23111' stroke='%23ffd23f' stroke-width='1'/%3E%3Cpath d='M31 3 l1 2.5 2.5 1 -2.5 1 -1 2.5 -1 -2.5 -2.5 -1 2.5 -1z' fill='%23fff3c4'/%3E%3C/svg%3E"); --f1:#ffd23f; --f2:#fff3c4}
+  .festa-halloween .logo::before{left:-12px; top:-16px; width:30px; height:22px}
+  .festa-aniversario .logo::before{left:-6px; top:-17px; width:18px; height:20px; transform:rotate(-18deg)}
+  .festa-anonovo .logo::before{left:-8px; top:-15px; width:24px; height:19px; transform:rotate(-10deg)}
+  [class*="festa-"] h1 .w:last-child{background:linear-gradient(100deg, #f4f4f4 40%, var(--f1) 60%, var(--f2) 80%); background-size:300% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:in 1s cubic-bezier(.2,.8,.2,1) forwards, festa-brilho 7s 1.4s ease-in-out infinite}
+  @keyframes festa-brilho{0%,100%{background-position:0 0} 50%{background-position:100% 0}}
+  footer .festas{color:var(--f1)}
+  footer .festas b{color:var(--f2); font-weight:500}
+  .festa-halloween .novidade b{background:#ff7a1a}
+  .festa-aniversario .novidade b{background:#ff8ac2}
+  @media (prefers-reduced-motion: reduce){ [class*="festa-"] h1 .w:last-child{animation:in 1s forwards} }
 
   header{display:flex; justify-content:space-between; align-items:center; padding:28px 48px; position:fixed; top:0; left:0; right:0; z-index:10; background:linear-gradient(#000 40%, transparent)}
   .logo{font-weight:800; font-size:20px; letter-spacing:-.03em}
@@ -213,7 +223,10 @@
 
 <footer class="mono">
   <span>© 2026 Kauã</span>
-  <span class="festas natal-so">boas festas <b>✱</b> feliz ano-novo</span>
+  <span class="festas so so-natal">boas festas <b>✱</b> feliz natal</span>
+  <span class="festas so so-anonovo">feliz ano-novo <b>✱</b> boas entradas</span>
+  <span class="festas so so-halloween">doces ou travessuras? <b>✱</b> feliz dia das bruxas</span>
+  <span class="festas so so-aniversario">hoje é meu aniversário <b>✱</b> 26/11</span>
   <span id="clock">Brasil</span>
   <span class="soc"><a href="https://github.com/kaua0f0m" target="_blank" rel="noopener">GitHub</a></span>
 </footer>
