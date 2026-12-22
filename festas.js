@@ -1,15 +1,16 @@
 /* festas.js — temas de época da página inicial e das traduções legado.
-   natal: 1º a 30 de dezembro · anonovo: 31 de dezembro e 1º de janeiro · halloween: 25 a 31 de outubro.
+   natal: 1º a 30 de dezembro · anonovo: 31 de dezembro e 1º de janeiro · halloween: 25 a 31 de outubro
+   · aniversario: 26 de novembro, o aniversário do Kauã.
    Põe a classe "festa-<nome>" no <html> (e "natal" no Natal; o visual de cada página fica no CSS dela)
    e deixa window.Festa = {nome}, que o bolinhas.js usa para trocar a bola principal.
    No Natal ainda cai uma neve leve por cima de tudo, que não pega clique.
    <script src="festas.js" data-neve="pixel"> troca os flocos redondos por quadradinhos.
-   Para conferir fora da época: ?festa=natal, ?festa=anonovo, ?festa=halloween ou ?festa=nenhuma. */
+   Para conferir fora da época: ?festa=natal, ?festa=anonovo, ?festa=halloween, ?festa=aniversario ou ?festa=nenhuma. */
 (() => {
   const hoje = new Date(), m = hoje.getMonth(), d = hoje.getDate();
-  const teste = /[?&]festa=(natal|anonovo|halloween|nenhuma)/.exec(location.search);
+  const teste = /[?&]festa=(natal|anonovo|halloween|aniversario|nenhuma)/.exec(location.search);
   const nome = teste ? (teste[1] === 'nenhuma' ? null : teste[1])
-    : m === 11 && d <= 30 ? 'natal' : (m === 11 && d === 31) || (m === 0 && d === 1) ? 'anonovo' : m === 9 && d >= 25 ? 'halloween' : null;
+    : m === 11 && d <= 30 ? 'natal' : (m === 11 && d === 31) || (m === 0 && d === 1) ? 'anonovo' : m === 9 && d >= 25 ? 'halloween' : m === 10 && d === 26 ? 'aniversario' : null;
   window.Festa = {nome};
   if (!nome) return;
   document.documentElement.classList.add('festa-' + nome);

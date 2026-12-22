@@ -140,7 +140,24 @@ function abobora(n){
     out.push({x, y, z:cara ? z*.82 : z, c:cara ? '#ffe14d' : gomo < -.55 ? '#b8480a' : '#ff7a1a'}); }
   return out;
 }
+// bolo de aniversário: dois andares com cobertura escorrendo, velinhas listradas e as chamas
+function bolo(n){
+  const out = [], nVela = Math.round(n*.1), nChama = Math.round(n*.07), nCima = Math.round(n*.3), nBaixo = n - nVela - nChama - nCima;
+  const andar = (k, R, y0, y1, massa, cob) => { for (let i = 0; i < k; i++){ const t = rnd(0, Math.PI*2), lado = Math.random() < .72;
+    if (lado){ const y = rnd(y0, y1), pinga = y1 - y < .07 + Math.max(0, Math.sin(t*7))*.12;
+      out.push({x:Math.cos(t)*R, y, z:Math.sin(t)*R, c:pinga ? cob : massa}); }
+    else { const r = R*Math.sqrt(Math.random()); out.push({x:Math.cos(t)*r, y:y1, z:Math.sin(t)*r, c:cob}); } } };
+  andar(nBaixo, .82, -.8, -.3, '#ff8ac2', '#fff4f8');
+  andar(nCima, .56, -.3, .08, '#ffb3d6', '#fff4f8');
+  const V = 5, POS = [...Array(V)].map((_, k) => [Math.cos(k/V*Math.PI*2)*.3, Math.sin(k/V*Math.PI*2)*.3]);
+  for (let i = 0; i < nVela; i++){ const [cx, cz] = POS[i % V], t = rnd(0, Math.PI*2), y = rnd(.08, .4);
+    out.push({x:cx + Math.cos(t)*.035, y, z:cz + Math.sin(t)*.035, c:Math.floor((y + t*.02)*22) % 2 ? '#5ab0ff' : '#ffffff'}); }
+  for (let i = 0; i < nChama; i++){ const [cx, cz] = POS[i % V], h = Math.random(), r = Math.sin(h*Math.PI)*(1 - h*.5)*.05, t = rnd(0, Math.PI*2);
+    out.push({x:cx + Math.cos(t)*r, y:.44 + h*.17, z:cz + Math.sin(t)*r, c:h < .35 ? '#ff7a1a' : '#ffd84d'}); }
+  return out;
+}
 const FESTAS = {
+  aniversario:{name:'Aniversário do Kauã', sub:'26 de novembro', color:'#ff8ac2', make:bolo, front:false},
   natal:{name:'Feliz Natal', sub:'enfeite de árvore', color:'#e0262b', make:enfeite, front:false},
   halloween:{name:'Feliz Halloween', sub:'abóbora', color:'#ff7a1a', make:abobora, front:true},
   anonovo:{name:'Feliz ' + (new Date().getMonth() === 11 ? new Date().getFullYear() + 1 : new Date().getFullYear()) + '!', sub:'fogos', color:'#ffd23f', make:n => sphere(n), front:true, fogos:true},
