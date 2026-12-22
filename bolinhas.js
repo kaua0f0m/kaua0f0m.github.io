@@ -614,8 +614,8 @@ const ptsOf = it => { if (!ptsCache.has(it.id)) ptsCache.set(it.id, Promise.reso
 
 /* ---------- configurações (fixas desde que o Labs saiu; o que ficou salvo no navegador é ignorado) ---------- */
 // rotação padrão: saudação/forma, projeto, saudação/forma, projeto...
-const DEF = ['say-oi','p-jackbox','geo-cubo','p-unbeatable','geo-toro','p-katamari','geo-pirâmide','p-date','geo-hélice dupla','p-hush',
-             'geo-planeta','p-hunie2','p-niko','geo-estrela','p-emily','p-monster','p-murder','p-duck9','p-kindergarten','p-gvh','p-dadish','p-yooka','p-voxstage','geo-galáxia','p-legado'];
+// rotação: só os jogos (traduções & mods, na ordem da lista, e as traduções legado); jogo novo entra sozinho
+const DEF = [...PROJETOS[0].items.map(p => 'p-' + p.key), 'p-legado'].filter(id => byId[id]);
 const KEY = 'bolinhas-config-v2';
 const STYLES = {esferas:'Esferas', pixels:'Pixels', neon:'Neon'};
 const VIEWS = {bolinhas:'Bolinhas', monitor:'Monitor 8-bit'};

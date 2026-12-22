@@ -5,6 +5,7 @@
    e deixa window.Festa = {nome}, que o bolinhas.js usa para trocar a bola principal.
    No Natal ainda cai uma neve leve por cima de tudo, que não pega clique.
    <script src="festas.js" data-neve="pixel"> troca os flocos redondos por quadradinhos.
+   ?debug=1 mostra um painel para trocar de festa e simular a virada.
    Para conferir fora da época: ?festa=natal, ?festa=anonovo, ?festa=halloween, ?festa=aniversario ou ?festa=nenhuma. */
 (() => {
   const hoje = new Date(), m = hoje.getMonth(), d = hoje.getDate();
@@ -12,6 +13,24 @@
   const nome = teste ? (teste[1] === 'nenhuma' ? null : teste[1])
     : m === 11 && d <= 30 ? 'natal' : (m === 11 && d === 31) || (m === 0 && d === 1) ? 'anonovo' : m === 9 && d >= 25 ? 'halloween' : m === 10 && d === 26 ? 'aniversario' : null;
   window.Festa = {nome};
+
+  // ?debug=1: painel no canto para trocar de festa e simular a virada sem esperar a data
+  if (/[?&]debug=1/.test(location.search)){
+    const OP = [['', 'hoje'], ['nenhuma', 'sem festa'], ['natal', 'Natal'], ['anonovo', 'Ano-novo'], ['contagem', 'virada em 15 s'], ['halloween', 'Halloween'], ['aniversario', 'Aniversário']];
+    const atual = /[?&]contagem=/.test(location.search) ? 'contagem' : teste ? teste[1] : '';
+    const ir = v => { const q = new URLSearchParams({debug:'1'});
+      if (v === 'contagem'){ q.set('festa', 'anonovo'); q.set('contagem', '15'); } else if (v) q.set('festa', v);
+      location.href = location.pathname + '?' + q + location.hash; };
+    const montar = () => {
+      const el = document.createElement('div');
+      el.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:60;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100vw - 24px);padding:8px;background:rgba(10,10,10,.92);border:1px solid #333;border-radius:8px;font:500 11px/1 "JetBrains Mono",ui-monospace,monospace;color:#9a9a9a';
+      el.innerHTML = '<span style="align-self:center;margin-right:4px">festa' + (nome ? ': <b style="color:#ffd23f">' + nome + '</b>' : '') + '</span>' + OP.map(([v, t]) =>
+        `<button type="button" data-v="${v}" style="font:inherit;cursor:pointer;padding:6px 9px;border-radius:5px;border:1px solid ${v === atual ? '#ffd23f' : '#333'};background:${v === atual ? '#ffd23f' : '#111'};color:${v === atual ? '#000' : '#ddd'}">${t}</button>`).join('');
+      el.addEventListener('click', e => { const b = e.target.closest('button'); if (b) ir(b.dataset.v); });
+      document.body.appendChild(el);
+    };
+    document.body ? montar() : addEventListener('DOMContentLoaded', montar);
+  }
   if (!nome) return;
   document.documentElement.classList.add('festa-' + nome);
   if (nome !== 'natal') return;
