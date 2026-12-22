@@ -1,9 +1,8 @@
 /* =====================================================================
    bolinhas.js — as bolinhas do site num lugar só.
-   A página inicial (index.html) e o Labs (labs.html) leem tudo daqui:
-   os projetos, as formas, o motor das bolinhas, o monitor 8-bit e as
-   configurações que o visitante escolhe no Labs.
-   Mexeu aqui, as duas páginas mudam juntas.
+   A página inicial (index.html) lê tudo daqui: os projetos, as formas,
+   o motor das bolinhas e o monitor 8-bit (usado pelo Murder by Numbers).
+   O Labs, que deixava o visitante configurar isso, foi descontinuado.
    ===================================================================== */
 (() => {
 const N = 1500;
@@ -83,11 +82,9 @@ const PROJETOS = [
     { key:'voxstage', name:'VoxStage', ai:'Codex', desc:'Karaokê local para Windows, Android e Google TV', tags:['JavaScript','app'], color:'#d4fb69', shape:'vx',
       url:'voxstage.html' },
   ]},
-  { title:'Legado & labs', items:[
+  { title:'Legado', items:[
     { key:'legado', name:'Traduções legado', ai:'sem IA', desc:'Todas as traduções antigas reunidas em uma página', tags:['10 jogos'], color:'#9aa4b2', shape:'floppy',
       url:'legado.html' },
-    { key:'labs', name:'Configurações das bolinhas', desc:'Escolha quais formas aparecem aqui, a ordem, o estilo e o monitor 8-bit', tags:['Labs'], color:'#5ce1e6', shape:'gear',
-      url:'labs.html' },
   ]},
 ];
 
@@ -555,15 +552,16 @@ const byId = Object.fromEntries(ITEMS.map(i => [i.id, i]));
 const ptsCache = new Map();
 const ptsOf = it => { if (!ptsCache.has(it.id)) ptsCache.set(it.id, Promise.resolve(it.make(N))); return ptsCache.get(it.id); };
 
-/* ---------- configurações (escolhidas no Labs, valem para a inicial também) ---------- */
+/* ---------- configurações (fixas desde que o Labs saiu; o que ficou salvo no navegador é ignorado) ---------- */
 // rotação padrão: saudação/forma, projeto, saudação/forma, projeto...
 const DEF = ['say-oi','p-jackbox','geo-cubo','p-unbeatable','geo-toro','p-katamari','geo-pirâmide','p-date','geo-hélice dupla','p-hush',
-             'geo-planeta','p-hunie2','p-niko','geo-estrela','p-emily','p-monster','p-murder','p-duck9','p-kindergarten','p-gvh','p-dadish','p-voxstage','geo-galáxia','p-legado','p-labs'];
+             'geo-planeta','p-hunie2','p-niko','geo-estrela','p-emily','p-monster','p-murder','p-duck9','p-kindergarten','p-gvh','p-dadish','p-voxstage','geo-galáxia','p-legado'];
 const KEY = 'bolinhas-config-v2';
 const STYLES = {esferas:'Esferas', pixels:'Pixels', neon:'Neon'};
 const VIEWS = {bolinhas:'Bolinhas', monitor:'Monitor 8-bit'};
 const defaults = () => ({order:[...DEF, ...ITEMS.map(i => i.id).filter(id => !DEF.includes(id))], on:[...DEF], speed:3.4, style:'esferas', view:'bolinhas'});
 function loadConfig(){
+  return defaults();   // sem o Labs não há como mudar, então ninguém fica preso numa configuração antiga
   let c = null; try { c = JSON.parse(localStorage.getItem(KEY)); } catch(e){}
   const d = defaults();
   if (!c || !Array.isArray(c.order)) return d;
@@ -922,7 +920,7 @@ const PIX = {
     return b.outline(T.ol).done(); },
 };
 // qual desenho cada item usa no monitor (as saudações viram balões com o texto em fonte de pixel)
-const PIXOF = {'old-phone':'phone', 'p-katamari':'katamari', 'p-date':'heart', 'p-hush':'clock', 'p-hunie2':'bell', 'p-voxstage':'vx', 'p-niko':'cloud', 'p-monster':'sign', 'p-murder':'scout', 'p-duck9':'duck', 'p-legado':'floppy', 'p-labs':'gear',
+const PIXOF = {'old-phone':'phone', 'p-katamari':'katamari', 'p-date':'heart', 'p-hush':'clock', 'p-hunie2':'bell', 'p-voxstage':'vx', 'p-niko':'cloud', 'p-monster':'sign', 'p-murder':'scout', 'p-duck9':'duck', 'p-legado':'floppy',
   'old-cassette':'cassette', 'old-notes':'notes', 'old-shh':'shh', 'old-gem':'gem', 'old-mic':'mic',
   'geo-cubo':'cube', 'geo-toro':'torus', 'geo-pirâmide':'pyramid', 'geo-hélice dupla':'helix', 'geo-planeta':'planet', 'geo-estrela':'star', 'geo-galáxia':'galaxy',
   'new-esfera':'sphere', 'new-mobius':'mobius', 'new-onda':'wave', 'new-dado':'dice'};

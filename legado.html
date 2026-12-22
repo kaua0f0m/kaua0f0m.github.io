@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Traduções legado — Kauã</title>
+<script src="natal.js?v=20261222" data-neve="pixel"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
@@ -156,6 +157,26 @@
     footer{padding:18px 16px 24px}
   }
   @media (prefers-reduced-motion:reduce){ .screen{animation:none} .screen::before{animation:none} }
+
+  /* ---------- natal (natal.js liga de 1º/12 a 6/1) ---------- */
+  .natal .back{position:relative}
+  .natal .back::after{content:""; position:absolute; left:20px; top:-15px; width:24px; height:18px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 6' shape-rendering='crispEdges'%3E%3Crect x='4' y='0' width='1' height='1' fill='%23e0262b'/%3E%3Crect x='5' y='0' width='1' height='1' fill='%23e0262b'/%3E%3Crect x='6' y='0' width='1' height='1' fill='%23fff'/%3E%3Crect x='3' y='1' width='1' height='1' fill='%23e0262b'/%3E%3Crect x='4' y='1' width='1' height='1' fill='%23e0262b'/%3E%3Crect x='5' y='1' width='1' height='1' fill='%23e0262b'/%3E%3Crect x='6' y='1' width='1' height='1' fill='%23fff'/%3E%3Crect x='7' y='1' width='1' height='1' fill='%23fff'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%23e0262b'/%3E%3Crect x='3' y='2' width='1' height='1' fill='%23e0262b'/%3E%3Crect x='4' y='2' width='1' height='1' fill='%23e0262b'/%3E%3Crect x='5' y='2' width='1' height='1' fill='%23e0262b'/%3E%3Crect x='7' y='2' width='1' height='1' fill='%23fff'/%3E%3Crect x='1' y='3' width='1' height='1' fill='%23e0262b'/%3E%3Crect x='2' y='3' width='1' height='1' fill='%23e0262b'/%3E%3Crect x='3' y='3' width='1' height='1' fill='%23e0262b'/%3E%3Crect x='4' y='3' width='1' height='1' fill='%23e0262b'/%3E%3Crect x='5' y='3' width='1' height='1' fill='%23e0262b'/%3E%3Crect x='0' y='4' width='1' height='1' fill='%23fff'/%3E%3Crect x='1' y='4' width='1' height='1' fill='%23fff'/%3E%3Crect x='2' y='4' width='1' height='1' fill='%23fff'/%3E%3Crect x='3' y='4' width='1' height='1' fill='%23fff'/%3E%3Crect x='4' y='4' width='1' height='1' fill='%23fff'/%3E%3Crect x='5' y='4' width='1' height='1' fill='%23fff'/%3E%3Crect x='6' y='4' width='1' height='1' fill='%23fff'/%3E%3Crect x='0' y='5' width='1' height='1' fill='%23fff'/%3E%3Crect x='1' y='5' width='1' height='1' fill='%23fff'/%3E%3Crect x='2' y='5' width='1' height='1' fill='%23fff'/%3E%3Crect x='3' y='5' width='1' height='1' fill='%23fff'/%3E%3Crect x='4' y='5' width='1' height='1' fill='%23fff'/%3E%3Crect x='5' y='5' width='1' height='1' fill='%23fff'/%3E%3Crect x='6' y='5' width='1' height='1' fill='%23fff'/%3E%3C/svg%3E") no-repeat center/contain; image-rendering:pixelated; transform:rotate(-10deg); pointer-events:none}
+  .natal h1 .cur{animation:blink 1s steps(1) infinite, natal-cur 2s steps(1) infinite}
+  @keyframes natal-cur{0%{background:#ff5555} 50%{background:var(--phos)}}
+  .natal .path::after{content:" NATAL.BAT"; color:#ff5555}
+  /* pisca-pisca em cima do monitor */
+  .natal .crt::before{content:""; position:absolute; left:6%; right:6%; top:-9px; height:18px; z-index:3; pointer-events:none;
+    background:radial-gradient(circle 5px at 50% 60%, var(--l1) 98%, transparent) 0 0/36px 18px repeat-x,
+               linear-gradient(transparent 7px, #2d5a2d 7px 9px, transparent 9px);
+    --l1:#ff5555; animation:natal-pisca 1.6s steps(1) infinite}
+  .natal .crt::after{content:""; position:absolute; left:calc(6% + 18px); right:6%; top:-9px; height:18px; z-index:3; pointer-events:none;
+    background:radial-gradient(circle 5px at 50% 60%, var(--l2) 98%, transparent) 0 0/36px 18px repeat-x;
+    --l2:var(--phos); animation:natal-pisca2 1.6s steps(1) infinite}
+  @keyframes natal-pisca{0%{--l1:#ff5555} 50%{--l1:#ffb000}}
+  @keyframes natal-pisca2{0%{--l2:#7dff9a} 50%{--l2:#5ab0ff}}
+  @property --l1{syntax:"<color>"; inherits:false; initial-value:#ff5555}
+  @property --l2{syntax:"<color>"; inherits:false; initial-value:#7dff9a}
+  @media (prefers-reduced-motion: reduce){ .natal .crt::before, .natal .crt::after, .natal h1 .cur{animation:none} }
 </style>
 <!-- "kauã" do canto: mesma fonte da página inicial -->
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800&text=kau%C3%A3.%E2%86%90%3C&display=swap" rel="stylesheet">

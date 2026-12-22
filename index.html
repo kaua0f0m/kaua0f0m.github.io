@@ -7,9 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&family=VT323&display=swap" rel="stylesheet">
-<!-- só os caracteres das saudações em japonês e chinês (usadas se você ligar no Labs) -->
+<!-- só os caracteres das saudações em japonês e chinês -->
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@800&family=Noto+Sans+SC:wght@800&text=%E3%81%93%E3%82%93%E3%81%AB%E3%81%A1%E3%81%AF%E4%BD%A0%E5%A5%BD&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="bolinhas.css?v=20261202141349">
+<script src="natal.js?v=20261222"></script>
 <style>
   :root{ --bg:#000; --text:#f4f4f4; --muted:#6e6e6e; --line:#1d1d1d; }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -19,6 +20,16 @@
   .mono{font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.04em; text-transform:uppercase}
   a{color:inherit; text-decoration:none}
   [hidden]{display:none !important}
+
+  /* ---------- natal (natal.js liga de 1º/12 a 6/1) ---------- */
+  .natal-so{display:none}
+  .natal .natal-so{display:inline}
+  .natal .logo{position:relative}
+  .natal .logo::before{content:""; position:absolute; left:-9px; top:-13px; width:26px; height:20px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cpath d='M4 24 C8 10 18 2 30 6 C34 8 36 14 35 19 L31 18 C30 13 26 11 22 12 C16 14 14 20 13 24Z' fill='%23e0262b'/%3E%3Crect x='1' y='21' width='24' height='7' rx='3.5' fill='%23fff'/%3E%3Ccircle cx='34' cy='21' r='4' fill='%23fff'/%3E%3C/svg%3E") no-repeat center/contain; transform:rotate(-14deg); pointer-events:none}
+  .natal h1 .w:last-child{background:linear-gradient(100deg, #f4f4f4 40%, #ff4b4b 60%, #3fd27a 80%); background-size:300% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:in 1s cubic-bezier(.2,.8,.2,1) forwards, natal-brilho 7s 1.4s ease-in-out infinite}
+  @keyframes natal-brilho{0%,100%{background-position:0 0} 50%{background-position:100% 0}}
+  .natal footer .festas{color:#ff4b4b}
+  .natal footer .festas b{color:#3fd27a; font-weight:500}
 
   header{display:flex; justify-content:space-between; align-items:center; padding:28px 48px; position:fixed; top:0; left:0; right:0; z-index:10; background:linear-gradient(#000 40%, transparent)}
   .logo{font-weight:800; font-size:20px; letter-spacing:-.03em}
@@ -175,7 +186,7 @@
 <body>
 <header>
   <a class="logo" href="#">kauã<i>.</i></a>
-  <nav class="mono"><a href="#projetos">Projetos</a><a href="labs.html">Labs</a><a href="https://github.com/kaua0f0m" target="_blank" rel="noopener">GitHub</a></nav>
+  <nav class="mono"><a href="#projetos">Projetos</a><a href="https://github.com/kaua0f0m" target="_blank" rel="noopener">GitHub</a></nav>
 </header>
 
 <main>
@@ -188,7 +199,7 @@
       <span class="w" style="animation-delay:.33s">Kauã!</span>
     </h1>
     <p class="lead">Traduzo jogos para o <b>português do Brasil</b>, faço mods e crio apps.</p>
-    <p class="novidade mono"><b>atualização 20/12/2026</b> <a href="normal-golf-game.html">Normal Golf Game</a>
+    <p class="novidade mono"><b>atualização 20/12/2026</b> <a href="normal-golf-game.html">Normal Golf Game</a></p>
 
     <div id="projetos"></div>
   </section>
@@ -202,13 +213,14 @@
 
 <footer class="mono">
   <span>© 2026 Kauã</span>
+  <span class="festas natal-so">boas festas <b>✱</b> feliz ano-novo</span>
   <span id="clock">Brasil</span>
-  <span class="soc"><a href="labs.html">Labs</a><a href="https://github.com/kaua0f0m" target="_blank" rel="noopener">GitHub</a></span>
+  <span class="soc"><a href="https://github.com/kaua0f0m" target="_blank" rel="noopener">GitHub</a></span>
 </footer>
 
-<script src="bolinhas.js?v=20261216203000"></script>
+<script src="bolinhas.js?v=20261222120000"></script>
 <script>
-/* Os projetos, as formas e o motor ficam em bolinhas.js (o mesmo arquivo do Labs). */
+/* Os projetos, as formas e o motor ficam em bolinhas.js. */
 (() => {
   const B = Bolinhas, $ = id => document.getElementById(id);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -234,7 +246,7 @@
     dadish:{serie:'1, 2, 3, 4, 3D, Daily e Collection', logo:'dadish/logo-d1.png', bg:'dadish/fundo-card.webp', ci:'10', data:'2026-12-15'},   // lança tudo junto, então a série já vai completa
     golf:{logo:'normal-golf-game/logo.png', bg:'normal-golf-game/fundo-card.webp', ci:'12', data:'2026-12-20'},
     voxstage:{logo:"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2210%203%2090%2086%22%20color%3D%22%23d4fb69%22%3E%3Cg%20transform%3D%22translate%28-3.5%20-12%29%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M26%2049L39%2078L52%2049%22/%3E%3Cpath%20d%3D%22M66%2049L84%2078M84%2049L66%2078%22/%3E%3C/g%3E%3Cg%20fill%3D%22currentColor%22%3E%3Ccircle%20cx%3D%2254%22%20cy%3D%2224%22%20r%3D%221.8%22%20opacity%3D%22.2%22/%3E%3Ccircle%20cx%3D%2261%22%20cy%3D%2224%22%20r%3D%222.3%22%20opacity%3D%22.4%22/%3E%3Ccircle%20cx%3D%2268%22%20cy%3D%2228%22%20r%3D%222.8%22%20opacity%3D%22.65%22/%3E%3Ccircle%20cx%3D%2275%22%20cy%3D%2235%22%20r%3D%224.5%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E", tema:'vox'},   // logo e materiais da própria página do VoxStage
-    legado:{marca:'legado', ico:'cartucho'}, labs:{marca:'labs', ico:'engrenagem'},   // marca escrita na fonte do site, como o kauã. do topo
+    legado:{marca:'legado', ico:'cartucho'},   // marca escrita na fonte do site, como o kauã. do topo
   };
   const curta = (p, pai) => Array.isArray(p.desc) ? (pai ? pai.desc : p.desc[0]) : p.desc;
   const TRAD = [], OUTROS = [];
@@ -277,7 +289,7 @@
     <details class="filtros mono"><summary>Filtros <span class="n" id="nf" hidden></span> ▾</summary><div class="menu">
     ${Object.keys(OPC).map(k => `<div><p>${NOMES[k]}</p><div class="chips" data-k="${k}">${OPC[k].map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${F[k] === v}">${t}</button>`).join('')}</div></div>`).join('')}
     </div></details></div><div class="ativos mono" id="ativos"></div><div class="grade" id="grade"></div>
-    <div class="outros"><div class="barra"><h2 class="mono"><b>Apps, legado &amp; labs</b></h2></div><div class="grade" id="grade2"></div></div>`;
+    <div class="outros"><div class="barra"><h2 class="mono"><b>Apps &amp; legado</b></h2></div><div class="grade" id="grade2"></div></div>`;
   const grade = $('grade'), grade2 = $('grade2');
   TRAD.forEach(o => { o.el = tile(o); ROWS.push({el:o.el, p:o.p, item:B.byId['p-' + o.p.key]}); });
   OUTROS.forEach(o => { o.el = tile(o); ROWS.push({el:o.el, p:o.p, item:B.byId['p-' + o.p.key]}); grade2.appendChild(o.el); });
@@ -312,7 +324,7 @@
   // no celular: primeiro toque abre o cartão, o segundo entra
   if (matchMedia('(hover: none)').matches) ROWS.forEach(r => r.el.addEventListener('click', e => { if (!r.el.classList.contains('on')){ e.preventDefault(); activate(r); } }));
 
-  /* ---------- bolinhas ou monitor 8-bit (escolhido no Labs) ---------- */
+  /* ---------- bolinhas (o Labs, que deixava trocar pelo monitor 8-bit, foi descontinuado) ---------- */
   let cfg = B.loadConfig();
   const right = $('stage'), canvas = $('c'), mon = $('mon'), cap = $('cap'), word = $('word'), lang = $('lang'), dots = $('dots');
   const stage = B.particles(canvas); let screen = null;
@@ -365,10 +377,6 @@
   }
   right.addEventListener('click', () => { if (!active && rot) rot.next(); });
 
-  // mudou algo no Labs (em outra aba)? a inicial acompanha na hora
-  addEventListener('storage', e => { if (e.key !== B.KEY) return;
-    cfg = B.loadConfig(); applyView();
-    const it = active || (rot && rot.cur); if (it) show(it, 1.2); });
 
   B.ready.then(() => {
     ROWS.forEach(r => setTimeout(() => B.ptsOf(r.item), 50)); // pré-calcula as formas
