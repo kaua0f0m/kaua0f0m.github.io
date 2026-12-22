@@ -6,17 +6,18 @@
 <title>Katamari — Kauã</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   /* A série Katamari numa página só. Cada jogo mantém o tema dele, trocado pela fita de logos (body[data-jogo]):
      REROLL: céu, nuvens, arco-íris e as fontes do jogo (Rocko e King Talk).
      We Love Katamari: papel com bolinhas do logo, a Seurat da interface, a Humming dos balões dos fãs e a moldura do Rei.
-          Once Upon a KATAMARI: cosmos estrelado com a capa da viagem no tempo, Fredoka, eras interativas com falas do Rei e exemplos reais da tradução.
+     Once Upon a KATAMARI: o cosmos com os planetas de cada época, os primos, o Rei e as fontes Raglan e Seurat, tudo dos arquivos do jogo.
      No topo, o logo da série: o do Rolling LIVE sem o "Rolling LIVE". */
   @font-face{font-family:"King Talk"; src:url("katamari/KingTalk.otf") format("opentype"); font-display:swap}
   @font-face{font-family:"Rocko"; src:url("katamari/Rocko.ttf") format("truetype"); font-weight:400; font-display:swap}
   @font-face{font-family:"Rocko"; src:url("katamari/Rocko-Bold.ttf") format("truetype"); font-weight:700; font-display:swap}
   @font-face{font-family:"Seurat"; src:url("we-love-katamari/Seurat.otf"); font-weight:400 800}
+  @font-face{font-family:"Raglan"; src:url("once-upon-a-katamari/Raglan.otf") format("opentype"); font-weight:400 900; font-display:swap}
   @font-face{font-family:"Humming"; src:url("we-love-katamari/Humming.ttf"); font-weight:400 800}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth; overflow-x:clip}
@@ -38,7 +39,7 @@
   body[data-jogo="wlk"] .mono{font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.04em; text-transform:uppercase}
   /* ===== tema do Once Upon a KATAMARI ===== */
   body[data-jogo="once"]{ --cosmos:#0e1d5c; --cosmos2:#182e7d; --dourado:#ffd23f; --verde:#00793d; --grama:#9acd32; --laranja:#f5a300; --vermelho:#ee3d0f; --rosa:#f2647f; --azul:#22a8e6; --teal:#00b09b; --roxo:#a14a9d; --tinta:#162452; --muted:#4b5b8c; --papel:#f2f7ff; --line:rgba(22,36,82,.13);
-    color:var(--tinta); font-family:"Fredoka",system-ui,sans-serif; font-size:17px; line-height:1.55;
+    color:var(--tinta); font-family:"Seurat",system-ui,sans-serif; font-size:17px; line-height:1.55;
     background:radial-gradient(circle at 15% 8%, rgba(255,210,63,.55) 0 2px, transparent 3px),
                radial-gradient(circle at 82% 5%, rgba(92,225,230,.6) 0 2.5px, transparent 3.5px),
                radial-gradient(circle at 52% 11%, rgba(255,255,255,.7) 0 2px, transparent 3px),
@@ -253,62 +254,62 @@
      ===================================================================== */
   .j-once code{font-family:"JetBrains Mono"; font-size:13px; background:rgba(22,36,82,.08); padding:1px 6px; border-radius:6px; word-break:break-word}
   .j-once a{text-decoration:underline}
-  .j-once .estrelas{position:absolute; top:0; left:0; right:0; height:640px; overflow:hidden; pointer-events:none; z-index:0}
-  .j-once .estrelas i{position:absolute; width:var(--s); height:var(--s); left:var(--x); top:var(--y); border-radius:50%; background:var(--c,#fff); box-shadow:0 0 10px var(--c,#fff); animation:pisca var(--t) ease-in-out infinite alternate}
-  @keyframes pisca{from{opacity:.35; transform:scale(.85)} to{opacity:1; transform:scale(1.25)}}
-
-  .j-once .capa{position:relative; z-index:1; min-height:min(76vh,620px); display:flex; align-items:center; overflow:hidden;
-    background:linear-gradient(180deg, rgba(16,33,102,.32) 0, rgba(16,33,102,.18) 65%, rgba(242,247,255,1) 100%), url("once-upon-a-katamari/hero.jpg") 68% 50%/cover no-repeat}
-  .j-once .capa::before{content:""; position:absolute; left:0; right:0; top:0; height:76px; background:linear-gradient(rgba(16,33,102,.8), transparent); pointer-events:none}
-  .j-once .capa .dentro{position:relative; z-index:2; width:min(1180px,100%); margin:0 auto; padding:56px 44px 104px}
-  .j-once .placa{width:min(520px,94%); padding:22px 26px 24px; background:rgba(255,255,255,.94); border:4px solid var(--tinta); border-radius:34px; box-shadow:8px 8px 0 var(--dourado)}
+  /* capa: o Príncipe chegando a um planeta, com a arte do jogo */
+  .j-once .capa{position:relative; z-index:1; overflow:hidden; margin-top:-10px}
+  .j-once .capa .galaxia{position:absolute; left:42%; top:0; width:min(620px,60%); opacity:.55; -webkit-mask-image:radial-gradient(closest-side,#000 50%,transparent); mask-image:radial-gradient(closest-side,#000 50%,transparent)}
+  .j-once .capa .planeta{position:absolute; right:0; bottom:0; width:min(1100px,86%); aspect-ratio:1100/587}
+  .j-once .capa .planeta > img{position:absolute} .j-once .capa .planeta .chao{inset:0; width:100%; height:100%}
+  .j-once .capa .planeta .bola{left:64%; top:24%; width:19%} .j-once .capa .planeta .principe{left:82%; top:38%; width:9%}
+  .j-once .capa .dentro{position:relative; z-index:2; width:min(1180px,100%); margin:0 auto; padding:40px 44px 70px}
+  .j-once .placa{width:min(480px,94%); padding:22px 26px 24px; background:#fff; border:4px solid var(--tinta); border-radius:34px; box-shadow:8px 8px 0 var(--dourado)}
   .j-once .placa .logo{display:block; width:100%; height:auto}
-  .j-once .kicker{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px; color:var(--muted)}
-  .j-once .ia-tag{border:2px dashed var(--tinta); border-radius:999px; padding:1px 10px; background:#fffbe6; color:var(--tinta)}
-  .j-once .ver-tag{background:var(--verde); color:#fff; border-radius:999px; padding:1px 10px; font-weight:500}
-  .j-once h1{font:700 clamp(34px,4.2vw,52px)/1.05 "Fredoka"; margin:14px 0 8px}
-  .j-once h1 span:nth-child(7n+1){color:var(--vermelho)} .j-once h1 span:nth-child(7n+2){color:var(--laranja)} .j-once h1 span:nth-child(7n+3){color:var(--grama)} .j-once h1 span:nth-child(7n+4){color:var(--rosa)} .j-once h1 span:nth-child(7n+5){color:var(--azul)} .j-once h1 span:nth-child(7n+6){color:var(--teal)} .j-once h1 span:nth-child(7n){color:var(--roxo)}
+  .j-once .kicker{margin-bottom:12px}
+  .j-once .ia-tag{border:2px dashed var(--tinta); border-radius:999px; padding:1px 10px; color:var(--tinta)}
+  .j-once h1{font:800 clamp(32px,4vw,48px)/1.05 "Raglan"; margin:14px 0 8px}
+  .j-once h1 span:nth-child(7n+1){color:var(--vermelho)} .j-once h1 span:nth-child(7n+2){color:#d98f00} .j-once h1 span:nth-child(7n+3){color:#6da312} .j-once h1 span:nth-child(7n+4){color:var(--rosa)} .j-once h1 span:nth-child(7n+5){color:#138fca} .j-once h1 span:nth-child(7n+6){color:var(--teal)} .j-once h1 span:nth-child(7n){color:var(--roxo)}
   .j-once .lead{color:#2e3e6e; font-size:17px}
+  .j-once .classe{display:flex; align-items:center; gap:8px; margin-top:12px; font-size:15px; color:#2e3e6e}
+  .j-once .ci{display:inline-grid; place-items:center; width:24px; height:24px; border-radius:5px; background:#0a9b48; color:#fff; font:700 13px/1 Arial,sans-serif}
 
   .j-once .wrap{max-width:1180px; margin:0 auto; padding:0 44px; position:relative; z-index:2}
-  .j-once h2{font:700 clamp(26px,3vw,34px)/1.12 "Fredoka"; margin-bottom:16px; color:var(--cosmos)}
-  .j-once .numeros{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; margin:-46px 0 64px; position:relative; z-index:3}
-  .j-once .num-card{background:#fff; border:4px solid var(--tinta); border-radius:26px; padding:18px 20px; text-align:center; box-shadow:0 7px 0 rgba(22,36,82,.16)}
-  .j-once .num-card b{display:block; font:700 clamp(28px,3.2vw,42px)/1.05 "Fredoka"; color:var(--cosmos2)}
-  .j-once .num-card:nth-child(2) b{color:var(--rosa)}
-  .j-once .num-card:nth-child(3) b{color:var(--verde)}
-  .j-once .num-card span{color:var(--muted); font-size:12px}
+  .j-once h2{font:700 clamp(26px,3vw,34px)/1.12 "Raglan"; margin-bottom:16px; color:var(--cosmos)}
 
-  /* Seletor interativo de eras: o Rei fala pelo tempo */
-  .j-once .eras-sec{margin:0 0 74px; scroll-margin-top:96px}
+  /* as épocas: escolha o planeta e role até achar o primo que está lá */
+  .j-once .eras-sec{margin:64px 0 74px; scroll-margin-top:96px}
   .j-once .eras-sec > p{color:var(--muted); max-width:660px; margin:-6px 0 18px}
   .j-once .eras-tabs{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px}
-  .j-once .eras-tabs button{font:600 15px "Fredoka"; border:3px solid var(--tinta); border-radius:999px; background:#fff; color:var(--tinta); padding:8px 16px; cursor:pointer; box-shadow:0 4px 0 rgba(22,36,82,.18); transition:transform .12s, background .15s}
+  .j-once .eras-tabs button{font:600 16px "Seurat"; border:3px solid var(--tinta); border-radius:999px; background:#fff; color:var(--tinta); padding:8px 16px; cursor:pointer; transition:transform .12s, background .15s}
   .j-once .eras-tabs button:hover{transform:translateY(-2px)}
-  .j-once .eras-tabs button[aria-pressed="true"]{background:var(--c,var(--dourado)); color:var(--fg,var(--tinta)); box-shadow:0 5px 0 var(--tinta)}
-  .j-once .era-balao{display:grid; grid-template-columns:220px minmax(0,1fr); gap:24px; align-items:center; background:#fff; border:4px solid var(--tinta); border-radius:30px; padding:24px 28px; box-shadow:8px 8px 0 var(--azul)}
-  .j-once .era-selo{background:linear-gradient(135deg,var(--cosmos),#2a54be); color:#fff; border-radius:22px; padding:18px 16px; text-align:center; border:3px solid var(--tinta)}
-  .j-once .era-selo .ep{font-size:11px; color:var(--dourado); display:block; margin-bottom:4px}
-  .j-once .era-selo b{font:700 22px/1.15 "Fredoka"; display:block}
-  .j-once .era-selo small{display:block; opacity:.82; font-size:12px; margin-top:6px}
-  .j-once .era-txt blockquote{font:400 clamp(20px,2.2vw,26px)/1.35 "King Talk","Fredoka",sans-serif; color:var(--tinta)}
-  .j-once .era-txt .nota{margin-top:10px; font-size:13px; color:var(--muted)}
+  .j-once .eras-tabs button[aria-pressed="true"]{background:var(--dourado)}
+  .j-once .cena{position:relative; overflow:hidden; aspect-ratio:1500/660; border:4px solid var(--tinta); border-radius:30px 30px 0 0; background:linear-gradient(160deg,#0b1650,#24449f)}
+  .j-once .cena .ceu{position:absolute; left:-4%; top:2%; width:56%; opacity:.6; -webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent); mask-image:radial-gradient(closest-side,#000 55%,transparent)}
+  .j-once .cena .chao{position:absolute; left:0; bottom:0; width:100%; aspect-ratio:1100/587}
+  .j-once .cena .chao img{position:absolute} .j-once .cena .fundo{inset:0; width:100%; height:100%}
+  .j-once .cena .rolo{position:absolute; left:0; top:0; width:13%; aspect-ratio:1; will-change:transform}
+  .j-once .cena .rolo .bola{inset:0; width:100%; height:100%}
+  .j-once .cena .primo{height:26%; width:auto; left:0; top:0; will-change:transform}
+  .j-once .cena .principe{height:19%; width:auto; left:0; top:0; will-change:transform}
+  .j-once .rolar{position:absolute; left:4%; bottom:8%; font:800 clamp(17px,2vw,24px) "Raglan"; color:var(--tinta); background:var(--dourado); border:4px solid #fff; border-radius:999px; padding:10px 28px; cursor:pointer; transition:transform .12s}
+  .j-once .rolar:hover{transform:translateY(-3px)}
+  .j-once .fala-once{display:grid; grid-template-columns:104px minmax(0,1fr); gap:26px; align-items:center; background:#fff; border:4px solid var(--tinta); border-top:0; border-radius:0 0 30px 30px; padding:18px 30px}
+  .j-once .rosto{position:relative} .j-once .rosto img{display:block; width:100%; height:auto}
+  .j-once .rosto .sorriso{position:absolute; inset:0; opacity:0} .j-once .rosto.ri .sorriso{opacity:1}
+  .j-once .fala-once p{font:400 clamp(19px,2.1vw,25px)/1.45 "Seurat"; min-height:5.8em; display:flex; align-items:center}
+  .j-once .fala-once p > span{display:block}
+  .j-once .c1{color:#d8322f} .j-once .c2{color:#c96a00} .j-once .c3{color:#1a86c4} .j-once .c4{color:#1d8a3c} .j-once .c6{color:#8a3fc4}
 
-  /* Amostras EN -> PT */
-  .j-once .amostra-sec{margin:0 0 74px}
-  .j-once .amostra-sec > p{color:var(--muted); max-width:640px; margin:-6px 0 18px}
+  /* títulos e comentários */
+  .j-once .amostra-sec{margin:0 0 74px; scroll-margin-top:96px}
   .j-once .rows{display:grid; gap:10px}
-  .j-once .row{display:grid; grid-template-columns:1fr 28px 1fr; gap:12px; align-items:center; background:#fff; border:3px solid var(--tinta); border-radius:20px; padding:12px 18px; box-shadow:0 4px 0 rgba(22,36,82,.1)}
-  .j-once .row .en{color:var(--muted); font-size:15px}
-  .j-once .row .ar{text-align:center; color:var(--rosa); font-weight:700}
-  .j-once .row .pt{font-weight:600; color:var(--cosmos)}
-  .j-once .cats{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
-  .j-once .cats span{font:500 12px/1.4 "JetBrains Mono",monospace; background:#e7efff; color:var(--cosmos); border:2px solid rgba(22,36,82,.14); border-radius:999px; padding:4px 12px}
+  .j-once .row{display:grid; grid-template-columns:1fr 28px 1fr; gap:12px; align-items:center; background:#fff; border:3px solid var(--tinta); border-radius:20px; padding:12px 18px}
+  .j-once .row .en{color:var(--muted); font-size:16px}
+  .j-once .row .ar{text-align:center; color:#c93a57}
+  .j-once .row .pt{color:var(--cosmos); font-size:19px}
 
   .j-once .caixas{display:grid; grid-template-columns:1fr 1fr; gap:22px; scroll-margin-top:96px}
   .j-once .caixa{background:#fff; border-radius:30px; padding:28px; box-shadow:0 18px 40px -26px rgba(22,36,82,.4); border:3px solid var(--line)}
   .j-once .caixa.status{border:4px solid var(--tinta); background:linear-gradient(180deg,#fff,#eef6ff); box-shadow:8px 8px 0 var(--grama)}
-  .j-once .btn-baixar{display:inline-flex; align-items:center; gap:10px; margin:4px 0 12px; font:700 19px "Fredoka"; color:#fff; background:var(--verde); border-radius:999px; padding:12px 26px; text-decoration:none; border:3px solid var(--tinta); box-shadow:0 5px 0 var(--tinta); transition:transform .15s}
+  .j-once .btn-baixar{display:inline-flex; align-items:center; gap:10px; margin:4px 0 12px; font:700 19px "Raglan"; color:#fff; background:var(--verde); border-radius:999px; padding:12px 26px; text-decoration:none; border:3px solid var(--tinta); box-shadow:0 5px 0 var(--tinta); transition:transform .15s}
   .j-once .btn-baixar:hover{transform:translateY(-2px)}
   .j-once .btn-baixar:active{transform:translateY(3px); box-shadow:0 2px 0 var(--tinta)}
   .j-once .passos{margin:6px 0 12px 22px} .j-once .passos li{margin:6px 0}
@@ -322,8 +323,7 @@
   .j-once .credits li{display:grid; grid-template-columns:130px 1fr; gap:12px; padding:8px 0; border-bottom:2px dotted var(--line)}
   .j-once .credits li:last-child{border-bottom:0}
   .j-once .credits span{color:var(--muted)}
-  .j-once .banner-extra{margin-top:26px; border-radius:26px; overflow:hidden; border:4px solid var(--tinta); box-shadow:0 7px 0 rgba(22,36,82,.16)}
-  .j-once .banner-extra img{display:block; width:100%; height:auto}
+  .j-once pre{font:400 13px/1.7 "JetBrains Mono",monospace; background:#e9f0ff; border-radius:12px; padding:12px 14px; margin:10px 0; white-space:pre-wrap; overflow-wrap:anywhere}
 
   /* ---------- rodapé ---------- */
   footer{margin-top:110px; padding:30px 48px 34px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
@@ -346,12 +346,14 @@
     body[data-jogo="reroll"] .fita a[aria-current="true"]{box-shadow:0 5px 0 #1a2a63}
     body[data-jogo="wlk"] .fita a[aria-current="true"]{box-shadow:4px 4px 0 #9b6ad8}
     body[data-jogo="once"] .fita a[aria-current="true"]{box-shadow:0 5px 0 var(--dourado)}
-    .j-once .capa{min-height:0; background-position:76% 65%}
-    .j-once .capa .dentro{padding:36px 16px 76px}
+    .j-once .capa .planeta{width:118%; right:-14%}
+    .j-once .capa .dentro{padding:26px 16px 58vw}
     .j-once .placa{padding:16px 18px 18px; width:100%}
     .j-once .wrap{padding:0 16px}
-    .j-once .numeros{grid-template-columns:minmax(0,1fr); gap:10px; margin:-30px 0 46px}
-    .j-once .era-balao{grid-template-columns:minmax(0,1fr); gap:14px; padding:18px}
+    .j-once .fala-once{grid-template-columns:64px minmax(0,1fr); gap:14px; padding:14px 16px}
+    .j-once .fala-once p{font-size:18px; min-height:9em}
+    .j-once .cena{aspect-ratio:1500/900} .j-once .rolar{top:7%; bottom:auto; padding:7px 20px; border-width:3px}
+    .j-once .eras-tabs button{font-size:14px; padding:6px 12px}
     .j-once .row{grid-template-columns:1fr 20px 1fr; padding:10px 12px; gap:8px}
     .j-once .caixas{grid-template-columns:minmax(0,1fr)}
     .j-once .caixa{padding:22px 18px}
@@ -401,7 +403,7 @@
   <a class="voltar marca-kaua" href="index.html#projetos"><span>←</span> kauã<i>.</i></a>
   <nav class="mono so-reroll"><a href="#baixar">Baixar</a><a href="#traducao">Tradução</a><a href="https://github.com/kaua0f0m/katamari-mods" target="_blank" rel="noopener">GitHub</a></nav>
   <nav class="mono so-wlk"><a href="#instalar">Instalar</a><a href="#fas">Fãs</a><a href="https://github.com/kaua0f0m/we-love-katamari-ptbr" target="_blank" rel="noopener">GitHub</a></nav>
-  <nav class="mono so-once"><a href="#eras-once">Eras</a><a href="#amostras-once">Tradução</a><a href="#instalar-once">Instalar</a><a href="https://github.com/kaua0f0m/once-upon-a-katamari-ptbr" target="_blank" rel="noopener">GitHub</a></nav>
+  <nav class="mono so-once"><a href="#eras-once">Eras</a><a href="#amostras-once">Títulos</a><a href="#instalar-once">Instalar</a><a href="https://github.com/kaua0f0m/once-upon-a-katamari-ptbr" target="_blank" rel="noopener">GitHub</a></nav>
 </header>
 
 <div class="j-reroll so-reroll" aria-hidden="true"><div class="nuvens">
@@ -582,53 +584,47 @@
 
 <!-- ======================= Once Upon a KATAMARI ======================= -->
 <div class="j-once so-once" data-de="once">
-<div class="estrelas" aria-hidden="true">
-  <i style="--x:8%; --y:14%; --s:6px; --c:#ffd23f; --t:2.4s"></i>
-  <i style="--x:21%; --y:8%; --s:4px; --c:#fff; --t:3.1s"></i>
-  <i style="--x:38%; --y:18%; --s:5px; --c:#5ce1e6; --t:2.8s"></i>
-  <i style="--x:64%; --y:9%; --s:6px; --c:#ffd23f; --t:2.2s"></i>
-  <i style="--x:79%; --y:20%; --s:4px; --c:#ff8fb3; --t:3.4s"></i>
-  <i style="--x:92%; --y:11%; --s:5px; --c:#fff; --t:2.7s"></i>
-</div>
-
 <section class="capa">
+  <img class="galaxia" src="once-upon-a-katamari/galaxia.webp" alt="" width="900" height="402">
+  <div class="planeta" aria-hidden="true">
+    <img class="chao" src="once-upon-a-katamari/era-grecia.webp" alt="">
+    <img class="bola" src="once-upon-a-katamari/bola.webp" alt="">
+    <img class="principe" src="once-upon-a-katamari/principe.webp" alt="">
+  </div>
   <div class="dentro">
     <div class="placa">
-      <p class="kicker mono"><span class="ia-tag">feita com Claude Code</span><span class="ver-tag">v1.0</span></p>
+      <p class="kicker mono"><span class="ia-tag">feita com Claude Code</span></p>
       <img class="logo" src="once-upon-a-katamari/logo.webp" alt="Once Upon a KATAMARI" width="640" height="234">
       <h1 aria-label="em português!"><span>e</span><span>m</span> <span>p</span><span>o</span><span>r</span><span>t</span><span>u</span><span>g</span><span>u</span><span>ê</span><span>s</span><span>!</span></h1>
-      <p class="lead">Era uma vez um katamari que rolou pelo passado e pelo presente. A tradução cobre 14.173 textos únicos entre falas do Rei, primos perdidos no tempo, nomes e descrições de objetos e menus.</p>
+      <p class="lead">O Príncipe viaja no tempo para rolar katamaris em outras épocas. A tradução cobre as falas do Rei, os primos, os objetos e os menus.</p>
+      <p class="classe"><span class="ci" aria-hidden="true">L</span>Classificação indicativa: Livre</p>
     </div>
   </div>
 </section>
 
 <main class="wrap">
-  <div class="numeros" aria-label="Números da tradução">
-    <div class="num-card"><b>14.173</b><span class="mono">textos únicos traduzidos</span></div>
-    <div class="num-card"><b>48.008</b><span class="mono">entradas no jogo</span></div>
-    <div class="num-card"><b>87</b><span class="mono">cenas com falas do Rei</span></div>
-  </div>
-
   <section class="eras-sec" id="eras-once">
-    <h2>O Rei rolando pelas eras</h2>
-    <p>Escolha uma época da viagem no tempo para ler uma fala real do Rei já em português, direto dos arquivos traduzidos do jogo.</p>
+    <h2>Um primo em cada época</h2>
+    <p>Escolha uma época e role o katamari até o primo que está lá. As falas do Rei são as da tradução.</p>
     <div class="eras-tabs" id="eras-tabs" role="group" aria-label="Escolher época"></div>
-    <div class="era-balao" aria-live="polite">
-      <div class="era-selo">
-        <span class="ep mono" id="era-ep">ERA</span>
-        <b id="era-nome">Tutorial</b>
-        <small class="mono" id="era-id">G01_1_Tutorial1</small>
+    <div class="cena" id="cena">
+      <img class="ceu" src="once-upon-a-katamari/galaxia.webp" alt="" loading="lazy">
+      <div class="chao" id="era-chao">
+        <img class="fundo" id="era-fundo" src="once-upon-a-katamari/era-edo.webp" alt="">
+        <img class="primo" id="era-primo" src="once-upon-a-katamari/primo-edo.webp" alt="">
+        <img class="principe" id="era-principe" src="once-upon-a-katamari/principe.webp" alt="">
+        <div class="rolo" id="era-rolo"><img class="bola" src="once-upon-a-katamari/bola.webp" alt=""></div>
       </div>
-      <div class="era-txt">
-        <blockquote id="era-fala"></blockquote>
-        <p class="nota mono" id="era-nota"></p>
-      </div>
+      <button class="rolar" id="era-rolar" type="button">Rolar</button>
+    </div>
+    <div class="fala-once">
+      <div class="rosto" id="era-rei" aria-hidden="true"><img src="once-upon-a-katamari/rei.webp" alt="" width="300" height="542"><img class="sorriso" src="once-upon-a-katamari/rei-sorriso.webp" alt=""></div>
+      <p aria-live="polite"><span id="era-fala"></span></p>
     </div>
   </section>
 
   <section class="amostra-sec" id="amostras-once">
-    <h2>Amostra da tradução</h2>
-    <p>Do inglês original para o português brasileiro — mantendo o humor exagerado do Rei e a leveza dos títulos e categorias.</p>
+    <h2>Títulos do Rei e comentários do público</h2>
     <div class="rows">
       <div class="row"><span class="en">MIGHTY King Of All Cosmos</span><span class="ar mono">→</span><span class="pt">PODEROSO Rei de Todo o Cosmos</span></div>
       <div class="row"><span class="en">The King Of Tumbling Away</span><span class="ar mono">→</span><span class="pt">O Rei das Quedas Rolantes</span></div>
@@ -637,21 +633,11 @@
       <div class="row"><span class="en">...Going to eat now bye</span><span class="ar mono">→</span><span class="pt">...Vou comer agora tchau</span></div>
       <div class="row"><span class="en">The King is furious lol</span><span class="ar mono">→</span><span class="pt">O Rei está furioso kkk</span></div>
     </div>
-    <div class="cats" aria-label="Exemplos de categorias traduzidas">
-      <span>Broto de Rabanete</span>
-      <span>Coma Suas Verduras</span>
-      <span>Direto da Fazenda</span>
-      <span>Suco Verde</span>
-      <span>Recém-Colhido</span>
-      <span>Espremido na Hora</span>
-      <span>Vitamina C</span>
-      <span>Cheio de Caroços</span>
-    </div>
   </section>
 
   <div class="caixas" id="instalar-once">
     <div class="caixa status">
-      <h2>Instalar a tradução <em style="font-size:.6em; color:var(--verde)">v1.0</em></h2>
+      <h2>Instalar a tradução</h2>
       <a class="btn-baixar" href="https://github.com/kaua0f0m/once-upon-a-katamari-ptbr/releases/latest" target="_blank" rel="noopener">Baixar a tradução</a>
       <ol class="passos">
         <li>Baixe o <code>.zip</code> da última versão e extraia.</li>
@@ -659,24 +645,26 @@
         <li>Clique com o botão direito em <code>Instalar.ps1</code> e escolha <b>Executar com o PowerShell</b>.</li>
         <li>Abra o jogo pela Steam e escolha o idioma <b>English</b> nas opções. A tradução fica no lugar do inglês.</li>
       </ol>
-      <p class="txt-p">Para desfazer, rode <code>Restaurar.ps1</code> ou use <i>Verificar integridade dos arquivos</i> na Steam. Você precisa do <a href="https://store.steampowered.com/app/1880620/" target="_blank" rel="noopener">jogo original na Steam</a>; o instalador confere os hashes SHA-256 antes de copiar e guarda backup dos originais.</p>
-      <p class="txt-p">Se o script não achar o jogo sozinho: <code>.\Instalar.ps1 -GameDir 'C:\caminho\do\jogo'</code>. Código e textos em <a href="https://github.com/kaua0f0m/once-upon-a-katamari-ptbr" target="_blank" rel="noopener">github.com/kaua0f0m/once-upon-a-katamari-ptbr</a>.</p>
+      <p class="txt-p">Precisa do <a href="https://store.steampowered.com/app/1880620/" target="_blank" rel="noopener">jogo na Steam</a>. Se o instalador não achar a pasta, rode <code>.\Instalar.ps1 -GameDir 'C:\caminho\do\jogo'</code>.</p>
+      <p class="txt-p">Os originais ficam guardados em <code>backup_original\</code>. Para desfazer, rode <code>Restaurar.ps1</code> ou use <i>Verificar integridade dos arquivos</i> na Steam.</p>
+      <h2 style="margin-top:26px">Se o jogo atualizar</h2>
+      <p class="txt-p">Feita para a build <code>25932157</code>. Se a Steam atualizar, o instalador não altera nada. Para voltar à versão certa, abra <code>steam://open/console</code> no navegador e rode:</p>
+      <pre>download_depot 1880620 1880621 6247845751681437585</pre>
+      <p class="txt-p">Copie o que baixar por cima da pasta do jogo e instale a tradução de novo. Para jogar online depois de uma atualização, a versão antiga pode ser recusada: o caminho é <a href="https://github.com/kaua0f0m/once-upon-a-katamari-ptbr/fork" target="_blank" rel="noopener">fazer um fork da tradução</a> e refazer os arquivos na versão nova.</p>
     </div>
     <div class="caixa">
       <h2>O que está traduzido</h2>
       <ul class="lista">
-        <li>As falas do Rei em todas as eras, objetivos e resultados.</li>
-        <li>Nomes e descrições de objetos, conquistas e categorias.</li>
-        <li>Menus, tutoriais e comentários em tempo real.</li>
-        <li>Títulos de músicas, álbuns e artistas ficam em inglês, como no jogo.</li>
-        <li>O menu de idioma ("Language", "English", "日本語"), texturas e vídeos continuam originais.</li>
+        <li>As falas do Rei em cada época, os objetivos e os resultados.</li>
+        <li>Nomes e descrições dos objetos, primos, conquistas e categorias.</li>
+        <li>Menus, tutoriais e os comentários do público durante a fase.</li>
+        <li>O menu de idioma, as texturas e os vídeos continuam como no original.</li>
       </ul>
-      <div class="banner-extra"><img src="once-upon-a-katamari/header.webp" alt="Arte de Once Upon A KATAMARI" width="460" height="215"></div>
       <h2 style="margin-top:26px">Créditos</h2>
       <ul class="credits">
         <li><span>Criação</span>kaua0f0m</li>
         <li><span>Tradução</span>Claude Code (Anthropic), seguindo o glossário de REROLL e We Love Katamari</li>
-        <li><span>Jogo original</span>Bandai Namco (logo e artes vêm do jogo)</li>
+        <li><span>Jogo original</span>Bandai Namco (logo, planetas, primos, o Rei e as fontes desta parte vêm do jogo)</li>
       </ul>
     </div>
   </div>
@@ -925,49 +913,60 @@
 })();
 </script>
 <script>
-/* ===== Once Upon a KATAMARI: seletor de eras com falas reais do Rei traduzidas ===== */
+/* ===== Once Upon a KATAMARI: escolha a época, role até o primo e o Rei comenta (falas da tradução) ===== */
 (() => {
   const ERAS = [
-    {ep:'TUTORIAL', nome:'Começo', id:'G01_1_Tutorial1', c:'#ffd23f', fg:'#162452',
-      fala:'“Isso mesmo, assim! Já está pegando o jeito de rolar? Sempre acreditamos em você. Agora, enrole coisas para deixar seu katamari maior!”',
-      nota:'Primeiros passos com o Príncipe'},
-    {ep:'JAPÃO', nome:'Período Edo', id:'G11_1_EdoCowbear1', c:'#ee3d0f', fg:'#fff',
-      fala:'“Oh! Você acabou de enrolar uma coisa esquisita em forma de Y! Espere... É o primo Huey. Ah, pare de atrapalhar!”',
-      nota:'Ao encontrar o primo Huey'},
-    {ep:'FAROESTE', nome:'Velho Oeste', id:'G12_1_WesternTown1', c:'#f5a300', fg:'#162452',
-      fala:'“Oh! Você acabou de enrolar uma planta do deserto esquisita! Espere... É o primo Cacta. Ah, pare de atrapalhar!”',
-      nota:'Ao encontrar o primo Cacta'},
-    {ep:'EGITO', nome:'Egito Antigo', id:'G16_1_EgyptTown1', c:'#22a8e6', fg:'#fff',
-      fala:'“Oh! Você acabou de enrolar algo historicamente importante! Espere... É a prima Perah. Ah, pare de ficar no caminho!”',
-      nota:'Ao encontrar a prima Perah'},
-    {ep:'GRÉCIA', nome:'Grécia Antiga', id:'G19_1_GreecePalace1', c:'#f2647f', fg:'#fff',
-      fala:'“Oh! Você acabou de enrolar uma coisa esquisita e colorida! Espere... É a prima Marcy. Você sempre precisa roubar a cena?”',
-      nota:'Ao encontrar a prima Marcy'},
-    {ep:'GELO', nome:'Idade do Gelo', id:'G23_1_IceMammoth1', c:'#00b09b', fg:'#fff',
-      fala:'“Oh! Você acabou de enrolar um objeto fofinho esquisito! Espere... É o primo Sherman. Ah, pare de atrapalhar!”',
-      nota:'Ao encontrar o primo Sherman'},
-    {ep:'JURÁSSICO', nome:'Era Jurássica', id:'G25_3_JurassicLake1', c:'#9acd32', fg:'#162452',
-      fala:'“Glu! Você acabou de glugluar... Glu... Algo em forma de U... Glu... Primo... Foomin... Glu... Glu...”',
-      nota:'Debaixo d’água com o primo Foomin'},
-    {ep:'ESPAÇO', nome:'Cosmos', id:'G30_1_Space1', c:'#a14a9d', fg:'#fff',
-      fala:'“Ora, como você ficou monumental. O bastante para tapar aquele buraco? Continue rolando até o último instante.”',
-      nota:'Reta final no espaço sideral'},
+    {id:'edo', nome:'Japão Edo', ini:'\\col[0]Uau! É este o lugar? A temida \\col[1]zona de guerra\\col[0]? Esta zona está repleta de muitas vacas e muitos ursos.', fim:'Oh! Você acabou de enrolar uma coisa esquisita em forma de \\col[4]Y\\col[0]! Espere... É o primo \\col[4]Huey\\col[0]. Ah, pare de atrapalhar!'},
+    {id:'oeste', nome:'Velho Oeste', ini:'Bem-vindo ao \\col[4]Velho Oeste\\col[0]. É aqui que você vai rolar hoje. Será que Nós estamos num \\col[4]saloon\\col[0]...?', fim:'Oh! Você acabou de enrolar uma \\col[4]planta do deserto\\col[0] esquisita! Espere... É o primo \\col[4]Cacta\\col[0]. Ah, pare de atrapalhar!'},
+    {id:'ilha', nome:'Ilha da Caveira', ini:'Bem-vindo à \\col[6]Ilha da Caveira\\col[0]. Chama-se \\col[6]Ilha da Caveira\\col[0] por causa de sua enorme \\col[6]caveira\\col[0]. Nenhuma outra explicação necessária.', fim:'Oh! Você acabou de enrolar um objeto esquisito \\col[3]de bolinhas\\col[0]! Espere... É a prima \\col[6]June\\col[0]. Ah, pare de ficar no caminho!'},
+    {id:'egito', nome:'Egito Antigo', ini:'... Está quente. Nós estamos com calor. Estamos tontos... É você... \\col[6]a Rainha\\col[0]...? Oh... é só você, \\col[6]Príncipe\\col[0].', fim:'Oh! Você acabou de enrolar algo \\col[4]historicamente importante\\col[0]! Espere... É a prima \\col[4]Perah\\col[0]. Ah, pare de ficar no caminho!'},
+    {id:'grecia', nome:'Grécia Antiga', ini:'Este velho de barba e ar sábio parece estar numa enrascada. Vamos lhe fazer a vontade e procurar nesta cidade mais filósofos de ar sábio.', fim:'Oh! Você acabou de enrolar uma coisa esquisita e \\col[4]colorida\\col[0]! Espere... É a prima \\col[6]Marcy\\col[0]. Você sempre precisa roubar a cena?'},
+    {id:'pedra', nome:'Idade da Pedra', ini:'Isto é... uma \\col[4]casa de homem das cavernas\\col[0]...? Parece haver muitas \\col[6]bonecas estranhas\\col[0]. Este tipo de figura de argila se chama... \\col[6]Haniwa\\col[0], sim...', fim:'Oh! Você acabou de enrolar um Haniwa \\col[4]pequeno\\col[0] esquisito! Espere... É o primo de segundo grau \\col[4]Clay\\col[0]. Ah, saia da frente!'},
+    {id:'gelo', nome:'Era do Gelo', ini:'Chegamos, mais uma vez. Ainda não nos acostumamos com este \\col[3]frio\\col[0]...', fim:'Oh! Você acabou de enrolar um objeto \\col[4]fofinho\\col[0] esquisito! Espere... É o primo \\col[6]Sherman\\col[0]. Ah, pare de atrapalhar!'},
+    {id:'jura', nome:'Período Jurássico', ini:'Sim, chegamos! Finalmente conseguimos! É o \\col[4]Período Jurássico\\col[0]!', fim:'Oh! Você acabou de enrolar uma criatura esquisita de \\col[4]pescoço comprido\\col[0]! Espere... É o primo de segundo grau \\col[6]Beyond\\col[0]. Ah, pare de atrapalhar!'},
   ];
-  const tabs = document.getElementById('eras-tabs');
-  const ep = document.getElementById('era-ep'), nome = document.getElementById('era-nome'), idEl = document.getElementById('era-id');
-  const fala = document.getElementById('era-fala'), nota = document.getElementById('era-nota');
-  function selecionar(i){
-    const e = ERAS[i];
-    tabs.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
-    ep.textContent = e.ep; nome.textContent = e.nome; idEl.textContent = e.id;
-    fala.textContent = e.fala; nota.textContent = e.nota;
+  const $ = id => document.getElementById(id), P = 'once-upon-a-katamari/', calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tabs = $('eras-tabs'), chao = $('era-chao'), rolo = $('era-rolo'), bola = rolo.firstElementChild, primo = $('era-primo'), principe = $('era-principe'), fala = $('era-fala'), rei = $('era-rei'), bt = $('era-rolar');
+  let era = 0, x = .4, giro = 0, pego = null, raf = 0, t = 0;
+  const solo = u => .52 + (.86 - u) ** 2 * 1.35;          // a curva do planeta, igual nas oito artes
+  const cor = s => { let ab = false; return s.replace(/\\col\[(\d)\]/g, (_, n) => { const f = ab ? '</span>' : ''; ab = n !== '0'; return f + (ab ? `<span class="c${n}">` : ''); }) + (ab ? '</span>' : ''); };
+  function dizer(s){
+    clearInterval(t); const h = cor(s), partes = h.split(/(<[^>]+>)/), total = partes.reduce((a, p) => a + (p[0] === '<' ? 0 : p.length), 0);
+    if (calmo){ fala.innerHTML = h; return; }
+    let n = 0; t = setInterval(() => { n += 2; let v = 0, o = ''; for (const p of partes){ if (p[0] === '<'){ o += p; continue; } if (v >= n) break; o += p.slice(0, n - v); v += p.length; } fala.innerHTML = o; if (n >= total) clearInterval(t); }, 28);
   }
-  ERAS.forEach((e, i) => {
-    const b = document.createElement('button'); b.type = 'button';
-    b.textContent = e.nome; b.style.setProperty('--c', e.c); b.style.setProperty('--fg', e.fg);
-    b.addEventListener('click', () => selecionar(i)); tabs.appendChild(b);
-  });
-  selecionar(0);
+  function por(el, px, py, rot){ el.style.transform = `translate(${px}px,${py}px) rotate(${rot}rad)`; }
+  function desenhar(){
+    const W = chao.clientWidth, H = chao.clientHeight, r = rolo.offsetWidth / 2; if (!W) return;
+    const cx = x * W, cy = solo(x) * H - r * .82;
+    por(rolo, cx - r, cy - r, 0); bola.style.transform = `rotate(${giro}rad)`;
+    por(principe, cx - r * 1.05 - principe.offsetWidth, solo(x - .1) * H - principe.offsetHeight * .92, 0);
+    const pw = primo.offsetWidth, ph = primo.offsetHeight;
+    if (pego === null) por(primo, .8 * W - pw / 2, solo(.8) * H - ph * .94, 0);
+    else { const a = pego + giro; por(primo, cx + Math.cos(a) * r * 1.15 - pw / 2, cy + Math.sin(a) * r * 1.15 - ph / 2, a + Math.PI / 2); }
+  }
+  function escolher(i){
+    era = i; const e = ERAS[i]; cancelAnimationFrame(raf); x = .4; giro = 0; pego = null;
+    tabs.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+    $('era-fundo').src = `${P}era-${e.id}.webp`; primo.src = `${P}primo-${e.id}.webp`;
+    rei.classList.remove('ri'); bt.disabled = false; bt.textContent = 'Rolar'; dizer(e.ini); desenhar();
+  }
+  function rolar(){
+    if (pego !== null) return escolher(era);
+    bt.disabled = true; let ant = performance.now(), v = .05;
+    (function passo(){
+      const agora = performance.now(), dt = Math.min(.05, (agora - ant) / 1000); ant = agora;
+      v = pego === null ? Math.min(.3, v + dt * .25) : Math.max(0, v - dt * .75);
+      x += v * dt; giro += v * dt * chao.clientWidth / (rolo.offsetWidth / 2);
+      if (pego === null && x > .7){ pego = -giro - 1.1; rei.classList.add('ri'); dizer(ERAS[era].fim); }
+      desenhar();
+      if (v > 0) raf = requestAnimationFrame(passo); else { bt.disabled = false; bt.textContent = 'De novo'; }
+    })();
+  }
+  ERAS.forEach((e, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = e.nome; b.addEventListener('click', () => escolher(i)); tabs.appendChild(b); });
+  bt.addEventListener('click', rolar); primo.addEventListener('load', desenhar); principe.addEventListener('load', desenhar);
+  addEventListener('resize', desenhar); new ResizeObserver(desenhar).observe(chao);
+  escolher(0);
 })();
 </script>
 </body>

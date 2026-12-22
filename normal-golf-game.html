@@ -6,341 +6,320 @@
 <title>Normal Golf Game — Kauã</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Quantico é a fonte da interface do jogo; a DS-DIGIB (placar) vem dos arquivos dele, com os acentos da tradução -->
+<link href="https://fonts.googleapis.com/css2?family=Quantico:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800&text=kau%C3%A3.%E2%86%90%3C&display=swap" rel="stylesheet">
 <style>
+  /* Tudo sai dos arquivos do jogo: o fundo do menu, a textura da grama, o mapa do Buraco 1, o taco visto de cima,
+     os botões de ajuste e as cores dos termos (perfeito, slice, draw, fade...). */
   @font-face{font-family:"DS-DIGIB"; src:url("normal-golf-game/DS-DIGIB.ttf") format("truetype"); font-display:swap}
-  :root{
-    --grama:#0c8f47;
-    --grama2:#0a6e37;
-    --verde-claro:#44f680;
-    --ceu:#2d85cf;
-    --rosa:#ff107d;
-    --laranja:#ff4800;
-    --amarelo:#ffd43b;
-    --azul:#00a5ff;
-    --tinta:#102418;
-    --muted:#476352;
-    --papel:#f3f8f1;
-    --line:rgba(16,36,24,.14);
-  }
+  :root{ --rosa:#ff4089; --amarelo:#ffdd79; --verde:#44f680; --azul:#00a5ff; --laranja:#ff4800; --painel:rgba(9,20,13,.9); --linha:rgba(255,255,255,.14); --claro:#eef6ef; --fraco:#b4c8b9 }
   *{box-sizing:border-box; margin:0; padding:0}
   html{scroll-behavior:smooth; overflow-x:clip}
-  body{min-height:100vh; background:var(--papel); color:var(--tinta); font-family:"Inter",system-ui,sans-serif; font-size:16.5px; line-height:1.58; overflow-x:clip}
-  a{color:inherit; text-decoration:none}
+  body{min-height:100vh; overflow-x:clip; color:var(--claro); font:400 17px/1.55 "Quantico",system-ui,sans-serif; background:linear-gradient(rgba(6,28,12,.55),rgba(6,28,12,.55)), url("normal-golf-game/grama.webp") 0 0/420px, #0d3a16}
+  a{color:inherit}
   .mono{font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.04em; text-transform:uppercase}
-  .digi{font-family:"DS-DIGIB","JetBrains Mono",monospace; letter-spacing:.04em}
-  .disp{font-family:"Barlow Condensed",system-ui,sans-serif; text-transform:uppercase; letter-spacing:.01em}
+  .digi{font-family:"DS-DIGIB","JetBrains Mono",monospace}
+  code{font-family:"JetBrains Mono",monospace; font-size:.8em; background:rgba(255,255,255,.12); padding:1px 6px; border-radius:5px; overflow-wrap:anywhere}
+  pre{font:400 13px/1.7 "JetBrains Mono",monospace; background:#050b07; border:2px solid var(--linha); border-radius:10px; padding:14px 16px; margin:12px 0; white-space:pre-wrap; overflow-wrap:anywhere}
 
-  .marca-kaua{font-family:"Inter Tight",system-ui,sans-serif!important; font-weight:800!important; font-size:20px!important; letter-spacing:-.03em!important; text-transform:none!important; font-style:normal!important; line-height:1.2}
+  .marca-kaua{font-family:"Inter Tight",system-ui,sans-serif!important; font-weight:800!important; font-size:20px!important; letter-spacing:-.03em!important; text-transform:none!important; line-height:1.2}
   .marca-kaua span, .marca-kaua i{font-weight:800!important; font-style:normal!important} .marca-kaua i{opacity:.55}
+  header{position:fixed; inset:0 0 auto; z-index:20; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:15px 48px; transition:background .25s}
+  header.solido{background:rgba(9,20,13,.94)}
+  header a{text-decoration:none}
+  .voltar{display:flex; gap:10px; align-items:center}
+  .voltar span{transition:transform .2s} .voltar:hover span{transform:translateX(-3px)}
+  header nav{display:flex; gap:24px} header nav a:hover{color:var(--verde)}
 
-  /* ---------- topo ---------- */
-  header{position:fixed; inset:0 0 auto; z-index:20; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 48px; background:rgba(16,36,24,.82); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:3px solid var(--verde-claro); color:#fff}
-  .voltar{display:flex; gap:10px; align-items:center; color:#fff}
-  .voltar span{color:rgba(255,255,255,.7); transition:transform .2s}
-  .voltar:hover span{transform:translateX(-3px)}
-  .voltar i{color:var(--verde-claro)}
-  header nav{display:flex; gap:24px; align-items:center}
-  header nav a{color:rgba(255,255,255,.8); transition:color .15s}
-  header nav a:hover{color:var(--verde-claro)}
+  /* ---------- capa: o fundo do menu do jogo ---------- */
+  .capa{position:relative; padding:130px 48px 150px; background:linear-gradient(180deg,rgba(6,20,10,.25) 0,rgba(6,20,10,.05) 45%,rgba(6,28,12,.75) 100%), url("normal-golf-game/campo.webp") 50% 40%/cover no-repeat}
+  .capa-in{max-width:1180px; margin:0 auto; display:grid; grid-template-columns:minmax(0,400px) minmax(0,1fr); gap:64px; align-items:center}
+  .capa h1 img{display:block; width:100%; height:auto}
+  .ficha{display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; margin-top:18px; font-size:15px}
+  .ci{display:inline-grid; place-items:center; width:26px; height:26px; border-radius:5px; background:#f5c518; color:#000; font:700 14px/1 Arial,sans-serif}
+  .baixar p{max-width:520px; text-shadow:0 1px 6px rgba(0,0,0,.65)}
+  .ia-tag{display:inline-block; border:2px dashed currentColor; border-radius:6px; padding:1px 10px; margin-bottom:16px; background:rgba(9,20,13,.5)}
+  .btn{display:inline-block; margin:22px 0 12px; padding:13px 28px 15px; border-radius:12px; background:#fff; color:#111; font-weight:700; font-size:20px; text-decoration:none; box-shadow:0 6px 0 #8f938f; transition:transform .12s, box-shadow .12s}
+  .btn:hover{transform:translateY(-2px); box-shadow:0 8px 0 #8f938f} .btn:active{transform:translateY(5px); box-shadow:0 1px 0 #8f938f}
 
-  /* ---------- capa ---------- */
-  .hero{position:relative; min-height:min(82vh,640px); padding:108px 0 92px; display:flex; align-items:center; overflow:hidden;
-    background:linear-gradient(180deg, rgba(16,36,24,.24) 0, rgba(16,36,24,.12) 60%, rgba(243,248,241,1) 100%), url("normal-golf-game/hero.jpg") 50% 62%/cover no-repeat}
-  .hero-in{position:relative; z-index:2; width:min(1180px,100%); margin:0 auto; padding:0 48px; display:grid; grid-template-columns:minmax(0,1fr) 310px; gap:36px; align-items:end}
-  .placa{background:rgba(255,255,255,.94); border:4px solid var(--tinta); border-radius:28px; padding:24px 28px; box-shadow:10px 10px 0 var(--grama); max-width:560px}
-  .kicker{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:14px}
-  .tag{border:2px solid var(--tinta); border-radius:999px; padding:2px 10px; background:#fff; font-weight:500; font-size:11px}
-  .tag.ia{border-style:dashed; background:#fffbe6}
-  .tag.status{background:var(--verde-claro); color:var(--tinta)}
-  .tag.ci{background:#f5c518; color:#111}
-  .placa .logo{display:block; width:min(300px,80%); height:auto; margin:4px 0 14px}
-  .placa h1{font:800 clamp(34px,4.5vw,52px)/.98 "Barlow Condensed",sans-serif; color:var(--tinta); margin-bottom:10px}
-  .placa h1 em{font-style:normal; color:var(--grama)}
-  .placa p.lead{color:#2c4a39; font-size:16px}
-
-  /* câmera de vigilância / placar */
-  .placar-topo{background:#09140e; color:#e6ffec; border:4px solid var(--tinta); border-radius:24px; padding:18px 20px; box-shadow:8px 8px 0 var(--rosa)}
-  .rec{display:flex; justify-content:space-between; align-items:center; font-size:11px; color:rgba(230,255,236,.72); margin-bottom:10px}
-  .rec b{color:#ff4d4d; display:inline-flex; align-items:center; gap:6px}
-  .rec b::before{content:""; width:9px; height:9px; border-radius:50%; background:#ff3b3b; box-shadow:0 0 8px #ff3b3b; animation:blink 1.2s ease-in-out infinite}
-  @keyframes blink{50%{opacity:.25}}
-  .placar-topo .linha{display:flex; justify-content:space-between; align-items:baseline; padding:7px 0; border-bottom:1px dashed rgba(255,255,255,.16)}
-  .placar-topo .linha:last-child{border-bottom:0; padding-bottom:0}
-  .placar-topo .val{font-size:28px; color:var(--verde-claro); line-height:1}
-  .placar-topo .val.laranja{color:#ff7b47}
-
-  /* ---------- conteúdo ---------- */
   .wrap{max-width:1180px; margin:0 auto; padding:0 48px}
-  section.bloco{margin-top:78px; scroll-margin-top:92px}
-  h2{font:800 clamp(28px,3.2vw,40px)/1.05 "Barlow Condensed",sans-serif; color:var(--tinta); margin-bottom:10px}
-  .sub{color:var(--muted); max-width:680px; margin-bottom:22px}
+  .bloco{margin-top:92px; scroll-margin-top:84px}
+  h2{font-size:clamp(27px,3vw,38px); line-height:1.15; margin-bottom:14px}
+  .sub{color:var(--fraco); max-width:700px; margin-bottom:22px}
+  .painel{background:var(--painel); border:2px solid var(--linha); border-radius:18px}
 
-  /* faixa de números */
-  .stats{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; margin-top:-44px; position:relative; z-index:4}
-  .stat{background:#fff; border:4px solid var(--tinta); border-radius:22px; padding:18px 20px; text-align:center; box-shadow:0 6px 0 rgba(16,36,24,.15)}
-  .stat b{display:block; font-size:40px; line-height:1; color:var(--grama)}
-  .stat:nth-child(2) b{color:var(--rosa)}
-  .stat:nth-child(3) b{color:var(--ceu)}
-  .stat span{display:block; margin-top:6px; color:var(--muted); font-size:11.5px}
+  /* ---------- fala do Luke ---------- */
+  .fala{display:block; width:100%; margin-top:-84px; position:relative; z-index:2; padding:26px 32px 20px; color:inherit; font:inherit; text-align:left; cursor:pointer; scroll-margin-top:90px}
+  .fala .quem{color:#ff4f97; font-weight:700; font-size:19px}
+  .fala .dito{display:block; min-height:4.3em; margin-top:6px; font-size:clamp(19px,2.1vw,25px); line-height:1.42}
+  .fala .pe{display:flex; justify-content:space-between; gap:12px; color:var(--fraco); margin-top:10px}
+  .fala:hover .pe b{color:var(--verde)}
+  .bal{display:inline-block; animation:bal 1.1s ease-in-out infinite alternate}
+  @keyframes bal{from{transform:rotate(-1.4deg) translateY(1px)} to{transform:rotate(1.4deg) translateY(-2px)}}
+  .arco{background:linear-gradient(90deg,#ff6a6a,#ffdd79,#44f680,#4cc3ff,#ff7ab0); -webkit-background-clip:text; background-clip:text; color:transparent}
 
-  /* diálogo com Luke Muscat */
-  .luke-box{display:grid; grid-template-columns:minmax(0,1fr)}
-  .dialogo{position:relative; background:#fff; border:4px solid var(--tinta); border-radius:26px; padding:26px 28px 66px; box-shadow:8px 8px 0 var(--grama); cursor:pointer; user-select:none; -webkit-user-select:none; min-height:210px}
-  .dialogo .quem{display:inline-flex; align-items:center; gap:8px; background:var(--rosa); color:#fff; border:3px solid var(--tinta); border-radius:999px; padding:3px 14px; font-weight:700; font-size:13px; margin-bottom:14px}
-  .dialogo blockquote{font-size:clamp(19px,2.1vw,24px); line-height:1.4; font-weight:600; color:var(--tinta)}
-  .dialogo .en-ref{margin-top:12px; font-size:13.5px; color:var(--muted); font-style:italic}
-  .dialogo .rodape-d{position:absolute; left:28px; right:24px; bottom:16px; display:flex; justify-content:space-between; align-items:center; color:var(--muted)}
-  .dialogo .prox{background:var(--tinta); color:#fff; border:0; border-radius:999px; padding:6px 14px; font:600 12px "JetBrains Mono",monospace; cursor:pointer}
-  .dialogo .prox:hover{background:var(--grama)}
-  .arte-header{border:4px solid var(--tinta); border-radius:26px; overflow:hidden; background:#0c8f47; box-shadow:8px 8px 0 var(--amarelo); display:flex; flex-direction:column}
-  .arte-header img{display:block; width:100%; height:100%; object-fit:cover; flex:1}
-  .arte-header figcaption{background:var(--tinta); color:#fff; padding:10px 14px; font-size:11px; letter-spacing:.04em}
+  /* ---------- a tacada ---------- */
+  .jogo{display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr); overflow:hidden}
+  .mapa{position:relative; padding:20px; background:rgba(0,0,0,.28); display:grid; place-items:center}
+  .mapa svg{display:block; width:100%; max-width:250px; height:auto; overflow:visible}
+  .mapa .rastro{fill:none; stroke:#fff; stroke-width:2.4; stroke-dasharray:5 4; stroke-linecap:round}
+  .comando{padding:24px 28px 26px; display:grid; gap:20px; align-content:start}
+  .placar{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; background:#050b07; border-radius:12px; padding:14px 18px 12px}
+  .placar small{display:block; color:var(--fraco); font:400 14px/1.4 "Quantico",sans-serif}
+  .placar b{display:block; font-weight:400; font-size:clamp(23px,2.8vw,36px); line-height:1.15; min-height:1.15em; text-transform:uppercase}
+  .mesa{display:grid; grid-template-columns:minmax(0,210px) minmax(0,1fr); gap:26px; align-items:center}
+  .visor{position:relative; width:100%; aspect-ratio:1; border-radius:14px; overflow:hidden; background:linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.08)), url("normal-golf-game/grama.webp") 50%/260px}
+  .visor .traj{position:absolute; left:50%; top:4%; width:21%; height:92%; margin-left:-10.5%; opacity:.6; transition:transform .15s}
+  .visor .taco{position:absolute; left:3%; top:53%; width:72%; height:auto; transform-origin:62% 8%; transition:transform .15s}
+  .visor .bol{position:absolute; left:50%; top:37%; width:15%; margin-left:-7.5%}
+  .visor.bate .taco{animation:bate .3s ease-in}
+  @keyframes bate{0%{translate:0 0} 45%{translate:0 46%} 80%{translate:0 -10%} 100%{translate:0 0}}
+  .ajustes{display:grid; gap:14px}
+  .aj{display:grid; grid-template-columns:minmax(0,1fr) 48px 62px 48px; gap:8px; align-items:center}
+  .aj button{width:48px; height:48px; border:0; background:url("normal-golf-game/botao.webp") 50%/contain no-repeat; cursor:pointer} 
+  .aj button.e{transform:rotate(-90deg)} .aj button.d{transform:rotate(90deg)}
+  .aj button:hover{filter:brightness(.88)}
+  .aj output{text-align:center; font-size:25px}
+  .forca{position:relative; height:26px; border-radius:7px; background:#050b07; overflow:hidden}
+  .forca i{position:absolute; inset:0; background:linear-gradient(90deg,#0038ff,#00c8ff 18%,#00e13c 38%,#f6f000 62%,#ff8a00 78%,#ff0000 90%,#ff00a8); clip-path:inset(0 100% 0 0)}
+  .forca::after{content:""; position:absolute; left:80%; top:0; bottom:0; width:12%; border:solid #fff; border-width:0 2px}
+  #bater{width:100%; margin:0; border:0; cursor:pointer; font-family:inherit; touch-action:none; user-select:none; -webkit-user-select:none}
+  .aviso{min-height:3.1em; color:var(--claro)}
+  :focus-visible{outline:3px solid var(--amarelo); outline-offset:3px}
 
-  /* tacadas no placar */
-  .tacadas{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px}
-  .tacadas span{background:#09140e; color:var(--verde-claro); border:3px solid var(--tinta); border-radius:12px; padding:7px 14px; font-size:20px}
-  .tacadas span.perfeito{color:#fcc203}
-  .tacadas span.erro{color:#ff5b5b}
+  /* ---------- contratos ---------- */
+  .contratos{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px}
+  .contrato{padding:20px 20px 22px}
+  .contrato h3{font-size:21px; line-height:1.2; color:var(--amarelo); margin-bottom:8px}
+  .contrato p{font-size:16px; line-height:1.5}
 
-  /* desafios absurdos */
-  .desafios{display:grid; grid-template-columns:repeat(auto-fill, minmax(260px,1fr)); gap:16px}
-  .desafio{background:#fff; border:3px solid var(--tinta); border-radius:22px; padding:18px 20px; box-shadow:0 5px 0 rgba(16,36,24,.14); transition:transform .15s}
-  .desafio:hover{transform:translateY(-3px)}
-  .desafio .cod{color:var(--rosa); font-size:11px; margin-bottom:4px; display:block}
-  .desafio h3{font:800 23px/1.05 "Barlow Condensed",sans-serif; color:var(--tinta); margin-bottom:8px}
-  .desafio p{font-size:14.5px; color:#314d3d}
-
-  /* tradução EN -> PT */
-  .rows{display:grid; gap:10px}
-  .row{display:grid; grid-template-columns:1fr 28px 1fr; gap:12px; align-items:center; background:#fff; border:3px solid var(--tinta); border-radius:18px; padding:12px 18px; box-shadow:0 4px 0 rgba(16,36,24,.1)}
-  .row .en{color:var(--muted); font-size:14.5px}
-  .row .ar{text-align:center; color:var(--grama); font-weight:700}
-  .row .pt{font-weight:600; color:var(--tinta)}
-
-  /* caixas finais */
-  .caixas{display:grid; grid-template-columns:1fr 1fr; gap:22px}
-  .caixa{background:#fff; border:3px solid var(--tinta); border-radius:26px; padding:26px 28px; box-shadow:8px 8px 0 rgba(16,36,24,.12)}
-  .caixa.status{background:linear-gradient(180deg,#fff,#e8f8ed); box-shadow:8px 8px 0 var(--grama)}
-  .btn-baixar{display:inline-flex; align-items:center; gap:10px; margin:4px 0 14px; font:800 19px "Barlow Condensed",sans-serif; text-transform:uppercase; letter-spacing:.03em; color:#fff; background:var(--grama); border:3px solid var(--tinta); border-radius:999px; padding:11px 26px; box-shadow:0 5px 0 var(--tinta); transition:transform .12s}
-  .btn-baixar:hover{transform:translateY(-2px)}
-  .btn-baixar:active{transform:translateY(3px); box-shadow:0 2px 0 var(--tinta)}
-  .passos{margin:6px 0 14px 22px; font-size:15px} .passos li{margin:6px 0}
-  code{font-family:"JetBrains Mono",monospace; font-size:13px; background:rgba(16,36,24,.08); padding:1px 6px; border-radius:6px; word-break:break-word}
+  .caixas{display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:start}
+  .caixa{padding:28px 30px}
+  .passos{margin:0 0 14px 24px} .passos li{margin:8px 0}
+  .nota{color:var(--fraco); font-size:15.5px} .nota + .nota{margin-top:10px}
   .lista{list-style:none}
-  .lista li{position:relative; padding:9px 0 9px 28px; border-bottom:2px dotted var(--line); font-size:15px}
-  .lista li:last-child{border-bottom:0}
-  .lista li::before{content:""; position:absolute; left:2px; top:14px; width:14px; height:14px; border-radius:50%; background:var(--grama); border:2px solid var(--tinta)}
-  .credits{list-style:none; margin-top:8px}
-  .credits li{display:grid; grid-template-columns:130px 1fr; gap:10px; padding:8px 0; border-bottom:2px dotted var(--line); font-size:14.5px}
-  .credits li:last-child{border-bottom:0}
-  .credits span{color:var(--muted)}
-  .txt-p + .txt-p{margin-top:10px}
-  .link-u{text-decoration:underline; color:var(--grama2); font-weight:600}
+  .lista li{padding:10px 0; border-bottom:1px solid var(--linha)} .lista li:last-child{border-bottom:0}
+  .creditos{list-style:none}
+  .creditos li{display:grid; grid-template-columns:150px minmax(0,1fr); gap:12px; padding:9px 0; border-bottom:1px solid var(--linha)} .creditos li:last-child{border-bottom:0}
+  .creditos span{color:var(--fraco)}
 
-  footer{margin-top:90px; padding:28px 48px 34px; background:var(--tinta); color:rgba(255,255,255,.8); border-top:6px solid var(--verde-claro); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
-  footer a{color:#fff} footer a:hover{color:var(--verde-claro)}
+  footer{margin-top:100px; padding:28px 48px 34px; background:#060d08; color:var(--fraco); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
+  footer a{text-decoration:none} footer a:hover{color:var(--verde)}
 
-  @media (max-width:960px){
-    header{padding:12px 16px} header nav{gap:12px; font-size:11px}
-    .hero{min-height:0; padding:82px 0 64px}
-    .hero-in{padding:0 16px; grid-template-columns:minmax(0,1fr); gap:18px}
-    .placa{padding:18px 20px; max-width:none}
-    .wrap{padding:0 16px}
-    .stats{grid-template-columns:minmax(0,1fr); gap:10px; margin-top:-26px}
-    .luke-box{grid-template-columns:minmax(0,1fr)}
-    .dialogo{padding:20px 20px 64px}
-    .caixas{grid-template-columns:minmax(0,1fr)}
-    .row{grid-template-columns:1fr 20px 1fr; padding:10px 12px; gap:8px}
-    .credits li{grid-template-columns:1fr; gap:0}
+  @media (max-width:980px){
+    header{padding:12px 16px} header nav{gap:14px; font-size:11px}
+    .capa{padding:88px 16px 120px} .capa-in{grid-template-columns:minmax(0,1fr); gap:28px} .capa h1 img{max-width:270px}
+    .wrap{padding:0 16px} .bloco{margin-top:70px}
+    .fala{padding:20px 20px 16px} .fala .dito{min-height:7.2em}
+    .contratos{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .caixas{grid-template-columns:minmax(0,1fr)} .caixa{padding:22px 20px}
     footer{padding:24px 16px 28px}
   }
-  @media (prefers-reduced-motion:reduce){ .rec b::before{animation:none} }
+  @media (max-width:760px){
+    .jogo{grid-template-columns:minmax(0,1fr)} .mapa svg{max-width:150px} .comando{padding:18px 16px 20px}
+    .mesa{grid-template-columns:minmax(0,1fr); gap:16px} .visor{max-width:190px; margin:0 auto}
+    .placar{padding:12px 12px 10px; gap:8px} .placar b{font-size:21px}
+    .contratos{grid-template-columns:minmax(0,1fr)}
+    .creditos li{grid-template-columns:minmax(0,1fr); gap:0}
+  }
+  @media (max-width:420px){ header nav{gap:10px; font-size:10px; letter-spacing:0} }
+  @media (prefers-reduced-motion:reduce){ .bal, .visor.bate .taco{animation:none} html{scroll-behavior:auto} }
 </style>
 </head>
 <body>
 
-<header>
+<header id="topo">
   <a class="voltar marca-kaua" href="index.html#projetos"><span>←</span> kauã<i>.</i></a>
-  <nav class="mono">
-    <a href="#luke">Diálogo</a>
-    <a href="#desafios">Desafios</a>
-    <a href="#instalar">Instalar</a>
-    <a href="https://github.com/kaua0f0m/normal-golf-game-ptbr" target="_blank" rel="noopener">GitHub</a>
-  </nav>
+  <nav class="mono"><a href="#tacada">Tacada</a><a href="#contratos">Contratos</a><a href="#instalar">Instalar</a><a href="https://github.com/kaua0f0m/normal-golf-game-ptbr" target="_blank" rel="noopener">GitHub</a></nav>
 </header>
 
-<section class="hero">
-  <div class="hero-in">
-    <div class="placa">
-      <div class="kicker mono">
-        <span class="tag ia">feita com Gemini</span>
-        <span class="tag status">v1.0 disponível</span>
-        <span class="tag ci" title="Classificação Indicativa: 12 anos">12</span>
-      </div>
-      <img class="logo" src="normal-golf-game/logo.png" alt="Normal Golf Game" width="576" height="360">
-      <h1 class="disp">Um golfe bem <em>normal</em>, em português</h1>
-      <p class="lead">Um simulador de golfe tranquilíssimo — até você perceber a taxa de entrada de US$ 100.000, o contrato assinado sem lembrar e o próprio criador vigiando cada tacada.</p>
+<section class="capa">
+  <div class="capa-in">
+    <h1><img src="normal-golf-game/logo.png" alt="Normal Golf Game" width="576" height="360"></h1>
+    <div class="baixar">
+      <span class="ia-tag mono">feita com Gemini</span>
+      <p>Tradução para português brasileiro dos menus, das falas do Luke Muscat, dos desafios, dos contratos e das placas do campo.</p>
+      <a class="btn" href="https://github.com/kaua0f0m/normal-golf-game-ptbr/releases/latest" target="_blank" rel="noopener">Baixar a tradução</a>
+      <p class="ficha">Luke Muscat, 2026 · <span class="ci" aria-hidden="true">12</span>Classificação indicativa: 12 anos</p>
     </div>
-
-    <aside class="placar-topo" aria-label="Placar de referência do campo">
-      <div class="rec mono"><b>REC · CAM 01</b><span>CAMPO</span></div>
-      <div class="linha"><span class="mono">Taxa</span><span class="val digi laranja">US$ 100.000</span></div>
-      <div class="linha"><span class="mono">Buracos</span><span class="val digi">01 – 09</span></div>
-      <div class="linha"><span class="mono">Unidade</span><span class="val digi">M / KM/H</span></div>
-    </aside>
   </div>
 </section>
 
 <main class="wrap">
-  <div class="stats" aria-label="Escopo da tradução">
-    <div class="stat"><b class="digi">232</b><span class="mono">falas e diálogos</span></div>
-    <div class="stat"><b class="digi">360</b><span class="mono">linhas de desafios</span></div>
-    <div class="stat"><b class="digi">292</b><span class="mono">termos de UI e mundo</span></div>
-  </div>
+  <button class="fala painel" id="luke" type="button">
+    <span class="quem">Luke Muscat</span>
+    <span class="dito" id="dito" aria-live="polite"></span>
+    <span class="pe mono"><span id="fala-n"></span><b>Próximo</b></span>
+  </button>
 
-  <section class="bloco" id="luke">
-    <h2>Conversa com Luke Muscat</h2>
-    <p class="sub">Um gostinho da abertura traduzida. Clique no balão para avançar as falas do criador — simpático de fachada e zero intenção de deixar você sair cedo.</p>
-    <div class="luke-box">
-      <div class="dialogo" id="dialogo" role="button" tabindex="0" aria-label="Fala de Luke Muscat. Clique para avançar.">
-        <span class="quem mono">Luke Muscat</span>
-        <blockquote id="d-pt"></blockquote>
-        <p class="en-ref" id="d-en"></p>
-        <div class="rodape-d mono">
-          <span id="d-idx">1 / 8</span>
-          <button class="prox" type="button" id="d-next">Próxima fala →</button>
+  <section class="bloco" id="tacada">
+    <h2>Uma tacada no Buraco 1</h2>
+    <p class="sub">Ajuste para onde o taco passa e para onde a face aponta. Depois segure o botão para juntar força e solte entre as duas marcas.</p>
+    <div class="jogo painel">
+      <div class="mapa">
+        <svg viewBox="0 0 228 488" role="img" aria-label="Mapa do Buraco 1 visto de cima">
+          <image href="normal-golf-game/buraco1.webp" width="228" height="488"/>
+          <path class="rastro" id="rastro" d=""/>
+          <image id="bolinha" href="normal-golf-game/bola.webp" width="14" height="14" x="-7" y="-7" transform="translate(92 452)"/>
+        </svg>
+      </div>
+      <div class="comando">
+        <div class="placar digi" aria-live="polite">
+          <div><small>Contato</small><b id="r-contato">--</b></div>
+          <div><small>Curva</small><b id="r-curva">--</b></div>
+          <div><small>Dist</small><b id="r-dist">--</b></div>
         </div>
-      </div>
-    </div>
-
-    <div class="tacadas" aria-label="Termos de tacada no placar com fonte do jogo">
-      <span class="digi perfeito">PERFEITO</span>
-      <span class="digi">BOM CONTATO</span>
-      <span class="digi">RASPÃO</span>
-      <span class="digi">NO TOPO</span>
-      <span class="digi">FUNDA</span>
-      <span class="digi erro">ERROU</span>
-    </div>
-  </section>
-
-  <section class="bloco" id="desafios">
-    <h2>Desafios nada normais</h2>
-    <p class="sub">Alguns dos objetivos já localizados direto dos arquivos da tradução — incluindo a nostalgia suspeita do criador de <i>Fruit Ninja</i>.</p>
-    <div class="desafios">
-      <article class="desafio">
-        <span class="cod mono">DESAFIO</span>
-        <h3>Ninja da Melancia</h3>
-        <p>Esmague três melancias. Por algum motivo, ver frutas explodindo em pedacinhos me enche de uma nostalgia profunda...</p>
-      </article>
-      <article class="desafio">
-        <span class="cod mono">DESAFIO</span>
-        <h3>A Grande Descarga</h3>
-        <p>Acerte a bola dentro da privada gigante. Preciso aproveitar esses assets de algum jeito...</p>
-      </article>
-      <article class="desafio">
-        <span class="cod mono">DESAFIO</span>
-        <h3>Sem Colisão</h3>
-        <p>Acerte o gongo secreto e escondido. Está aqui perto. Use [Switch] para achar o melhor lugar para tacar.</p>
-      </article>
-      <article class="desafio">
-        <span class="cod mono">DESAFIO</span>
-        <h3>Na Linha da Agulha</h3>
-        <p>Acerte o mastro da bandeira. Boa sorte.</p>
-      </article>
-      <article class="desafio">
-        <span class="cod mono">DESAFIO</span>
-        <h3>Bela Chegada</h3>
-        <p>Pare a até 3 m do Buraco 1.</p>
-      </article>
-      <article class="desafio">
-        <span class="cod mono">DESAFIO</span>
-        <h3>Ace no Minigolfe</h3>
-        <p>Dê um chip e acerte qualquer um dos buracos do green de treino.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="bloco" id="amostra">
-    <h2>Amostra da tradução</h2>
-    <p class="sub">A interface, os termos técnicos de golfe e os títulos das fases foram adaptados mantendo consistência com o vocabulário do esporte no Brasil.</p>
-    <div class="rows">
-      <div class="row"><span class="en">Luke Muscat's Ultimate Golf Challenge</span><span class="ar mono">→</span><span class="pt">Desafio Supremo de Golfe de Luke Muscat</span></div>
-      <div class="row"><span class="en">Double Bogey / Albatross</span><span class="ar mono">→</span><span class="pt">Bogey Duplo / Albatroz</span></div>
-      <div class="row"><span class="en">Good Contact / Thin / Fat</span><span class="ar mono">→</span><span class="pt">Bom Contato / Raspão / Funda</span></div>
-      <div class="row"><span class="en">Ball is gone! Reset to the tee.</span><span class="ar mono">→</span><span class="pt">A bola já era! Volte para o tee.</span></div>
-      <div class="row"><span class="en">Pressure Drill</span><span class="ar mono">→</span><span class="pt">Treino sob Pressão</span></div>
-      <div class="row"><span class="en">Great Explorer</span><span class="ar mono">→</span><span class="pt">Explorador</span></div>
-    </div>
-  </section>
-
-  <section class="bloco" id="instalar">
-    <div class="caixas">
-      <div class="caixa status">
-        <h2>Instalar a tradução <em style="font-size:.6em; color:var(--grama)">v1.0</em></h2>
-        <a class="btn-baixar" href="https://github.com/kaua0f0m/normal-golf-game-ptbr/releases/latest" target="_blank" rel="noopener">Baixar a tradução</a>
-        <ol class="passos">
-          <li>Baixe o <code>.zip</code> da última versão e extraia.</li>
-          <li>Feche o jogo.</li>
-          <li>Clique com o botão direito em <code>Instalar.ps1</code> e escolha <b>Executar com o PowerShell</b>.</li>
-          <li>Abra o jogo pela Steam — já vai estar em PT-BR!</li>
-        </ol>
-        <p class="txt-p">O instalador acha o jogo sozinho, confere o SHA-256 de todos os arquivos antes de copiar e guarda os originais em <code>backup_original\</code>. Se uma atualização mudar os arquivos, ele não altera nada.</p>
-        <p class="txt-p">Para desfazer, rode <code>Restaurar.ps1</code> ou use <i>Verificar integridade dos arquivos</i> na Steam. Se não achar o jogo: <code>.\Instalar.ps1 -GameDir 'C:\caminho\Normal Golf Game\Normal'</code>.</p>
-        <p class="txt-p">Você precisa do <a class="link-u" href="https://store.steampowered.com/app/3510740/" target="_blank" rel="noopener">jogo original na Steam</a>. <a class="link-u" href="https://github.com/kaua0f0m/normal-golf-game-ptbr" target="_blank" rel="noopener">Código-fonte no GitHub</a>.</p>
-      </div>
-      <div class="caixa">
-        <h2>O que está traduzido</h2>
-        <ul class="lista">
-          <li>884 termos no banco <code>I2Languages</code>: menus, UI, diálogos do Luke Muscat, desafios, contratos e placas.</li>
-          <li>308 textos de cenas (<code>level1</code>, <code>level2</code>, <code>level3</code>) e rótulos de contato da tacada.</li>
-          <li>Configurações e HUD na DLL (<code>Ligado</code>/<code>Desligado</code>, <code>Baixo</code>/<code>Alto</code>) e créditos.</li>
-          <li>Sistema métrico: distâncias em <code>m</code> e vento em <code>km/h</code>.</li>
-          <li>Fonte digital <code>DS-DIGIB</code> desenhada com os 26 acentos do português.</li>
-        </ul>
-        <h2 style="margin-top:24px">Créditos</h2>
-        <ul class="credits">
-          <li><span>Criação</span>kaua0f0m</li>
-          <li><span>Tradução</span>Gemini (Google)</li>
-          <li><span>Jogo original</span>Luke Muscat (logo, artes e fonte digital vêm do jogo)</li>
-          <li><span>Classificação</span>ClassInd 12 anos</li>
-        </ul>
+        <div class="mesa">
+          <div class="visor" id="visor" aria-hidden="true">
+            <img class="traj" id="v-traj" src="normal-golf-game/trajetoria.webp" alt="">
+            <img class="taco" id="v-taco" src="normal-golf-game/taco.webp" alt="">
+            <img class="bol" src="normal-golf-game/bola.webp" alt="">
+          </div>
+          <div class="ajustes">
+            <div class="aj"><span>Trajetória</span><button class="e" type="button" data-q="traj" data-p="-2" aria-label="Trajetória para a esquerda"></button><output class="digi" id="o-traj"></output><button class="d" type="button" data-q="traj" data-p="2" aria-label="Trajetória para a direita"></button></div>
+            <div class="aj"><span>Ângulo da face</span><button class="e" type="button" data-q="face" data-p="-2" aria-label="Face para a esquerda"></button><output class="digi" id="o-face"></output><button class="d" type="button" data-q="face" data-p="2" aria-label="Face para a direita"></button></div>
+            <div><span>Força</span><div class="forca" aria-hidden="true"><i id="forca"></i></div></div>
+          </div>
+        </div>
+        <button class="btn" id="bater" type="button">Segure para bater</button>
+        <p class="aviso" id="aviso" aria-live="polite"></p>
       </div>
     </div>
   </section>
+
+  <section class="bloco" id="contratos">
+    <h2>Contratos</h2>
+    <p class="sub">Eles ficam espalhados pelo campo e pagam em dinheiro. Estes são alguns, com o texto da tradução.</p>
+    <div class="contratos">
+      <article class="contrato painel"><h3>Ninja da Melancia</h3><p>Esmague três melancias. Por algum motivo, ver frutas explodindo em pedacinhos me enche de uma nostalgia profunda...</p></article>
+      <article class="contrato painel"><h3>A Grande Descarga</h3><p>Acerte a bola dentro da privada gigante. Preciso aproveitar esses assets de algum jeito...</p></article>
+      <article class="contrato painel"><h3>Buraco 1 - Par Plus</h3><p>Quem colocou todas essas árvores aqui? Ah, deixa pra lá, tenta fazer Par mesmo assim...</p></article>
+      <article class="contrato painel"><h3>Buraco 7 - Par Plus</h3><p>Parece que trocaram o buraco normal por um buraco de minigolfe. Bem normal. Faça Par mesmo assim.</p></article>
+    </div>
+  </section>
+
+  <div class="bloco caixas" id="instalar">
+    <section class="caixa painel">
+      <h2>Como instalar</h2>
+      <ol class="passos">
+        <li>Baixe o <code>.zip</code> da <a href="https://github.com/kaua0f0m/normal-golf-game-ptbr/releases/latest" target="_blank" rel="noopener">última versão</a> e extraia.</li>
+        <li>Feche o jogo.</li>
+        <li>Clique com o botão direito em <code>Instalar.ps1</code> e escolha <b>Executar com o PowerShell</b>.</li>
+        <li>Abra o jogo pela Steam. Ele já aparece em português.</li>
+      </ol>
+      <p class="nota">Precisa do <a href="https://store.steampowered.com/app/3510740/" target="_blank" rel="noopener">jogo na Steam</a>. Se o instalador não achar a pasta, rode <code>.\Instalar.ps1 -GameDir 'C:\caminho\Normal Golf Game\Normal'</code>.</p>
+      <p class="nota">Os originais ficam guardados em <code>backup_original\</code>. Para desfazer, rode <code>Restaurar.ps1</code> ou use <i>Verificar integridade dos arquivos</i> na Steam.</p>
+    </section>
+    <section class="caixa painel">
+      <h2>O que está traduzido</h2>
+      <ul class="lista">
+        <li>Menus, configurações e créditos.</li>
+        <li>As falas do Luke Muscat.</li>
+        <li>Desafios, contratos e as placas do campo.</li>
+        <li>Os resultados de cada tacada no placar.</li>
+        <li>Distâncias em metros e vento em km/h.</li>
+        <li>Quem joga não tem gênero definido nas falas.</li>
+      </ul>
+    </section>
+    <section class="caixa painel" id="atualizar">
+      <h2>Se o jogo atualizar</h2>
+      <p>Feita para a build <code>26422713</code>. Se a Steam atualizar, o instalador não altera nada. Para voltar à versão certa, abra <code>steam://open/console</code> no navegador e rode:</p>
+      <pre>download_depot 3510740 3510741 3283595170063643979</pre>
+      <p class="nota">Copie o que baixar por cima da pasta do jogo e instale a tradução de novo.</p>
+    </section>
+    <section class="caixa painel" id="creditos">
+      <h2>Créditos</h2>
+      <ul class="creditos">
+        <li><span>Criação</span>kaua0f0m</li>
+        <li><span>Tradução</span>Gemini (Google)</li>
+        <li><span>Jogo original</span>Luke Muscat. O logo, o fundo, o mapa, o taco, os botões e as fontes desta página vêm do jogo.</li>
+      </ul>
+    </section>
+  </div>
 </main>
 
 <footer class="mono">
-  <span>Tradução de fã, sem fins lucrativos e sem vínculo com Luke Muscat · feita com Gemini</span>
+  <span>Tradução de fã, sem fins lucrativos e sem vínculo com Luke Muscat · feita com IA (Gemini)</span>
   <a href="index.html#projetos">voltar aos projetos</a>
 </footer>
 
 <script>
+const $ = id => document.getElementById(id);
+addEventListener('scroll', () => $('topo').classList.toggle('solido', scrollY > 40), {passive:true});
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ===== Luke: a abertura do jogo, com as marcações da tradução (balanço, cor e arco-íris) ===== */
 (() => {
-  const FALAS = [
-    {pt:'“Eu estava me perguntando quando você finalmente ia aparecer. Fiquei esperando o dia inteiro.”', en:'I was wondering when you would finally show up. I have been waiting all day.'},
-    {pt:'“A gente conversou semana passada, lembra? Quando você se inscreveu. Sou Luke Muscat, e criei toda essa experiência.”', en:'We spoke last week, remember? When you signed up. I\'m Luke Muscat, and I designed this whole experience.'},
-    {pt:'“Você... não lembra de nada? De nada mesmo?”', en:'You... don\'t remember anything? Anything at all?'},
-    {pt:'“A taxa de inscrição? Os termos de responsabilidade? Nem do Desafio Supremo de Golfe?”', en:'The entry fee? The waivers? Not even the Ultimate Golf Challenge?'},
-    {pt:'“Nossa. Vai ser um dia bem esquisito pra você, então.”', en:'Wow. This is going to be an extra weird day for you, then.'},
-    {pt:'“Por sorte, você já assinou o contrato. Enquanto estava em um estado mental totalmente racional. Então nada de desistir agora.”', en:'Luckily you already signed the contract. While you were in a totally rational state of mind. So no backing out now.'},
-    {pt:'“Vou só descontar aquela taxa de inscrição de US$ 100.000 da sua conta...”', en:'I\'ll just deduct that $100,000 entry fee from your account...'},
-    {pt:'“E você pode ir começar os desafios do tutorial no tee box. Tenho certeza de que vai achar sem problemas.”', en:'And you can go start your tutorial challenges from the tee box. I\'m sure you won\'t have any trouble finding it.'},
-  ];
-  let i = 0;
-  const ptEl = document.getElementById('d-pt'), enEl = document.getElementById('d-en'), idxEl = document.getElementById('d-idx');
-  const box = document.getElementById('dialogo'), btn = document.getElementById('d-next');
-  function show(){
-    ptEl.textContent = FALAS[i].pt;
-    enEl.textContent = FALAS[i].en;
-    idxEl.textContent = `${i + 1} / ${FALAS.length}`;
+  const FALAS = ["Eu estava me perguntando quando você finalmente ia aparecer. Fiquei esperando <wiggle>o dia inteiro</wiggle>.", "A gente conversou semana passada, lembra? Quando você se inscreveu. Sou <color=#FF107D>Luke Muscat</color>, e criei toda essa experiência.", "Você... não lembra de nada? De nada mesmo?", "A taxa de inscrição? Os termos de responsabilidade? Nem do <wiggle>Desafio Supremo de Golfe</wiggle>?", "Nossa. Vai ser um dia bem esquisito pra você, então.", "Por sorte, você já assinou o contrato. Enquanto estava em um estado mental <rainb>totalmente racional</rainb>. Então nada de desistir agora.", "Vou só descontar aquela taxa de inscrição de <color=#FF4800>US$ 100.000</color> da sua conta...", "E você pode ir começar os desafios do tutorial no <color=#00FF00>tee box</color>. Tenho certeza de que vai achar sem problemas."];
+  const marcar = s => s.replace(/<(wiggle|swing)>/g, '<span class="bal">').replace(/<rainb>/g, '<span class="arco">').replace(/<color=(#\w+)>/g, '<span style="color:$1">').replace(/<\/(wiggle|swing|rainb|color)>/g, '</span>');
+  let i = 0, t = null, html = '';
+  const corta = (h, n) => { let out = '', v = 0; for (const p of h.split(/(<[^>]+>)/)){ if (p[0] === '<'){ out += p; continue; } if (v >= n) break; out += p.slice(0, n - v); v += p.length; } return out; };
+  function falar(){
+    html = marcar(FALAS[i]); $('fala-n').textContent = `${i + 1} / ${FALAS.length}`; clearInterval(t);
+    if (calmo){ t = null; $('dito').innerHTML = html; return; }
+    const total = html.replace(/<[^>]+>/g, '').length; let n = 0;
+    t = setInterval(() => { n += 2; $('dito').innerHTML = corta(html, n); if (n >= total){ clearInterval(t); t = null; $('dito').innerHTML = html; } }, 28);
   }
-  function next(){ i = (i + 1) % FALAS.length; show(); }
-  box.addEventListener('click', e => { if (e.target !== btn) next(); });
-  btn.addEventListener('click', next);
-  box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); next(); } });
-  show();
+  $('luke').addEventListener('click', () => { if (t){ clearInterval(t); t = null; $('dito').innerHTML = html; return; } i = (i + 1) % FALAS.length; falar(); });
+  falar();
+})();
+
+/* ===== a tacada: a bola sai para onde a face aponta e curva pela diferença entre a face e a trajetória ===== */
+(() => {
+  const TEE = [92, 452], BURACO = [106, 66], M = .75;            // posição no mapa do jogo; metros por pixel
+  const COR = {Perfeito:'#fcc203', 'Bom Contato':'#00ff00', 'Raspão':'#ffeb00', 'No Topo':'#ff4800', Funda:'#c39bff', Errou:'#ff5d63', Reta:'#00ff00', Slice:'#ff4800', Hook:'#ff4800', Draw:'#ffdd79', Fade:'#00a5ff'};
+  const v = {traj:-6, face:4}; let f = 0, ini = 0, raf = 0, voando = false;
+  const foto = document.createElement('canvas').getContext('2d', {willReadFrequently:true}); foto.canvas.width = 228; foto.canvas.height = 488;
+  const im = new Image(); im.onload = () => foto.drawImage(im, 0, 0, 228, 488); im.src = 'normal-golf-game/buraco1.webp';
+  function piso(x, y){
+    if (x < 0 || y < 0 || x > 227 || y > 487) return 'fora';
+    const [r, g, b, a] = foto.getImageData(x, y, 1, 1).data;
+    if (a < 128) return 'fora'; if (b > 150 && r < 90) return 'agua'; if (r > 140 && b > 100) return 'bunker';
+    if (r > 95 && g > 140) return y < 105 ? 'green' : 'fairway'; return 'rough';
+  }
+  const grau = n => (n > 0 ? '+' : '') + n + '°';
+  function mostrar(){
+    $('o-traj').textContent = grau(v.traj); $('o-face').textContent = grau(v.face);
+    $('v-traj').style.transform = `rotate(${v.traj * 1.6}deg)`; $('v-taco').style.transform = `rotate(${v.face * 1.6}deg)`;
+  }
+  document.querySelectorAll('.aj button').forEach(b => b.addEventListener('click', () => { const q = b.dataset.q; v[q] = Math.max(-12, Math.min(12, v[q] + +b.dataset.p)); mostrar(); }));
+  const pinta = (id, txt) => { $(id).textContent = txt; $(id).style.color = COR[txt] || '#fff'; };
+  const barra = () => $('forca').style.clipPath = `inset(0 ${100 - f * 100}% 0 0)`;
+
+  function segurar(){ if (voando || ini) return; ini = performance.now(); (function sobe(){ if (!ini) return; f = Math.min(1, (performance.now() - ini) / 1500); barra(); raf = requestAnimationFrame(sobe); })(); }
+  function soltar(){ if (!ini) return; f = Math.min(1, (performance.now() - ini) / 1500); ini = 0; cancelAnimationFrame(raf); barra(); bater(); }
+  function bater(){
+    const contato = f < .06 ? 'Errou' : f > .97 ? 'No Topo' : f > .92 ? 'Funda' : f >= .84 && f <= .9 ? 'Perfeito' : f >= .6 ? 'Bom Contato' : 'Raspão';
+    const quanto = {Errou:0, 'No Topo':.22, Funda:.5, Perfeito:1, 'Bom Contato':f / .87, 'Raspão':f / .87 * .85}[contato];
+    const dif = v.face - v.traj, curva = Math.abs(dif) < 2 ? 'Reta' : dif > 0 ? (dif > 5 ? 'Slice' : 'Fade') : (dif < -5 ? 'Hook' : 'Draw');
+    pinta('r-contato', contato); pinta('r-curva', contato === 'Errou' ? '--' : curva); pinta('r-dist', '--'); $('aviso').textContent = '';
+    $('visor').classList.remove('bate'); void $('visor').offsetWidth; $('visor').classList.add('bate');
+    if (!quanto){ $('rastro').setAttribute('d', ''); return; }
+    const dx = BURACO[0] - TEE[0], dy = BURACO[1] - TEE[1], total = Math.hypot(dx, dy), base = Math.atan2(dx, -dy), L = total * quanto;
+    const sai = base + (v.face * .8 + v.traj * .2) * Math.PI / 180, lado = dif * L * .02;
+    const em = k => [TEE[0] + Math.sin(sai) * L * k + Math.cos(sai) * lado * k * k, TEE[1] - Math.cos(sai) * L * k + Math.sin(sai) * lado * k * k];
+    const dur = calmo ? 1 : 500 + 1300 * quanto, t0 = performance.now(); voando = true;
+    (function voa(){
+      const k = Math.min(1, (performance.now() - t0) / dur), e = 1 - (1 - k) ** 1.7; let d = '';
+      for (let j = 0; j <= 24; j++){ const p = em(e * j / 24); d += (j ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }
+      const p = em(e); $('rastro').setAttribute('d', d);
+      $('bolinha').setAttribute('transform', `translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) scale(${(1 + Math.sin(e * Math.PI) * .7).toFixed(2)})`);
+      if (k < 1) return requestAnimationFrame(voa);
+      voando = false; pinta('r-dist', Math.round(L * M) + ' m');
+      let onde = 'rough'; try{ onde = piso(Math.round(p[0]), Math.round(p[1])); }catch{}
+      const falta = Math.round(Math.hypot(p[0] - BURACO[0], p[1] - BURACO[1]) * M);
+      $('aviso').textContent = onde === 'agua' ? 'A bola já era! Volte para o tee.' : onde === 'fora' ? 'A bola saiu do Buraco 1.' : `A bola parou no ${onde}, a ${falta} m do buraco.`;
+    })();
+  }
+  const bt = $('bater');
+  bt.addEventListener('pointerdown', e => { if (e.button) return; bt.setPointerCapture(e.pointerId); segurar(); });
+  bt.addEventListener('pointerup', soltar); bt.addEventListener('pointercancel', soltar);
+  bt.addEventListener('contextmenu', e => e.preventDefault());
+  bt.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter')){ e.preventDefault(); if (!e.repeat) segurar(); } });
+  bt.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') soltar(); });
+  bt.addEventListener('blur', soltar);
+  mostrar();
 })();
 </script>
 </body>
