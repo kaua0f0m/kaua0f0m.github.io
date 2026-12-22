@@ -36,15 +36,11 @@
 
   /* ---------- o menu de tônicos: cada tônico muda a pintura do capítulo, como no jogo ---------- */
   .palco{max-width:1240px; margin:12px auto 0; padding:0 22px; display:grid; grid-template-columns:minmax(0,1.62fr) minmax(0,1fr); grid-template-rows:auto 1fr; column-gap:22px; align-items:start}
-  .palco .tela{grid-column:1; grid-row:1} .palco .dica{grid-column:1; grid-row:2} .palco .menu{grid-column:2; grid-row:1 / span 2}
+  .palco .tela{grid-column:1; grid-row:1} .palco .menu{grid-column:2; grid-row:1 / span 2}
   .tela{position:relative; border:22px solid transparent; border-image:url("yooka-laylee/papel.webp") 64 fill / 22px / 0 stretch; filter:drop-shadow(0 14px 22px rgba(0,0,0,.5))}
-  .tela canvas{display:block; width:100%; height:auto; aspect-ratio:16/9; background:#000; border-radius:4px; cursor:crosshair; touch-action:none}
-  .tela canvas:focus-visible{outline:3px solid var(--mel); outline-offset:3px}
+  .tela canvas{display:block; width:100%; height:auto; aspect-ratio:16/9; background:#000; border-radius:4px; touch-action:pan-y}
   .tela canvas.arco{animation:arco 3.2s linear infinite}
   @keyframes arco{to{filter:hue-rotate(360deg)}}
-  .hud{position:absolute; left:10px; top:8px; display:flex; align-items:center; gap:6px; pointer-events:none; font-size:24px; color:#fff; text-shadow:0 2px 0 var(--marrom), 0 0 6px rgba(0,0,0,.6)}
-  .hud img{width:26px; height:auto; filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
-  .dica{margin-top:10px; font-size:15px; color:#cfd6ff; text-align:center}
 
   .menu{position:relative; color:var(--marrom); border:22px solid transparent; border-image:url("yooka-laylee/papel.webp") 64 fill / 22px / 0 stretch; filter:drop-shadow(0 14px 22px rgba(0,0,0,.5)); padding:2px 4px 6px}
   .menu-cab{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
@@ -106,9 +102,8 @@
 
   @media (max-width:900px){   /* uma coluna: a pintura fica presa no topo enquanto você escolhe os tônicos */
     .palco{grid-template-columns:minmax(0,1fr); grid-template-rows:none}
-    .palco .tela, .palco .dica, .palco .menu{grid-column:1; grid-row:auto}
+    .palco .tela, .palco .menu{grid-column:1; grid-row:auto}
     .palco .tela{position:sticky; top:6px; z-index:3}
-    .palco .dica{margin:8px 0 14px}
     .menu .grade{grid-template-columns:repeat(auto-fill, minmax(56px, 1fr)); max-height:none}
   }
   @media (max-width:700px){
@@ -119,7 +114,6 @@
     .palco{padding:0 8px; gap:16px}
     .tela{border-width:14px; border-image-width:14px}
     .menu{border-width:16px; border-image-width:16px}
-    .hud{font-size:19px; left:6px; top:4px} .hud img{width:20px}
     .menu-cab h2{font-size:25px}
     .lead{font-size:18px; padding:0 14px}
     .bloco{padding:0 8px}
@@ -146,10 +140,8 @@
 
 <section class="palco" aria-label="Menu de tônicos: cada tônico equipado muda a pintura do capítulo">
     <div class="tela">
-      <canvas id="cap" width="960" height="540" tabindex="0" aria-label="Pintura do Reino Real do Ferrão com Yooka e Laylee rolando atrás das penas. Mova o mouse, toque ou use as setas para guiar."></canvas>
-      <div class="hud" aria-live="polite"><img src="yooka-laylee/pena.webp" alt=""><span id="penas">0</span><span class="lute" style="font-size:.7em" id="penas-t">penas</span></div>
+      <canvas id="cap" width="960" height="540" aria-label="Pintura da tela de carregamento do Reino Real do Ferrão, com os tônicos equipados"></canvas>
     </div>
-    <p class="dica">Guie a dupla com o mouse, o toque ou as setas e pegue as penas.</p>
   <div class="menu">
     <div class="menu-cab">
       <img src="yooka-laylee/frasco.webp" alt="" width="120" height="161">
@@ -245,10 +237,7 @@
     ['028','De Ponta-Cabeça','A tela fica de cabeça para baixo. Perfeito se você for um morcego.',.3],
     ['029','odahlepsE','A tela fica espelhada. Perfeito para jogar numa casa de espelhos.',.3],
     ['067','Holofote','As luzes se apagaram e só um holofote guia o caminho. Com licença para penar!',.5],
-    ['018','Ímã de Penas','Penas próximas são atraídas para Yooka e Laylee. Isso deve deixar as penas fantasmas um pouco menos chatas!',0],
     ['058','Yooka Cabeção','Yooka tem uma cabeça enorme, gigantesca. Humor de primeira, hein?',0],
-    ['025','Tique... Taque...','Prolongue a diversão deixando o tempo lento o capítulo inteiro. Quem não curte um passeio tranquilo por um Reino do Ferrão em apuros?',0,'tempo'],
-    ['024','TiqueTaqueTiqueTaque!','Detone recordes de speedrun acelerando o tempo no capítulo inteiro. Só lembre de- ah, você já foi.',0,'tempo'],
     ['032','Cores do RES','Pouquíssimas cores, como você lembra do Rextro Entertainment System de antigamente.',0,'cores'],
     ['030','Resolução do RES','Pouquíssimos pixels, como você lembra do Rextro Entertainment System de antigamente.',0,'res'],
     ['033','Cores do GB','Basicamente nenhuma cor, como você lembra do Game Bee de antigamente.',0,'cores'],
@@ -306,11 +295,11 @@
   grade.addEventListener('mouseover', e => { const b = e.target.closest('.tonico'); if (b) mostra(T[b.dataset.id]); });
   grade.addEventListener('focusin', e => { const b = e.target.closest('.tonico'); if (b) mostra(T[b.dataset.id]); });
 
-  /* ===== o capítulo: a pintura da tela de carregamento, refeita a cada troca de tônico; por cima, a dupla rolando e as penas ===== */
+  /* ===== o capítulo: a pintura da tela de carregamento, refeita a cada troca de tônico ===== */
   const cv = $('cap'), ctx = cv.getContext('2d'), W = 960, H = 540;
   const carrega = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
   const novo = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
-  let pintura = null, penaImg = null, quadros = [], base = novo(W, H), penaFx = null, quadrosFx = [], baixa = null;
+  let pintura = null, base = novo(W, H), baixa = null;
   const clamp = v => v < 0 ? 0 : v > 255 ? 255 : v;
 
   // cores dos filmes e consoles, pixel a pixel (o mesmo vale para a pintura e para os bonecos)
@@ -381,60 +370,32 @@
           pg.fillStyle = `rgb(${r*.75|0},${gg*.75|0},${b*.75|0})`; pg.beginPath(); pg.arc(x + s/2, y + s/2, s*.62*Math.sqrt(1 - l) + .3, 0, Math.PI*2); pg.fill(); } }
     }
     base = pr; baixa = res ? novo(w, h) : null;
-    penaFx = penaImg ? processa(penaImg, 40, Math.round(40*penaImg.height/penaImg.width), true) : null;
-    quadrosFx = quadros.map(q => processa(q, 112, 112, true));
     cv.classList.toggle('arco', tem('054'));
   }
 
-  // a dupla e as penas, em coordenadas da pintura (960×540)
-  const yl = {x:300, y:400, quadro:0, dir:1}, alvo = {x:300, y:400}, penas = [];
-  let total = 0, teclas = {};
-  const livre = () => { const m = tem('039') ? 80 : 30, lx = tem('040') ? 140 : 40; return {x:lx + Math.random()*(W - 2*lx), y:m + 20 + Math.random()*(H - 2*m - 40)}; };
-  for (let i = 0; i < 7; i++) penas.push({...livre(), f:Math.random()*6.28, viva:true, volta:0});
+  // o holofote segue o mouse ou o dedo; sem ponteiro, passeia devagar pela pintura
+  const luz = {x:W/2, y:H/2, mx:null, my:null};
   const mundo = (x, y) => { const fx = tem('029') !== tem('028'), fy = tem('028'); return {x:fx ? W - x : x, y:fy ? H - y : y}; };
-  function ponto(e){ const r = cv.getBoundingClientRect(); const m = mundo((e.clientX - r.left)/r.width*W, (e.clientY - r.top)/r.height*H); alvo.x = m.x; alvo.y = m.y; }
+  function ponto(e){ const r = cv.getBoundingClientRect(), m = mundo((e.clientX - r.left)/r.width*W, (e.clientY - r.top)/r.height*H); luz.mx = m.x; luz.my = m.y; }
   cv.addEventListener('pointermove', ponto); cv.addEventListener('pointerdown', ponto);
-  cv.addEventListener('keydown', e => { if (e.key.startsWith('Arrow')){ teclas[e.key] = true; e.preventDefault(); } });
-  cv.addEventListener('keyup', e => { delete teclas[e.key]; });
-  cv.addEventListener('blur', () => { teclas = {}; });
-  const brilhos = [];
+  cv.addEventListener('pointerleave', () => { luz.mx = luz.my = null; });
 
   let ultimo = performance.now(), t = 0;
   function quadro(agora){
-    const dt0 = Math.min(.05, (agora - ultimo)/1000); ultimo = agora;
-    const vel = tem('025') ? .4 : tem('024') ? 2.2 : 1, dt = dt0*vel; t += dt;
-    // teclado empurra o alvo
-    const kx = (teclas.ArrowRight ? 1 : 0) - (teclas.ArrowLeft ? 1 : 0), ky = (teclas.ArrowDown ? 1 : 0) - (teclas.ArrowUp ? 1 : 0);
-    if (kx || ky){ const m = mundo(0, 0), sx = m.x ? -1 : 1, sy = m.y ? -1 : 1; alvo.x = yl.x + kx*sx*60; alvo.y = yl.y + ky*sy*60; }
-    alvo.x = Math.max(40, Math.min(W - 40, alvo.x)); alvo.y = Math.max(40, Math.min(H - 40, alvo.y));
-    const dx = alvo.x - yl.x, dy = alvo.y - yl.y, dist = Math.hypot(dx, dy), passo = Math.min(dist, 300*dt);
-    if (dist > 1){ yl.x += dx/dist*passo; yl.y += dy/dist*passo; yl.quadro = (yl.quadro + passo/9) % 14; if (Math.abs(dx) > 2) yl.dir = dx > 0 ? 1 : -1; }
-    // penas
-    for (const p of penas){
-      if (!p.viva){ p.volta -= dt; if (p.volta <= 0) Object.assign(p, livre(), {viva:true}); continue; }
-      if (tem('018')){ const ax = yl.x - p.x, ay = yl.y - p.y, d = Math.hypot(ax, ay); if (d < 230 && d > 1){ p.x += ax/d*Math.min(d, 260*dt); p.y += ay/d*Math.min(d, 260*dt); } }
-      if (Math.hypot(yl.x - p.x, yl.y - p.y) < 40){ p.viva = false; p.volta = 1.4; total += multi(); brilhos.push({x:p.x, y:p.y, v:1});
-        $('penas').textContent = Math.round(total); $('penas-t').textContent = Math.round(total) === 1 ? 'pena' : 'penas'; }
-    }
+    const dt = Math.min(.05, (agora - ultimo)/1000); ultimo = agora; t += dt;
+    const ax = luz.mx ?? W/2 + Math.cos(t*.5)*W*.3, ay = luz.my ?? H/2 + Math.sin(t*.8)*H*.22;
+    luz.x += (ax - luz.x)*Math.min(1, dt*8); luz.y += (ay - luz.y)*Math.min(1, dt*8);
     desenha(); requestAnimationFrame(quadro);
   }
   function desenha(){
-    const res = RES(), alvoCtx = baixa ? baixa.getContext('2d') : ctx, k = baixa ? baixa.width/W : 1;
+    const alvoCtx = baixa ? baixa.getContext('2d') : ctx, k = baixa ? baixa.width/W : 1;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = true;
     const fx = tem('029') !== tem('028'), fy = tem('028');
     alvoCtx.setTransform(fx ? -k : k, 0, 0, fy ? -k : k, fx ? W*k : 0, fy ? H*k : 0);
     alvoCtx.imageSmoothingEnabled = !baixa;
     alvoCtx.drawImage(base, 0, 0, W, H);
-    if (tem('041')){ const y = (t*90) % (H + 80) - 40; alvoCtx.globalAlpha = .9; alvoCtx.drawImage(base, 0, y/H*base.height, base.width, 26/H*base.height, 6 + Math.sin(t*40)*5, y, W, 26); alvoCtx.globalAlpha = 1; }
-    for (const p of penas) if (p.viva && penaFx){ const bob = reduz ? 0 : Math.sin(t*2.4 + p.f)*6, w = penaFx.width, h = penaFx.height;
-      alvoCtx.save(); alvoCtx.translate(p.x, p.y + bob); alvoCtx.rotate(reduz ? 0 : Math.sin(t*1.7 + p.f)*.18); if (!baixa){ alvoCtx.shadowColor = 'rgba(255,236,140,.95)'; alvoCtx.shadowBlur = 14; }
-      alvoCtx.drawImage(penaFx, -w/2, -h/2, w, h); alvoCtx.restore(); }
-    for (let i = brilhos.length - 1; i >= 0; i--){ const b = brilhos[i]; b.v -= .04; if (b.v <= 0){ brilhos.splice(i, 1); continue; }
-      alvoCtx.strokeStyle = `rgba(255,230,120,${b.v})`; alvoCtx.lineWidth = 3; alvoCtx.beginPath(); alvoCtx.arc(b.x, b.y, 34*(1.2 - b.v), 0, Math.PI*2); alvoCtx.stroke(); }
-    const q = quadrosFx[Math.floor(yl.quadro) % 14];
-    if (q){ const s = q.width; alvoCtx.save(); alvoCtx.fillStyle = 'rgba(30,20,10,.35)'; alvoCtx.beginPath(); alvoCtx.ellipse(yl.x, yl.y + s*.34, s*.3, s*.08, 0, 0, Math.PI*2); alvoCtx.fill();
-      alvoCtx.translate(yl.x, yl.y); alvoCtx.scale(yl.dir, 1); if (!baixa){ alvoCtx.shadowColor = 'rgba(255,255,255,.9)'; alvoCtx.shadowBlur = 10; } alvoCtx.drawImage(q, -s/2, -s*.62, s, s); alvoCtx.restore(); }
-    if (tem('067')){ const gr = alvoCtx.createRadialGradient(yl.x, yl.y - 14, 70, yl.x, yl.y - 14, 150); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(4,4,14,.95)'); alvoCtx.fillStyle = gr; alvoCtx.fillRect(0, 0, W, H); }
+    if (tem('041') && !reduz){ const y = (t*90) % (H + 80) - 40; alvoCtx.globalAlpha = .9; alvoCtx.drawImage(base, 0, y/H*base.height, base.width, 26/H*base.height, 6 + Math.sin(t*40)*5, y, W, 26); alvoCtx.globalAlpha = 1; }
+    if (tem('067')){ const gr = alvoCtx.createRadialGradient(luz.x, luz.y, 80, luz.x, luz.y, 170); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(4,4,14,.95)'); alvoCtx.fillStyle = gr; alvoCtx.fillRect(0, 0, W, H); }
     if (baixa){ ctx.imageSmoothingEnabled = false; ctx.drawImage(baixa, 0, 0, W, H); }
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     if (tem('041')){ ctx.fillStyle = 'rgba(0,0,0,.22)'; for (let y = 0; y < H; y += 3) ctx.fillRect(0, y, W, 1);
@@ -445,10 +406,7 @@
     if (tem('040')){ const b = (W - H*4/3)/2; ctx.fillRect(0, 0, b, H); ctx.fillRect(W - b, 0, b, H); }
   }
 
-  Promise.all([carrega(P + 'pintura.webp'), carrega(P + 'pena.webp'), ...Array.from({length:14}, (_, i) => carrega(P + 'rolando-' + String(i + 1).padStart(2, '0') + '.webp'))]).then(([pi, pe, ...qs]) => {
-    pintura = pi; penaImg = pe; quadros = qs.filter(Boolean);
-    document.fonts.ready.then(() => { aplica(); requestAnimationFrame(t0 => { ultimo = t0; quadro(t0); }); });
-  });
+  carrega(P + 'pintura.webp').then(pi => { pintura = pi; document.fonts.ready.then(() => { aplica(); requestAnimationFrame(t0 => { ultimo = t0; quadro(t0); }); }); });
   desenhaMenu(); mostra(null);
 
   /* ===== a dupla rolando no canto dos créditos, com os quadros da tela de carregamento ===== */
