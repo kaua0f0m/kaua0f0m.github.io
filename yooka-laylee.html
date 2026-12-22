@@ -166,11 +166,11 @@
       <p class="nota" data-lancado hidden>Achou texto cortado ou estranho? <a href="https://github.com/kaua0f0m/yooka-laylee-impossible-lair-ptbr/issues" target="_blank" rel="noopener">Abra uma issue</a> dizendo onde foi.</p>
       <ol class="passos">
         <li>Baixe o <code>.zip</code> e extraia.</li>
-        <li>Feche o jogo. Na Steam, clique com o botão direito no jogo e vá em <i>Gerenciar → Procurar arquivos locais</i>.</li>
-        <li>Copie o <code>sharedassets0.assets</code> para dentro da pasta <code>YLILWin64_Data</code>, substituindo o original.</li>
-        <li>Abra o jogo, que já começa em português.</li>
+        <li>Feche o jogo, abra o <code>Instalar-YookaLaylee-PTBR.exe</code> e escolha <code>1</code> (Instalar).</li>
+        <li>Abra o jogo pela Steam. A tradução fica no lugar do inglês e aparece como <b>Português (BR)</b> no menu de idiomas.</li>
       </ol>
-      <p class="nota">Precisa do <a href="https://store.steampowered.com/app/846870/YookaLaylee_and_the_Impossible_Lair/" target="_blank" rel="noopener">jogo na Steam</a>. Para voltar ao inglês, use <i>Propriedades → Arquivos instalados → Verificar integridade dos arquivos</i>, que também desfaz a tradução quando o jogo atualiza.</p>
+      <p class="nota">Precisa do <a href="https://store.steampowered.com/app/846870/YookaLaylee_and_the_Impossible_Lair/" target="_blank" rel="noopener">jogo na Steam</a>. Para tirar a tradução, rode o instalador de novo e escolha <code>2</code> (Restaurar), ou use <i>Propriedades → Arquivos instalados → Verificar integridade dos arquivos</i>.</p>
+      <p class="nota">O <code>.exe</code> não é assinado e o Windows pode avisar: <i>Mais informações → Executar assim mesmo</i>.</p>
       <p class="ficha">Playtonic Games, 2019 · <span class="ci" aria-hidden="true">12</span>Classificação indicativa: 12 anos</p>
     </div>
   </div>
@@ -197,7 +197,7 @@
     <div>
       <p>Feita para a build <code>27315956</code> (Definitive Edition). Se a Steam atualizar, abra <code>steam://open/console</code> no navegador e rode:</p>
       <pre>download_depot 846870 846872 8501764164850811049</pre>
-      <p class="nota">Copie o que baixar por cima da pasta do jogo e instale a tradução de novo.</p>
+      <p class="nota">Copie o que baixar por cima da pasta do jogo e rode o instalador de novo.</p>
     </div>
   </div>
 </section>
@@ -222,7 +222,7 @@
 <script>
 (() => {
   /* ===== lançamento: trocar para true quando a tradução sair (troca o "Em breve" pelo botão de baixar) ===== */
-  const LANCADO = false;
+  const LANCADO = true;
   document.querySelectorAll('[data-breve]').forEach(e => e.hidden = LANCADO);
   document.querySelectorAll('[data-lancado]').forEach(e => e.hidden = !LANCADO);
   const est = document.getElementById('estado');
