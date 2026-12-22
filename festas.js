@@ -1,13 +1,19 @@
-/* natal.js — tema de fim de ano da página inicial e das traduções legado.
-   Liga sozinho de 1º de dezembro a 6 de janeiro (Dia de Reis) e some no resto do ano.
-   Põe a classe "natal" no <html> (o visual de cada página fica no CSS dela, em .natal)
-   e uma neve leve por cima de tudo, que não pega clique.
-   <script src="natal.js" data-neve="pixel"> troca os flocos redondos por quadradinhos. */
+/* festas.js — temas de época da página inicial e das traduções legado.
+   natal: 1º a 30 de dezembro · anonovo: 31 de dezembro e 1º de janeiro · halloween: 25 a 31 de outubro.
+   Põe a classe "festa-<nome>" no <html> (e "natal" no Natal; o visual de cada página fica no CSS dela)
+   e deixa window.Festa = {nome}, que o bolinhas.js usa para trocar a bola principal.
+   No Natal ainda cai uma neve leve por cima de tudo, que não pega clique.
+   <script src="festas.js" data-neve="pixel"> troca os flocos redondos por quadradinhos.
+   Para conferir fora da época: ?festa=natal, ?festa=anonovo, ?festa=halloween ou ?festa=nenhuma. */
 (() => {
   const hoje = new Date(), m = hoje.getMonth(), d = hoje.getDate();
-  const teste = /[?&]natal=(1|0)/.exec(location.search);   // ?natal=1 ou ?natal=0 para conferir fora da época
-  const ligado = teste ? teste[1] === '1' : (m === 11 || (m === 0 && d <= 6));
-  if (!ligado) return;
+  const teste = /[?&]festa=(natal|anonovo|halloween|nenhuma)/.exec(location.search);
+  const nome = teste ? (teste[1] === 'nenhuma' ? null : teste[1])
+    : m === 11 && d <= 30 ? 'natal' : (m === 11 && d === 31) || (m === 0 && d === 1) ? 'anonovo' : m === 9 && d >= 25 ? 'halloween' : null;
+  window.Festa = {nome};
+  if (!nome) return;
+  document.documentElement.classList.add('festa-' + nome);
+  if (nome !== 'natal') return;
   document.documentElement.classList.add('natal');
 
   const pixel = (document.currentScript && document.currentScript.dataset.neve) === 'pixel';

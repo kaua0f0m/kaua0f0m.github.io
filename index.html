@@ -10,7 +10,7 @@
 <!-- só os caracteres das saudações em japonês e chinês -->
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@800&family=Noto+Sans+SC:wght@800&text=%E3%81%93%E3%82%93%E3%81%AB%E3%81%A1%E3%81%AF%E4%BD%A0%E5%A5%BD&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="bolinhas.css?v=20261202141349">
-<script src="natal.js?v=20261222"></script>
+<script src="festas.js?v=20261222b"></script>
 <style>
   :root{ --bg:#000; --text:#f4f4f4; --muted:#6e6e6e; --line:#1d1d1d; }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -21,7 +21,7 @@
   a{color:inherit; text-decoration:none}
   [hidden]{display:none !important}
 
-  /* ---------- natal (natal.js liga de 1º/12 a 6/1) ---------- */
+  /* ---------- natal (festas.js liga de 1º a 30/12) ---------- */
   .natal-so{display:none}
   .natal .natal-so{display:inline}
   .natal .logo{position:relative}
@@ -335,7 +335,8 @@
     if (m && !screen) screen = B.monitor(mon);
   }
   applyView();
-  const show = (it, dur) => (cfg.view === 'monitor' || forcado) ? screen.show(it) : stage.show(it, dur);
+  let virada = false;   // último minuto do ano: a contagem manda na bola, nem o mouse em cima de um projeto tira
+  const show = (it, dur) => { if (virada && !it.virada) return; (cfg.view === 'monitor' || forcado) ? screen.show(it) : stage.show(it, dur); };
   const SCOUT = 'p-murder';
   function modoScout(on){
     if (on){ if (cfg.view !== 'monitor'){ forcado = true; applyView(); } mon.classList.add('scout'); }
@@ -349,6 +350,7 @@
 
   let rot = null, active = null, leaveTimer = 0;
   function onRot(it, i){
+    if (virada) return;
     const n = B.rotationList(cfg).length;
     if (dots.children.length !== n) dots.innerHTML = '<i></i>'.repeat(n);
     [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
@@ -357,7 +359,7 @@
   }
 
   function activate(r){
-    clearTimeout(leaveTimer);
+    clearTimeout(leaveTimer); if (virada) return;
     ROWS.forEach(q => q.el.classList.toggle('on', q === r));
     if (active === r.item) return;
     active = r.item; rot && rot.hold(true);
@@ -365,7 +367,7 @@
     show(r.item, 1.15); label(r.item, true);
   }
   function deactivate(){
-    if (!active) return; active = null; ROWS.forEach(q => q.el.classList.remove('on'));
+    if (!active || virada) return; active = null; ROWS.forEach(q => q.el.classList.remove('on'));
     modoScout(false);
     rot && rot.hold(false);
     if (rot && rot.cur){ show(rot.cur, 1.3); label(rot.cur); }   // volta para a forma atual da rotação
@@ -375,7 +377,34 @@
     ROWS.forEach(r => { r.el.addEventListener('mouseenter', () => activate(r)); r.el.addEventListener('focus', () => activate(r));
       r.el.addEventListener('mouseleave', () => { clearTimeout(leaveTimer); leaveTimer = setTimeout(deactivate, 350); }); });
   }
-  right.addEventListener('click', () => { if (!active && rot) rot.next(); });
+  right.addEventListener('click', () => { if (!active && rot && !virada) rot.next(); });
+  if (B.byId.festa){ word.textContent = B.byId.festa.name; lang.textContent = B.byId.festa.sub; }
+
+  /* ---------- virada do ano: contagem no último minuto e rojões à meia-noite ---------- */
+  // ?contagem=15 simula a meia-noite daqui a 15 segundos, para conferir em qualquer dia
+  const simula = /[?&]contagem=(\d+)/.exec(location.search);
+  const alvo = simula ? Date.now() + simula[1]*1000 : new Date(new Date().getFullYear() + 1, 0, 1).getTime();
+  const anoNovo = new Date().getFullYear() + 1;   // a contagem só aparece no último minuto de 31/12
+  let mostrado = null, fimVirada = 0;
+  const numero = k => ({id:'virada-' + k, virada:true, name:String(k), color:k <= 10 ? '#ff4b4b' : '#ffd23f', front:true, fixo:true,
+    make:n => B.fromDrawing(g => { g.font = '800 1.55px "Inter Tight", system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(k), 0, .06); }, n, .2)});
+  const rojoes = {id:'virada-fogos', virada:true, name:'Feliz ' + anoNovo + '!', color:'#ffd23f', front:true, fixo:true, fogos:true, make:n => (B.byId.festa || B.byId['new-esfera']).make(n)};
+  function contagem(){
+    const falta = Math.ceil((alvo - Date.now())/1000);
+    if (falta > 60 || (fimVirada && Date.now() > fimVirada)){
+      if (virada){ virada = false; stage.intenso = false; rot && rot.hold(false); if (rot && rot.cur) { show(rot.cur, 1.2); label(rot.cur); } }
+      return;
+    }
+    if (!virada){ virada = true; ROWS.forEach(q => q.el.classList.remove('on')); active = null; modoScout(false); }
+    rot && rot.hold(true);   // a rotação pode ter nascido depois do começo da contagem
+    if (falta > 0){
+      if (mostrado !== falta){ mostrado = falta; show(numero(falta), .55); word.textContent = falta; lang.textContent = 'para ' + anoNovo; }
+    } else if (mostrado !== 0){
+      mostrado = 0; fimVirada = Date.now() + 60000; stage.intenso = true; show(rojoes, .6);
+      word.textContent = 'Feliz ' + anoNovo + '!'; lang.textContent = 'boas-vindas';
+    }
+  }
+  setInterval(contagem, 200); contagem();
 
 
   B.ready.then(() => {

@@ -106,6 +106,44 @@ function sprite(color){
 const rnd = (a,b) => a + Math.random()*(b-a);
 function sphere(n, R = 1){ const a = []; for (let i = 0; i < n; i++){ const y = 1 - 2*(i+.5)/n, r = Math.sqrt(1-y*y), t = i*2.399963; a.push({x:Math.cos(t)*r*R, y:y*R, z:Math.sin(t)*r*R}); } return a; }
 
+/* ---------- festas: a bola principal muda de cara (festas.js diz qual é a da vez) ---------- */
+const FESTA = (window.Festa && window.Festa.nome) || null;
+// enfeite de árvore: bola vermelha com faixas douradas, tampinha e o ganchinho
+function enfeite(n){
+  const out = [], nAro = Math.round(n*.05), nTampa = Math.round(n*.07), nBola = n - nAro - nTampa;
+  for (let i = 0; i < nAro; i++){ const t = i/nAro*Math.PI*2, w = rnd(0, Math.PI*2), r = .085 + Math.cos(w)*.022;
+    out.push({x:Math.cos(t)*r, y:.97 + Math.sin(t)*r, z:Math.sin(w)*.022, c:'#e8c35a'}); }
+  for (let i = 0; i < nTampa; i++){ const t = rnd(0, Math.PI*2), h = rnd(.7, .88), r = h > .86 ? rnd(0, .17) : .17;
+    out.push({x:Math.cos(t)*r, y:h, z:Math.sin(t)*r, c:(Math.floor(t/(Math.PI/6)) % 2) ? '#c9a13b' : '#ffd23f'}); }
+  for (const q of sphere(nBola, .8)){ const y = q.y/.8, x = q.x/.8, z = q.z/.8, ang = Math.atan2(z, x);
+    const ondas = Math.abs(y - .34 - Math.sin(ang*6)*.06) < .06 || Math.abs(y + .34 + Math.sin(ang*6)*.06) < .06;
+    const brilho = x < -.25 && y > .3 && z > .2;
+    out.push({x:q.x, y:q.y - .1, z:q.z, c:brilho ? '#ffffff' : Math.abs(y) < .07 ? '#ffd23f' : ondas ? '#fff3c4' : '#e0262b'}); }
+  return out;
+}
+// abóbora de Halloween: gomos, cabinho e a cara acesa na frente
+function abobora(n){
+  const out = [], nCabo = Math.round(n*.05);
+  for (let i = 0; i < nCabo; i++){ const t = rnd(0, Math.PI*2), h = rnd(0, 1), r = .075 - h*.02;
+    out.push({x:Math.cos(t)*r + h*h*.1, y:.56 + h*.26, z:Math.sin(t)*r, c:h > .85 ? '#8a6a2e' : '#5f8a2a'}); }
+  const dentro = (x, y) => {   // olhos triangulares, nariz e boca com dentes, de frente (z > 0)
+    const tri = (cx, cy, w, h) => y < cy + h/2 && y > cy - h/2 && Math.abs(x - cx) < (y - (cy - h/2))/h*w/2;
+    if (tri(-.38, .22, .44, .36) || tri(.38, .22, .44, .36) || tri(0, -.04, .18, .16)) return true;
+    const yb = -.32 + x*x*.55;   // boca sorrindo, com dois dentes em cima
+    return Math.abs(x) < .62 && y < yb + .09 && y > yb - .11 && !(Math.abs(Math.abs(x) - .22) < .05 && y > yb + .01);
+  };
+  const corpo = sphere(Math.round((n - nCabo)*1.7)).filter((q, i) => q.z > -.1 || i % 3 === 0).slice(0, n - nCabo);   // mais bolinhas na frente, onde fica a cara
+  for (const q of corpo){ const ang = Math.atan2(q.z, q.x), gomo = Math.cos(ang*10), r = .92*(1 + .06*gomo)*(1 - .12*q.y*q.y);
+    const x = q.x*r*1.08, y = q.y*r*.74 - .04, z = q.z*r*1.08, cara = q.z > .35 && dentro(x, y);
+    out.push({x, y, z:cara ? z*.82 : z, c:cara ? '#ffe14d' : gomo < -.55 ? '#b8480a' : '#ff7a1a'}); }
+  return out;
+}
+const FESTAS = {
+  natal:{name:'Feliz Natal', sub:'enfeite de árvore', color:'#e0262b', make:enfeite, front:false},
+  halloween:{name:'Feliz Halloween', sub:'abóbora', color:'#ff7a1a', make:abobora, front:true},
+  anonovo:{name:'Feliz ' + (new Date().getMonth() === 11 ? new Date().getFullYear() + 1 : new Date().getFullYear()) + '!', sub:'fogos', color:'#ffd23f', make:n => sphere(n), front:true, fogos:true},
+};
+
 // desenha uma forma 2D num canvas e transforma em "almofada" 3D de bolinhas
 function fromDrawing(draw, n, depth = .3){
   const S = 400, U = 150, a = document.createElement('canvas'); a.width = a.height = S;
@@ -527,6 +565,7 @@ LEAVES.forEach(p => add('p-' + p.key, p.name, SUBS[p.art || p.shape] || '', 'pro
 GEO.forEach(g => add('geo-' + g.name, g.name[0].toUpperCase() + g.name.slice(1), 'gira sozinha', 'geo', g.color, () => g.pts, {front:false}));
 
 add('new-esfera', 'Esfera', 'a bolona do começo', 'new', '#ffffff', n => sphere(n), {front:false});
+if (FESTA && FESTAS[FESTA]){ const f = FESTAS[FESTA]; add('festa', f.name, f.sub, 'new', f.color, f.make, {front:f.front, fogos:!!f.fogos, fixo:!!f.fogos}); }
 add('new-mobius', 'Fita de Möbius', 'um lado só', 'new', '#ffa8e0', n => { const pts = [];
   for (let i = 0; i < n; i++){ const u = i/n*Math.PI*2, v = rnd(-.32,.32), r = .78 + v*Math.cos(u/2);
     pts.push({x:r*Math.cos(u), y:v*Math.sin(u/2) + rnd(-.01,.01), z:r*Math.sin(u)}); }
@@ -574,7 +613,7 @@ function loadConfig(){
   return c;
 }
 const saveConfig = c => { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch(e){} };
-const rotationList = c => c.order.filter(id => c.on.includes(id)).map(id => byId[id]);
+const rotationList = c => { const l = c.order.filter(id => c.on.includes(id)).map(id => byId[id]); return byId.festa ? [byId.festa, ...l] : l; };   // em época de festa, a bola da festa abre a rotação
 
 /* ---------- motor das bolinhas ---------- */
 const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2;
@@ -595,9 +634,13 @@ function glowSprite(color){
 }
 
 function particles(canvas){
-  const ctx = canvas.getContext('2d'), WHITE = '#ffffff', SPHERE = sphere(N);
-  const P = SPHERE.map(p => ({fx:p.x, fy:p.y, fz:p.z, tx:p.x, ty:p.y, tz:p.z, x:p.x, y:p.y, z:p.z, d:0, ph:Math.random()*6.28, sa:WHITE, sb:WHITE}));
-  let morphT = 1, morphDur = 1.7, faceFront = false, spin = false, fixo = false, glowColor = WHITE, idle = true, cur = null;
+  const ctx = canvas.getContext('2d'), WHITE = '#ffffff', FI = byId.festa, SPHERE = FI ? FI.make(N) : sphere(N), HOMEC = FI ? FI.color : WHITE;
+  const P = SPHERE.map(p => ({fx:p.x, fy:p.y, fz:p.z, tx:p.x, ty:p.y, tz:p.z, x:p.x, y:p.y, z:p.z, d:0, ph:Math.random()*6.28, sa:p.c || WHITE, sb:p.c || WHITE, fa:1}));
+  let morphT = 1, morphDur = 1.7, faceFront = FI ? FI.front : false, spin = false, fixo = FI ? !!FI.fixo : false, glowColor = HOMEC, idle = true, cur = null;
+  let fogos = FI ? !!FI.fogos : false, fw = 0;   // fogos de ano-novo: depois que a bola se forma, ela explode em rojões
+  const FOGOS_COR = ['#ffd23f', '#ff4b4b', '#3fd27a', '#5ab0ff', '#ff8ad8', '#ffffff', '#ff9f1c'];
+  const hsh = (a, b) => { const v = Math.sin(a*127.1 + b*311.7)*43758.5453; return v - Math.floor(v); };
+  P.forEach(p => { const l = Math.hypot(p.x, p.y, p.z) || 1; p.dx = p.x/l; p.dy = p.y/l; p.dz = p.z/l; p.sp = .55 + Math.random()*.45; });
   let ry = 0, rz = 0, vxActive = false;
   const api = {style:'esferas', active:true};
 
@@ -613,9 +656,11 @@ function particles(canvas){
   }
   api.show = async (it, dur = 1.5) => {
     cur = it; const pts = await ptsOf(it); if (cur !== it) return;
+    fogos = !!it.fogos; fw = 0;
     idle = false; faceFront = it.front; spin = !!it.spin; fixo = !!it.fixo; glowColor = it.color; morphTo(pts, it.color, dur);
   };
-  api.sphere = (dur = 1.3) => { cur = null; idle = true; faceFront = false; spin = false; fixo = false; glowColor = WHITE; morphTo(SPHERE, WHITE, dur); };
+  api.sphere = (dur = 1.3) => { cur = null; idle = true; faceFront = FI ? FI.front : false; spin = false; fixo = FI ? !!FI.fixo : false; glowColor = HOMEC; fogos = FI ? !!FI.fogos : false; fw = 0; morphTo(SPHERE, HOMEC, dur); };
+  api.intenso = false;   // meia-noite da virada: rojões mais rápidos e em dobro
 
   let mx = 0, my = 0, tmx = 0, tmy = 0;
   addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); if (!r.width) return;
@@ -633,6 +678,7 @@ function particles(canvas){
     if (canvas.clientWidth !== W || canvas.clientHeight !== H) resize();
     mx += (tmx - mx)*.05; my += (tmy - my)*.05;
     if (morphT < 1) morphT = Math.min(1, morphT + dt/morphDur);
+    fw = fogos && morphT >= 1 ? Math.min(1, fw + dt/1.1) : 0;
 
     if (!faceFront) ry += dt*(spin ? .9 : .45); else ry += (nearest(ry) - ry)*Math.min(1, dt*2.6);
     if (spin) rz += dt*.6; else rz += (nearest(rz) - rz)*Math.min(1, dt*2);
@@ -648,6 +694,18 @@ function particles(canvas){
       const k = p.k = ease(Math.max(0, Math.min(1, (morphT - p.d)/win)));
       const burst = Math.sin(k*Math.PI) * .3;
       p.x = p.fx + (p.tx - p.fx)*k; p.y = p.fy + (p.ty - p.fy)*k; p.z = p.fz + (p.tz - p.fz)*k;
+      p.fa = 1;
+      if (fw > 0){   // posição do rojão desta bolinha, misturada com a da bola enquanto fw sobe
+        const K = api.intenso ? 9 : 5, T = api.intenso ? 1.7 : 2.6, j = i % K, tt = time + j*T/K, cyc = Math.floor(tt/T), lt = tt - cyc*T;
+        const bx = (hsh(j, cyc) - .5)*1.7, by = .05 + hsh(cyc, j + 7)*.75, col = FOGOS_COR[Math.floor(hsh(j + 3, cyc)*FOGOS_COR.length)];
+        let fx2, fy2, fz2, fa;
+        if (lt < .55){ const u = lt/.55, cauda = ((i/K)|0) % 30; fa = cauda < 3 ? 1 : 0;
+          fx2 = bx + Math.sin(u*9 + j)*.015; fy2 = -1.35 + (by + 1.35)*(1 - (1 - u)*(1 - u)) - cauda*.04; fz2 = 0; }
+        else { const u = (lt - .55)/(T - .55), r = (1 - Math.pow(1 - u, 3))*.62*p.sp;
+          fx2 = bx + p.dx*r; fy2 = by + p.dy*r - .32*u*u; fz2 = p.dz*r*.4; fa = Math.pow(1 - u, 1.4); }
+        p.sa = p.sb = col;
+        p.x += (fx2 - p.x)*fw; p.y += (fy2 - p.y)*fw; p.z += (fz2 - p.z)*fw; p.fa = 1 + (fa - 1)*fw;
+      }
       const br = 1 + burst*.6 + (idle && morphT >= 1 ? Math.sin(time*2 + p.ph)*.012 : 0);
       let x = p.x*br, y = p.y*br, z = p.z*br + burst*Math.sin(p.ph)*.4;
       const x0 = x*cz - y*sz, y0 = x*sz + y*cz;
@@ -669,7 +727,7 @@ function particles(canvas){
     if (sty === 'neon') ctx.globalCompositeOperation = 'lighter';
     for (let j = 0; j < N; j++){
       const p = P[order[j]], s = base*p.sf*small, col = p.k > .5 ? p.sb : p.sa;
-      const al = Math.max(.12, Math.min(1, .55 + p.sz*.5));
+      const al = Math.max(.12, Math.min(1, .55 + p.sz*.5))*p.fa; if (al < .02) continue;
       if (sty === 'pixels'){ ctx.globalAlpha = al; ctx.fillStyle = col; const q2 = Math.max(2, Math.round(s*.82)); ctx.fillRect(Math.round(p.sx - q2/2), Math.round(p.sy - q2/2), q2, q2); }
       else if (sty === 'neon'){ ctx.globalAlpha = al*.55; const s2 = s*1.9; ctx.drawImage(glowSprite(col), p.sx - s2/2, p.sy - s2/2, s2, s2); }
       else { ctx.globalAlpha = al; ctx.drawImage(sprite(col), p.sx - s/2, p.sy - s/2, s, s); }
@@ -1034,7 +1092,7 @@ function rotation(getList, onShow, opts = {}){
 }
 
 window.Bolinhas = { N, PROJETOS, LEAVES, ITEMS, byId, CATS, DEF, STYLES, VIEWS, KEY,
-  loadConfig, saveConfig, defaults, rotationList, particles, monitor, rotation, ptsOf, gridOf, GW, GH };
+  loadConfig, saveConfig, defaults, rotationList, particles, monitor, rotation, ptsOf, gridOf, fromDrawing, FESTA, GW, GH };
 
 // as fontes do japonês e do chinês só entram se alguém usar essas saudações
 const cjkReady = document.fonts ? Promise.all([document.fonts.load('800 170px "Noto Sans JP"', 'こんにちは'), document.fonts.load('800 170px "Noto Sans SC"', '你好')]).catch(() => {}) : Promise.resolve();
