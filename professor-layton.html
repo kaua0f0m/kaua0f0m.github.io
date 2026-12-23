@@ -6,7 +6,8 @@
 <title>Professor Layton and the New World of Steam — Kauã</title>
 <style>
   /* Tudo aqui vem do jogo: as fontes Cetra e Kakumin, o logo, a mesa da tela de título, o fundo de engrenagens,
-     o papel dos quadros, as fotos do diário e o retrato do professor. */
+     o papel dos quadros e a engrenagem. Só material da tela de título e dos menus,
+     por causa das regras de conteúdo da LEVEL5. */
   @font-face{font-family:"Cetra"; src:url("layton/titulo.woff2") format("woff2")}
   @font-face{font-family:"Kakumin"; src:url("layton/texto.woff2") format("woff2")}
   :root{ --tinta:#3c1f06; --ferrugem:#8d2c06; --muted:#7a5a33; }
@@ -28,6 +29,7 @@
 
   .pagina{max-width:1000px; margin:0 auto; padding:34px 20px 20px}
   /* folha de papel dos menus: a textura esticada só pelas bordas */
+  .folha + .folha{margin-top:30px}
   .folha{border:26px solid transparent; border-image:url("layton/papel.webp") 40 fill / 40px stretch; padding:8px 14px}
   h2{font:400 34px/1.1 "Cetra", serif; color:var(--ferrugem); margin:26px 0 8px; display:flex; align-items:center; gap:10px}
   h2::before{content:""; flex:none; width:26px; height:26px; background:url("layton/engrenagem.webp") center/contain no-repeat}
@@ -37,7 +39,7 @@
   .botao:hover{background:linear-gradient(#fff3bd,#f3d67c)}
 
   .ficha{display:grid; grid-template-columns:200px minmax(0,1fr); gap:28px; align-items:start}
-  .retrato{display:block; width:200px; height:auto}
+  .retrato{display:block; width:110px; height:auto; margin:8px auto 14px}
   .ci{display:inline-grid; place-items:center; min-width:22px; height:22px; border-radius:4px; background:#0f7dc2; color:#fff; font:700 12px/1 "Trebuchet MS", sans-serif; margin-right:6px; padding:0 4px; vertical-align:middle}
   ol.passos{padding-left:24px; margin-top:16px} ol.passos li{margin:8px 0}
   ol.passos li::marker{font-family:"Cetra"; color:var(--ferrugem)}
@@ -46,9 +48,6 @@
   .lista li:last-child{border-bottom:0}
   .lista li::before{content:""; position:absolute; left:2px; top:12px; width:15px; height:15px; background:url("layton/engrenagem.webp") center/contain no-repeat}
 
-  .fotos{display:grid; grid-template-columns:1fr 1fr; gap:26px; margin:30px 0}
-  .fotos img{display:block; width:100%; height:auto; filter:drop-shadow(0 8px 8px rgba(0,0,0,.5))}
-  .fotos img:first-child{transform:rotate(-1.6deg)} .fotos img:last-child{transform:rotate(1.6deg)}
 
   .creditos ul{list-style:none}
   .creditos li{display:grid; grid-template-columns:170px 1fr; gap:12px; padding:5px 0}
@@ -67,9 +66,8 @@
     .folha{border-width:16px; padding:6px 4px}
     h2{font-size:29px}
     .ficha{grid-template-columns:minmax(0,1fr); gap:12px}
-    .retrato{width:130px}
+    .retrato{width:80px; margin:0 0 8px}
     .botao{display:block; font-size:24px}
-    .fotos{grid-template-columns:minmax(0,1fr); gap:18px; margin:22px 6px}
     .creditos li{grid-template-columns:minmax(0,1fr); gap:0}
   }
 </style>
@@ -87,7 +85,7 @@
   <section class="folha" id="instalar">
     <div class="ficha">
       <div>
-        <img class="retrato" src="layton/layton.webp" alt="Retrato do professor Layton">
+        <img class="retrato" src="layton/engrenagem.webp" alt="">
         <p class="nota">LEVEL5, 2026</p>
         <p class="nota"><span class="ci" aria-hidden="true">10</span>Classificação indicativa: 10 anos</p>
       </div>
@@ -111,7 +109,7 @@
         <ul class="lista">
           <li>As vozes, os vídeos e o logo.</li>
           <li>Os emblemas dos minijogos.</li>
-          <li>A palavra "REVENGE" de um dos enigmas, que depende das letras.</li>
+          <li>A palavra de um dos enigmas, que depende das letras.</li>
         </ul>
 
         <h2>Se o jogo atualizar</h2>
@@ -122,17 +120,13 @@
     </div>
   </section>
 
-  <div class="fotos" aria-hidden="true">
-    <img src="layton/foto1.webp" alt="">
-    <img src="layton/foto2.webp" alt="">
-  </div>
 
   <section class="folha creditos">
     <h2>Créditos</h2>
     <ul>
       <li><span>Criação</span>kaua0f0m</li>
       <li><span>Tradução</span>Claude Code (Anthropic)</li>
-      <li><span>Jogo original</span>LEVEL5. Fontes, logo, cenários, papel e retrato desta página vêm do jogo.</li>
+      <li><span>Jogo original</span>LEVEL5. Fontes, logo, mesa e papel desta página vêm do jogo.</li>
     </ul>
   </section>
 </main>
