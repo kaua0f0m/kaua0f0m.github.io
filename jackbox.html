@@ -85,6 +85,8 @@
   .seta svg{width:40px; height:56px; filter:drop-shadow(0 2px 4px #000)}
   .seta.volta{right:auto; left:-14px} .seta.volta svg{transform:scaleX(-1)}
   .seta[disabled]{display:none}
+  .fileira.grade .trilha{grid-auto-flow:row; grid-template-columns:repeat(auto-fill,minmax(clamp(220px,18.5vw,342px),1fr)); overflow:visible}
+  .fileira.grade .seta{display:none}
 
   .tile{position:relative; scroll-snap-align:start; aspect-ratio:1000/600; border-radius:8px; overflow:hidden; background:var(--c, #222) center/cover; text-align:left; transition:transform .18s, box-shadow .18s; outline:0}
   .tile img{position:absolute; inset:9% 8%; width:84%; height:82%; object-fit:contain; transition:transform .25s}
@@ -213,6 +215,7 @@
     .slide::before{background:linear-gradient(90deg, var(--c) 40%, color-mix(in srgb, var(--c) 60%, transparent) 75%, transparent)}
     .slide .esq{max-width:70%; padding-left:18px; margin-top:-30px}
     .trilha{grid-auto-columns:72vw}
+    .fileira.grade .trilha{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
     .seta{display:none}
     .info{top:auto; left:0; right:0; bottom:0; width:auto; max-height:86vh; border-radius:14px 14px 0 0; transform:translateY(100%)}
     .info .cab{aspect-ratio:auto; height:180px}
@@ -704,6 +707,7 @@ function aplica(){
     let vis = 0;
     f.querySelectorAll('.tile').forEach(t => { const ok = (!q || t.dataset.nome.includes(q)) && (!pk || t.dataset.pack === pk); t.hidden = !ok; vis += ok; });
     f.hidden = !okFil || !vis; algum = algum || !f.hidden;
+    f.classList.toggle('grade', filtro === 'traduzidos' || filtro === 'oficial');   // nessas abas os jogos descem em grade, sem seta
   });
   $('#vazio').hidden = algum; setas();
 }
