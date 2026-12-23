@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Nemo and the Guardians of Slumberland — Kauã</title>
+<style>
+  /* Tudo aqui vem do jogo: a Baloo Thambi, o logo, o céu estrelado, a lua e as três camadas de nuvens do menu
+     principal, o ícone do Nemo, o globo de constelações e a espiral do caderno do menu de pausa. */
+  @font-face{font-family:"Baloo Nemo"; src:url("little-nemo/baloo.woff2") format("woff2"); font-weight:400}
+  @font-face{font-family:"Baloo Nemo"; src:url("little-nemo/baloo-extrabold.woff2") format("woff2"); font-weight:800}
+  :root{ --noite:#0c0a22; --papel:#f7efdc; --tinta:#26285a; --muted:#66638c; --ouro:#ecdc8a; --azul:#1f5fc4; --laranja:#d9531e; }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{overflow-x:clip; background:#0c0a22}
+  body{font:400 17.5px/1.55 "Baloo Nemo", "Trebuchet MS", sans-serif; color:var(--tinta); min-height:100vh;
+       background:#0c0a22 url("little-nemo/ceu.webp") center top/1920px auto repeat}
+  a{color:var(--azul)}
+  b{font-weight:800}
+  code, pre{font:13.5px/1.45 Consolas, "Lucida Console", monospace; background:rgba(38,40,90,.08); border:1px solid rgba(38,40,90,.25); border-radius:4px; word-break:break-word}
+  code{padding:0 4px} pre{padding:8px 10px; margin-top:8px; overflow-x:auto}
+
+  /* ---------- abertura: o menu principal ---------- */
+  .abertura{position:relative; overflow:hidden; text-align:center; padding:58px 16px 190px}
+  .abertura .lua{position:absolute; width:190px; height:auto; right:9%; top:70px}
+  .abertura h1{position:relative}
+  .abertura .logo{display:block; width:min(560px, 90vw); height:auto; margin:0 auto}
+  .abertura h1 span{display:block; font-weight:800; font-size:30px; line-height:1.2; color:var(--ouro); margin-top:4px; text-shadow:0 3px 0 rgba(0,0,0,.5)}
+  .abertura .ia-tag{position:relative; display:inline-block; margin-top:4px; font-size:13px; line-height:1.5; color:#fff; border:1px dashed rgba(255,255,255,.75); padding:0 9px; border-radius:4px}
+  .nuvens i{position:absolute; left:0; right:0; bottom:0; background:top left/1200px auto repeat-x; pointer-events:none; animation:passa linear infinite; -webkit-mask-image:linear-gradient(#000 55%, transparent); mask-image:linear-gradient(#000 55%, transparent)}
+  .nuvens i:nth-child(1){height:310px; background-image:url("little-nemo/nuvens-fundo.webp"); animation-duration:110s}
+  .nuvens i:nth-child(2){height:240px; background-image:url("little-nemo/nuvens-meio.webp"); animation-duration:75s}
+  .nuvens i:nth-child(3){height:170px; background-image:url("little-nemo/nuvens-frente.webp"); animation-duration:48s}
+  @keyframes passa{to{background-position:-1200px 0}}
+  .topo{position:absolute; top:0; right:0; display:flex; gap:6px 22px; padding:14px 22px; z-index:2}
+  .topo a{color:#fff; text-decoration:none; font-weight:800}
+  .topo a:hover{color:var(--ouro)}
+
+  /* folha do caderno do menu de pausa, com a espiral na borda */
+  .folha{position:relative; background:var(--papel); border-radius:8px 18px 18px 8px; box-shadow:0 10px 30px rgba(0,0,0,.45); padding:26px 30px 28px 66px}
+  .folha::before{content:""; position:absolute; left:-18px; top:14px; bottom:14px; width:48px; background:url("little-nemo/espiral.webp") left top/48px auto repeat-y}
+
+  .pagina{position:relative; max-width:1000px; margin:-44px auto 0; padding:0 28px 30px; z-index:1}
+  h2{font-weight:800; font-size:25px; line-height:1.2; margin:22px 0 6px; color:var(--laranja)}
+  h2:first-child{margin-top:0}
+  .nota{font-size:15.5px; color:var(--muted); margin-top:8px; line-height:1.5}
+
+  .botao{display:inline-block; font-weight:800; font-size:21px; line-height:1.2; color:var(--noite); background:var(--ouro); text-decoration:none; text-align:center; padding:11px 30px 9px; border:3px solid var(--tinta); border-radius:30px; box-shadow:0 4px 0 var(--tinta)}
+  .botao:hover{background:#fff3ae; transform:translateY(2px); box-shadow:0 2px 0 var(--tinta)}
+
+  .ficha{display:grid; grid-template-columns:180px minmax(0,1fr); gap:30px; align-items:start}
+  .ficha .lado img{display:block; width:170px; height:auto}
+  .ficha .lado .globo{width:130px; margin:26px auto 0}
+  .ci{display:inline-grid; place-items:center; min-width:24px; height:22px; border-radius:4px; background:#0f7dc2; color:#fff; font:700 12px/1 "Trebuchet MS", sans-serif; margin-right:6px; padding:0 4px; vertical-align:middle}
+  ol.passos{padding-left:22px; margin-top:14px} ol.passos li{margin:4px 0}
+  .lista{list-style:none}
+  .lista li{padding:4px 0 4px 26px; position:relative}
+  .lista li + li{border-top:2px solid rgba(31,95,196,.16)}
+  .lista li::before{content:"★"; position:absolute; left:0; top:4px; color:#d9a514}
+  .lista.em-ingles li::before{content:"☆"}
+
+  .creditos{margin-top:30px}
+  .creditos ul{list-style:none}
+  .creditos li{display:grid; grid-template-columns:140px 1fr; gap:12px; padding:5px 0}
+  .creditos li + li{border-top:2px solid rgba(31,95,196,.16)}
+  .creditos span{color:var(--muted)}
+
+  footer{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:12px 28px 28px; font-size:14px; color:#cfcbee; max-width:1000px; margin:0 auto}
+  footer a{color:var(--ouro)}
+
+  @media (max-width:760px){
+    .abertura{padding:52px 12px 150px}
+    .abertura .lua{width:84px; right:4%; top:46px; opacity:.85}
+    .abertura h1 span{font-size:24px}
+    .topo{left:0; justify-content:center; padding:10px 12px}
+    .pagina{padding:0 12px 24px}
+    .folha{padding:20px 14px 22px 40px}
+    .folha::before{left:-10px; width:34px; background-size:34px auto}
+    .ficha{grid-template-columns:minmax(0,1fr); gap:10px}
+    .ficha .lado img{width:110px}
+    .ficha .lado .globo{display:none}
+    .creditos li{grid-template-columns:minmax(0,1fr); gap:0}
+    .botao{display:block}
+    footer{padding:12px 16px 26px}
+  }
+  @media (prefers-reduced-motion:reduce){ .nuvens i{animation:none} }
+</style>
+</head>
+<body>
+<header class="abertura">
+  <nav class="topo"><a href="index.html#projetos">voltar aos projetos</a></nav>
+  <img class="lua" src="little-nemo/lua.webp" alt="">
+  <div class="nuvens" aria-hidden="true"><i></i><i></i><i></i></div>
+  <h1><img class="logo" src="little-nemo/logo.webp" alt="Little Nemo and the Guardians of Slumberland"><span>em português</span></h1>
+  <span class="ia-tag">feita com Claude Code</span>
+</header>
+
+<main class="pagina">
+  <section class="folha ficha" id="instalar">
+    <div class="lado">
+      <img src="little-nemo/cabeca.webp" alt="O Nemo">
+      <p class="nota">DIE SOFT, 2026</p>
+      <p class="nota"><span class="ci" aria-hidden="true">10</span>Classificação indicativa: 10 anos</p>
+      <img class="globo" src="little-nemo/globo.webp" alt="">
+    </div>
+    <div>
+      <h2>Instalar</h2>
+      <a class="botao" href="https://github.com/kaua0f0m/little-nemo-ptbr/releases/latest" target="_blank" rel="noopener">Baixar a tradução</a>
+      <ol class="passos">
+        <li>Na Steam, clique com o botão direito no jogo e vá em <b>Gerenciar → Ver arquivos locais</b>.</li>
+        <li>Extraia o <code>.zip</code> nessa pasta, a que tem o <code>Little Nemo.exe</code>, e aceite substituir os arquivos.</li>
+        <li>Abra o jogo. Ele só tem inglês, e a tradução entra no lugar, então não há idioma para escolher.</li>
+      </ol>
+      <p class="nota">Para voltar ao inglês, use <b>Propriedades → Arquivos instalados → Verificar integridade dos arquivos</b> na Steam. Achou texto cortado ou estranho? <a href="https://github.com/kaua0f0m/little-nemo-ptbr/issues" target="_blank" rel="noopener">Abra uma issue</a> dizendo onde foi. Precisa do <a href="https://store.steampowered.com/app/2074630/" target="_blank" rel="noopener">jogo na Steam</a>.</p>
+
+      <h2>O que está traduzido</h2>
+      <ul class="lista">
+        <li>Todas as falas, incluindo letras, poemas e rimas.</li>
+        <li>Menus e textos da interface.</li>
+        <li>As fontes do jogo, que passaram a mostrar os acentos.</li>
+      </ul>
+      <h2>O que continua em inglês</h2>
+      <ul class="lista em-ingles">
+        <li>O logo, os nomes dos personagens e os títulos dos jogos nos cartuchos do Alex.</li>
+        <li>Os apelidos dos apoiadores nas estátuas e o "BE FRI / ST ENDS" do pingente partido.</li>
+      </ul>
+
+      <h2>Se o jogo atualizar</h2>
+      <p>Feita para a build <code>25175697</code>. Se a Steam atualizar o jogo, a tradução some e pode não servir na versão nova. Para voltar à versão da tradução, abra <code>steam://open/console</code> no navegador e rode:</p>
+      <pre>download_depot 2074630 2074631 1132862334104716167</pre>
+      <p class="nota">Copie o que baixar por cima da pasta do jogo e instale a tradução de novo.</p>
+    </div>
+  </section>
+
+  <section class="folha creditos">
+    <h2>Créditos</h2>
+    <ul>
+      <li><span>Criação</span>kaua0f0m</li>
+      <li><span>Tradução</span>Claude Code (Anthropic)</li>
+      <li><span>Jogo original</span>DIE SOFT. Fonte, logo, céu, lua, nuvens, o ícone do Nemo, o globo e a espiral desta página vêm do jogo.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <span>Tradução de fãs, sem fins lucrativos e sem vínculo com a DIE SOFT · feito com IA (Claude Code)</span>
+  <a href="index.html#projetos">voltar aos projetos</a>
+</footer>
+</body>
+</html>
