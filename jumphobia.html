@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jumphobia: Homeward Bound — Kauã</title>
+<style>
+  /* Tudo aqui vem do jogo: o logo, os fundos das seis áreas, a textura dos painéis do menu, o botão de metal,
+     o robô da medalha, as caras do robô e as medalhas das fases. As fontes do menu só existem no jogo como atlas,
+     então os títulos imitam o logo (maiúsculas grossas e espaçadas) com uma fonte comum. */
+  :root{ --texto:#e8eef2; --muted:#9fb0bb; --ciano:#4ee6ff; --verde:#5fe0a8; --ferrugem:#c8794a; --metal:#c9cfd4; --escuro:#0f1418; }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{overflow-x:clip; background:var(--escuro)}
+  body{font:400 17px/1.55 "Trebuchet MS", "Segoe UI", sans-serif; color:var(--texto); min-height:100vh}
+  a{color:var(--ciano)}
+  b{font-weight:400; color:var(--ciano)}
+  code, pre{font:13.5px/1.45 Consolas, "Lucida Console", monospace; background:rgba(0,0,0,.45); border:1px solid rgba(255,255,255,.14); color:#d6f6ff; word-break:break-word}
+  code{padding:0 4px} pre{padding:8px 10px; margin-top:8px; overflow-x:auto}
+
+  /* fundo: os cenários das seis áreas do jogo se revezam devagar, escurecidos para o texto ler bem */
+  .fundo{position:fixed; inset:0; z-index:-2; pointer-events:none}
+  .fundo i{position:absolute; inset:0; background:center/cover no-repeat; opacity:0; transition:opacity 2.5s}
+  .fundo i.on{opacity:1}
+  .fundo::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(15,20,24,.55), rgba(15,20,24,.82) 60%, rgba(15,20,24,.92))}
+
+  /* painel do menu do jogo: textura escura com ícones, borda de metal */
+  .painel{background:url("jumphobia/painel.webp") center/768px auto, #17232a; border:3px solid #8b979e; border-radius:14px; box-shadow:inset 0 0 0 2px rgba(0,0,0,.6), 0 14px 30px rgba(0,0,0,.45); padding:22px 26px}
+
+  /* ---------- topo ---------- */
+  .topo{display:flex; align-items:center; gap:14px 28px; flex-wrap:wrap; padding:20px 24px 0; max-width:1100px; margin:0 auto}
+  .topo .marca{display:flex; align-items:center; gap:18px; text-decoration:none; color:var(--texto)}
+  .topo .marca img{width:300px; height:auto; display:block; filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
+  .topo .marca div{display:flex; flex-direction:column; align-items:flex-start; gap:6px}
+  .topo h1{font:800 24px/1 "Segoe UI", "Trebuchet MS", system-ui, sans-serif; text-transform:uppercase; letter-spacing:.12em; color:#fff}
+  .ia-tag{font-size:12.5px; color:var(--muted); border:1px dashed var(--muted); padding:0 7px; border-radius:3px}
+  .topo nav{margin-left:auto; display:flex; gap:4px 22px; flex-wrap:wrap}
+  .topo nav a{color:var(--texto); text-decoration:none; font:800 16px/1 "Segoe UI", "Trebuchet MS", system-ui, sans-serif; text-transform:uppercase; letter-spacing:.12em}
+  .topo nav a:hover{color:var(--ciano)}
+
+  .pagina{max-width:1100px; margin:0 auto; padding:28px 24px 30px}
+  h2.sec{font:800 32px/1 "Segoe UI", "Trebuchet MS", system-ui, sans-serif; text-transform:uppercase; letter-spacing:.12em; margin:46px 0 16px; display:flex; align-items:center; gap:12px; color:#fff; text-shadow:0 2px 6px rgba(0,0,0,.6)}
+  h2.sec img{width:44px; height:auto}
+  h3{font:800 20px/1.1 "Segoe UI", "Trebuchet MS", system-ui, sans-serif; text-transform:uppercase; letter-spacing:.12em; margin:22px 0 8px; display:flex; align-items:center; gap:10px; color:#fff}
+  h3:first-child{margin-top:0}
+  h3 img{width:26px; height:26px}
+  .nota{font-size:14.5px; color:var(--muted); margin-top:8px}
+
+  /* o botão de metal do menu do jogo */
+  .botao{display:inline-flex; align-items:center; justify-content:center; min-width:250px; height:62px; padding:0 26px; font:800 19px/1 "Segoe UI", "Trebuchet MS", system-ui, sans-serif; text-transform:uppercase; letter-spacing:.12em; color:#1b2429; text-decoration:none;
+         background:url("jumphobia/botao.webp") center/100% 100% no-repeat; border-radius:8px; box-shadow:0 4px 0 #59636a, 0 8px 16px rgba(0,0,0,.4); transition:transform .1s}
+  .botao:hover{filter:brightness(1.08)}
+  .botao:active{transform:translateY(3px); box-shadow:0 1px 0 #59636a}
+
+  /* ---------- ficha ---------- */
+  .ficha{display:grid; grid-template-columns:230px minmax(0,1fr); gap:28px; align-items:start}
+  .ficha .lado img{width:200px; height:200px; display:block; margin:0 auto 6px; filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+  .ci{display:inline-grid; place-items:center; min-width:24px; height:22px; border-radius:4px; background:#0c9447; color:#fff; font:700 12px/1 "Trebuchet MS", sans-serif; margin-right:6px; padding:0 4px; vertical-align:middle}
+  ol.passos{padding-left:22px; margin-top:14px} ol.passos li{margin:6px 0}
+  .lista{list-style:none}
+  .lista li{padding:6px 0 6px 34px; position:relative}
+  .lista li + li{border-top:1px dashed rgba(255,255,255,.14)}
+  .lista li::before{content:""; position:absolute; left:0; top:8px; width:24px; height:24px; background:url("jumphobia/medalha-gold.webp") center/contain no-repeat}
+  .lista.prata li::before{background-image:url("jumphobia/medalha-silver.webp")}
+  .lista.bronze li::before{background-image:url("jumphobia/medalha-bronze.webp")}
+
+  /* ---------- a correção da vírgula ---------- */
+  .virgula{display:grid; grid-template-columns:110px minmax(0,1fr); gap:24px; align-items:start}
+  .virgula img{width:110px; height:auto}
+
+  /* ---------- nomes ---------- */
+  .nomes{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px}
+  .nomes div{padding:16px 18px}
+  .nomes strong{display:block; font:800 22px/1.05 "Segoe UI", "Trebuchet MS", system-ui, sans-serif; text-transform:uppercase; letter-spacing:.12em; color:var(--verde)}
+  .nomes s{color:var(--muted); text-decoration:none; font-size:13px}
+  .nomes p{font-size:15px; margin-top:6px}
+
+  .creditos{list-style:none}
+  .creditos li{display:grid; grid-template-columns:150px 1fr; gap:12px; padding:6px 0}
+  .creditos li + li{border-top:1px dashed rgba(255,255,255,.14)}
+  .creditos span{color:var(--muted)}
+  .bloco{margin-top:46px}
+  .bloco h2.sec{margin-top:0}
+
+  footer{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:10px 24px 28px; font-size:13px; color:var(--muted); max-width:1100px; margin:0 auto}
+
+  @media (max-width:900px){
+    .topo{padding:14px 12px 0}
+    .topo .marca{flex-wrap:wrap}
+    .topo .marca img{width:230px}
+    .topo nav{margin-left:0; width:100%; gap:4px 16px}
+    .pagina{padding:18px 12px 24px}
+    .painel{padding:16px 16px}
+    h2.sec{font-size:24px} h2.sec img{width:30px}
+    .ficha{grid-template-columns:minmax(0,1fr); gap:10px}
+    .ficha .lado img{width:150px; height:150px; margin:0}
+    .virgula{grid-template-columns:minmax(0,1fr); gap:10px}
+    .virgula img{width:80px}
+    .nomes{grid-template-columns:minmax(0,1fr)}
+    .creditos li{grid-template-columns:minmax(0,1fr); gap:0}
+    .botao{min-width:0; width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){ .fundo i{transition:none} }
+</style>
+</head>
+<body>
+<div class="fundo" aria-hidden="true">
+  <i class="on" style="background-image:url('jumphobia/fundo-cidade.webp')"></i>
+  <i style="background-image:url('jumphobia/fundo-mata.webp')"></i>
+  <i style="background-image:url('jumphobia/fundo-fabrica.webp')"></i>
+  <i style="background-image:url('jumphobia/fundo-esgoto.webp')"></i>
+  <i style="background-image:url('jumphobia/fundo-ferro-velho.webp')"></i>
+  <i style="background-image:url('jumphobia/fundo-deserto.webp')"></i>
+</div>
+
+<header class="topo">
+  <a class="marca" href="#"><img src="jumphobia/logo.webp" alt="Jumphobia: Homeward Bound"><div><h1>em português</h1><span class="ia-tag">feita com Claude Code</span></div></a>
+  <nav><a href="#virgula">a correção da vírgula</a><a href="#nomes">os nomes</a><a href="index.html#projetos">voltar aos projetos</a></nav>
+</header>
+
+<div class="pagina">
+  <section class="ficha painel" id="instalar">
+    <div class="lado">
+      <img src="jumphobia/robo.webp" alt="O robô do jogo numa medalha">
+      <p class="nota">Wix Games, 2022</p>
+      <p class="nota"><span class="ci" aria-hidden="true">L</span>Classificação indicativa: Livre</p>
+    </div>
+    <div>
+      <h3><img src="jumphobia/cara.png" alt="">Instalar</h3>
+      <a class="botao" href="https://github.com/kaua0f0m/jumphobia-ptbr/releases/latest" target="_blank" rel="noopener">Baixar a tradução</a>
+      <ol class="passos">
+        <li>Na Steam, clique com o botão direito no jogo e vá em <b>Gerenciar → Ver arquivos locais</b>.</li>
+        <li>Abra a pasta <code>Jumphobia Homeward Bound_Data</code>, extraia o <code>.zip</code> dentro dela e aceite substituir os arquivos.</li>
+        <li>Abra o jogo. A tradução entra no lugar do inglês, então não precisa trocar o idioma em nenhum menu.</li>
+      </ol>
+      <p class="nota">Para voltar ao inglês, use <b>Propriedades → Arquivos instalados → Verificar integridade dos arquivos</b> na Steam. Achou texto cortado ou estranho? <a href="https://github.com/kaua0f0m/jumphobia-ptbr/issues" target="_blank" rel="noopener">Abra uma issue</a> dizendo onde foi. Precisa do <a href="https://store.steampowered.com/app/1781380/" target="_blank" rel="noopener">jogo na Steam</a>.</p>
+
+      <h3><img src="jumphobia/medalha-gold.webp" alt="">O que está traduzido</h3>
+      <ul class="lista">
+        <li>As placas das fases, com as dicas e as mensagens da história.</li>
+        <li>Menus, editor de fases, nomes dos objetos e avisos.</li>
+        <li>As fontes das placas e dos menus ganharam os acentos que faltavam.</li>
+      </ul>
+      <h3><img src="jumphobia/medalha-silver.webp" alt="">O que continua como no original</h3>
+      <ul class="lista prata">
+        <li>As placas e os cartazes desenhados nos cenários, que são imagens.</li>
+        <li>Os nomes das fases que os jogadores criam nas Fases Mundiais.</li>
+        <li>As falas que o jogo já escreve em alemão ou francês.</li>
+      </ul>
+
+      <h3><img src="jumphobia/medalha-bronze.webp" alt="">Se o jogo atualizar</h3>
+      <p>Feita para a build <code>12106301</code>. Se a Steam atualizar o jogo, a tradução some e pode não servir na versão nova. Para voltar à versão da tradução, abra <code>steam://open/console</code> no navegador e rode:</p>
+      <pre>download_depot 1781380 1781383 2824674785950746413</pre>
+      <p class="nota">Copie o que baixar por cima da pasta do jogo e instale a tradução de novo. As Fases Mundiais dependem do servidor do jogo, e numa versão antiga elas podem não abrir.</p>
+    </div>
+  </section>
+
+  <h2 class="sec" id="virgula"><img src="jumphobia/cara-quebrada.png" alt="">A correção da vírgula</h2>
+  <section class="virgula painel">
+    <img src="jumphobia/cara-quebrada.png" alt="">
+    <div>
+      <p>No Windows configurado em português, o jogo lê "0.5" como 5 ao carregar as fases. Aí as peças e a câmera vão parar no lugar errado, e a fase vira um borrão. O problema é do jogo, não da tradução, e acontece também em inglês.</p>
+      <p style="margin-top:10px">A tradução já vem com a correção. Se você quiser jogar em inglês sem o borrão, a release tem também a correção sozinha, no <code>Jumphobia_blurry_fix.zip</code>: extraia na pasta do jogo (a que tem o <code>.exe</code>) e aceite substituir o arquivo. Para desfazer, verifique a integridade dos arquivos na Steam.</p>
+      <p class="nota">As Fases Mundiais podem abrir vazias: o servidor do jogo tem respondido com erro, e isso também não tem a ver com a tradução.</p>
+    </div>
+  </section>
+
+  <h2 class="sec" id="nomes"><img src="jumphobia/cara.png" alt="">Os nomes em português</h2>
+  <div class="nomes">
+    <div class="painel"><strong>Mata Sombria</strong><s>Dreadwood</s><p>A floresta do centro de pesquisa. "Sombria" guarda o medo de "dread", e "mata" é como se fala de floresta por aqui.</p></div>
+    <div class="painel"><strong>FUNGO-FINO</strong><s>FUN-GUY</s><p>A marca de sorvete das fazendas de cogumelo. O original brinca com "fungi"; aqui a piada é o fungo chique.</p></div>
+    <div class="painel"><strong>Companhia Luz</strong><s>Bright</s><p>A empresa dos anúncios do "futuro brilhante" fora da Terra. Luz segue o brilho do nome original.</p></div>
+  </div>
+
+  <section class="bloco painel">
+    <h2 class="sec"><img src="jumphobia/medalha-gold.webp" alt="">Créditos</h2>
+    <ul class="creditos">
+      <li><span>Criação</span>kaua0f0m</li>
+      <li><span>Tradução</span>Claude Code (Anthropic)</li>
+      <li><span>Jogo original</span>Wix Games. Logo, cenários, painéis, botão, robô e medalhas desta página vêm do jogo.</li>
+    </ul>
+  </section>
+</div>
+
+<footer>
+  <span>Tradução de fãs, sem fins lucrativos e sem vínculo com a Wix Games · feito com IA (Claude Code)</span>
+  <a href="index.html#projetos">voltar aos projetos</a>
+</footer>
+
+<script>
+  // os cenários das seis áreas se revezam a cada 14 segundos (parado para quem pediu menos movimento)
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const fs = document.querySelectorAll('.fundo i'); let k = 0;
+    setInterval(() => { fs[k].classList.remove('on'); k = (k + 1) % fs.length; fs[k].classList.add('on'); }, 14000);
+  }
+</script>
+</body>
+</html>
