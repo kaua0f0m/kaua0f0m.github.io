@@ -471,7 +471,7 @@ const PACKS = [
     ] },
 
   /* oficiais: já vêm em português do Brasil, com dublagem (conferido na Steam em 09/12/2026) */
-  { n:'10', nome:'The Jackbox Party Pack 10', status:'oficial', appid:2216830, c:'#c2186b', destaque:true,
+  { n:'10', nome:'The Jackbox Party Pack 10', status:'oficial', appid:2216830, c:'#c2186b',
     lead:'O Party Pack 10 já vem em português do Brasil, com áudio, direto da Jackbox. Não precisa de tradução de fã: é só escolher o idioma no jogo.',
     jogos:[
       {k:'teeko2',   cred:pp10Cred(['Marcelo Almeida'], 'Alessandra Araújo', ['Maitê Cunha']), nome:'Tee K.O. 2', desenho:true, d:'Batalhas de camiseta: você desenha e escreve, e as estampas da sala se enfrentam na votação.'},
@@ -500,7 +500,7 @@ const PACKS = [
       {k:'survey', cred:CRED_SURVEY, nome:'The Jackbox Survey Scramble', d:'Adivinhe o que as pessoas responderam em pesquisas de uma palavra só.'},
     ] },
 ];
-PACKS.forEach(p => { if (p.status === 'oficial') p.loja = 'https://store.steampowered.com/app/' + p.appid + '/'; if (/^\d+$/.test(p.n)) p.destaque = true; });
+PACKS.forEach(p => { if (p.status === 'oficial') p.loja = 'https://store.steampowered.com/app/' + p.appid + '/'; if (/^\d+$/.test(p.n) && p.status !== 'oficial') p.destaque = true; });
 
 const ROTULO = {disponivel:'disponível', breve:'em breve', oficial:'tradução oficial'};
 const GRITO  = {disponivel:'em português', breve:'em português em breve', oficial:'já é oficial'};
