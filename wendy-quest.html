@@ -72,12 +72,6 @@
   .lista li:nth-child(4)::before{background-position:-72px 0}
   .lista li:nth-child(5)::before{background-position:-96px 0}
 
-  /* ---------- nomes ---------- */
-  .nomes{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px}
-  .nomes .janela{padding:6px 8px}
-  .nomes strong{display:block; font:700 19px/1.2 "Montserrat WQ", sans-serif; color:var(--amarelo)}
-  .nomes s{color:var(--muted); text-decoration:none; font-size:12.5px}
-  .nomes p{font-size:14.5px; margin-top:6px}
 
   .creditos{list-style:none}
   .creditos li{display:grid; grid-template-columns:150px 1fr; gap:12px; padding:6px 0}
@@ -97,7 +91,6 @@
     .pagina{padding:22px 10px 24px}
     h2.sec{font-size:21px; letter-spacing:.1em}
     .ficha{grid-template-columns:minmax(0,1fr); gap:6px}
-    .nomes{grid-template-columns:minmax(0,1fr)}
     .creditos li{grid-template-columns:minmax(0,1fr); gap:0}
     .botao{min-width:0; width:100%}
   }
@@ -106,7 +99,7 @@
 </head>
 <body>
 <header class="abertura">
-  <nav class="topo"><a href="#nomes">os nomes</a><a href="index.html#projetos">voltar aos projetos</a></nav>
+  <nav class="topo"><a href="index.html#projetos">voltar aos projetos</a></nav>
   <i class="mar"></i><i class="bosque"></i><i class="penhasco"></i><i class="arvore"></i><i class="arbustos"></i>
   <div class="wendy" role="img" aria-label="A Wendy da tela de título"></div>
   <div class="titulo">
@@ -152,13 +145,6 @@
       <p class="nota">Copie o que baixar por cima da pasta do jogo e instale a tradução de novo.</p>
     </div>
   </section>
-
-  <h2 class="sec" id="nomes"><img class="px" src="wendy-quest/curva.png" alt="">Os nomes em português</h2>
-  <div class="nomes">
-    <div class="janela"><strong>Pedras Angulares</strong><s>Corner Stones</s><p>As quatro pedras que a Wendy precisa juntar. "Pedra angular" é o nome de verdade da pedra que sustenta uma construção.</p></div>
-    <div class="janela"><strong>Mecatose</strong><s>Mechtosis</s><p>A doença que os mechas do MechBorg espalham por Savoria. O final em "-ose" deixa com cara de doença, como no original.</p></div>
-    <div class="janela"><strong>Bosque Batatal</strong><s>Russetwood</s><p>A vila do começo. Russet é uma batata, então o bosque virou batatal.</p></div>
-  </div>
 
   <section class="bloco janela">
     <h2 class="sec"><img class="px" src="wendy-quest/curva.png" alt="">Créditos</h2>

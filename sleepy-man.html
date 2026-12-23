@@ -6,7 +6,7 @@
 <title>Mr. Sleepy Man — Kauã</title>
 <style>
   /* Tudo aqui vem do jogo: a fonte SLEEPY (com os acentos desenhados pela tradução), o logo, o Sleepy na cama,
-     as nuvens, o Z do ronco, o papel amassado dos menus, os travesseiros, o Paninho, a tigela de cereal e o Teefy. */
+     as nuvens, o Z do ronco, o papel amassado dos menus e os travesseiros. */
   @font-face{font-family:"Sleepy"; src:url("sleepy-man/sleepy.woff2") format("woff2")}
   :root{ --tinta:#17132e; --muted:#5b5675; --noite:#1b184a; --roxo:#7b4fd0; --rosa:#d9316f; --verde:#12735f; }
   *{box-sizing:border-box; margin:0; padding:0}
@@ -66,13 +66,6 @@
   .lista li::before{content:""; position:absolute; left:0; top:6px; width:30px; height:28px; background:url("sleepy-man/travesseiro-ouro.webp") center/contain no-repeat}
   .lista.em-ingles li::before{background-image:url("sleepy-man/travesseiro.webp")}
 
-  /* ---------- nomes ---------- */
-  .nomes{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:18px}
-  .nomes .papel{padding:16px 18px; text-align:center}
-  .nomes img{height:96px; width:auto; max-width:100%; object-fit:contain}
-  .nomes strong{display:block; font:400 27px/1.15 "Sleepy", cursive; color:var(--rosa); margin-top:6px}
-  .nomes s{color:var(--muted); text-decoration:none; font-size:12.5px}
-  .nomes p{font-size:14.5px; margin-top:6px; line-height:1.5}
 
   .creditos{list-style:none}
   .creditos li{display:grid; grid-template-columns:150px 1fr; gap:12px; padding:6px 0}
@@ -93,7 +86,6 @@
     h2.sec img{width:48px}
     .ficha{grid-template-columns:minmax(0,1fr); gap:8px}
     .ficha .lado .cabeca{width:120px}
-    .nomes{grid-template-columns:minmax(0,1fr)}
     .creditos li{grid-template-columns:minmax(0,1fr); gap:0}
     .botao{display:block}
   }
@@ -103,7 +95,7 @@
 <body>
 <header class="abertura">
   <div class="estrelas" aria-hidden="true"></div>
-  <nav class="topo"><a href="#nomes">os nomes</a><a href="index.html#projetos">voltar aos projetos</a></nav>
+  <nav class="topo"><a href="index.html#projetos">voltar aos projetos</a></nav>
   <h1><img class="logo" src="sleepy-man/logo.webp" alt="Mr. Sleepy Man"><span>em português</span></h1>
   <span class="ia-tag">feita com Claude Code</span>
   <div class="cena">
@@ -151,19 +143,12 @@
     </div>
   </section>
 
-  <h2 class="sec" id="nomes"><img src="sleepy-man/teefy.webp" alt="">Os nomes em português</h2>
-  <div class="nomes">
-    <div class="papel"><img src="sleepy-man/travesseiro.webp" alt=""><strong>Vila Soneca</strong><s>Bedtime Town</s><p>A cidade do Sleepy. O nome em inglês é "hora de dormir", e "soneca" mantém o sono no mapa.</p></div>
-    <div class="papel"><img src="sleepy-man/cereal.webp" alt=""><strong>Campina Nhac-Nhac</strong><s>Munch Munch Meadow</s><p>"Munch" é o barulho de mastigar. Em português, quem mastiga faz nhac.</p></div>
-    <div class="papel"><img src="sleepy-man/paninho.webp" alt=""><strong>Paninho</strong><s>Blankey</s><p>O cobertorzinho de estimação. "Blankey" é jeito de criança falar, e criança no Brasil tem um paninho.</p></div>
-  </div>
-
   <h2 class="sec">Créditos</h2>
   <section class="papel">
     <ul class="creditos">
       <li><span>Criação</span>kaua0f0m</li>
       <li><span>Tradução</span>Claude Code (Anthropic)</li>
-      <li><span>Jogo original</span>Devin Santi e Monster Theater. Fonte, logo, o Sleepy, o Teefy, as nuvens, o papel e os objetos desta página vêm do jogo.</li>
+      <li><span>Jogo original</span>Devin Santi e Monster Theater. Fonte, logo, o Sleepy, as nuvens, o papel e os travesseiros desta página vêm do jogo.</li>
     </ul>
   </section>
 </div>

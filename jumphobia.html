@@ -67,12 +67,6 @@
   .virgula{display:grid; grid-template-columns:110px minmax(0,1fr); gap:24px; align-items:start}
   .virgula img{width:110px; height:auto}
 
-  /* ---------- nomes ---------- */
-  .nomes{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px}
-  .nomes div{padding:16px 18px}
-  .nomes strong{display:block; font:800 22px/1.05 "Segoe UI", "Trebuchet MS", system-ui, sans-serif; text-transform:uppercase; letter-spacing:.12em; color:var(--verde)}
-  .nomes s{color:var(--muted); text-decoration:none; font-size:13px}
-  .nomes p{font-size:15px; margin-top:6px}
 
   .creditos{list-style:none}
   .creditos li{display:grid; grid-template-columns:150px 1fr; gap:12px; padding:6px 0}
@@ -95,7 +89,6 @@
     .ficha .lado img{width:150px; height:150px; margin:0}
     .virgula{grid-template-columns:minmax(0,1fr); gap:10px}
     .virgula img{width:80px}
-    .nomes{grid-template-columns:minmax(0,1fr)}
     .creditos li{grid-template-columns:minmax(0,1fr); gap:0}
     .botao{min-width:0; width:100%}
   }
@@ -114,7 +107,7 @@
 
 <header class="topo">
   <a class="marca" href="#"><img src="jumphobia/logo.webp" alt="Jumphobia: Homeward Bound"><div><h1>em português</h1><span class="ia-tag">feita com Claude Code</span></div></a>
-  <nav><a href="#virgula">a correção da vírgula</a><a href="#nomes">os nomes</a><a href="index.html#projetos">voltar aos projetos</a></nav>
+  <nav><a href="#virgula">a correção da vírgula</a><a href="index.html#projetos">voltar aos projetos</a></nav>
 </header>
 
 <div class="pagina">
@@ -163,13 +156,6 @@
       <p class="nota">As Fases Mundiais podem abrir vazias: o servidor do jogo tem respondido com erro, e isso também não tem a ver com a tradução.</p>
     </div>
   </section>
-
-  <h2 class="sec" id="nomes"><img src="jumphobia/cara.png" alt="">Os nomes em português</h2>
-  <div class="nomes">
-    <div class="painel"><strong>Mata Sombria</strong><s>Dreadwood</s><p>A floresta do centro de pesquisa. "Sombria" guarda o medo de "dread", e "mata" é como se fala de floresta por aqui.</p></div>
-    <div class="painel"><strong>FUNGO-FINO</strong><s>FUN-GUY</s><p>A marca de sorvete das fazendas de cogumelo. O original brinca com "fungi"; aqui a piada é o fungo chique.</p></div>
-    <div class="painel"><strong>Companhia Luz</strong><s>Bright</s><p>A empresa dos anúncios do "futuro brilhante" fora da Terra. Luz segue o brilho do nome original.</p></div>
-  </div>
 
   <section class="bloco painel">
     <h2 class="sec"><img src="jumphobia/medalha-gold.webp" alt="">Créditos</h2>
