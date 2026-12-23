@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 out of 10 — Kauã</title>
+<style>
+  /* Tudo vem dos paks do jogo: as fontes CC HighJinkies e Minute (já com os acentos), o logo, a arte de cada episódio,
+     os avatares, a moldura amarela e a caixa marrom do pop-up de diálogo, a barra de carregamento, a cabeça do Pylon
+     da tela de carregamento, a estrela e o check dos menus */
+  @font-face{font-family:"HJ"; src:url("3-out-of-10/hj-regular.woff2") format("woff2"); font-weight:400}
+  @font-face{font-family:"HJ"; src:url("3-out-of-10/hj-bold.woff2") format("woff2"); font-weight:700 900}
+  @font-face{font-family:"HJOpen"; src:url("3-out-of-10/hj-open.woff2") format("woff2"); font-weight:400 900}
+  @font-face{font-family:"Minute"; src:url("3-out-of-10/minute.woff2") format("woff2"); font-weight:400 700}
+  :root{ --amarelo:#ffd200; --marrom:#97786a; --escuro:#14100e; --painel:#2d221d; --muted:#cbbcb2; }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{overflow-x:clip; background:var(--escuro); scroll-behavior:smooth}
+  body{font:19px/1.5 "Minute", "Trebuchet MS", sans-serif; color:#fff; min-height:100vh}
+  a{color:var(--amarelo)}
+  [hidden]{display:none !important}
+  code{font:14px Consolas, "Lucida Console", monospace; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); padding:0 5px; border-radius:4px; word-break:break-word}
+  .hj{font-family:"HJ", "Trebuchet MS", sans-serif}
+  .ia-tag{display:inline-block; font:14px "Minute", sans-serif; color:var(--muted); border:1px dashed currentColor; padding:0 7px; border-radius:4px}
+
+  /* fundo: a arte do episódio escolhido, escurecida */
+  .fundo{position:fixed; inset:0; z-index:-1; background:#000 center/cover no-repeat; transition:background-image .3s}
+  .fundo::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,16,14,.38) 0%, rgba(20,16,14,.8) 50%, var(--escuro) 100%)}
+
+  header{display:flex; justify-content:space-between; align-items:center; gap:16px; padding:16px clamp(16px, 4vw, 44px)}
+  header a{color:#fff; text-decoration:none; font:700 20px "HJ"}
+  header a:hover{color:var(--amarelo)}
+  header nav{display:flex; gap:22px}
+  .marca-kaua i{color:var(--amarelo); font-style:normal}
+
+  /* ---------- capa ---------- */
+  .capa{width:min(1180px, 100%); margin:0 auto; padding:10px clamp(16px, 4vw, 44px) 10px}
+  .topo{display:grid; grid-template-columns:auto minmax(0, 1fr); gap:clamp(18px, 3vw, 40px); align-items:center}
+  .logo{width:clamp(150px, 20vw, 250px); height:auto; display:block; filter:drop-shadow(0 10px 24px rgba(0,0,0,.6)); transform:rotate(-3deg)}
+  .topo h1{font:900 clamp(30px, 4.2vw, 54px)/1 "HJ"; color:var(--amarelo); text-shadow:0 3px 0 #000, 0 0 18px rgba(0,0,0,.6)}
+  .topo .ep-nome{font:700 clamp(20px, 2.2vw, 27px)/1.15 "HJ"; margin:12px 0 8px; text-shadow:0 2px 0 #000}
+  .topo .ep-nome small{display:block; font-size:.62em; color:var(--muted); letter-spacing:.04em; margin-bottom:3px}
+  .lead{max-width:640px; color:#f1e9e3; text-shadow:0 1px 6px #000}
+  .topo .ia-tag{margin-top:10px}
+
+  /* seletor: os 5 episódios da 1ª temporada numa linha, a 2ª temporada inteira na linha de baixo, com a mesma altura */
+  .eps{display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); grid-auto-rows:var(--alt); gap:12px; margin:26px 0 8px; --alt:150px}
+  .ep{position:relative; display:flex; flex-direction:column; justify-content:flex-end; gap:2px; padding:10px 12px; overflow:hidden; color:#fff; text-decoration:none;
+      background:#000 center/cover no-repeat; border:3px solid rgba(0,0,0,.85); box-shadow:0 10px 22px -12px #000; transition:transform .15s, border-color .15s}
+  .ep::before{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 25%, rgba(0,0,0,.85)); z-index:0}
+  .ep > *{position:relative; z-index:1}
+  .ep:hover, .ep:focus-visible{transform:translateY(-3px); outline:0; border-color:#fff}
+  .ep[aria-current="true"]{border-color:var(--amarelo); box-shadow:0 0 0 2px #000, 0 12px 26px -10px var(--amarelo)}
+  .ep .num{font:700 14px "HJ"; letter-spacing:.04em; color:var(--amarelo)}
+  .ep b{font:700 17px/1.08 "HJ"; text-shadow:0 2px 0 #000}
+  .ep .ok{position:absolute; top:7px; right:7px; width:30px; height:30px; background:url("3-out-of-10/estrela.webp") center/contain no-repeat; filter:drop-shadow(0 2px 2px #000)}
+  .ep.t2{grid-column:1 / -1; background-position:center 38%; flex-direction:row; align-items:flex-end; justify-content:space-between; gap:16px}
+  .ep.t2 .txt{display:flex; flex-direction:column; gap:2px}
+  .ep.t2 b{font-size:24px}
+  .ep.t2 .sub{font-size:16px; color:#efe6df; text-shadow:0 1px 4px #000; text-align:right; max-width:340px}
+
+  /* ---------- seções ---------- */
+  main{width:min(1180px, 100%); margin:0 auto; padding:10px clamp(16px, 4vw, 44px) 30px}
+  h2.faixa{display:inline-block; font:900 clamp(24px, 3vw, 32px)/1.1 "HJ"; color:#000; background:var(--amarelo); padding:6px 18px 4px; transform:rotate(-1.5deg); box-shadow:4px 4px 0 #000; margin:34px 0 16px}
+  .dica{font-size:16px; color:var(--muted); margin-top:10px}
+
+  /* a cena: a abertura do episódio no pop-up de diálogo do jogo */
+  .palco{position:relative; aspect-ratio:16 / 9; background:#000 center/cover no-repeat; border:4px solid #000; box-shadow:0 22px 44px -18px #000; overflow:hidden; user-select:none}
+  .palco::after{content:""; position:absolute; inset:0; background:rgba(10,8,7,.35); pointer-events:none}
+  .palco > *{z-index:1}
+  .inicio{position:absolute; inset:0; display:grid; place-items:center; align-content:center; gap:12px; background:rgba(0,0,0,.35); text-align:center; padding:16px}
+  .inicio p{font:700 clamp(17px, 2vw, 22px) "HJ"; text-shadow:0 2px 0 #000}
+  .btn{font:900 clamp(20px, 2.4vw, 26px)/1 "HJ"; color:#000; background:var(--amarelo); border:3px solid #000; padding:10px 22px 8px; box-shadow:4px 4px 0 #000; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:10px; transform:rotate(-1deg)}
+  .btn:hover{filter:brightness(1.08); transform:rotate(-1deg) translateY(-2px)}
+  .btn:active{transform:rotate(-1deg) translate(2px, 2px); box-shadow:2px 2px 0 #000}
+  .btn.claro{background:#fff}
+
+  /* tela de carregamento, com as frases que o jogo mostra enquanto carrega */
+  .carregando{position:absolute; inset:0; background:#0c0a09; display:grid; grid-template-rows:1fr auto; padding:4% 5%}
+  .carregando .cab{align-self:start}
+  .carregando .cab small{font:700 clamp(13px, 1.6vw, 18px) "HJ"; color:var(--amarelo)}
+  .carregando .cab div{font:900 clamp(20px, 3.4vw, 40px)/1.05 "HJ"}
+  .carregando .pylon{position:absolute; right:6%; top:50%; width:clamp(70px, 14%, 170px); transform:translateY(-55%); animation:balanca 1.1s ease-in-out infinite alternate}
+  @keyframes balanca{from{transform:translateY(-55%) rotate(-8deg)} to{transform:translateY(-60%) rotate(8deg)}}
+  .carregando .rodape{display:grid; gap:8px}
+  .carregando .frase{font:400 clamp(16px, 2vw, 22px) "Minute"; min-height:1.5em}
+  .barra{position:relative; height:clamp(18px, 3vw, 30px); background:url("3-out-of-10/barra.webp") center/100% 100% no-repeat}
+  .barra i{position:absolute; inset:0; background:url("3-out-of-10/barra-cheia.webp") left center/100% 100% no-repeat; clip-path:inset(0 calc(100% - var(--p, 0%)) 0 0)}
+
+  /* o pop-up de diálogo: avatar na moldura amarela, nome na placa marrom, fala na caixa */
+  .dialogo{position:absolute; left:3%; right:3%; bottom:4%; display:flex; align-items:flex-end; gap:0; cursor:pointer}
+  .avatar{position:relative; flex:0 0 clamp(76px, 17%, 190px); aspect-ratio:1; margin-right:-1.5%; z-index:2; filter:drop-shadow(0 6px 6px rgba(0,0,0,.55))}
+  .avatar::before{content:""; position:absolute; inset:0; background:url("3-out-of-10/moldura.webp") center/100% 100% no-repeat}
+  .avatar img{position:absolute; inset:7%; width:86%; height:86%; object-fit:cover}
+  .fala{position:relative; flex:1; min-width:0; min-height:clamp(78px, 22%, 170px); padding:clamp(22px, 3.2%, 38px) clamp(16px, 3%, 34px) clamp(14px, 2.4%, 26px); filter:drop-shadow(0 6px 8px rgba(0,0,0,.6))}
+  .fala::before{content:""; position:absolute; inset:0; background:#1d1613; -webkit-mask:url("3-out-of-10/caixa.webp") center/100% 100% no-repeat; mask:url("3-out-of-10/caixa.webp") center/100% 100% no-repeat}
+  .fala > *{position:relative}
+  .quem{position:absolute; left:clamp(10px, 3%, 30px); top:0; transform:translateY(-55%) rotate(-2deg); font:900 clamp(15px, 2vw, 24px)/1 "HJ"; color:#fff; padding:7px 18px 5px; text-shadow:0 2px 0 #000}
+  .quem::before{content:""; position:absolute; inset:0; z-index:-1; background:url("3-out-of-10/poligono.webp") center/100% 100% no-repeat}
+  .texto{font:700 clamp(14px, 1.9vw, 23px)/1.3 "HJ"; letter-spacing:.01em}
+  .texto b{color:var(--amarelo)} .texto i{font-style:normal; color:#ff5a4a}
+  .seta{position:absolute; right:14px; bottom:8px; font:900 18px "HJ"; color:var(--amarelo); animation:pisca .8s steps(2) infinite}
+  @keyframes pisca{50%{opacity:0}}
+  .controles{position:absolute; top:3%; right:3%; display:flex; gap:8px}
+  .controles button{font:700 clamp(13px, 1.5vw, 16px) "HJ"; color:#fff; background:rgba(0,0,0,.6); border:2px solid rgba(255,255,255,.5); padding:5px 12px 3px; cursor:pointer}
+  .controles button:hover{border-color:var(--amarelo); color:var(--amarelo)}
+  .fim{position:absolute; inset:0; display:grid; place-items:center; align-content:center; gap:14px; text-align:center; background:rgba(0,0,0,.62); padding:16px}
+  .fim p{font:700 clamp(17px, 2.2vw, 24px)/1.3 "HJ"; max-width:620px; text-shadow:0 2px 0 #000}
+
+  /* caixas de informação, no marrom escuro do jogo */
+  .caixas{display:grid; grid-template-columns:minmax(0, 1.05fr) minmax(0, 1fr); gap:22px; margin-top:10px}
+  .caixa{position:relative; isolation:isolate; padding:28px 30px 26px}
+  .caixa::before{content:""; position:absolute; inset:0; z-index:-1; background:var(--painel); -webkit-mask:url("3-out-of-10/caixa.webp") center/100% 100% no-repeat; mask:url("3-out-of-10/caixa.webp") center/100% 100% no-repeat}
+  .caixa h3{font:900 26px/1.1 "HJ"; color:var(--amarelo); margin-bottom:12px}
+  .caixa h3 + * {margin-top:0}
+  .caixa p + p, .caixa p + ol, .caixa ol + p, .caixa .btn + p{margin-top:10px}
+  .passos{margin:14px 0 0 24px} .passos li{margin:4px 0}
+  .nota{font-size:16px; color:var(--muted)}
+  .ci{display:inline-grid; place-items:center; width:24px; height:24px; border-radius:4px; background:#1e8fd8; color:#fff; font:700 12px/1 "Trebuchet MS", sans-serif; margin-right:7px; vertical-align:middle}
+  .lista{list-style:none}
+  .lista li{padding:6px 0 6px 36px; position:relative}
+  .lista li + li{border-top:2px dashed rgba(255,255,255,.12)}
+  .lista li::before{content:""; position:absolute; left:0; top:7px; width:26px; height:26px; background:url("3-out-of-10/check.webp") center/contain no-repeat}
+  .creditos{list-style:none; margin-top:4px}
+  .creditos li{display:grid; grid-template-columns:120px minmax(0, 1fr); gap:12px; padding:5px 0}
+  .creditos li + li{border-top:2px dashed rgba(255,255,255,.12)}
+  .creditos span{color:var(--muted)}
+  .tpg{display:block; width:200px; max-width:100%; height:auto; margin-top:14px; opacity:.85}
+
+  footer{width:min(1180px, 100%); margin:0 auto; padding:8px clamp(16px, 4vw, 44px) 30px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:15px; color:var(--muted)}
+  footer a{color:#fff}
+
+  @media (max-width:900px){
+    .caixas{grid-template-columns:minmax(0, 1fr)}
+    .eps{--alt:118px} .ep b{font-size:15px} .ep.t2 b{font-size:21px}
+  }
+  @media (max-width:640px){
+    body{font-size:18px}
+    header nav{gap:14px} header a{font-size:17px}
+    .topo{grid-template-columns:minmax(0, 1fr); justify-items:start; gap:10px}
+    .logo{width:130px}
+    /* no celular os cartões ficam só com o número; o nome do episódio aparece em cima */
+    .eps{--alt:64px; gap:7px; margin-top:20px}
+    .ep{padding:5px 6px; align-items:center; justify-content:center}
+    .ep b, .ep .ok{display:none}
+    .ep .num{font-size:15px; color:#fff; text-shadow:0 2px 0 #000}
+    .ep .num .longo{display:none}
+    .ep.t2{align-items:center; justify-content:center}
+    .ep.t2 .txt{align-items:center} .ep.t2 b{display:block; font-size:18px} .ep.t2 .num{display:none} .ep.t2 .sub{display:none}
+    .caixa{padding:24px 20px 22px}
+    .creditos li{grid-template-columns:minmax(0, 1fr); gap:0}
+    .palco{aspect-ratio:4 / 5}
+    .dialogo{left:2%; right:2%; flex-direction:column; align-items:flex-start}
+    .avatar{flex:none; width:30%; margin:0 0 -4% 3%}
+    .fala{width:100%; min-height:130px; padding-top:30px}
+    .quem{left:34%}
+    .carregando .pylon{top:44%}
+  }
+  @media (prefers-reduced-motion:reduce){ .carregando .pylon, .seta{animation:none} .ep, .btn{transition:none} }
+</style>
+</head>
+<body>
+<div class="fundo" id="fundo" aria-hidden="true"></div>
+
+<header>
+  <a class="marca-kaua" href="index.html#projetos">← kauã<i>.</i></a>
+  <nav><a href="#cena">Cena</a><a href="#instalar">Instalar</a></nav>
+</header>
+
+<section class="capa">
+  <div class="topo">
+    <img class="logo" src="3-out-of-10/logo.webp" alt="3 out of 10" width="520" height="482">
+    <div>
+      <h1>em português!</h1>
+      <p class="ep-nome"><small id="ep-num"></small><span id="ep-titulo"></span></p>
+      <p class="lead" id="ep-lead"></p>
+      <span class="ia-tag">feita com Claude Code</span>
+    </div>
+  </div>
+  <nav class="eps" id="eps" aria-label="Episódios"></nav>
+</section>
+
+<main>
+  <section id="cena">
+    <h2 class="faixa">Abertura do episódio</h2>
+    <div class="palco" id="palco">
+      <div class="inicio" id="inicio">
+        <p id="inicio-txt"></p>
+        <button type="button" class="btn" id="jogar">Jogar</button>
+      </div>
+      <div class="carregando" id="carregando" hidden>
+        <div class="cab"><small id="car-num"></small><div id="car-titulo"></div></div>
+        <img class="pylon" src="3-out-of-10/pylon.webp" alt="" width="206" height="300">
+        <div class="rodape"><div class="frase" id="car-frase" aria-live="polite"></div><div class="barra"><i id="car-barra"></i></div></div>
+      </div>
+      <div class="controles" id="controles" hidden><button type="button" id="pular">Pular</button></div>
+      <div class="dialogo" id="dialogo" hidden role="button" tabindex="0" aria-label="Próxima fala">
+        <div class="avatar"><img id="dl-av" alt=""></div>
+        <div class="fala"><span class="quem" id="dl-quem"></span><div class="texto" id="dl-texto" aria-live="polite"></div><span class="seta" id="dl-seta" aria-hidden="true">▼</span></div>
+      </div>
+      <div class="fim" id="fim" hidden>
+        <p>Fim da amostra. O resto do episódio está no jogo, com tudo legendado em português.</p>
+        <button type="button" class="btn claro" id="denovo">Ver de novo</button>
+      </div>
+    </div>
+    <p class="dica">Clique na caixa de diálogo (ou aperte espaço) para passar as falas. São só as primeiras falas de cada episódio, com o texto da tradução.</p>
+  </section>
+
+  <section id="instalar">
+    <h2 class="faixa">Instalar a tradução</h2>
+    <div class="caixas">
+      <div class="caixa">
+        <h3 id="inst-tit"></h3>
+        <a class="btn" href="https://github.com/kaua0f0m/3-out-of-10-ptbr/releases/latest" target="_blank" rel="noopener">Baixar a tradução</a>
+        <ol class="passos" id="passos"></ol>
+        <p class="nota" id="inst-nota"></p>
+        <p class="nota">A tradução é um arquivo a mais na pasta do jogo e não mexe em nenhum original. Se a Epic atualizar o jogo, o que mudar pode aparecer em inglês até a tradução ser atualizada (a Epic não deixa voltar para versões antigas).</p>
+        <p class="nota">Achou texto cortado ou estranho? <a href="https://github.com/kaua0f0m/3-out-of-10-ptbr/issues" target="_blank" rel="noopener">Abra uma issue</a> dizendo o episódio e onde foi.</p>
+        <p class="nota" id="ficha"></p>
+      </div>
+      <div class="caixa">
+        <h3>O que está traduzido</h3>
+        <ul class="lista" id="traduzido"></ul>
+        <h3 style="margin-top:24px">Créditos</h3>
+        <ul class="creditos">
+          <li><span>Criação</span>kaua0f0m</li>
+          <li><span>Tradução</span>Claude Code (Anthropic)</li>
+          <li><span>Jogo original</span>Terrible Posture Games. Fontes, logo, artes dos episódios e avatares desta página vêm do jogo.</li>
+        </ul>
+        <img class="tpg" src="3-out-of-10/tpg.webp" alt="Terrible Posture Games" width="389" height="64">
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Tradução de fãs, sem fins lucrativos e sem vínculo com a Terrible Posture Games · feito com IA (Claude Code)</span>
+  <a href="index.html#projetos">voltar aos projetos</a>
+</footer>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const EPIC = 'https://store.epicgames.com/pt-BR/p/';
+  /* os episódios na ordem da Epic (por dentro do jogo os nomes são outros: o Ep. 1 é o E05, o Ep. 3 é o E01) */
+  const EPS = {
+    ep1:{num:'Episódio 1', curto:'Ep. 1', titulo:'Boas-vindas à Shovelworks', arte:'ep1.webp', loja:'3-out-of-10-ep-1',
+      lead:'A Midge chega à Shovelworks achando que vai fazer uma entrevista e sai de lá como a nova animadora, no lugar de um animador que, digamos, não volta mais. Lá fora, uma multidão protesta; lá dentro, a equipe acabou de anunciar Surfando com Tubarões.'},
+    ep2:{num:'Episódio 2', curto:'Ep. 2', titulo:'Fundamentos 101', arte:'ep2.webp', loja:'3-out-of-10-ep-2',
+      lead:'Chega uma remessa de estagiários em caixotes, e a Midge não aceita que eles virem comida de engenheiro. Para devolver todo mundo, primeiro é preciso descobrir de que faculdade eles vieram.'},
+    ep3:{num:'Episódio 3', curto:'Ep. 3', titulo:'Pivote como um Campeão', arte:'ep3.webp', loja:'3-out-of-10-ep3',
+      lead:'O Jeb leu numa revista que Battle Royale vai ser enorme e manda pivotar Surfando com Tubarões. A equipe resolve a discussão do único jeito que desenvolvedor sabe: com um Battle Royale no escritório inteiro.'},
+    ep4:{num:'Episódio 4', curto:'Ep. 4', titulo:'Obrigado por ser um ativo da empresa', arte:'ep4.webp', loja:'3-out-of-10-ep-4',
+      lead:'Alguém trocou o tubarão do Viper por um modelo comprado numa loja de assets, e ele quer vingança. Ao mesmo tempo, investidores importantes estão chegando, e a Francine tem um plano para impressioná-los.'},
+    ep5:{num:'Episódio 5', curto:'Ep. 5', titulo:'O Rig Caiu!', arte:'ep5.webp', loja:'3-out-of-10-ep-5',
+      lead:'O Pylon aparece escondido atrás de um arbusto, e com motivo: o rosto dele sumiu. Ele e o Kevin saem atrás de alguém que resolva isso antes que ele assuste mais criancinhas.'},
+    t2:{num:'Temporada 2', curto:'Temporada 2', titulo:'Segunda Temporada', arte:'t2.webp', loja:'3-out-of-10-season-2', t2:true,
+      lead:'Os cinco episódios da segunda temporada vêm num jogo só. Superpoderes movidos a café, uma IA com sentimentos e um estúdio rival atrapalham a Shovelworks, que segue tentando fazer um jogo melhor que 3 de 10. Tudo começa numa balada exclusiva para gamers.'},
+  };
+  /* as primeiras falas de cada episódio, como estão na tradução */
+  const FALAS = {"ep1":[["Jeb","BELEZA, TODO MUNDO EM RODA."],["Jeb","Como vocês sabem, anunciamos Surfando com Tubarões hoje. A recepção foi maravilhosa. A internet AMOU. Não é nem um pouco verdade, mas faz bem pra moral dizer isso."],["Joan","E o Javier também explodiu. Não esquece do Javier."],["Pylon","A mesa dele passou a semana toda coberta de sangue."],["Jeb","Olha, com certeza ele tá bem. E essa reunião não é sobre o Javier. Na verdade é sobre isso que eu queria falar com vocês: o Javier."],["Jeb","É, uma semana é muito tempo sem animador, então... Tenho o prazer de apresentar a vocês a Midge: nossa nova animadora!"],["Ben","Então o Javier não vai voltar?"],["Pylon","Explosões fazem isso."],["Kevin","Oi, Midge!"],["Midge","Oi, é... achei que isso fosse uma entrevista. Aqui é a Shovelworks Studios, né?"]],"ep2":[["Francine","Kevin, traz essa bunda aqui."],["Kevin","E aí, Francine? Oooh-Opa! Chegou uma nova remessa de estagiários. Bem a tempo da noite do pôquer!"],["Francine","Sério? Nem reparei. Agora tira essas porcarias daqui, por favor."],["Pylon","Que parede de estagiários é essa?"],["Francine","O carteiro simplesmente começou a montar isso em volta de mim."],["Kevin","Parece surpreendentemente estável pra, sabe, uma coisa feita de estagiários."],["Pylon","Alô, aí dentro! Algum de vocês é bem carnudo? Os programadores amam os carnudos."],["Midge","Ah, não. Isso de novo não. Vocês não podem dar estagiário de comida pros engenheiros sempre que precisam de alguma coisa."],["Kevin","Hã... sempre foi assim que se fez."],["Pylon","Chama-se ciclo da vida."],["Midge","NÃO é, não."],["Midge","Sei lá. Devolvam pro remetente. Ei, você aí dentro!"],["Intern","E-EU?"],["Midge","É. Você. De que escola você é?"],["Intern","Centro... do... Instituto para... a... hã... Academia da Superior... Universidade de... Games?"],["Francine","Você não sabe de que escola você é?"],["Intern","Ela vive mudando de nome."]],"ep3":[["Jeb","Beleza, pessoal. Formem uma roda!"],["Jeb","Então, o Kevin me disse que estamos na metade do desenvolvimento de Surfando com Tubarões. Bom trabalho. Chegar na metade já é meio caminho andado."],["Jeb","Mas fui informado de que Surfando com Tubarões <b>NÃO<\/b> é um Battle Royale."],["Jeb","Nós já falamos sobre isso."],["Joan","Battle... o quê?"],["Kevin","Hã... a gente nunca falou de Battle Royale."],["Jeb","Bom, estamos falando agora."],["Jeb","Eu assino uma revista. O gênero vai ser ENORME."],["Midge","Hã... Battle Royale já é enorme."],["Jeb","MAIS ENORME. É um fato. E se é um fato, vocês todos deviam ter previsto e pivotado meses atrás. Vocês sabem o que é um <i>pivô<\/i>? É bom saber o termo."],["Kevin","Mas Surfando com Tubarões é uma corrida infinita. É a graça dele. Quer dizer, corrida finita."],["Jeb","E quem é que sabe o que é uma corrida infinita? Ninguém, é isso."]],"ep4":[["Viper","QUAL DE VOCÊS FEZ ISSO?!"],["Viper","QUAL DE VOCÊS, PERNAS DE PAU, MEXEU NA MINHA ARTE?"],["Ben","Calma. A gente vai descobrir."],["Viper","SÓ SANGUE PAGA POR ISSO! CABEÇAS VÃO ROLAR! LÍNGUAS SERÃO ARRANCADAS DAS BOCAS!"],["Francine","Gente... dá pra falar mais baixo? Tem pessoas tentando se concentrar."],["Viper","FRANCINE! Você é do RH! Faça seu trabalho. EU EXIJO VINGANÇA!"],["Francine","Viper, seja lá o que esteja rolando aqui: eu não tô nem aí."],["Pylon","Hã... talvez seja bom você ver a última build, Francine."],["Francine","Eu preciso mesmo?"],["Viper","JOGA! NÃO HÁ PALAVRAS PARA DESCREVER ESTA ATROCIDADE."],["Francine","Tá, tá... beleza."]],"ep5":[["Kevin","Dia, Midge! Mais um belo dia na pista, hein?"],["Midge","Ah, oi, Kevin."],["Kevin","Ainda não acredito que chegamos a 4 de 10 no medidor de previsão. Hoje vai ser um dia ÓTIMO!"],["Midge","É. Com certeza."],["Pylon","Ei! Psiu!"],["Kevin","Hã?"],["Pylon","Psiu! Kevin! Midge! Aqui."],["Midge","Hã... aquele arbusto tá falando?"],["Kevin","Uou. Olá, arbusto!"],["Pylon","Kevin! Ah, graças a Deus. Sou eu, o Pylon!"],["Kevin","Ah. Tá, e essa, hã, lixeira?"],["Pylon","É, tô com um probleminha. Vocês não podem ver meu rosto."],["Kevin","Ah. Tipo uma espinha?"],["Pylon","Não! Quer dizer, hã, literalmente, não dá pra ver meu rosto."],["Midge","Do que você tá falando?"],["Pylon","Tá, olhem, mas sem gritar, tá?"],["Kevin","AAH! Quem levou seu rosto?!"],["Midge","Pylon! Você tá bem?!?"],["Pylon","Tô, hã, mas vivo assustando criancinhas."]],"t2":[["Pylon","Achei que você tinha dito que facilitou essa parte, Kevin."],["Kevin","Eu facilitei, sim."],["Joan","Pra mim ficou mais difícil."],["Kevin","Eu também dificultei. Deixei o jogo mais fácil E deixei o jogo mais difícil."],["Joan","Talvez esse gênero não seja a minha praia."],["Viper","Talvez os JOGOS não sejam a sua praia."],["Kevin","Não liga pra ele, Joan. Todo mundo sabe que você já jogou, tipo, de tudo."],["Viper","*Pfft* Claro, na época em que todos tinham um disque-dicas pra ligar."],["Midge","Ei, o que é essa gente toda lá fora? Tem uma fila dando a volta no quarteirão."],["Viper","Não tão sabendo? A balada nova inaugura hoje."],["Viper","É só a balada mais quente, mais exclusiva e mais tecnológica de TODOS OS TEMPOS."],["Viper","E é dedicada exclusivamente a Gamers. Quem é alguém já tá sabendo."],["Kevin","Bom, eu sou alguém e não tava sabendo."],["Viper","Você não deve estar na lista de e-mail da galera descolada. Construíram ela com Big Data."],["Pylon","Existe lista de e-mail pra gente descolada?"],["Viper","Acredita em mim, tá? Só pra entrar você precisa ter uma Moral de Gamer Legítimo muito séria."],["Midge","Parece perda de tempo."],["Viper","Pra você, talvez. Pra mim, não. Dizem que lá dá pra tirar a Carteira de Gamer Legítimo."]]};
+  const NOMES = {Intern:'Estagiário'};
+  const AV = {Jeb:'jeb', Joan:'joan', Kevin:'kevin', Midge:'midge', Francine:'francine', Pylon:'pylon', Viper:'viper', Ben:'ben', Intern:'herointern'};
+  /* frases da tela de carregamento, tiradas do jogo (as da 2ª temporada são outras) */
+  const FRASES1 = ['Carregando Ketchup Orgânico', 'Ajustando o Near Clipping', 'Baixando do Controle de Versão', 'Dando Ketchup aos Estagiários', 'Carregando Assets! Do marketplace.',
+    'Carregando Shaders de Paisagem Grátis', 'Precisamos de Mais Ketchups!', 'Pylon bebe ketchup desde criança.', 'Tubarões são irados!', '"Ketchups" existe?', 'Você ama ketchup?'];
+  const FRASES2 = ['Olha só, uma piada do E03. Uau, que impressionante.', 'Piada Engraçada do E07.', 'Piada do E08 engraçada (é sério).',
+    'Esta não vai ser a melhor piada do E09, mas talvez não seja a pior.', 'Será esta a última piada de tela de carregamento de 3 out of 10? Acompanhe a temporada 3 para descobrir.'];
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* seletor: a 1ª temporada numa linha, a 2ª embaixo, ocupando a linha toda */
+  $('eps').innerHTML = Object.entries(EPS).map(([id, E]) => E.t2
+    ? `<a class="ep t2" href="#${id}" data-id="${id}" style="background-image:url('3-out-of-10/${E.arte}')"><span class="txt"><span class="num">Temporada 2</span><b>Segunda Temporada</b></span><span class="sub">5 episódios num jogo só · tradução disponível</span><span class="ok" aria-hidden="true"></span></a>`
+    : `<a class="ep" href="#${id}" data-id="${id}" style="background-image:url('3-out-of-10/${E.arte}')"><span class="num"><span class="longo">Temporada 1 · </span>${E.curto}</span><b>${E.titulo}</b><span class="ok" aria-hidden="true" title="tradução disponível"></span></a>`).join('');
+
+  let atual = null;
+  function escolher(id){
+    const E = EPS[id]; atual = id;
+    document.querySelectorAll('.ep').forEach(a => a.setAttribute('aria-current', a.dataset.id === id));
+    $('fundo').style.backgroundImage = `url('3-out-of-10/${E.arte}')`;
+    $('palco').style.backgroundImage = `url('3-out-of-10/${E.arte}')`;
+    $('ep-num').textContent = E.t2 ? 'Temporada 2 · 5 episódios' : 'Temporada 1 · ' + E.num;
+    $('ep-titulo').textContent = E.t2 ? '3 out of 10: Segunda Temporada' : '"' + E.titulo + '"';
+    $('ep-lead').textContent = E.lead;
+    $('inicio-txt').textContent = E.t2 ? 'Temporada 2 · "Boas-vindas ao Clube"' : E.num + ' · "' + E.titulo + '"';
+    document.title = (E.t2 ? '3 out of 10: Temporada 2' : '3 out of 10, ' + E.curto) + ' — Kauã';
+    const loja = `<a href="${EPIC + E.loja}" target="_blank" rel="noopener">${E.t2 ? 'a Segunda Temporada' : 'o ' + E.curto} na Epic</a>`;
+    $('inst-tit').textContent = E.t2 ? 'Segunda Temporada' : 'Primeira Temporada';
+    $('passos').innerHTML = E.t2
+      ? `<li>Baixe o <code>.zip</code> da <b>2ª temporada</b> e extraia.</li><li>Feche o jogo e copie o <code>zz_PTBR_P.pak</code> para a pasta <code>ThreeTen\\Content\\Paks</code>, dentro da pasta da Segunda Temporada.</li><li>Abra o jogo pela Epic.</li>`
+      : `<li>Baixe o <code>.zip</code> da <b>1ª temporada</b> e extraia.</li><li>Feche o jogo e copie o <code>zz_PTBR_P.pak</code> para a pasta <code>ThreeTen\\Content\\Paks</code> de cada episódio que você tem. É o mesmo arquivo nos cinco.</li><li>Abra o episódio pela Epic.</li>`;
+    $('inst-nota').innerHTML = `Para achar a pasta, na Biblioteca da Epic clique em <i>⋯ → Gerenciar</i> e no ícone de pasta. Para voltar ao inglês, apague o <code>zz_PTBR_P.pak</code>. A 1ª e a 2ª temporada têm arquivos diferentes; não troque um pelo outro. Precisa ${E.t2 ? 'da' : 'do'} ${loja} (é grátis).`;
+    $('ficha').innerHTML = `Terrible Posture Games, ${E.t2 ? '2021' : '2020'} · <span class="ci" aria-hidden="true">12</span>Classificação indicativa: 12 anos`;
+    $('traduzido').innerHTML = [
+      '<b>Todas as legendas</b> das falas, inclusive as conversas do escritório e o que se ouve no rádio.',
+      '<b>Minijogos</b>: instruções, objetivos, placares e conquistas.',
+      E.t2 ? '<b>Menus e extras</b>, como as descrições da galeria de arte conceitual.' : '<b>Menus, extras e as piadas da tela de carregamento.</b>',
+      E.t2 ? 'O rap do minijogo da balada também rima em português.' : 'Surfando com Tubarões, o jogo que a Shovelworks está fazendo, ganhou nome em português.',
+      'Texto desenhado nas imagens e nos vídeos do jogo continua em inglês.',
+    ].map(t => `<li>${t}</li>`).join('');
+    parar();
+  }
+
+  /* ===== a cena: carregamento → pop-up de diálogo ===== */
+  let timers = [], linha = 0, digitando = false, pedacos = [], total = 0, mostrado = 0;
+  const limpa = () => { timers.forEach(clearTimeout); timers.forEach(clearInterval); timers = []; };
+  function parar(){
+    limpa(); ['carregando', 'dialogo', 'controles', 'fim'].forEach(i => $(i).hidden = true); $('inicio').hidden = false;
+  }
+  function jogar(){
+    limpa(); $('inicio').hidden = true; $('fim').hidden = true;
+    const E = EPS[atual], fr = E.t2 ? FRASES2 : FRASES1;
+    $('car-num').textContent = E.t2 ? 'Temporada 2 · Episódio 1' : E.num;
+    $('car-titulo').textContent = E.t2 ? '"Boas-vindas ao Clube"' : '"' + E.titulo + '"';
+    $('carregando').hidden = false;
+    let k = Math.floor(Math.random() * fr.length); $('car-frase').textContent = fr[k];
+    const dur = reduz ? 600 : 2600, t0 = performance.now();
+    const passo = () => { const p = Math.min(1, (performance.now() - t0) / dur);
+      $('car-barra').style.setProperty('--p', (p * 100).toFixed(1) + '%');
+      if (p < 1) timers.push(setTimeout(passo, 40)); else { $('carregando').hidden = true; linha = 0; $('dialogo').hidden = false; $('controles').hidden = false; fala(); $('dialogo').focus({preventScroll:true}); } };
+    passo();
+    timers.push(setInterval(() => { k = (k + 1) % fr.length; $('car-frase').textContent = fr[k]; }, 1300));
+  }
+  /* separa a fala em pedaços de texto e destaques (<b>, <i>) para digitar letra por letra sem quebrar as tags */
+  function parte(html){
+    const out = [], re = /<(b|i)>(.*?)<\/\1>/g; let m, ult = 0;
+    while ((m = re.exec(html))){ if (m.index > ult) out.push(['', html.slice(ult, m.index)]); out.push([m[1], m[2]]); ult = re.lastIndex; }
+    if (ult < html.length) out.push(['', html.slice(ult)]);
+    return out;
+  }
+  const desenha = n => { let r = n;
+    $('dl-texto').innerHTML = pedacos.map(([t, s]) => { const v = s.slice(0, Math.max(0, r)); r -= s.length; const e = v.replace(/&/g, '&amp;').replace(/</g, '&lt;'); return t ? `<${t}>${e}</${t}>` : e; }).join(''); };
+  function fala(){
+    const [quem, txt] = FALAS[atual][linha];
+    $('dl-quem').textContent = NOMES[quem] || quem;
+    $('dl-av').src = `3-out-of-10/av-${AV[quem]}.webp`;
+    pedacos = parte(txt); total = pedacos.reduce((s, p) => s + p[1].length, 0); mostrado = 0;
+    $('dl-seta').hidden = true; digitando = true;
+    if (reduz){ termina(); return; }
+    const t = setInterval(() => { mostrado += 2; desenha(mostrado); if (mostrado >= total){ clearInterval(t); termina(); } }, 22); timers.push(t);
+  }
+  function termina(){ limpa(); desenha(total); digitando = false; $('dl-seta').hidden = false; }
+  function avanca(){
+    if ($('dialogo').hidden) return;
+    if (digitando){ termina(); return; }
+    linha++;
+    if (linha >= FALAS[atual].length) acaba(); else fala();
+  }
+  function acaba(){ limpa(); $('dialogo').hidden = true; $('controles').hidden = true; $('fim').hidden = false; $('denovo').focus({preventScroll:true}); }
+  $('jogar').addEventListener('click', jogar);
+  $('denovo').addEventListener('click', jogar);
+  $('pular').addEventListener('click', acaba);
+  $('dialogo').addEventListener('click', avanca);
+  $('dialogo').addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); avanca(); } });
+
+  /* ===== endereço: #ep1 … #ep5 e #t2; sem nada abre o Ep. 1 ===== */
+  function rota(){
+    const h = location.hash.slice(1);
+    if (EPS[h]){ if (h !== atual) escolher(h); }
+    else if (!atual) escolher('ep1');
+  }
+  addEventListener('hashchange', rota); rota();
+})();
+</script>
+</body>
+</html>
