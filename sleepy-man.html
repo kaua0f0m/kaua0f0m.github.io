@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mr. Sleepy Man — Kauã</title>
+<style>
+  /* Tudo aqui vem do jogo: a fonte SLEEPY (com os acentos desenhados pela tradução), o logo, o Sleepy na cama,
+     as nuvens, o Z do ronco, o papel amassado dos menus, os travesseiros, o Paninho, a tigela de cereal e o Teefy. */
+  @font-face{font-family:"Sleepy"; src:url("sleepy-man/sleepy.woff2") format("woff2")}
+  :root{ --tinta:#17132e; --muted:#5b5675; --noite:#1b184a; --roxo:#7b4fd0; --rosa:#d9316f; --verde:#12735f; }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{overflow-x:clip; background:#1b184a}
+  body{font:600 16.5px/1.6 "Trebuchet MS", "Segoe UI", sans-serif; color:var(--tinta); min-height:100vh;
+       background:linear-gradient(180deg, #1b184a 0, #3b2d77 560px, #5c4aa0 1200px, #3b2d77 100%)}
+  a{color:#5a2fb5}
+  code, pre{font:13.5px/1.45 Consolas, "Lucida Console", monospace; background:rgba(23,19,46,.08); border:1px solid rgba(23,19,46,.3); word-break:break-word}
+  code{padding:0 4px} pre{padding:8px 10px; margin-top:8px; overflow-x:auto}
+
+  /* ---------- abertura: hora de dormir ---------- */
+  .abertura{position:relative; overflow:hidden; text-align:center; padding:56px 16px 0; color:#fff}
+  .abertura .estrelas{position:absolute; inset:0; pointer-events:none;
+     background-image:radial-gradient(1.6px 1.6px at 20px 30px,#fff4c8 99%,transparent), radial-gradient(1.2px 1.2px at 140px 90px,#fff4c8 99%,transparent), radial-gradient(1.6px 1.6px at 90px 170px,#fff4c8 99%,transparent);
+     background-size:220px 220px}
+  .abertura .logo{position:relative; display:block; width:min(440px, 82vw); height:auto; margin:0 auto}
+  .abertura h1 span{display:block; font:400 34px/1.1 "Sleepy", cursive; text-shadow:0 3px 0 var(--tinta)}
+  .abertura .ia-tag{position:relative; display:inline-block; margin-top:8px; font-size:12px; line-height:1.4; border:1px dashed rgba(255,255,255,.8); padding:1px 8px; border-radius:3px}
+  .cena{position:relative; width:min(520px, 94vw); margin:6px auto 0; z-index:1}
+  /* os dois quadros do Sleepy dormindo, lado a lado na mesma imagem */
+  .cena .cama{width:100%; aspect-ratio:440/253; background:url("sleepy-man/cama.webp") 0 0/200% 100% no-repeat; animation:ronco 1.6s steps(1) infinite}
+  @keyframes ronco{50%{background-position:100% 0}}
+  .cena .z{position:absolute; left:18%; top:8%; width:44px; opacity:0; animation:sobe 3.6s linear infinite}
+  .cena .z:nth-of-type(2){animation-delay:1.2s} .cena .z:nth-of-type(3){animation-delay:2.4s}
+  @keyframes sobe{0%{opacity:0; transform:translate(0,30px) scale(.4)} 30%{opacity:1} 100%{opacity:0; transform:translate(-50px,-90px) scale(1.2) rotate(-14deg)}}
+  .nuvens{position:absolute; left:0; right:0; bottom:14px; height:170px; pointer-events:none}
+  .nuvens img{position:absolute; bottom:0; width:280px; height:auto; opacity:.5; animation:boia 9s ease-in-out infinite alternate}
+  .nuvens img:nth-child(1){left:-60px} .nuvens img:nth-child(2){left:16%; width:200px; animation-delay:-3s}
+  .nuvens img:nth-child(3){right:14%; width:220px; animation-delay:-5s} .nuvens img:nth-child(4){right:-70px; animation-delay:-7s}
+  @keyframes boia{to{transform:translate(24px,-12px)}}
+  .topo{position:absolute; top:0; left:0; right:0; display:flex; justify-content:flex-end; gap:6px 22px; flex-wrap:wrap; padding:14px 22px; z-index:2}
+  .topo a{color:#fff; text-decoration:none; font:400 20px/1.2 "Sleepy", cursive}
+  .topo a:hover{color:#ffd85a}
+
+  /* folha de papel dos menus, com o contorno preto grosso dos desenhos do jogo */
+  .papel{background:linear-gradient(rgba(255,255,255,.6), rgba(255,255,255,.6)), url("sleepy-man/papel.webp") #ecebe8; border:4px solid var(--tinta); border-radius:22px 18px 24px 16px; box-shadow:0 8px 0 rgba(23,19,46,.45); padding:24px 26px}
+
+  .pagina{position:relative; max-width:1040px; margin:0 auto; padding:34px 20px 30px}
+  h2.sec{font:400 38px/1.1 "Sleepy", cursive; color:#fff; text-shadow:0 3px 0 var(--tinta); margin:48px 0 16px; display:flex; align-items:center; gap:12px}
+  h2.sec img{width:64px; height:auto}
+  h3{font:400 26px/1.2 "Sleepy", cursive; color:var(--roxo); margin:22px 0 6px}
+  h3:first-child{margin-top:0}
+  .nota{font-size:14px; color:var(--muted); margin-top:8px}
+
+  .botao{display:inline-block; font:400 24px/1 "Sleepy", cursive; color:#fff; background:var(--roxo); text-decoration:none; text-align:center; padding:13px 30px 12px;
+         border:4px solid var(--tinta); border-radius:40px 36px 42px 34px; box-shadow:0 5px 0 var(--tinta)}
+  .botao:hover{background:#9568ea; transform:translateY(2px); box-shadow:0 3px 0 var(--tinta)}
+
+  /* ---------- ficha ---------- */
+  .ficha{display:grid; grid-template-columns:200px minmax(0,1fr); gap:28px; align-items:start}
+  .ficha .lado .cabeca{width:180px; height:auto; display:block}
+  .ci{display:inline-grid; place-items:center; min-width:24px; height:22px; border-radius:4px; background:#0f7dc2; color:#fff; font:700 12px/1 "Trebuchet MS", sans-serif; margin-right:6px; padding:0 4px; vertical-align:middle}
+  ol.passos{padding-left:22px; margin-top:14px} ol.passos li{margin:6px 0}
+  .lista{list-style:none}
+  .lista li{padding:6px 0 6px 40px; position:relative}
+  .lista li + li{border-top:2px dashed rgba(23,19,46,.18)}
+  .lista li::before{content:""; position:absolute; left:0; top:6px; width:30px; height:28px; background:url("sleepy-man/travesseiro-ouro.webp") center/contain no-repeat}
+  .lista.em-ingles li::before{background-image:url("sleepy-man/travesseiro.webp")}
+
+  /* ---------- nomes ---------- */
+  .nomes{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:18px}
+  .nomes .papel{padding:16px 18px; text-align:center}
+  .nomes img{height:96px; width:auto; max-width:100%; object-fit:contain}
+  .nomes strong{display:block; font:400 27px/1.15 "Sleepy", cursive; color:var(--rosa); margin-top:6px}
+  .nomes s{color:var(--muted); text-decoration:none; font-size:12.5px}
+  .nomes p{font-size:14.5px; margin-top:6px; line-height:1.5}
+
+  .creditos{list-style:none}
+  .creditos li{display:grid; grid-template-columns:150px 1fr; gap:12px; padding:6px 0}
+  .creditos li + li{border-top:2px dashed rgba(23,19,46,.18)}
+  .creditos span{color:var(--muted)}
+
+  .fim{display:block; width:200px; height:auto; margin:34px auto 0}
+  footer{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:12px 20px 28px; font-size:13px; color:#d9d3ff; max-width:1040px; margin:0 auto}
+  footer a{color:#fff}
+
+  @media (max-width:760px){
+    .abertura{padding-top:52px}
+    .topo{justify-content:center; padding:10px 12px}
+    .abertura h1 span{font-size:27px}
+    .pagina{padding:26px 10px 24px}
+    .papel{padding:18px 14px}
+    h2.sec{font-size:30px}
+    h2.sec img{width:48px}
+    .ficha{grid-template-columns:minmax(0,1fr); gap:8px}
+    .ficha .lado .cabeca{width:120px}
+    .nomes{grid-template-columns:minmax(0,1fr)}
+    .creditos li{grid-template-columns:minmax(0,1fr); gap:0}
+    .botao{display:block}
+  }
+  @media (prefers-reduced-motion:reduce){ .cena .cama, .nuvens img{animation:none} .cena .z{animation:none; opacity:0} }
+</style>
+</head>
+<body>
+<header class="abertura">
+  <div class="estrelas" aria-hidden="true"></div>
+  <nav class="topo"><a href="#nomes">os nomes</a><a href="index.html#projetos">voltar aos projetos</a></nav>
+  <h1><img class="logo" src="sleepy-man/logo.webp" alt="Mr. Sleepy Man"><span>em português</span></h1>
+  <span class="ia-tag">feita com Claude Code</span>
+  <div class="cena">
+    <div class="cama" role="img" aria-label="O Sleepy roncando na cama"></div>
+    <img class="z" src="sleepy-man/z.webp" alt=""><img class="z" src="sleepy-man/z.webp" alt=""><img class="z" src="sleepy-man/z.webp" alt="">
+  </div>
+  <div class="nuvens" aria-hidden="true">
+    <img src="sleepy-man/nuvem1.webp" alt=""><img src="sleepy-man/nuvem2.webp" alt=""><img src="sleepy-man/nuvem2.webp" alt=""><img src="sleepy-man/nuvem1.webp" alt="">
+  </div>
+</header>
+
+<div class="pagina">
+  <section class="ficha papel" id="instalar">
+    <div class="lado">
+      <img class="cabeca" src="sleepy-man/cabeca.webp" alt="A cabeça do Sleepy, de touca, dormindo">
+      <p class="nota">Devin Santi e Monster Theater, 2026</p>
+      <p class="nota"><span class="ci" aria-hidden="true">10</span>Classificação indicativa: 10 anos</p>
+    </div>
+    <div>
+      <h3>Instalar</h3>
+      <a class="botao" href="https://github.com/kaua0f0m/mr-sleepy-man-ptbr/releases/latest" target="_blank" rel="noopener">Baixar a tradução</a>
+      <ol class="passos">
+        <li>Na Steam, clique com o botão direito no jogo e vá em <b>Gerenciar → Ver arquivos locais</b>.</li>
+        <li>Extraia o <code>.zip</code> nessa pasta, a que tem o <code>Mr Sleepy Man.exe</code>, e aceite substituir os arquivos.</li>
+        <li>Abra o jogo. Ele só tem inglês, e a tradução entra no lugar, então não há idioma para escolher.</li>
+      </ol>
+      <p class="nota">Para voltar ao inglês, use <b>Propriedades → Arquivos instalados → Verificar integridade dos arquivos</b> na Steam. Achou texto cortado ou estranho? <a href="https://github.com/kaua0f0m/mr-sleepy-man-ptbr/issues" target="_blank" rel="noopener">Abra uma issue</a> dizendo onde foi. Precisa do <a href="https://store.steampowered.com/app/1657740/" target="_blank" rel="noopener">jogo na Steam</a>.</p>
+
+      <h3>O que está traduzido</h3>
+      <ul class="lista">
+        <li>As conversas, inclusive as das cenas animadas.</li>
+        <li>A Lista de Afazeres, os itens, os visuais e os nomes das coisas pelo mapa.</li>
+        <li>Os menus, os botões de ação e os avisos na tela.</li>
+        <li>As fontes do jogo, que ganharam os acentos.</li>
+      </ul>
+      <h3>O que continua em inglês</h3>
+      <ul class="lista em-ingles">
+        <li>O logo e os nomes dos personagens, como Big Kitty, Teefy e Tony Pizza.</li>
+      </ul>
+
+      <h3>Se o jogo atualizar</h3>
+      <p>Feita para a build <code>24616792</code>. Se a Steam atualizar o jogo, a tradução some e pode não servir na versão nova. Para voltar à versão da tradução, abra <code>steam://open/console</code> no navegador e rode:</p>
+      <pre>download_depot 1657740 1657741 5046440058386692616</pre>
+      <p class="nota">Copie o que baixar por cima da pasta do jogo e instale a tradução de novo.</p>
+    </div>
+  </section>
+
+  <h2 class="sec" id="nomes"><img src="sleepy-man/teefy.webp" alt="">Os nomes em português</h2>
+  <div class="nomes">
+    <div class="papel"><img src="sleepy-man/travesseiro.webp" alt=""><strong>Vila Soneca</strong><s>Bedtime Town</s><p>A cidade do Sleepy. O nome em inglês é "hora de dormir", e "soneca" mantém o sono no mapa.</p></div>
+    <div class="papel"><img src="sleepy-man/cereal.webp" alt=""><strong>Campina Nhac-Nhac</strong><s>Munch Munch Meadow</s><p>"Munch" é o barulho de mastigar. Em português, quem mastiga faz nhac.</p></div>
+    <div class="papel"><img src="sleepy-man/paninho.webp" alt=""><strong>Paninho</strong><s>Blankey</s><p>O cobertorzinho de estimação. "Blankey" é jeito de criança falar, e criança no Brasil tem um paninho.</p></div>
+  </div>
+
+  <h2 class="sec">Créditos</h2>
+  <section class="papel">
+    <ul class="creditos">
+      <li><span>Criação</span>kaua0f0m</li>
+      <li><span>Tradução</span>Claude Code (Anthropic)</li>
+      <li><span>Jogo original</span>Devin Santi e Monster Theater. Fonte, logo, o Sleepy, o Teefy, as nuvens, o papel e os objetos desta página vêm do jogo.</li>
+    </ul>
+  </section>
+</div>
+
+<footer>
+  <span>Tradução de fãs, sem fins lucrativos e sem vínculo com Devin Santi nem com a Monster Theater · feito com IA (Claude Code)</span>
+  <a href="index.html#projetos">voltar aos projetos</a>
+</footer>
+</body>
+</html>
