@@ -218,6 +218,12 @@
     .info .cab{aspect-ratio:auto; height:180px}
   }
   @media (prefers-reduced-motion:reduce){ .slide{transition:none} .fa,.fb{animation:none} .fb{display:none} }
+  dialog.pop-ctrl{position:fixed; inset:0; margin:auto; height:fit-content; width:min(420px, calc(100% - 28px)); border:0; border-radius:14px; padding:20px; background:#181818; color:#fff; font:inherit}
+  dialog.pop-ctrl::backdrop{background:rgba(0,0,0,.72)}
+  .pop-ctrl h3{font-size:14px; text-transform:uppercase; color:var(--amarelo); margin-top:14px}
+  .pop-ctrl p{font-size:13px; margin-top:6px; line-height:1.55}
+  .pop-ctrl a.ir{display:inline-block; margin-top:8px; padding:7px 14px; border-radius:999px; background:var(--amarelo); color:#111; font-weight:900; font-size:13px; text-decoration:none}
+  .pop-ctrl button{float:right; border:0; background:none; color:#fff; font-size:22px; line-height:1; cursor:pointer}
 </style>
 </head>
 <body>
@@ -227,7 +233,7 @@
     <input id="busca" type="search" placeholder="Procurar jogos" autocomplete="off" aria-label="Procurar jogos">
     <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8 21 21"/></svg>
   </label>
-  <nav><a href="#pacotes">Pacotes</a><a href="https://kaua0f0m.github.io/jackbox-lol" target="_blank" rel="noopener">Controle PT-BR</a><a href="https://github.com/kaua0f0m" target="_blank" rel="noopener">GitHub</a></nav>
+  <nav><a href="#pacotes">Pacotes</a><a href="https://kaua0f0m.github.io/jackbox-lol" target="_blank" rel="noopener">Controle</a><a href="https://github.com/kaua0f0m" target="_blank" rel="noopener">GitHub</a></nav>
 </header>
 
 <aside class="trilho" aria-label="Atalhos">
@@ -873,6 +879,22 @@ function amostra(g){
   vista(h === '#pacotes' ? 'pacotes' : 'inicio');
   if (mp) abrePack(mp[1]); else if (mj) abreJogo(mj[1]);
 })();
+</script>
+<!-- popup temporário do botão Controle: para tirar, apague este bloco (os botões voltam a abrir o fork direto) -->
+<dialog class="pop-ctrl" id="pop-ctrl" aria-label="Controle no celular">
+  <form method="dialog"><button aria-label="Fechar">×</button></form>
+  <h3>Controle oficial</h3>
+  <p>Em português no Party Pack 10, Party Starter, Naughty Pack e Survey Scramble. No resto, em inglês.</p>
+  <a class="ir" href="https://jackbox.tv" target="_blank" rel="noopener">Abrir jackbox.tv</a>
+  <h3>Controle paralelo</h3>
+  <p>Em português nos Party Packs 4, 5, 6, 7, 8, 9 e 11.<br>Em espanhol no 1, 2 e 3.<br>Indisponível para o 12.</p>
+  <a class="ir" href="https://kaua0f0m.github.io/jackbox-lol" target="_blank" rel="noopener">Abrir o controle paralelo</a>
+</dialog>
+<script>
+{ const d = document.getElementById('pop-ctrl');
+  document.querySelectorAll('a[href="https://kaua0f0m.github.io/jackbox-lol"]').forEach(a => {
+    if (!d.contains(a) && a.closest('nav, .trilho, aside')) a.addEventListener('click', e => { e.preventDefault(); d.showModal(); }); });
+  d.addEventListener('click', e => { if (e.target === d) d.close(); }); }
 </script>
 </body>
 </html>
