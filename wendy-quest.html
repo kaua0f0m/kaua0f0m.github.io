@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WendyQuest — Kauã</title>
+<style>
+  /* Tudo aqui vem do jogo: a Montserrat, que é a fonte principal dele, as camadas da tela de título (céu, mar,
+     penhasco, Bosque Batatal, árvore e arbustos), a Wendy animada da abertura, o logo, a moldura das janelas,
+     o botão, as pedras e o arabesco do canto. */
+  @font-face{font-family:"Montserrat WQ"; src:url("wendy-quest/montserrat-semibold.woff2") format("woff2"); font-weight:600}
+  @font-face{font-family:"Montserrat WQ"; src:url("wendy-quest/montserrat-bold.woff2") format("woff2"); font-weight:700}
+  :root{ --texto:#eaf6fb; --muted:#a9c6d4; --azul:#0098c9; --azul-claro:#5ad1f5; --escuro:#0b2a3c; --vermelho:#e2203b; --amarelo:#ffd45c; }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{overflow-x:clip; background:#0b2a3c}
+  body{font:600 16.5px/1.6 "Montserrat WQ", "Segoe UI", sans-serif; color:var(--texto); min-height:100vh}
+  .px{image-rendering:pixelated}
+  a{color:var(--azul-claro)}
+  b{font-weight:700; color:var(--amarelo)}
+  code, pre{font:13.5px/1.45 Consolas, "Lucida Console", monospace; background:rgba(0,0,0,.35); border:1px solid rgba(90,209,245,.3); color:#d9f5ff; word-break:break-word}
+  code{padding:0 4px} pre{padding:8px 10px; margin-top:8px; overflow-x:auto}
+
+  /* ---------- abertura: a tela de título do jogo, camada por camada ---------- */
+  /* as camadas têm 816×624 e são escaladas juntas (--s, calculado no script) a partir do pé da tela */
+  .abertura{--s:1; position:relative; height:min(88vh, 760px); min-height:440px; overflow:hidden; image-rendering:pixelated;
+            background:url("wendy-quest/ceu.webp") center bottom/calc(816px * var(--s)) calc(624px * var(--s)) no-repeat, #0f5d8e}
+  .abertura i{position:absolute; inset:0; background:center bottom/calc(816px * var(--s)) calc(624px * var(--s)) no-repeat; pointer-events:none}
+  .abertura .mar{background-image:url("wendy-quest/mar.webp"); background-repeat:repeat-x}
+  .abertura .bosque{background-image:url("wendy-quest/bosque.webp")}
+  .abertura .penhasco{background-image:url("wendy-quest/penhasco.webp")}
+  .abertura .arvore{background-image:url("wendy-quest/arvore.webp")}
+  .abertura .arbustos{background-image:url("wendy-quest/arbustos.webp")}
+  /* a Wendy da abertura: 4 quadros de 176×400, 6 por segundo, como no jogo */
+  .abertura .wendy{position:absolute; bottom:calc(14px * var(--s)); left:calc(50% - 392px * var(--s)); width:calc(176px * var(--s)); height:calc(400px * var(--s));
+                   background:url("wendy-quest/wendy.png") 0 0/400% 100%; image-rendering:pixelated; animation:quadros .667s steps(4) infinite}
+  @keyframes quadros{to{background-position:-400% 0}}
+  .abertura .titulo{position:absolute; top:7%; left:50%; transform:translateX(-50%); width:min(560px, 86vw); text-align:center}
+  .abertura .titulo img{width:100%; height:auto; filter:drop-shadow(0 4px 0 rgba(11,42,60,.55))}
+  .abertura .titulo p{display:inline-block; margin-top:6px; padding:5px 12px 6px; background:rgba(11,42,60,.55); border-radius:4px; font:700 15px/1 "Montserrat WQ", sans-serif; letter-spacing:.32em; text-transform:uppercase; color:#fff; text-shadow:0 2px 0 rgba(11,42,60,.7)}
+  .abertura .titulo .ia-tag{display:inline-block; margin-top:10px; font:600 12px/1.4 "Montserrat WQ", sans-serif; letter-spacing:0; text-transform:none; color:#fff; border:1px dashed rgba(255,255,255,.8); padding:1px 8px; border-radius:3px; background:rgba(11,42,60,.35)}
+  .topo{position:absolute; top:0; left:0; right:0; display:flex; justify-content:flex-end; gap:6px 22px; flex-wrap:wrap; padding:14px 22px; z-index:2}
+  .topo a{color:#fff; text-decoration:none; font-weight:700; text-shadow:0 1px 0 rgba(11,42,60,.8)}
+  .topo a:hover{color:var(--amarelo)}
+
+  /* janela do jogo: moldura azul-escura com os arabescos dos cantos */
+  .janela{border:24px solid transparent; border-image:url("wendy-quest/moldura.png") 24 fill / 24px stretch; image-rendering:pixelated; color:var(--texto); padding:4px 8px}
+  .janela > *{image-rendering:auto}
+
+  .pagina{max-width:1080px; margin:0 auto; padding:30px 22px 30px}
+  h2.sec{font:700 28px/1.1 "Montserrat WQ", sans-serif; letter-spacing:.14em; text-transform:uppercase; margin:46px 0 14px; display:flex; align-items:center; gap:12px; color:#fff}
+  h2.sec img{width:32px; height:32px}
+  h3{font:700 17px/1.2 "Montserrat WQ", sans-serif; letter-spacing:.12em; text-transform:uppercase; margin:22px 0 8px; display:flex; align-items:center; gap:8px; color:var(--azul-claro)}
+  h3:first-child{margin-top:0}
+  .nota{font-size:14px; color:var(--muted); margin-top:8px}
+
+  /* o botão do menu do jogo (fatiado em 9 pedaços), com o estado apertado no hover */
+  .botao{display:inline-flex; align-items:center; justify-content:center; min-width:240px; padding:10px 26px 12px; font:700 16px/1 "Montserrat WQ", sans-serif; letter-spacing:.1em; text-transform:uppercase; color:#fff; text-decoration:none;
+         border:12px solid transparent; border-image:url("wendy-quest/botao.png") 12 fill / 12px stretch; image-rendering:pixelated}
+  .botao:hover{border-image-source:url("wendy-quest/botao-on.png")}
+
+  /* ---------- ficha ---------- */
+  .ficha{display:grid; grid-template-columns:200px minmax(0,1fr); gap:26px; align-items:start}
+  .ficha .lado .pedras{width:160px; height:32px; display:block; margin:4px 0 8px}
+  .ci{display:inline-grid; place-items:center; min-width:24px; height:22px; border-radius:4px; background:#0f7dc2; color:#fff; font:700 12px/1 "Trebuchet MS", sans-serif; margin-right:6px; padding:0 4px; vertical-align:middle}
+  ol.passos{padding-left:22px; margin-top:12px} ol.passos li{margin:6px 0}
+  .lista{list-style:none}
+  .lista li{padding:6px 0 6px 34px; position:relative}
+  .lista li + li{border-top:1px dashed rgba(90,209,245,.22)}
+  .lista li::before{content:""; position:absolute; left:0; top:8px; width:24px; height:24px; background:url("wendy-quest/pedras.png") 0 0/120px 24px; image-rendering:pixelated}
+  .lista li:nth-child(2)::before{background-position:-24px 0}
+  .lista li:nth-child(3)::before{background-position:-48px 0}
+  .lista li:nth-child(4)::before{background-position:-72px 0}
+  .lista li:nth-child(5)::before{background-position:-96px 0}
+
+  /* ---------- nomes ---------- */
+  .nomes{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px}
+  .nomes .janela{padding:6px 8px}
+  .nomes strong{display:block; font:700 19px/1.2 "Montserrat WQ", sans-serif; color:var(--amarelo)}
+  .nomes s{color:var(--muted); text-decoration:none; font-size:12.5px}
+  .nomes p{font-size:14.5px; margin-top:6px}
+
+  .creditos{list-style:none}
+  .creditos li{display:grid; grid-template-columns:150px 1fr; gap:12px; padding:6px 0}
+  .creditos li + li{border-top:1px dashed rgba(90,209,245,.22)}
+  .creditos span{color:var(--muted)}
+  .bloco{margin-top:46px}
+  .bloco h2.sec{margin-top:0}
+
+  footer{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:6px 22px 28px; font-size:13px; color:var(--muted); max-width:1080px; margin:0 auto}
+
+  @media (max-width:900px){
+    .abertura{height:460px; min-height:0}
+    .abertura .wendy{left:calc(50% - 300px * var(--s))}
+    .topo{justify-content:flex-start; padding:10px 12px; gap:4px 14px; font-size:14px}
+    .abertura .titulo{top:60px}
+    .abertura .titulo p{font-size:11px; letter-spacing:.2em}
+    .pagina{padding:22px 10px 24px}
+    h2.sec{font-size:21px; letter-spacing:.1em}
+    .ficha{grid-template-columns:minmax(0,1fr); gap:6px}
+    .nomes{grid-template-columns:minmax(0,1fr)}
+    .creditos li{grid-template-columns:minmax(0,1fr); gap:0}
+    .botao{min-width:0; width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){ .abertura .wendy{animation:none} }
+</style>
+</head>
+<body>
+<header class="abertura">
+  <nav class="topo"><a href="#nomes">os nomes</a><a href="index.html#projetos">voltar aos projetos</a></nav>
+  <i class="mar"></i><i class="bosque"></i><i class="penhasco"></i><i class="arvore"></i><i class="arbustos"></i>
+  <div class="wendy" role="img" aria-label="A Wendy da tela de título"></div>
+  <div class="titulo">
+    <img class="px" src="wendy-quest/logo.png" alt="WendyQuest: Legend of the Four Corner Stones">
+    <p>em português</p>
+    <span class="ia-tag">feita com Claude Code</span>
+  </div>
+</header>
+
+<div class="pagina">
+  <section class="ficha janela" id="instalar">
+    <div class="lado">
+      <img class="px pedras" src="wendy-quest/pedras.png" alt="As pedras do jogo">
+      <p class="nota">81monkeys, 2026</p>
+      <p class="nota"><span class="ci" aria-hidden="true">10</span>Classificação indicativa: 10 anos</p>
+    </div>
+    <div>
+      <h3>Instalar</h3>
+      <a class="botao" href="https://github.com/kaua0f0m/wendy-quest-ptbr/releases/latest" target="_blank" rel="noopener">Baixar a tradução</a>
+      <ol class="passos">
+        <li>Na Steam, clique com o botão direito no jogo e vá em <b>Gerenciar → Ver arquivos locais</b>.</li>
+        <li>Abra a pasta <code>package.nw</code>, extraia o <code>.zip</code> dentro dela e aceite substituir os arquivos.</li>
+        <li>Abra o jogo. Ele só tem inglês, e a tradução entra no lugar, então não há idioma para escolher.</li>
+      </ol>
+      <p class="nota">Para voltar ao inglês, use <b>Propriedades → Arquivos instalados → Verificar integridade dos arquivos</b> na Steam. Achou texto cortado ou estranho? <a href="https://github.com/kaua0f0m/wendy-quest-ptbr/issues" target="_blank" rel="noopener">Abra uma issue</a> dizendo onde foi. Precisa do <a href="https://store.steampowered.com/app/3339970/" target="_blank" rel="noopener">jogo na Steam</a> (grátis).</p>
+
+      <h3>O que está traduzido</h3>
+      <ul class="lista">
+        <li>Todas as falas, as missões, os livros e as placas.</li>
+        <li>Itens, golpes, inimigos, estados e menus, inclusive os da batalha.</li>
+        <li>As imagens com texto, como o mapa-múndi, e as fontes desenhadas do jogo, que ganharam acentos.</li>
+        <li>Os títulos das músicas da jukebox.</li>
+      </ul>
+      <h3>O que continua em inglês</h3>
+      <ul class="lista">
+        <li>Os logos, os nomes das pessoas e os produtos do cardápio, como Frosty e Baconator.</li>
+        <li>Duas imagens pequenas: os "SLOT 1/2/3" da tela de salvar e a plaquinha da máquina de sorvete.</li>
+      </ul>
+
+      <h3>Se o jogo atualizar</h3>
+      <p>Feita para a build <code>26578620</code>. Se a Steam atualizar o jogo, a tradução some e pode não servir na versão nova. Para voltar à versão da tradução, abra <code>steam://open/console</code> no navegador e rode:</p>
+      <pre>download_depot 3339970 3339971 7572248151708134333</pre>
+      <p class="nota">Copie o que baixar por cima da pasta do jogo e instale a tradução de novo.</p>
+    </div>
+  </section>
+
+  <h2 class="sec" id="nomes"><img class="px" src="wendy-quest/curva.png" alt="">Os nomes em português</h2>
+  <div class="nomes">
+    <div class="janela"><strong>Pedras Angulares</strong><s>Corner Stones</s><p>As quatro pedras que a Wendy precisa juntar. "Pedra angular" é o nome de verdade da pedra que sustenta uma construção.</p></div>
+    <div class="janela"><strong>Mecatose</strong><s>Mechtosis</s><p>A doença que os mechas do MechBorg espalham por Savoria. O final em "-ose" deixa com cara de doença, como no original.</p></div>
+    <div class="janela"><strong>Bosque Batatal</strong><s>Russetwood</s><p>A vila do começo. Russet é uma batata, então o bosque virou batatal.</p></div>
+  </div>
+
+  <section class="bloco janela">
+    <h2 class="sec"><img class="px" src="wendy-quest/curva.png" alt="">Créditos</h2>
+    <ul class="creditos">
+      <li><span>Criação</span>kaua0f0m</li>
+      <li><span>Tradução</span>Claude Code (Anthropic)</li>
+      <li><span>Jogo original</span>81monkeys. Fonte, logo, tela de título, a Wendy, a moldura, o botão e as pedras desta página vêm do jogo.</li>
+    </ul>
+  </section>
+</div>
+
+<footer>
+  <span>Tradução de fãs, sem fins lucrativos e sem vínculo com a 81monkeys nem com a Wendy's · feito com IA (Claude Code)</span>
+  <a href="index.html#projetos">voltar aos projetos</a>
+</footer>
+
+<script>
+  // escala das camadas da tela de título: cobrem a abertura inteira, presas pelo pé, como o fundo do jogo
+  const ab = document.querySelector('.abertura');
+  const escala = () => ab.style.setProperty('--s', Math.max(ab.clientWidth / 816, ab.clientHeight / 624).toFixed(4));
+  escala(); addEventListener('resize', escala);
+</script>
+</body>
+</html>
