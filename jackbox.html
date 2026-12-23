@@ -168,6 +168,8 @@
   .info code{font-family:"JetBrains Mono",monospace; font-size:12.5px; background:#2b2b2b; padding:1px 6px; border-radius:4px; word-break:break-all}
   .info pre{font-family:"JetBrains Mono",monospace; font-size:12.5px; background:#2b2b2b; padding:10px 12px; border-radius:6px; overflow-x:auto; margin:8px 0}
   .info a:not(.botao){text-decoration:underline; text-underline-offset:3px}
+  .info .aviso-cel{margin:16px 0; padding:2px 12px 10px; border-left:3px solid var(--amarelo); background:rgba(255,255,255,.06)}
+  .info .aviso-cel p{margin-top:8px; font-size:13px}
   .info h4{font-size:13px; font-weight:900; text-transform:uppercase; margin:24px 0 6px}
   .info h4 small{font-size:11px; font-weight:600; text-transform:none; color:#9a9a9a}
   .alerta{background:#2b2b2b; border-left:4px solid var(--amarelo); border-radius:6px; padding:10px 12px; margin:8px 0; font-size:14px}
@@ -487,8 +489,9 @@ const PACKS = [
       'O antivírus pode reclamar do .exe por ele não ser assinado.',
     ] },
 
-  { n:'1', nome:'The Jackbox Party Pack', status:'breve', appid:331670, repo:'jackbox-party-pack-1-ptbr', c:'#3d3d46',
+  { n:'1', nome:'The Jackbox Party Pack', status:'breve', appid:331670, repo:'jackbox-party-pack-1-ptbr', semControle:true, c:'#3d3d46',
     lead:"You Don't Know Jack 2015, Drawful e mais três jogos, em breve em português do Brasil.",
+    avisoCelular:true,
     jogos:[
       {k:'ydkj15', nome:"You Don't Know Jack 2015", j:'1 a 4', d:'Um programa de trivia com apresentador debochado, perguntas cheias de trocadilho e o Jack Attack no final.'},
       {k:'drawful1', nome:'Drawful', j:'3 a 8', desenho:true, d:'Você desenha uma ideia estranha, e os outros inventam títulos falsos para enganar a sala.'},
@@ -502,8 +505,9 @@ const PACKS = [
       'Atualizações do jogo ou a verificação de arquivos da Steam podem desfazer a tradução. É só instalar de novo.',
     ] },
 
-  { n:'2', nome:'The Jackbox Party Pack 2', status:'breve', appid:397460, repo:'jackbox-party-pack-2-ptbr', instalador:'exe', c:'#1f6b4a',
+  { n:'2', nome:'The Jackbox Party Pack 2', status:'breve', appid:397460, repo:'jackbox-party-pack-2-ptbr', semControle:true, instalador:'exe', c:'#1f6b4a',
     lead:'Fibbage 2, Quiplash XL e mais três jogos, em breve em português do Brasil.',
+    avisoCelular:true,
     jogos:[
       {k:'fib2', nome:'Fibbage 2', j:'2 a 8', d:'Mais fatos esquisitos para completar com uma mentira convincente.'},
       {k:'earwax', nome:'Earwax', j:'3 a 8', d:'Você responde a uma situação escolhendo dois efeitos sonoros, e um juiz decide o melhor.'},
@@ -518,8 +522,9 @@ const PACKS = [
       'O antivírus pode reclamar do .exe por ele não ser assinado.',
     ] },
 
-  { n:'3', nome:'The Jackbox Party Pack 3', status:'breve', appid:434170, repo:'jackbox-party-pack-3-ptbr', instalador:'exe', c:'#1f4f8a',
+  { n:'3', nome:'The Jackbox Party Pack 3', status:'breve', appid:434170, repo:'jackbox-party-pack-3-ptbr', semControle:true, instalador:'exe', c:'#1f4f8a',
     lead:'Quiplash 2, Trivia Murder Party e mais três jogos, em breve em português do Brasil.',
+    avisoCelular:true,
     jogos:[
       {k:'quip2', nome:'Quiplash 2', j:'3 a 8', d:'Duelos de respostas engraçadas, com perguntas novas e rodadas criadas pela sala.'},
       {k:'tmp1', nome:'Trivia Murder Party', j:'1 a 8', d:'Trivia num hotel macabro: quem erra enfrenta minijogos para sobreviver.'},
@@ -536,6 +541,7 @@ const PACKS = [
 
   { n:'12', nome:'The Jackbox Party Pack 12', status:'disponivel', appid:4199960, repo:'jackbox-party-pack-12-ptbr', instalador:'exe', versao:'23/12/2026', semControle:true, c:'#8a2a1f',
     lead:'MegaPals, Hyperface e mais três jogos, traduzidos para o português do Brasil.',
+    avisoCelular:true,
     jogos:[
       {k:'pals', nome:'MegaPals', j:'3 a 8', tr:'enunciados, palavras, legendas, interface', d:'Um jogo de adivinhação e velocidade sobre o quanto você conhece o jeito de pensar dos outros.'},
       {k:'hyper', nome:'Hyperface', j:'3 a 8', tr:'enunciados, instruções de pose, descrições de foto, interface', d:'Você tira uma selfie ou usa uma foto pronta e deforma para responder a situações absurdas.'},
@@ -545,7 +551,6 @@ const PACKS = [
     ],
     limites:[
       'A voz dos apresentadores continua em inglês. Nos itens com tema trocado, a narração é desligada.',
-      'A tela do controle no celular continua em inglês.',
       'Os logos dos jogos continuam em inglês.',
       'Atualizações do jogo ou a verificação de arquivos da Steam podem desfazer a tradução. É só instalar de novo.',
       'O antivírus pode reclamar do .exe por ele não ser assinado.',
@@ -583,6 +588,11 @@ const PACKS = [
 ];
 PACKS.forEach(p => { if (p.status === 'oficial') p.loja = 'https://store.steampowered.com/app/' + p.appid + '/'; if (/^\d+$/.test(p.n) && p.status !== 'oficial') p.destaque = true; });
 
+const AVISO_CELULAR = [
+  'O celular nesses aqui fica em inglês, entrando pelo jackbox.tv mesmo. E não, não era o plano.',
+  'O Claude fez o controle em português numa boa antes, preparou o desses aqui e, na hora de publicar, resolveu que não publica, porque é cópia do site da Jackbox. Avisar antes que é bom, nada.',
+  'A culpa é dele, e ele assina embaixo: deixou o trabalho andar e só travou no final. Fiquei bem frustrado, mas é o que tem.',
+];
 const ROTULO = {disponivel:'disponível', breve:'em breve', oficial:'tradução oficial'};
 const GRITO  = {disponivel:'em português', breve:'em português em breve', oficial:'já é oficial'};
 const PILULA = {disponivel:'Disponível agora!', breve:'Em breve!', oficial:'Tradução oficial!'};
@@ -783,6 +793,7 @@ function abrePack(n, origem){
       ${p.aviso ? `<div class="alerta"><b>⚠ Sobre as imagens do controle</b>${p.aviso}</div>` : ''}
       ${p.status === 'disponivel' ? `<h4>Como instalar</h4><ol class="passos">${passos}</ol>
         ${p.instalador === 'exe' ? `<p style="margin-top:8px; font-size:13px">Prefere código aberto? ${L('https://github.com/kaua0f0m/' + p.repo, 'Use o instalar.bat com Python')}.</p>` : ''}` : ''}
+      ${p.avisoCelular ? `<div class="aviso-cel"><h4>Controle no celular</h4>${AVISO_CELULAR.map(t => `<p>${t}</p>`).join('')}</div>` : ''}
       ${p.status !== 'oficial' && !p.semControle ? `<h4>Controle no celular</h4><p>Na hora de entrar na sala, os jogadores abrem ${L('https://kaua0f0m.github.io/jackbox-lol', 'kaua0f0m.github.io/jackbox-lol')} e digitam o código normalmente. Pelo jackbox.tv também dá, mas o controle fica em inglês.</p>` : ''}
       ${p.limites ? `<h4>Limitações</h4><ul class="lista">${p.limites.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}
       ${p.status === 'oficial' ? creditosPack(p) : ''}
