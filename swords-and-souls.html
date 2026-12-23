@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swords & Souls: Neverseen — Kauã</title>
+<style>
+  /* Tudo aqui vem do jogo: as fontes Londrina Solid e Fira Sans, o logo, a feira, a taverna e a forja,
+     o quadro de madeira dos menus, o estandarte, a espada, a almoeda e o botão de voltar à vila. */
+  @font-face{font-family:"Londrina"; font-weight:900; src:url("swords-and-souls/titulo.woff2") format("woff2")}
+  @font-face{font-family:"Londrina"; font-weight:400; src:url("swords-and-souls/titulo-fino.woff2") format("woff2")}
+  @font-face{font-family:"Fira"; src:url("swords-and-souls/texto.woff2") format("woff2")}
+  :root{ --ouro:#ffc443; --creme:#fbecd0; --muted:#d8b98a; --tinta:#2a1405; }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{overflow-x:clip; background:#1d1208}
+  body{font:20px/1.4 "Fira", "Arial Narrow", sans-serif; color:var(--creme); min-height:100vh}
+  a{color:var(--ouro)}
+  b{font-weight:400; color:var(--ouro)}
+  code, pre{font:14px/1.45 Consolas, "Lucida Console", monospace; background:rgba(0,0,0,.4); border:1px solid rgba(255,196,67,.3); border-radius:5px; word-break:break-word}
+  code{padding:0 4px} pre{padding:8px 10px; margin-top:8px; overflow-x:auto}
+
+  .abertura{position:relative; text-align:center; padding:56px 14px 76px; background:url("swords-and-souls/mercado.webp") center 60%/cover}
+  .abertura::after{content:""; position:absolute; left:0; right:0; bottom:0; height:90px; background:linear-gradient(transparent, #1d1208)}
+  .abertura > *{position:relative; z-index:1}
+  .abertura .logo{display:block; width:min(560px, 100%); height:auto; margin:0 auto; filter:drop-shadow(0 10px 8px rgba(0,0,0,.45))}
+  .abertura h1 span{display:block; font:900 46px/1 "Londrina", cursive; color:#fff; margin-top:4px; text-shadow:0 3px 0 var(--tinta), 0 0 12px var(--tinta)}
+  .abertura .ia-tag{display:inline-block; margin-top:10px; font-size:16px; background:var(--tinta); border-radius:20px; padding:2px 14px}
+  .topo{position:absolute; top:0; right:0; z-index:2; padding:12px 18px}
+  .topo a{color:var(--creme); text-decoration:none; background:var(--tinta); border-radius:20px; padding:4px 14px}
+
+  .pagina{max-width:1000px; margin:0 auto; padding:10px 20px 30px}
+  /* quadro de madeira dos menus */
+  .quadro{background:#4a2d14 url("swords-and-souls/quadro.webp") center/100% 100%; border:3px solid #1f0f04; border-radius:12px; box-shadow:0 8px 0 rgba(0,0,0,.4); padding:28px 30px}
+  h2{font:900 36px/1 "Londrina", cursive; color:var(--ouro); margin:26px 0 8px; text-shadow:0 3px 0 var(--tinta)}
+  h2:first-child{margin-top:0}
+  .nota{font-size:17px; color:var(--muted); margin-top:10px}
+  .botao{display:inline-block; font:900 32px/1 "Londrina", cursive; color:#fff; text-decoration:none; text-align:center; background:#a3261f; border:3px solid var(--tinta); border-radius:10px; box-shadow:inset 0 3px 0 rgba(255,255,255,.25), inset 0 -5px 0 rgba(0,0,0,.3); padding:12px 30px 14px; text-shadow:0 2px 0 var(--tinta)}
+  .botao:hover{background:#c0322a}
+
+  .ficha{display:grid; grid-template-columns:180px minmax(0,1fr); gap:28px; align-items:start}
+  .lado{text-align:center}
+  .lado .vila{display:block; width:128px; height:auto; margin:0 auto 6px}
+  .ci{display:inline-grid; place-items:center; min-width:22px; height:22px; border-radius:4px; background:#2a82c8; color:#fff; font:700 12px/1 "Trebuchet MS", sans-serif; margin-right:6px; padding:0 4px; vertical-align:middle}
+  .lado .espada{display:block; width:52px; height:auto; margin:26px auto 0}
+  ol.passos{padding-left:24px; margin-top:16px} ol.passos li{margin:8px 0}
+  ol.passos li::marker{font:900 22px "Londrina", cursive; color:var(--ouro)}
+  .lista{list-style:none}
+  .lista li{padding:5px 0 5px 34px; position:relative}
+  .lista li::before{content:""; position:absolute; left:0; top:7px; width:22px; height:23px; background:url("swords-and-souls/almoeda.png") 0 0/contain no-repeat}
+
+  .faixa{height:220px; margin:34px 0; border-radius:12px; border:3px solid #1f0f04; background:url("swords-and-souls/taverna.webp") center 60%/cover}
+  .faixa.forja{background-image:url("swords-and-souls/forja.webp")}
+
+  .creditos ul{list-style:none}
+  .creditos li{display:grid; grid-template-columns:170px 1fr; gap:12px; padding:5px 0; border-bottom:1px solid rgba(255,196,67,.18)}
+  .creditos li:last-child{border-bottom:0}
+  .creditos span{color:var(--muted)}
+
+  footer{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; max-width:1000px; margin:0 auto; padding:14px 20px 30px; font-size:16px; color:var(--muted)}
+
+  @media (max-width:760px){
+    body{font-size:18px}
+    .abertura{padding:58px 10px 60px}
+    .abertura h1 span{font-size:34px}
+    .topo{left:0; text-align:center}
+    .pagina{padding:8px 12px 24px}
+    .quadro{padding:22px 16px}
+    h2{font-size:31px}
+    .ficha{grid-template-columns:minmax(0,1fr); gap:12px}
+    .lado .vila{width:96px}
+    .lado .espada{display:none}
+    .botao{display:block; font-size:28px}
+    .faixa{height:140px; margin:22px 0}
+    .creditos li{grid-template-columns:minmax(0,1fr); gap:0}
+  }
+</style>
+</head>
+<body>
+<header class="abertura">
+  <nav class="topo"><a href="index.html#projetos">voltar aos projetos</a></nav>
+  <h1><img class="logo" src="swords-and-souls/logo.webp" alt="Swords &amp; Souls: Neverseen"><span>em português</span></h1>
+  <span class="ia-tag">feita com Claude Code</span>
+</header>
+
+<main class="pagina">
+  <section class="quadro ficha" id="instalar">
+    <div class="lado">
+      <img class="vila" src="swords-and-souls/vila.webp" alt="">
+      <p class="nota">SoulGame Studio, 2019</p>
+      <p class="nota"><span class="ci" aria-hidden="true">6</span>Classificação indicativa: 6 anos</p>
+      <img class="espada" src="swords-and-souls/espada.webp" alt="">
+    </div>
+    <div>
+      <h2>Instalar</h2>
+      <a class="botao" href="https://github.com/kaua0f0m/swords-and-souls-ptbr/releases/latest" target="_blank" rel="noopener">Baixar a tradução</a>
+      <ol class="passos">
+        <li>Na Steam, clique com o botão direito no jogo e vá em <b>Gerenciar → Ver arquivos locais</b>.</li>
+        <li>Extraia o <code>.zip</code> nessa pasta, a que tem o executável do jogo, e aceite substituir os arquivos.</li>
+        <li>Abra o jogo e escolha o idioma <b>English</b>, que passa a mostrar a bandeira do Brasil.</li>
+      </ol>
+      <p class="nota">Para voltar ao inglês, use <b>Propriedades → Arquivos instalados → Verificar integridade dos arquivos</b> na Steam. Achou texto cortado ou estranho? <a href="https://github.com/kaua0f0m/swords-and-souls-ptbr/issues" target="_blank" rel="noopener">Abra uma issue</a> dizendo onde foi. Precisa do <a href="https://store.steampowered.com/app/679900/" target="_blank" rel="noopener">jogo na Steam</a>.</p>
+
+      <h2>O que está traduzido</h2>
+      <ul class="lista">
+        <li>Os diálogos, missões, itens e habilidades.</li>
+        <li>Menus, créditos e tela de carregamento.</li>
+        <li>As vozes escritas, como a língua presa do Tock e o sotaque dos piratas.</li>
+      </ul>
+      <h2>O que continua em inglês</h2>
+      <ul class="lista">
+        <li>O logo do jogo.</li>
+      </ul>
+
+      <h2>Se o jogo atualizar</h2>
+      <p>Feita para a build <code>4362043</code>. Se a Steam atualizar o jogo, a tradução some e pode não servir na versão nova. Para voltar à versão da tradução, abra <code>steam://open/console</code> no navegador e rode:</p>
+      <pre>download_depot 679900 679901 4236663931437358994</pre>
+      <p class="nota">Copie o que baixar por cima da pasta do jogo e instale a tradução de novo.</p>
+    </div>
+  </section>
+
+  <div class="faixa" role="img" aria-label="A taverna do jogo"></div>
+
+  <section class="quadro creditos">
+    <h2>Créditos</h2>
+    <ul>
+      <li><span>Criação</span>kaua0f0m</li>
+      <li><span>Tradução</span>Claude Code (Anthropic)</li>
+      <li><span>Jogo original</span>SoulGame Studio e Armor Games Studios. Fontes, logo, cenários, painéis e ícones desta página vêm do jogo.</li>
+    </ul>
+  </section>
+
+  <div class="faixa forja" role="img" aria-label="A forja do jogo"></div>
+</main>
+
+<footer>
+  <span>Tradução de fãs, sem fins lucrativos e sem vínculo com SoulGame Studio e Armor Games · feito com IA (Claude Code)</span>
+  <a href="index.html#projetos">voltar aos projetos</a>
+</footer>
+</body>
+</html>
