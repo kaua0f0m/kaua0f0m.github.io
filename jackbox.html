@@ -269,7 +269,7 @@
 </main>
 
 <footer>
-  <span>Tradução feita por fã, sem vínculo com a Jackbox Games · feito com IA (Claude Code)<sup>*</sup></span>
+  <span>Tradução feita por fã, sem vínculo com a Jackbox Games · feito com IA: tradução e a maior parte do controle com Claude Code<sup>*</sup> · compatibilização do controle nos Party Packs 1, 2, 3 e 12 com Gemini</span>
   <span class="asterisco"><sup>*</sup> Exceto os jogos que já vêm em português oficial da Jackbox e os textos oficiais aproveitados nas minhas traduções, como as perguntas do Trivia Murder Party 2. Veja os créditos no painel de cada pacote e de cada jogo.</span>
   <span>Logos e artes dos jogos: Jackbox Games, tirados do Jackbox Megapicker</span>
   <span><button type="button" class="debug" id="debug18" title="Apaga a confirmação salva e mostra o aviso de novo">debug: aviso +18</button> · <a href="index.html#projetos">voltar aos projetos</a></span>
@@ -602,9 +602,9 @@ const PACKS = [
 PACKS.forEach(p => { if (p.status === 'oficial') p.loja = 'https://store.steampowered.com/app/' + p.appid + '/'; if (/^\d+$/.test(p.n) && p.status !== 'oficial') p.destaque = true; });
 
 const AVISO_CELULAR = [
-  'O celular nesses aqui fica em inglês, entrando pelo jackbox.tv mesmo. E não, não era o plano.',
-  'O Claude fez o controle em português numa boa antes, preparou o desses aqui e, na hora de publicar, resolveu que não publica, porque é cópia do site da Jackbox. Avisar antes que é bom, nada.',
-  'A culpa é dele, e ele assina embaixo: deixou o trabalho andar e só travou no final. Fiquei bem frustrado, mas é o que tem.',
+  'Deu bom: o controle desses aqui agora também está em português! 🎉',
+  'No celular, abra o <a href="https://kaua0f0m.github.io/jackbox-lol" target="_blank" rel="noopener">controle paralelo</a>, digite o código da sala e bora jogar. Pelo jackbox.tv também dá, só que em inglês.',
+  'A tradução é do Claude Code, e o Gemini chegou junto para deixar o controle compatível com esses quatro. Trabalho em equipe :)',
 ];
 const ROTULO = {disponivel:'disponível', breve:'em breve', oficial:'tradução oficial'};
 const GRITO  = {disponivel:'em português', breve:'em português em breve', oficial:'já é oficial'};
@@ -894,7 +894,7 @@ function amostra(g){
   <p>Em português no Party Pack 10, Party Starter, Naughty Pack e Survey Scramble. No resto, em inglês.</p>
   <a class="ir" href="https://jackbox.tv" target="_blank" rel="noopener">Abrir jackbox.tv</a>
   <h3>Controle paralelo</h3>
-  <p>Em português nos Party Packs 4, 5, 6, 7, 8, 9, 10 e 11 e no Party Starter.<br>Em espanhol no 1, 2 e 3.<br>Indisponível no 12, no Naughty Pack e no Survey Scramble.</p>
+  <p>Em português nos Party Packs 1 ao 12 e no Party Starter.<br>Indisponível no Naughty Pack e no Survey Scramble.</p>
   <a class="ir" href="https://kaua0f0m.github.io/jackbox-lol" target="_blank" rel="noopener">Abrir o controle paralelo</a>
 </dialog>
 <script>
