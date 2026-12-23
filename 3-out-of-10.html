@@ -294,7 +294,7 @@
       '<b>Todas as legendas</b> das falas, inclusive as conversas do escritório e o que se ouve no rádio.',
       '<b>Minijogos</b>: instruções, objetivos, placares e conquistas.',
       E.t2 ? '<b>Menus e extras</b>, como as descrições da galeria de arte conceitual.' : '<b>Menus, extras e as piadas da tela de carregamento.</b>',
-      E.t2 ? 'O rap do minijogo da balada também rima em português.' : 'Surfando com Tubarões, o jogo que a Shovelworks está fazendo, ganhou nome em português.',
+      ...(E.t2 ? ['O rap do minijogo da balada também rima em português.'] : []),
       'Texto desenhado nas imagens e nos vídeos do jogo continua em inglês.',
     ].map(t => `<li>${t}</li>`).join('');
     parar();
