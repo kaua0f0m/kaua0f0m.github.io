@@ -224,6 +224,13 @@
   .pop-ctrl p{font-size:13px; margin-top:6px; line-height:1.55}
   .pop-ctrl a.ir{display:inline-block; margin-top:8px; padding:7px 14px; border-radius:999px; background:var(--amarelo); color:#111; font-weight:900; font-size:13px; text-decoration:none}
   .pop-ctrl button{float:right; border:0; background:none; color:#fff; font-size:22px; line-height:1; cursor:pointer}
+  @media (max-width:900px){
+    dialog.pop-ctrl{top:auto; margin:0; width:100%; max-width:none; max-height:86vh; border-radius:14px 14px 0 0; background:var(--painel); padding:22px 22px 30px}
+    dialog.pop-ctrl[open]{animation:sobe-ctrl .3s cubic-bezier(.2,.8,.2,1)}
+    .pop-ctrl p{font-size:15px} .pop-ctrl a.ir{display:block; text-align:center; padding:11px 14px; margin-top:12px}
+    .pop-ctrl button{width:38px; height:38px; border-radius:50%; background:var(--amarelo); color:var(--ink); border:3px solid var(--ink); font-size:20px; font-weight:900}
+  }
+  @keyframes sobe-ctrl{from{transform:translateY(100%)}}
 </style>
 </head>
 <body>
