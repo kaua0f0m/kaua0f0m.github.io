@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garbanzo Quest — Kauã</title>
+<style>
+  /* Tudo aqui vem do jogo: as fontes (Monogram Extended no texto, Sins Gold nos títulos, as duas já com acentos),
+     o logo, o céu e as nuvens do dia, o Garbanzo da introdução, os fragmentos e o coração. */
+  @font-face{font-family:"Monogram"; src:url("garbanzo-quest/monogram.woff2") format("woff2"); font-weight:400 800}
+  @font-face{font-family:"Sins Gold"; src:url("garbanzo-quest/sinsgold.woff2") format("woff2"); font-weight:400 800}
+  :root{ --tinta:#3b3a4a; --painel:#3f3f4f; --linha:#fff; --sombra:#8d9ff0; --muted:#6a6578; --amarelo:#f8c53a; --creme:#fff089; --verde:#8fd032; --azul:#2789cd; }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{overflow-x:clip; background:#fff089}
+  body{font:400 32px/1.1 "Monogram", "Courier New", monospace; color:var(--tinta); min-height:100vh; position:relative; padding-bottom:40px}
+  .px{image-rendering:pixelated}
+  a{color:#1f5fd0}
+  b{font-weight:400; color:#c0392b}
+  code, pre{font:14px/1.4 Consolas, "Lucida Console", monospace; background:#fff8cf; border:1px solid #e8c95a; word-break:break-word}
+  code{padding:0 4px} pre{padding:8px 10px; margin-top:8px; overflow-x:auto}
+  [hidden]{display:none !important}
+
+  /* fundo: o céu do dia (faixa amarela) e a serra de nuvens do jogo, que passa devagar */
+  .fundo{position:fixed; inset:0; z-index:-2; pointer-events:none; image-rendering:pixelated;
+         background:url("garbanzo-quest/ceu.png") 0 0/100% 100% no-repeat}
+  .nuvens{position:fixed; left:0; right:0; top:22vh; height:78vh; z-index:-1; pointer-events:none; image-rendering:pixelated;
+          background:url("garbanzo-quest/nuvens.png") 0 0/1920px 768px repeat-x; animation:nuvem 160s linear infinite; opacity:.9}
+  @keyframes nuvem{to{background-position:-1920px 0}}
+
+  /* painel do jogo: fundo escuro, contorno branco e a sombra azul-clara embaixo e à direita */
+  .painel{background:var(--painel); color:#fff; border:4px solid var(--linha); box-shadow:6px 6px 0 var(--sombra); padding:16px 20px}
+  .papel{background:#fff; border:4px solid var(--tinta); box-shadow:6px 6px 0 rgba(59,58,74,.25); padding:16px 20px}
+
+  /* ---------- topo ---------- */
+  .topo{display:flex; align-items:center; gap:14px 28px; flex-wrap:wrap; padding:16px 24px 0; max-width:1100px; margin:0 auto}
+  .topo .marca{display:flex; align-items:center; gap:16px; text-decoration:none}
+  .topo .marca img{width:224px; height:96px; display:block}
+  .topo .marca div{display:flex; flex-direction:column; align-items:flex-start; gap:6px}
+  .topo h1{font:400 40px/1 "Sins Gold", "Monogram", monospace; color:var(--tinta)}
+  .ia-tag{display:inline-block; font-size:24px; color:var(--tinta); border:1px dashed var(--tinta); padding:0 7px; background:rgba(255,255,255,.5)}
+  .topo nav{margin-left:auto; display:flex; gap:4px 22px; flex-wrap:wrap}
+  .topo nav a{color:var(--tinta); text-decoration:none}
+  .topo nav a:hover{color:var(--azul)}
+
+  .pagina{max-width:1100px; margin:0 auto; padding:24px 24px 30px}
+  h2.sec{font:400 52px/1 "Sins Gold", "Monogram", monospace; margin:44px 0 16px; display:flex; align-items:center; gap:12px; color:var(--tinta)}
+  h2.sec:first-child{margin-top:0}
+  h2.sec img{width:32px; height:32px}
+  .nota{font-size:26px; color:var(--muted); margin-top:8px}
+  .painel .nota{color:#c9d4fd}
+
+  .botao{display:inline-flex; align-items:center; gap:8px; font:inherit; color:var(--tinta); background:var(--creme); border:4px solid var(--tinta); box-shadow:4px 4px 0 var(--tinta); padding:4px 16px 6px; cursor:pointer; text-decoration:none}
+  .botao:hover{background:var(--amarelo)}
+  .botao:active{transform:translate(2px,2px); box-shadow:2px 2px 0 var(--tinta)}
+
+  /* ---------- ficha ---------- */
+  .ficha{display:grid; grid-template-columns:240px minmax(0,1fr); gap:26px; align-items:start}
+  .ficha .lado img{width:192px; height:192px; display:block; margin:0 auto}
+  .ficha h3{font:400 32px/1.1 "Sins Gold", "Monogram", monospace; margin:20px 0 8px; display:flex; align-items:center; gap:8px}
+  .ficha h3:first-child{margin-top:0}
+  .ficha h3 img{width:16px; height:16px}
+  .lista{list-style:none}
+  .lista li{padding:4px 0 4px 26px; position:relative; font-size:28px}
+  .lista li + li{border-top:2px dashed rgba(59,58,74,.15)}
+  .lista li::before{content:""; position:absolute; left:0; top:8px; width:16px; height:16px; background:url("garbanzo-quest/coracao.png") 0 0/16px 16px; image-rendering:pixelated}
+  .ci{display:inline-grid; place-items:center; min-width:24px; height:22px; border-radius:4px; background:#0f7dc2; color:#fff; font:700 12px/1 "Trebuchet MS", sans-serif; margin-right:6px; padding:0 4px; vertical-align:middle}
+  ol.passos{padding-left:26px; font-size:28px} ol.passos li{margin:4px 0}
+
+
+  .nomes{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px}
+  .nomes div{padding:12px 14px}
+  .nomes strong{display:block; font:400 32px/1.05 "Sins Gold", "Monogram", monospace}
+  .nomes s{color:#c9d4fd; text-decoration:none; font-size:24px}
+  .nomes p{font-size:26px; margin-top:6px; color:#e6e9ff}
+
+  .creditos{list-style:none}
+  .creditos li{display:grid; grid-template-columns:170px 1fr; gap:12px; padding:6px 0; font-size:28px}
+  .creditos li + li{border-top:2px dashed rgba(59,58,74,.15)}
+  .creditos span{color:var(--muted)}
+  .bloco{margin-top:44px}
+
+  footer{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:6px 24px 0; font-size:24px; color:var(--tinta); max-width:1100px; margin:0 auto}
+
+  @media (max-width:900px){
+    body{font-size:26px}
+    .topo{padding:12px 12px 0}
+    .topo .marca img{width:168px; height:72px}
+    .topo h1{font-size:26px}
+    .topo nav{margin-left:0; width:100%; gap:4px 16px}
+    .pagina{padding:16px 12px 24px}
+    h2.sec{font-size:42px}
+    .ficha{grid-template-columns:minmax(0,1fr); gap:10px}
+    .ficha .lado img{width:144px; height:144px; margin:0}
+    .nomes{grid-template-columns:minmax(0,1fr)}
+    .creditos li{grid-template-columns:minmax(0,1fr); gap:0}
+  }
+  @media (prefers-reduced-motion:reduce){ .nuvens{animation:none} }
+</style>
+</head>
+<body>
+<div class="fundo" aria-hidden="true"></div>
+<div class="nuvens" aria-hidden="true"></div>
+
+<header class="topo">
+  <a class="marca" href="#"><img class="px" src="garbanzo-quest/logo.png" alt="Garbanzo Quest!"><div><h1>em português</h1><span class="ia-tag">feita com Claude Code</span></div></a>
+  <nav><a href="#nomes">os nomes</a><a href="index.html#projetos">voltar aos projetos</a></nav>
+</header>
+
+<div class="pagina">
+  <section class="ficha papel" id="instalar">
+    <div class="lado">
+      <img class="px" src="garbanzo-quest/garbanzo-grande.png" alt="O Garbanzo">
+      <p class="nota">zagawee, 2024</p>
+      <p class="nota"><span class="ci" aria-hidden="true">10</span>Classificação indicativa: 10 anos</p>
+    </div>
+    <div>
+      <h3><img class="px" src="garbanzo-quest/frag-poder.png" alt="">Instalar</h3>
+      <a class="botao" href="https://github.com/kaua0f0m/garbanzo-quest-ptbr/releases/latest" target="_blank" rel="noopener">Baixar a tradução</a>
+      <ol class="passos" style="margin-top:12px">
+        <li>Extraia o <code>.zip</code> e copie a pasta <code>Brazilian Portuguese</code> para <code>GarbanzoQuest\Content\Assets\Dials</code>, na pasta do jogo.</li>
+        <li>No jogo, abra <b>Options → Languages</b> e escolha <b>Português</b>. O jogo abre em inglês, então o menu ainda aparece com esses nomes.</li>
+      </ol>
+      <p class="nota">Nenhum arquivo do jogo é trocado: para voltar ao inglês, escolha English em Opções → Idiomas ou apague a pasta. Achou texto cortado ou estranho? <a href="https://github.com/kaua0f0m/garbanzo-quest-ptbr/issues" target="_blank" rel="noopener">Abra uma issue</a> dizendo onde foi. Precisa do <a href="https://store.steampowered.com/app/2105910/" target="_blank" rel="noopener">jogo na Steam</a> (grátis).</p>
+
+      <h3><img class="px" src="garbanzo-quest/frag-insignia.png" alt="">O que está traduzido</h3>
+      <ul class="lista">
+        <li>Todas as conversas, as placas, as cenas e a introdução.</li>
+        <li>Menus, insígnias, itens, a lista de afazeres e os créditos.</li>
+        <li>As telas de carregamento e os avisos.</li>
+      </ul>
+
+      <h3><img class="px" src="garbanzo-quest/frag-visual.png" alt="">Se o jogo atualizar</h3>
+      <p>Feita para a build <code>22753549</code>. Como a tradução só acrescenta uma pasta de idioma, ela costuma continuar funcionando. Se algum texto voltar em inglês depois de uma atualização, abra <code>steam://open/console</code> no navegador e rode:</p>
+      <pre>download_depot 2105910 2105911 8745549802610896948</pre>
+      <p class="nota">Copie o que baixar por cima da pasta do jogo.</p>
+    </div>
+  </section>
+
+<img class="px" src="garbanzo-quest/frag-insignia.png" alt="">Os nomes em português</h2>
+  <h2 class="sec" id="nomes"><img class="px" src="garbanzo-quest/frag-insignia.png" alt="">Os nomes em português</h2>
+  <div class="nomes">
+    <div class="painel"><strong style="color:#f8c53a">Liberlândia</strong><s>Freedomland</s><p>Liberdade + terra, com o mesmo final de nome de país.</p></div>
+    <div class="painel"><strong style="color:#6f95f0">Inverno Eterno</strong><s>Forever Winter</s><p>O inverno que chegou no verão e não foi mais embora.</p></div>
+    <div class="painel"><strong style="color:#c4f129">Abra-Cadáver</strong><s>Abra-Cadaver</s><p>A empresa do Billi' Bones. O trocadilho com abracadabra funciona igual em português.</p></div>
+  </div>
+
+  <section class="bloco papel">
+    <h2 class="sec"><img class="px" src="garbanzo-quest/coracao.png" alt="">Créditos</h2>
+    <ul class="creditos">
+      <li><span>Criação</span>kaua0f0m</li>
+      <li><span>Tradução</span>Claude Code (Anthropic)</li>
+      <li><span>Jogo original</span>zagawee. Fontes, logo, céu, nuvens, o Garbanzo, os fragmentos e o coração desta página vêm do jogo.</li>
+    </ul>
+  </section>
+</div>
+
+<footer>
+  <span>Tradução de fãs, sem fins lucrativos e sem vínculo com zagawee · feito com IA (Claude Code)</span>
+  <a href="index.html#projetos">voltar aos projetos</a>
+</footer>
+
+</body>
+</html>
