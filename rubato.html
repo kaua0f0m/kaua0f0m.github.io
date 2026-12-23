@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RUBATO — Kauã</title>
+<style>
+  /* Tudo aqui vem do jogo: as fontes de pixel "supermajor" e "major" (já com os acentos da tradução),
+     o logo, o sapo girando, rolando e voando de capacete, e o xadrez azul do fundo dos menus. */
+  @font-face{font-family:"Rubato Titulo"; src:url("rubato/titulo.woff2") format("woff2")}
+  @font-face{font-family:"Rubato Texto"; src:url("rubato/texto.woff2") format("woff2")}
+  :root{ --tinta:#141c4e; --verde:#19bd90; --muted:#a9b6e6; }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{overflow-x:clip; background:#283593}
+  body{font:28px/1.15 "Rubato Texto", monospace; color:#fff; min-height:100vh;
+       background:#283593 url("rubato/xadrez.png") 0 0/128px 128px; image-rendering:pixelated; animation:xadrez 9s linear infinite}
+  @keyframes xadrez{to{background-position:128px 128px}}
+  img{image-rendering:pixelated}
+  a{color:#7ff0d0}
+  b{font-weight:400; color:#ffd27a}
+  code, pre{font:14px/1.45 Consolas, "Lucida Console", monospace; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.3); word-break:break-word}
+  code{padding:0 4px} pre{padding:8px 10px; margin-top:8px; overflow-x:auto}
+
+  /* caixa de texto dos menus: preta, borda branca */
+  .caixa{background:#000; border:4px solid #fff; border-radius:10px; box-shadow:0 0 0 4px #000, 0 12px 0 rgba(0,0,0,.35); padding:24px 26px}
+
+  .abertura{position:relative; text-align:center; padding:66px 14px 0}
+  .abertura .logo{display:block; width:min(636px, 92vw); height:auto; margin:0 auto}
+  .abertura h1 span{display:block; font:56px/1 "Rubato Titulo", monospace; margin-top:12px; text-shadow:0 4px 0 var(--tinta)}
+  .abertura .ia-tag{display:inline-block; margin-top:8px; font-size:20px; line-height:1.2; border:2px dashed rgba(255,255,255,.75); padding:1px 10px}
+  /* o sapo de boné azul girando: 8 quadros de 36×27 */
+  .gira{width:144px; height:108px; margin:14px auto 0; background:url("rubato/gira.png") 0 0/1152px 108px; image-rendering:pixelated; animation:gira .9s steps(8) infinite}
+  @keyframes gira{to{background-position:-1152px 0}}
+  .topo{position:absolute; top:0; right:0; display:flex; gap:6px 22px; padding:12px 20px}
+  .topo a{color:#fff; text-decoration:none}
+  .topo a:hover{color:#ffd27a}
+
+  .pagina{max-width:1000px; margin:0 auto; padding:26px 20px 30px}
+  h2{font:40px/1 "Rubato Titulo", monospace; font-weight:400; color:var(--verde); margin:26px 0 8px}
+  h2:first-child{margin-top:0}
+  .nota{font-size:24px; color:var(--muted); margin-top:10px}
+  .botao{display:inline-block; font:40px/1 "Rubato Titulo", monospace; color:#fff; background:#000; border:4px solid #fff; border-radius:8px; text-decoration:none; text-align:center; padding:10px 24px 8px}
+  .botao::before{content:"▷ "}
+  .botao:hover{background:#fff; color:#000}
+
+  .ficha{display:grid; grid-template-columns:190px minmax(0,1fr); gap:28px; align-items:start}
+  .ficha .lado img{display:block; width:180px; height:auto}
+  .ci{display:inline-grid; place-items:center; min-width:24px; height:22px; border-radius:4px; background:#f08a1d; color:#fff; font:700 12px/1 "Trebuchet MS", sans-serif; margin-right:6px; padding:0 4px; vertical-align:middle}
+  ol.passos{padding-left:26px; margin-top:16px} ol.passos li{margin:8px 0}
+  .lista{list-style:none}
+  .lista li{padding:5px 0 5px 40px; position:relative}
+  .lista li::before{content:""; position:absolute; left:0; top:4px; width:26px; height:25px; background:url("rubato/rola.png") 0 0/800% 100%; image-rendering:pixelated}
+  .lista li:hover::before{animation:rola .6s steps(8) infinite}
+  @keyframes rola{to{background-position:114.2857% 0}}
+
+  .creditos{margin-top:30px}
+  .creditos ul{list-style:none}
+  .creditos li{display:grid; grid-template-columns:180px 1fr; gap:12px; padding:4px 0}
+  .creditos span{color:var(--muted)}
+
+  .voa{display:block; width:156px; height:auto; margin:28px auto 0}
+  footer{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:12px 20px 28px; max-width:1000px; margin:0 auto; font-size:22px; text-shadow:0 2px 0 var(--tinta)}
+  footer a{color:#fff}
+
+  @media (max-width:760px){
+    body{font-size:24px}
+    .abertura{padding-top:56px}
+    .abertura h1 span{font-size:40px}
+    .topo{left:0; justify-content:center}
+    .pagina{padding:20px 12px 24px}
+    .caixa{padding:18px 14px}
+    h2{font-size:34px}
+    .ficha{grid-template-columns:minmax(0,1fr); gap:10px}
+    .ficha .lado img{width:108px}
+    .creditos li{grid-template-columns:minmax(0,1fr); gap:0}
+    .botao{display:block; font-size:32px}
+    .nota{font-size:21px}
+  }
+  @media (prefers-reduced-motion:reduce){ body, .gira, .lista li::before{animation:none} }
+</style>
+</head>
+<body>
+<header class="abertura">
+  <nav class="topo"><a href="index.html#projetos">voltar aos projetos</a></nav>
+  <h1><img class="logo" src="rubato/logo.png" alt="RUBATO"><span>em português</span></h1>
+  <span class="ia-tag">feita com Claude Code</span>
+  <div class="gira" role="img" aria-label="O sapo do jogo girando"></div>
+</header>
+
+<main class="pagina">
+  <section class="caixa ficha" id="instalar">
+    <div class="lado">
+      <img src="rubato/sapo.png" alt="">
+      <p class="nota">dconn, 2026</p>
+      <p class="nota"><span class="ci" aria-hidden="true">14</span>Classificação indicativa: 14 anos</p>
+    </div>
+    <div>
+      <h2>Instalar</h2>
+      <a class="botao" href="https://github.com/kaua0f0m/rubato-ptbr/releases/latest" target="_blank" rel="noopener">Baixar a tradução</a>
+      <ol class="passos">
+        <li>Na Steam, clique com o botão direito no jogo e vá em <b>Gerenciar → Ver arquivos locais</b>.</li>
+        <li>Extraia o <code>.zip</code> nessa pasta, a que tem o <code>RUBATO.exe</code>, e aceite substituir os arquivos.</li>
+        <li>Abra o jogo. A tradução entra no lugar do inglês, então deixe o idioma em <b>English</b>.</li>
+      </ol>
+      <p class="nota">Um save feito em inglês pode não reconhecer os nomes traduzidos de roupas e itens. Para voltar ao inglês, use <b>Propriedades → Arquivos instalados → Verificar integridade dos arquivos</b> na Steam. Achou texto cortado ou estranho? <a href="https://github.com/kaua0f0m/rubato-ptbr/issues" target="_blank" rel="noopener">Abra uma issue</a> dizendo onde foi. Precisa do <a href="https://store.steampowered.com/app/2244030/" target="_blank" rel="noopener">jogo na Steam</a>.</p>
+
+      <h2>O que está traduzido</h2>
+      <ul class="lista">
+        <li>Os diálogos e o resumo do enredo.</li>
+        <li>Menus, configurações e loja.</li>
+        <li>Os nomes das roupas, dos itens e dos pedaços de planeta.</li>
+        <li>As fontes do jogo, que ganharam os acentos.</li>
+      </ul>
+      <h2>O que continua em inglês</h2>
+      <ul class="lista">
+        <li>O logo e o que está desenhado na arte, como a placa de "PHOTO OP".</li>
+      </ul>
+
+      <h2>Se o jogo atualizar</h2>
+      <p>Feita para a build <code>25236549</code>. Se a Steam atualizar o jogo, a tradução some e pode não servir na versão nova. Para voltar à versão da tradução, abra <code>steam://open/console</code> no navegador e rode:</p>
+      <pre>download_depot 2244030 2244031 390933842395514642</pre>
+      <p class="nota">Copie o que baixar por cima da pasta do jogo e instale a tradução de novo.</p>
+    </div>
+  </section>
+
+  <section class="caixa creditos">
+    <h2>Créditos</h2>
+    <ul>
+      <li><span>Criação</span>kaua0f0m</li>
+      <li><span>Tradução</span>Claude Code (Anthropic)</li>
+      <li><span>Jogo original</span>dconn. Fontes, logo, o sapo e o fundo desta página vêm do jogo.</li>
+    </ul>
+  </section>
+  <img class="voa" src="rubato/heroi.png" alt="">
+</main>
+
+<footer>
+  <span>Tradução de fãs, sem fins lucrativos e sem vínculo com dconn · feito com IA (Claude Code)</span>
+  <a href="index.html#projetos">voltar aos projetos</a>
+</footer>
+</body>
+</html>
