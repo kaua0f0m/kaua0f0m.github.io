@@ -49,8 +49,6 @@ const PROJETOS = [
       ], tags:['Python'], color:'#ffcc33', shape:'jackbox',
         url:'jackbox.html#pp11' },
     ]},
-    { key:'unbeatable', name:'UNBEATABLE', ai:'Claude Code', desc:'Música é ilegal e você comete crimes', tags:['C#'], color:'#ff4d6d', art:'proibido',
-      img:'icones/unbeatable.png', url:'unbeatable.html' },
     { key:'katamari', name:'Katamari', ai:['Codex','Claude Code'], desc:'O Rei do Cosmos manda, o Príncipe rola e o mundo inteiro gruda', tags:['C#','Python'], color:'#7ddc5a', shape:'katamari', spin:true,
       img:'icones/katamari.png', url:'katamari.html' },
     { key:'date', name:'Date Everything!', ai:'Codex', desc:'Uns óculos transformam cada objeto da sua casa em gente. Onde isso vai parar?', tags:['Python'], color:'#ff7eb6', shape:'heart',
