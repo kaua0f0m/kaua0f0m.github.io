@@ -270,7 +270,7 @@
     <input id="busca" type="search" placeholder="Procurar jogos" autocomplete="off" aria-label="Procurar jogos">
     <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8 21 21"/></svg>
   </label>
-  <nav><a href="#pacotes">Pacotes</a><a href="#creditos">Créditos</a><a href="https://kaua0f0m.github.io/jackbox-lol" target="_blank" rel="noopener">Controle</a><a href="https://github.com/kaua0f0m" target="_blank" rel="noopener">GitHub</a></nav>
+  <nav><a href="#pacotes">Pacotes</a><a href="#creditos">Créditos</a><a href="https://kaua0f0m.github.io/kontrolek" target="_blank" rel="noopener">Controle</a><a href="https://github.com/kaua0f0m" target="_blank" rel="noopener">GitHub</a></nav>
 </header>
 
 <aside class="trilho" aria-label="Atalhos">
@@ -279,7 +279,7 @@
   <a href="#pacotes" data-v="pacotes"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="8" width="7" height="24" rx="1"/><rect x="15" y="8" width="7" height="24" rx="1"/><path d="m25 10 6-2 5 22-6 2z"/></svg>Pacotes</a>
   <a href="#creditos" data-v="creditos"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="20" r="13"/><path d="M20 18v9" stroke-linecap="round"/><circle cx="20" cy="12.5" r="1.4" fill="currentColor" stroke="none"/></svg>Créditos</a>
   <hr>
-  <a href="https://kaua0f0m.github.io/jackbox-lol" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="5" width="16" height="30" rx="3"/><path d="M18 30h4"/></svg>Controle</a>
+  <a href="https://kaua0f0m.github.io/kontrolek" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="5" width="16" height="30" rx="3"/><path d="M18 30h4"/></svg>Controle</a>
   <small>feito com Claude Code<sup>*</sup></small>
 </aside>
 
@@ -671,7 +671,7 @@ PACKS.forEach(p => { if (p.status === 'oficial') p.loja = 'https://store.steampo
 
 const AVISO_CELULAR = [
   'Deu bom: o controle deste pacote agora também está em português! 🎉',
-  'No celular, abra o <a href="https://kaua0f0m.github.io/jackbox-lol" target="_blank" rel="noopener">Kontrole K</a>, digite o código da sala e bora jogar. Pelo jackbox.tv também dá, só que em inglês.',
+  'No celular, abra o <a href="https://kaua0f0m.github.io/kontrolek" target="_blank" rel="noopener">Kontrole K</a>, digite o código da sala e bora jogar. Pelo jackbox.tv também dá, só que em inglês.',
   'A tradução é do Claude Code, e o Gemini chegou junto para deixar o controle compatível com os Party Packs 1, 2, 3 e 12. Trabalho em equipe :)',
 ];
 const ROTULO = {disponivel:'disponível', breve:'em breve', oficial:'tradução oficial'};
@@ -898,7 +898,7 @@ function abrePack(n, origem){
       ${p.status === 'disponivel' ? `<h4>Como instalar</h4><ol class="passos">${passos}</ol>
         ${p.instalador === 'exe' ? `<p style="margin-top:8px; font-size:13px">Prefere código aberto? ${L('https://github.com/kaua0f0m/' + p.repo, 'Use o instalar.bat com Python')}.</p>` : ''}` : ''}
       ${p.avisoCelular ? `<div class="aviso-cel"><h4>Controle no celular</h4>${AVISO_CELULAR.map(t => `<p>${t}</p>`).join('')}</div>` : ''}
-      ${p.status !== 'oficial' && !p.semControle ? `<h4>Controle no celular</h4><p>Na hora de entrar na sala, os jogadores abrem ${L('https://kaua0f0m.github.io/jackbox-lol', 'kaua0f0m.github.io/jackbox-lol')} e digitam o código normalmente. Pelo jackbox.tv também dá, mas o controle fica em inglês.</p>` : ''}
+      ${p.status !== 'oficial' && !p.semControle ? `<h4>Controle no celular</h4><p>Na hora de entrar na sala, os jogadores abrem ${L('https://kaua0f0m.github.io/kontrolek', 'kaua0f0m.github.io/kontrolek')} e digitam o código normalmente. Pelo jackbox.tv também dá, mas o controle fica em inglês.</p>` : ''}
       ${p.limites ? `<h4>Limitações</h4><ul class="lista">${p.limites.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}
       ${p.status === 'oficial' ? creditosPack(p) : ''}
       ${p.status !== 'oficial' ? (p.jogos || []).filter(g => g.cred).map(g => `<h4>Créditos do texto oficial do ${g.nome}</h4><dl class="cred">${g.cred.texto.map(([f, q]) => `<dt>${f}</dt><dd>${q}</dd>`).join('')}</dl>`).join('') : ''}
@@ -992,11 +992,11 @@ function amostra(g){
   <a class="ir" href="https://jackbox.tv" target="_blank" rel="noopener">Abrir jackbox.tv</a>
   <h3>Kontrole K</h3>
   <p>Em português nos Party Packs 1 ao 12 e no Party Starter.<br>Indisponível no Naughty Pack e no Survey Scramble.</p>
-  <a class="ir" href="https://kaua0f0m.github.io/jackbox-lol" target="_blank" rel="noopener">Abrir o Kontrole K</a>
+  <a class="ir" href="https://kaua0f0m.github.io/kontrolek" target="_blank" rel="noopener">Abrir o Kontrole K</a>
 </dialog>
 <script>
 { const d = document.getElementById('pop-ctrl');
-  document.querySelectorAll('a[href="https://kaua0f0m.github.io/jackbox-lol"]').forEach(a => {
+  document.querySelectorAll('a[href="https://kaua0f0m.github.io/kontrolek"]').forEach(a => {
     if (!d.contains(a) && a.closest('nav, .trilho, aside')) a.addEventListener('click', e => { e.preventDefault(); d.showModal(); }); });
   d.addEventListener('click', e => { if (e.target === d) d.close(); }); }
 </script>
