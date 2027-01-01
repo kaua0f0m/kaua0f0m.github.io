@@ -149,7 +149,7 @@
 
 <footer>
   <span>Tradução de fãs, sem fins lucrativos e sem vínculo com a Con Man Games · feito com IA (Claude Code)</span>
-  <span><button type="button" class="debug" id="debug18" title="Apaga a confirmação salva e mostra o aviso de novo">debug: aviso +18</button><a href="index.html#projetos">voltar aos projetos</a></span>
+  <span><a href="index.html#projetos">voltar aos projetos</a></span>
 </footer>
 
 <div class="portao" id="portao" role="dialog" aria-modal="true" aria-labelledby="portao-t">
@@ -270,7 +270,13 @@
   document.getElementById('portao-ok').addEventListener('click', () => { try { localStorage.setItem('kg-18', 'ok'); } catch(e){}
     document.body.classList.remove('portao-on'); tela(); });
   document.getElementById('portao-nao').addEventListener('click', e => { e.preventDefault(); document.body.classList.remove('portao-on'); history.pushState(null, '', location.pathname); tela(); });
-  document.getElementById('debug18').addEventListener('click', () => { try { localStorage.removeItem('kg-18'); } catch(e){} if (!document.body.classList.contains('tela-escolha')) document.body.classList.add('portao-on'); });
+  if (/[?&]debug=1/.test(location.search)){
+    const el = document.createElement('div');
+    el.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:60;display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:rgba(10,10,10,.92);border:1px solid #333;border-radius:8px;font:500 11px/1 "JetBrains Mono",ui-monospace,monospace;color:#9a9a9a';
+    el.innerHTML = '<span style="align-self:center;margin-right:4px">debug</span><button type="button" style="font:inherit;cursor:pointer;padding:6px 9px;border-radius:5px;border:1px solid #ffd23f;background:#ffd23f;color:#000">aviso +18</button>';
+    el.querySelector('button').addEventListener('click', () => { try { localStorage.removeItem('kg-18'); } catch(e){} document.body.classList.add('portao-on'); });
+    document.body.appendChild(el);
+  }
 
   /* ===== série: sem endereço = escolha; #segunda, #terca, #quarta = cada jogo ===== */
   function tela(){

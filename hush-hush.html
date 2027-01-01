@@ -355,7 +355,7 @@ download_depot 2070760 2070763 6224966165265546425</pre>
 
 <footer class="mono">
   <span>Tradução de fãs, sem fins lucrativos e sem vínculo com a Sad Panda Studios · feito com IA (Claude Code)</span>
-  <span class="foot-r"><button type="button" class="debug" id="debug18" title="Apaga a confirmação salva e mostra o aviso de novo">debug: aviso +18</button><a href="index.html#projetos">voltar aos projetos</a></span>
+  <span class="foot-r"><a href="index.html#projetos">voltar aos projetos</a></span>
 </footer>
 
 <script>
@@ -371,10 +371,16 @@ download_depot 2070760 2070763 6224966165265546425</pre>
   no.addEventListener('click', e => { e.preventDefault(); close(); });
   document.getElementById('gate').addEventListener('click', e => { if (e.target.id === 'gate') close(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('gated')) close(); });
-  document.getElementById('debug18').addEventListener('click', () => {
-    try { localStorage.removeItem('hush-18'); } catch(e){}
-    root.classList.add('gated'); ok.focus();
-  });
+  if (/[?&]debug=1/.test(location.search)){
+    const el = document.createElement('div');
+    el.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:60;display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:rgba(10,10,10,.92);border:1px solid #333;border-radius:8px;font:500 11px/1 "JetBrains Mono",ui-monospace,monospace;color:#9a9a9a';
+    el.innerHTML = '<span style="align-self:center;margin-right:4px">debug</span><button type="button" style="font:inherit;cursor:pointer;padding:6px 9px;border-radius:5px;border:1px solid #ffd23f;background:#ffd23f;color:#000">aviso +18</button>';
+    el.querySelector('button').addEventListener('click', () => {
+      try { localStorage.removeItem('hush-18'); } catch(e){}
+      root.classList.add('gated'); ok.focus();
+    });
+    document.body.appendChild(el);
+  }
 
   /* ===== cabeçalho ganha fundo depois da capa ===== */
   const topo = document.getElementById('topo');

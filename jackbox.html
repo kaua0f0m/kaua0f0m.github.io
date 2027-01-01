@@ -289,8 +289,10 @@
  </div>
  <section id="vista-pacotes" hidden aria-labelledby="tit-pk">
   <h1 class="tit-vista" id="tit-pk">Pacotes</h1>
-  <h2 class="grupo-t">Tradução de fã <span>feita por mim, um pacote de cada vez</span></h2>
+  <h2 class="grupo-t">Traduções de IA</h2>
   <div class="grade-pk" id="pk-fa"></div>
+  <h2 class="grupo-t" id="tit-pk-hum" hidden>Traduções de fã humanas</h2>
+  <div class="grade-pk" id="pk-hum" hidden></div>
   <h2 class="grupo-t">Já vêm em português <span>tradução oficial da Jackbox, com dublagem</span></h2>
   <div class="grade-pk" id="pk-of"></div>
  </section>
@@ -299,7 +301,7 @@
   <div class="grade-cred">
     <div class="cred-card">
       <h2>Afiliação</h2>
-      <p>As traduções de IA e o controle publicados neste site são mantidos por <b>kaua0f0m</b> — um projeto independente feito por fã, totalmente desvinculado da <b>Jackbox Games</b>.</p>
+      <p>As traduções de IA e o controle publicados neste site são mantidos por <b>kaua0f0m</b> — um projeto independente, totalmente desvinculado da <b>Jackbox Games</b>.</p>
       <p>Também <b>não há qualquer vínculo ou afiliação</b> com a equipe <b>Jackbox em Português</b> (<a href="https://jackbox.pt" target="_blank" rel="noopener">jackbox.pt</a>): são iniciativas completamente separadas.</p>
     </div>
     <div class="cred-card">
@@ -327,7 +329,6 @@
     </div>
   </div>
   <div class="cred-acoes">
-    <button type="button" class="debug" id="debug18" title="Apaga a confirmação salva e mostra o aviso de novo">debug: aviso +18</button>
     <a href="index.html#projetos">voltar aos projetos</a>
   </div>
  </section>
@@ -635,7 +636,7 @@ const PACKS = [
 
   /* oficiais: já vêm em português do Brasil, com dublagem (conferido na Steam em 09/12/2026) */
   { n:'10', nome:'The Jackbox Party Pack 10', status:'oficial', appid:2216830, c:'#c2186b',
-    lead:'O Party Pack 10 já vem em português do Brasil, com áudio, direto da Jackbox. Não precisa de tradução de fã: é só escolher o idioma no jogo.',
+    lead:'O Party Pack 10 já vem em português do Brasil, com áudio, direto da Jackbox. Não precisa de tradução alternativa: é só escolher o idioma no jogo.',
     jogos:[
       {k:'teeko2',   cred:pp10Cred(['Marcelo Almeida'], 'Alessandra Araújo', ['Maitê Cunha']), nome:'Tee K.O. 2', desenho:true, d:'Batalhas de camiseta: você desenha e escreve, e as estampas da sala se enfrentam na votação.'},
       {k:'fixy',     cred:pp10Cred(['Evelyn Tesche', 'Marcelo Almeida', 'Mercia Costa'], 'Bia Dellamonica', ['Maitê Cunha', 'Ricardo Fabio']), nome:'FixyText', d:'Todo mundo escreve ao mesmo tempo no mesmo texto, numa disputa caótica de digitação.'},
@@ -704,7 +705,8 @@ slide(0); roda();
 
 /* ---------- fileiras ---------- */
 const FILEIRAS = [
-  {id:'traduzidos', t:'Tradução de fã disponível', f:g => g.p.status === 'disponivel'},
+  {id:'traduzidos', t:'Traduções de IA disponíveis', f:g => g.p.status === 'disponivel'},
+  {id:'humanas', t:'Traduções de fã humanas', f:g => g.p.status === 'humana'},
   ...PACKS.filter(p => p.status === 'breve').map(p => ({id:'pp' + p.n, t:'Party Pack ' + p.n, st:p.status, f:g => g.p === p})),
   {id:'oficial', t:'Já vêm em português (oficial da Jackbox)', st:'oficial', f:g => g.p.status === 'oficial'},
   {id:'desenho', t:'Jogos de desenho', f:g => g.desenho},
@@ -728,7 +730,9 @@ const cartao = p => { const js = p.jogos || []; const f = js.filter(g => !SEM_FU
       <span class="mini" aria-hidden="true">${js.map(g => `<img src="${LOGO(g.k)}" alt="" loading="lazy">`).join('')}</span></span>
       <span class="st ${p.status}">${ROTULO[p.status]}</span></span>
   </button>`; };
-$('#pk-fa').innerHTML = POR_NUMERO(PACKS.filter(p => p.status !== 'oficial')).map(cartao).join('');
+$('#pk-fa').innerHTML = POR_NUMERO(PACKS.filter(p => p.status === 'disponivel' || p.status === 'breve')).map(cartao).join('');
+const pkHum = POR_NUMERO(PACKS.filter(p => p.status === 'humana'));
+if (pkHum.length){ $('#tit-pk-hum').hidden = false; $('#pk-hum').hidden = false; $('#pk-hum').innerHTML = pkHum.map(cartao).join(''); }
 $('#pk-of').innerHTML = POR_NUMERO(PACKS.filter(p => p.status === 'oficial')).map(cartao).join('');
 
 let vistaAtual = 'inicio';
@@ -759,7 +763,8 @@ document.querySelectorAll('.fileira').forEach(f => {
 addEventListener('resize', setas); setas();
 
 /* ---------- chips + busca ---------- */
-const CHIPS = [['todos','Todos os jogos'],['traduzidos','Tradução de fã'],['breve','Em breve'],['oficial','Oficial']].filter(([v]) => v !== 'breve' || PACKS.some(p => p.status === 'breve'));
+const CHIPS = [['todos','Todos os jogos'],['traduzidos','Traduções de IA'],['humanas','Traduções de fã humanas'],['breve','Em breve'],['oficial','Oficial']]
+  .filter(([v]) => (v !== 'breve' || PACKS.some(p => p.status === 'breve')) && (v !== 'humanas' || PACKS.some(p => p.status === 'humana')));
 $('#chips').innerHTML = `<div class="grupo">${CHIPS.map(([v, t], i) => `<button type="button" class="chip" data-v="${v}" aria-pressed="${i === 0}">${t}</button>`).join('')}</div>`
   + `<label class="menu-pk"><select id="menu-pk" aria-label="Filtrar por pacote"><option value="">Todos os pacotes</option>${POR_NUMERO(PACKS.filter(p => p.status !== 'oficial')).map(p => `<option value="pp${p.n}">Party Pack ${p.n}${p.status === 'breve' ? ' (em breve)' : ''}</option>`).join('')}</select></label>`
   + '<span class="ia">feita com Claude Code<sup>*</sup></span>';
@@ -772,7 +777,7 @@ function aplica(){
     let vis = 0;
     f.querySelectorAll('.tile').forEach(t => { const ok = (!q || t.dataset.nome.includes(q)) && (!pk || t.dataset.pack === pk); t.hidden = !ok; vis += ok; });
     f.hidden = !okFil || !vis; algum = algum || !f.hidden;
-    f.classList.toggle('grade', filtro === 'traduzidos' || filtro === 'oficial');   // nessas abas os jogos descem em grade, sem seta
+    f.classList.toggle('grade', filtro === 'traduzidos' || filtro === 'humanas' || filtro === 'oficial');   // nessas abas os jogos descem em grade, sem seta
   });
   $('#vazio').hidden = algum; setas();
 }
@@ -911,7 +916,13 @@ g18ok.addEventListener('click', () => { try { localStorage.setItem('jackbox-18',
 g18no.addEventListener('click', e => { e.preventDefault(); fecha18(); });
 $('#gate').addEventListener('click', e => { if (e.target.id === 'gate') fecha18(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && raiz.classList.contains('gated')) fecha18(); });
-$('#debug18').addEventListener('click', () => { try { localStorage.removeItem('jackbox-18'); } catch(e){} pede18(null); });
+if (/[?&]debug=1/.test(location.search)){
+  const el = document.createElement('div');
+  el.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:60;display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:rgba(10,10,10,.92);border:1px solid #333;border-radius:8px;font:500 11px/1 "JetBrains Mono",ui-monospace,monospace;color:#9a9a9a';
+  el.innerHTML = '<span style="align-self:center;margin-right:4px">debug</span><button type="button" style="font:inherit;cursor:pointer;padding:6px 9px;border-radius:5px;border:1px solid #ffe14d;background:#ffe14d;color:#000">aviso +18</button>';
+  el.querySelector('button').addEventListener('click', () => { try { localStorage.removeItem('jackbox-18'); } catch(e){} pede18(null); });
+  document.body.appendChild(el);
+}
 
 document.addEventListener('click', e => {
   const t = e.target.closest('.tile'); if (t) return abreJogo(t.dataset.k, t);
