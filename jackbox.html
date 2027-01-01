@@ -294,8 +294,8 @@
   <h1 class="tit-vista" id="tit-pk">Pacotes</h1>
   <h2 class="grupo-t">Traduções de IA</h2>
   <div class="grade-pk" id="pk-fa"></div>
-  <h2 class="grupo-t" id="tit-pk-hum">Traduções de fã humanas</h2>
-  <div class="grade-pk" id="pk-hum"></div>
+  <h2 class="grupo-t" id="tit-pk-hum" hidden>Traduções de fã humanas</h2>
+  <div class="grade-pk" id="pk-hum" hidden></div>
   <h2 class="grupo-t">Já vêm em português <span>tradução oficial da Jackbox, com dublagem</span></h2>
   <div class="grade-pk" id="pk-of"></div>
  </section>
@@ -714,7 +714,7 @@ const FILEIRAS = [
   {id:'oficial', t:'Já vêm em português (oficial da Jackbox)', st:'oficial', f:g => g.p.status === 'oficial'},
   {id:'desenho', t:'Jogos de desenho', f:g => g.desenho},
   {id:'muitos', t:'Para muita gente (até 9 ou 10)', f:g => g.j && +g.j.split(' a ')[1] >= 9},
-];
+].filter(r => JOGOS.some(r.f));
 const tile = g => `<button type="button" class="tile${FAIXA[g.p.status] ? ' breve ' + g.p.status : g.p.avisoHumano ? ' breve provisoria' : ''}" data-k="${g.id}" data-pack="${g.p.n}" data-nome="${g.nome.toLowerCase()}" style="${SEM_FUNDO[g.k] ? '--c:' + SEM_FUNDO[g.k] : `background-image:url(${FUNDO(g.k)})`}" aria-label="${g.nome}${FAIXA[g.p.status] ? ' (' + FAIXA[g.p.status].toLowerCase() + ')' : g.p.avisoHumano ? ' (tradução de IA provisória)' : ''}">
     ${FAIXA[g.p.status] ? `<span class="faixa">${FAIXA[g.p.status]}</span>` : g.p.avisoHumano ? `<span class="faixa">IA · provisória (jackbox.pt em breve)</span>` : ''}<img src="${LOGO(g.k)}" alt="" loading="lazy"></button>`;
 const seta = '<svg viewBox="0 0 40 56" aria-hidden="true"><path d="M8 4 34 28 8 52" fill="#ffe14d" stroke="#111" stroke-width="5" stroke-linejoin="round"/></svg>';
@@ -735,8 +735,7 @@ const cartao = p => { const js = p.jogos || []; const f = js.filter(g => !SEM_FU
   </button>`; };
 $('#pk-fa').innerHTML = POR_NUMERO(PACKS.filter(p => p.status === 'disponivel' || p.status === 'breve')).map(cartao).join('');
 const pkHum = POR_NUMERO(PACKS.filter(p => p.status === 'humana'));
-$('#pk-hum').innerHTML = pkHum.length ? pkHum.map(cartao).join('')
-  : '<div class="pk-vazio">Ainda não há traduções de fã humanas linkadas aqui. A primeira prevista é o <b>The Jackbox Party Pack 4</b>, pela equipe <b>Jackbox em Português</b> (<a href="https://jackbox.pt" target="_blank" rel="noopener">jackbox.pt</a>) — quando sair, ela será linkada aqui por conveniência com os devidos créditos.</div>';
+if (pkHum.length){ $('#tit-pk-hum').hidden = false; $('#pk-hum').hidden = false; $('#pk-hum').innerHTML = pkHum.map(cartao).join(''); }
 $('#pk-of').innerHTML = POR_NUMERO(PACKS.filter(p => p.status === 'oficial')).map(cartao).join('');
 
 let vistaAtual = 'inicio';
@@ -768,7 +767,7 @@ addEventListener('resize', setas); setas();
 
 /* ---------- chips + busca ---------- */
 const CHIPS = [['todos','Todos os jogos'],['traduzidos','Traduções de IA'],['humanas','Traduções de fã humanas'],['breve','Em breve'],['oficial','Oficial']]
-  .filter(([v]) => v !== 'breve' || PACKS.some(p => p.status === 'breve'));
+  .filter(([v]) => (v !== 'breve' || PACKS.some(p => p.status === 'breve')) && (v !== 'humanas' || PACKS.some(p => p.status === 'humana')));
 $('#chips').innerHTML = `<div class="grupo">${CHIPS.map(([v, t], i) => `<button type="button" class="chip" data-v="${v}" aria-pressed="${i === 0}">${t}</button>`).join('')}</div>`
   + `<label class="menu-pk"><select id="menu-pk" aria-label="Filtrar por pacote"><option value="">Todos os pacotes</option>${POR_NUMERO(PACKS.filter(p => p.status !== 'oficial')).map(p => `<option value="pp${p.n}">Party Pack ${p.n}${p.status === 'breve' ? ' (em breve)' : ''}</option>`).join('')}</select></label>`
   + '<span class="ia">feita com Claude Code<sup>*</sup></span>';
