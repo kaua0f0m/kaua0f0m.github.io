@@ -99,6 +99,9 @@
   .tile.so-logo{background:#1a1a1a; border:3px dashed #3a3a3a}
   .tile.so-logo img{filter:grayscale(1) brightness(.55)}
   .vazio{color:#8c8c8c; font-size:20px; text-align:center; padding:70px 0; border:3px dashed #333; border-radius:10px; margin-top:30px}
+  .vazio a{color:var(--amarelo); text-decoration:underline; text-underline-offset:3px}
+  .pk-vazio{grid-column:1/-1; color:#9a9a9a; font-size:15px; font-weight:600; line-height:1.5; padding:26px 22px; border:2px dashed #333; border-radius:10px; background:#0d0d0d}
+  .pk-vazio a{color:var(--amarelo); text-decoration:underline; text-underline-offset:3px}
 
   .st{font-family:"JetBrains Mono",monospace; font-size:11px; font-weight:500; letter-spacing:.03em; text-transform:uppercase; padding:3px 9px; border-radius:999px; color:var(--ink); white-space:nowrap}
   .st.disponivel{background:#9ff0c8} .st.breve{background:var(--amarelo)} .st.oficial{background:#fff}
@@ -291,8 +294,8 @@
   <h1 class="tit-vista" id="tit-pk">Pacotes</h1>
   <h2 class="grupo-t">Traduções de IA</h2>
   <div class="grade-pk" id="pk-fa"></div>
-  <h2 class="grupo-t" id="tit-pk-hum" hidden>Traduções de fã humanas</h2>
-  <div class="grade-pk" id="pk-hum" hidden></div>
+  <h2 class="grupo-t" id="tit-pk-hum">Traduções de fã humanas</h2>
+  <div class="grade-pk" id="pk-hum"></div>
   <h2 class="grupo-t">Já vêm em português <span>tradução oficial da Jackbox, com dublagem</span></h2>
   <div class="grade-pk" id="pk-of"></div>
  </section>
@@ -668,7 +671,7 @@ PACKS.forEach(p => { if (p.status === 'oficial') p.loja = 'https://store.steampo
 
 const AVISO_CELULAR = [
   'Deu bom: o controle deste pacote agora também está em português! 🎉',
-  'No celular, abra o <a href="https://kaua0f0m.github.io/jackbox-lol" target="_blank" rel="noopener">controle paralelo</a>, digite o código da sala e bora jogar. Pelo jackbox.tv também dá, só que em inglês.',
+  'No celular, abra o <a href="https://kaua0f0m.github.io/jackbox-lol" target="_blank" rel="noopener">Kontrole K</a>, digite o código da sala e bora jogar. Pelo jackbox.tv também dá, só que em inglês.',
   'A tradução é do Claude Code, e o Gemini chegou junto para deixar o controle compatível com os Party Packs 1, 2, 3 e 12. Trabalho em equipe :)',
 ];
 const ROTULO = {disponivel:'disponível', breve:'em breve', oficial:'tradução oficial'};
@@ -732,7 +735,8 @@ const cartao = p => { const js = p.jogos || []; const f = js.filter(g => !SEM_FU
   </button>`; };
 $('#pk-fa').innerHTML = POR_NUMERO(PACKS.filter(p => p.status === 'disponivel' || p.status === 'breve')).map(cartao).join('');
 const pkHum = POR_NUMERO(PACKS.filter(p => p.status === 'humana'));
-if (pkHum.length){ $('#tit-pk-hum').hidden = false; $('#pk-hum').hidden = false; $('#pk-hum').innerHTML = pkHum.map(cartao).join(''); }
+$('#pk-hum').innerHTML = pkHum.length ? pkHum.map(cartao).join('')
+  : '<div class="pk-vazio">Ainda não há traduções de fã humanas linkadas aqui. A primeira prevista é o <b>The Jackbox Party Pack 4</b>, pela equipe <b>Jackbox em Português</b> (<a href="https://jackbox.pt" target="_blank" rel="noopener">jackbox.pt</a>) — quando sair, ela será linkada aqui por conveniência com os devidos créditos.</div>';
 $('#pk-of').innerHTML = POR_NUMERO(PACKS.filter(p => p.status === 'oficial')).map(cartao).join('');
 
 let vistaAtual = 'inicio';
@@ -764,7 +768,7 @@ addEventListener('resize', setas); setas();
 
 /* ---------- chips + busca ---------- */
 const CHIPS = [['todos','Todos os jogos'],['traduzidos','Traduções de IA'],['humanas','Traduções de fã humanas'],['breve','Em breve'],['oficial','Oficial']]
-  .filter(([v]) => (v !== 'breve' || PACKS.some(p => p.status === 'breve')) && (v !== 'humanas' || PACKS.some(p => p.status === 'humana')));
+  .filter(([v]) => v !== 'breve' || PACKS.some(p => p.status === 'breve'));
 $('#chips').innerHTML = `<div class="grupo">${CHIPS.map(([v, t], i) => `<button type="button" class="chip" data-v="${v}" aria-pressed="${i === 0}">${t}</button>`).join('')}</div>`
   + `<label class="menu-pk"><select id="menu-pk" aria-label="Filtrar por pacote"><option value="">Todos os pacotes</option>${POR_NUMERO(PACKS.filter(p => p.status !== 'oficial')).map(p => `<option value="pp${p.n}">Party Pack ${p.n}${p.status === 'breve' ? ' (em breve)' : ''}</option>`).join('')}</select></label>`
   + '<span class="ia">feita com Claude Code<sup>*</sup></span>';
@@ -779,6 +783,9 @@ function aplica(){
     f.hidden = !okFil || !vis; algum = algum || !f.hidden;
     f.classList.toggle('grade', filtro === 'traduzidos' || filtro === 'humanas' || filtro === 'oficial');   // nessas abas os jogos descem em grade, sem seta
   });
+  $('#vazio').innerHTML = (!q && filtro === 'humanas')
+    ? 'Ainda não há traduções de fã humanas linkadas aqui.<br><small style="font-size:14px; font-weight:600">A primeira prevista é o Party Pack 4, pela equipe <a href="https://jackbox.pt" target="_blank" rel="noopener">jackbox.pt</a>.</small>'
+    : 'Nenhum jogo com esse nome';
   $('#vazio').hidden = algum; setas();
 }
 const menuPk = $('#menu-pk');
@@ -984,9 +991,9 @@ function amostra(g){
   <h3>Controle oficial</h3>
   <p>Em português no Party Pack 10, Party Starter, Naughty Pack e Survey Scramble. No resto, em inglês.</p>
   <a class="ir" href="https://jackbox.tv" target="_blank" rel="noopener">Abrir jackbox.tv</a>
-  <h3>Controle paralelo</h3>
+  <h3>Kontrole K</h3>
   <p>Em português nos Party Packs 1 ao 12 e no Party Starter.<br>Indisponível no Naughty Pack e no Survey Scramble.</p>
-  <a class="ir" href="https://kaua0f0m.github.io/jackbox-lol" target="_blank" rel="noopener">Abrir o controle paralelo</a>
+  <a class="ir" href="https://kaua0f0m.github.io/jackbox-lol" target="_blank" rel="noopener">Abrir o Kontrole K</a>
 </dialog>
 <script>
 { const d = document.getElementById('pop-ctrl');
