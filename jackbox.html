@@ -95,6 +95,7 @@
   .tile .faixa{position:absolute; inset:0 0 auto; z-index:1; background:var(--amarelo); color:var(--ink); font-size:11px; font-weight:900; text-transform:uppercase; text-align:center; padding:3px 0 4px}
   .tile.breve img{top:15%}
   .tile.oficial .faixa{background:#fff}
+  .tile.provisoria .faixa{background:#ffe14d; color:#111}
   .tile.so-logo{background:#1a1a1a; border:3px dashed #3a3a3a}
   .tile.so-logo img{filter:grayscale(1) brightness(.55)}
   .vazio{color:#8c8c8c; font-size:20px; text-align:center; padding:70px 0; border:3px dashed #333; border-radius:10px; margin-top:30px}
@@ -176,6 +177,29 @@
   .info h4 small{font-size:11px; font-weight:600; text-transform:none; color:#9a9a9a}
   .alerta{background:#2b2b2b; border-left:4px solid var(--amarelo); border-radius:6px; padding:10px 12px; margin:8px 0; font-size:14px}
   .alerta b{color:var(--amarelo); display:block; margin-bottom:2px}
+  .alerta a{color:var(--amarelo); text-decoration:underline; text-underline-offset:3px}
+  .alerta-hum{background:#231e0d; border:1px solid rgba(255,225,77,.42); border-left:4px solid var(--amarelo); border-radius:8px; padding:12px 14px; margin:14px 0; font-size:13.5px; line-height:1.5; color:#f4f4f4}
+  .alerta-hum b{color:var(--amarelo); display:block; margin-bottom:4px; font-size:13px; text-transform:uppercase; letter-spacing:.02em}
+  .alerta-hum .redes{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+  .alerta-hum .redes a{display:inline-flex; align-items:center; gap:5px; padding:5px 11px; border-radius:999px; background:#141414; border:1px solid #444; color:#fff; font-size:12px; font-weight:800; text-decoration:none}
+  .alerta-hum .redes a:hover{border-color:var(--amarelo); color:var(--amarelo)}
+
+  /* ---------- aba Créditos ---------- */
+  .grade-cred{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap:16px; margin-top:20px}
+  .cred-card{background:#121212; border:1px solid var(--linha); border-radius:12px; padding:20px 22px; font-size:14.5px; font-weight:600; line-height:1.55; color:#dcdcdc}
+  .cred-card h2{font-size:14px; font-weight:900; text-transform:uppercase; letter-spacing:.04em; color:var(--amarelo); margin-bottom:10px}
+  .cred-card p + p{margin-top:10px}
+  .cred-card ul{list-style:none; margin-top:8px}
+  .cred-card li{padding:6px 0 6px 16px; position:relative; border-bottom:1px solid #222}
+  .cred-card li:last-child{border-bottom:0}
+  .cred-card li::before{content:"•"; position:absolute; left:0; color:var(--amarelo)}
+  .cred-card a{color:var(--amarelo); text-decoration:underline; text-underline-offset:3px}
+  .cred-card .redes{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .cred-card .redes a{display:inline-flex; align-items:center; padding:6px 13px; border-radius:999px; background:#1c1c1c; border:1px solid #333; color:#fff; font-size:12.5px; font-weight:800; text-decoration:none}
+  .cred-card .redes a:hover{border-color:var(--amarelo); color:var(--amarelo)}
+  .cred-acoes{margin-top:22px; display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; font-size:13px; color:#8c8c8c}
+  .cred-acoes a{text-decoration:underline; text-underline-offset:3px}
+  .cred-acoes a:hover{color:#fff}
 
   /* trecho da tradução, dentro do painel (Pack 8) */
   .say{margin-top:6px; background:#fff; color:var(--ink); border-radius:10px; padding:14px 16px; min-height:120px; transition:opacity .3s, transform .3s; font-weight:500}
@@ -243,13 +267,14 @@
     <input id="busca" type="search" placeholder="Procurar jogos" autocomplete="off" aria-label="Procurar jogos">
     <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8 21 21"/></svg>
   </label>
-  <nav><a href="#pacotes">Pacotes</a><a href="https://kaua0f0m.github.io/jackbox-lol" target="_blank" rel="noopener">Controle</a><a href="https://github.com/kaua0f0m" target="_blank" rel="noopener">GitHub</a></nav>
+  <nav><a href="#pacotes">Pacotes</a><a href="#creditos">Créditos</a><a href="https://kaua0f0m.github.io/jackbox-lol" target="_blank" rel="noopener">Controle</a><a href="https://github.com/kaua0f0m" target="_blank" rel="noopener">GitHub</a></nav>
 </header>
 
 <aside class="trilho" aria-label="Atalhos">
   <div class="selo-br" title="Jackbox em português"><b>BR</b></div>
   <a href="#inicio" data-v="inicio"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 19 20 7l14 12v14H6z"/><path d="M16 33v-9h8v9"/></svg>Início</a>
   <a href="#pacotes" data-v="pacotes"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="8" width="7" height="24" rx="1"/><rect x="15" y="8" width="7" height="24" rx="1"/><path d="m25 10 6-2 5 22-6 2z"/></svg>Pacotes</a>
+  <a href="#creditos" data-v="creditos"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="20" r="13"/><path d="M20 18v9" stroke-linecap="round"/><circle cx="20" cy="12.5" r="1.4" fill="currentColor" stroke="none"/></svg>Créditos</a>
   <hr>
   <a href="https://kaua0f0m.github.io/jackbox-lol" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="5" width="16" height="30" rx="3"/><path d="M18 30h4"/></svg>Controle</a>
   <small>feito com Claude Code<sup>*</sup></small>
@@ -269,13 +294,48 @@
   <h2 class="grupo-t">Já vêm em português <span>tradução oficial da Jackbox, com dublagem</span></h2>
   <div class="grade-pk" id="pk-of"></div>
  </section>
+ <section id="vista-creditos" hidden aria-labelledby="tit-cred">
+  <h1 class="tit-vista" id="tit-cred">Créditos</h1>
+  <div class="grade-cred">
+    <div class="cred-card">
+      <h2>Afiliação</h2>
+      <p>Este é um <b>projeto independente feito por fã</b>, sem qualquer vínculo ou afiliação com a <b>Jackbox Games</b>.</p>
+      <p>Também <b>não tem vínculo nem afiliação</b> com a equipe <b>Jackbox em Português</b> (<a href="https://jackbox.pt" target="_blank" rel="noopener">jackbox.pt</a>) — são projetos separados.</p>
+    </div>
+    <div class="cred-card">
+      <h2>Como foi feito (IA)</h2>
+      <ul>
+        <li><b>Traduções e maior parte do controle:</b> feitos com Claude Code.</li>
+        <li><b>Compatibilização do controle (Packs 1, 2, 3 e 12):</b> feita com Gemini.</li>
+        <li><b>Exceções:</b> os jogos que já vêm em português oficial da Jackbox e os textos oficiais aproveitados (como as perguntas do Trivia Murder Party 2).</li>
+      </ul>
+    </div>
+    <div class="cred-card">
+      <h2>Party Pack 4 · Tradução humana</h2>
+      <p>A tradução do <b>The Jackbox Party Pack 4</b> publicada aqui foi feita por IA.</p>
+      <p>Uma <b>tradução humana</b> está em produção pela equipe <b>Jackbox em Português</b> (jackbox.pt). Quando ela for lançada, esta tradução de IA será removida. Recomendamos seguir eles nas redes sociais para mais detalhes:</p>
+      <div class="redes">
+        <a href="https://jackbox.pt" target="_blank" rel="noopener">jackbox.pt</a>
+        <a href="https://twitter.com/jackboxpt" target="_blank" rel="noopener">X / Twitter</a>
+        <a href="https://bsky.app/profile/jackbox.pt" target="_blank" rel="noopener">Bluesky</a>
+      </div>
+    </div>
+    <div class="cred-card">
+      <h2>Artes e créditos oficiais</h2>
+      <p>Logos e artes dos jogos: <b>Jackbox Games</b>, tirados do Jackbox Megapicker.</p>
+      <p>Os créditos completos de texto e dublagem das localizações oficiais da Jackbox aparecem no painel de cada pacote e de cada jogo na aba <a href="#pacotes">Pacotes</a>.</p>
+    </div>
+  </div>
+  <div class="cred-acoes">
+    <button type="button" class="debug" id="debug18" title="Apaga a confirmação salva e mostra o aviso de novo">debug: aviso +18</button>
+    <a href="index.html#projetos">voltar aos projetos</a>
+  </div>
+ </section>
 </main>
 
 <footer>
-  <span>Tradução feita por fã, sem vínculo com a Jackbox Games · feito com IA: tradução e a maior parte do controle com Claude Code<sup>*</sup> · compatibilização do controle nos Party Packs 1, 2, 3 e 12 com Gemini</span>
-  <span class="asterisco"><sup>*</sup> Exceto os jogos que já vêm em português oficial da Jackbox e os textos oficiais aproveitados nas minhas traduções, como as perguntas do Trivia Murder Party 2. Veja os créditos no painel de cada pacote e de cada jogo.</span>
-  <span>Logos e artes dos jogos: Jackbox Games, tirados do Jackbox Megapicker</span>
-  <span><button type="button" class="debug" id="debug18" title="Apaga a confirmação salva e mostra o aviso de novo">debug: aviso +18</button> · <a href="index.html#projetos">voltar aos projetos</a></span>
+  <span>Projeto independente, sem vínculo com a Jackbox Games nem com o <a href="https://jackbox.pt" target="_blank" rel="noopener">jackbox.pt</a>.</span>
+  <span><a href="#creditos">Créditos</a> · <a href="index.html#projetos">voltar aos projetos</a></span>
 </footer>
 
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-t">
@@ -488,6 +548,24 @@ const PACKS = [
       'O antivírus pode reclamar do .exe por ele não ser assinado.',
     ] },
 
+  { n:'4', nome:'The Jackbox Party Pack 4', status:'disponivel', appid:610180, repo:'jackbox-party-pack-4-ptbr', instalador:'exe', versao:'22/12/2026', c:'#14506e',
+    avisoHumano:true,
+    lead:'Fibbage 3, Survive the Internet e mais três jogos, traduzidos para o português do Brasil.',
+    jogos:[
+      {k:'fib3',  nome:'Fibbage 3', j:'2 a 8', tr:'perguntas, respostas, sugestões, categorias, o modo Enough About You', d:'Você inventa uma mentira para completar um fato esquisito e tenta enganar quem está procurando a verdade.'},
+      {k:'surv',  nome:'Survive the Internet', j:'3 a 8', tr:'perguntas, temas, piadas do jogo', d:'Cada um escreve uma resposta inocente, e os outros mudam o contexto para ela pegar mal na internet.'},
+      {k:'mons',  nome:'Monster Seeking Monster', j:'3 a 7', tr:'monstros, poderes, patrocinadores, interface', d:'Um reality show de encontros entre monstros: você troca mensagens, tenta conseguir um par e descobre os poderes dos outros.'},
+      {k:'brak',  nome:'Bracketeering', j:'3 a 16', tr:'perguntas, respostas prontas, reviravoltas', d:'As respostas da sala disputam um mata-mata, e você aposta em quem vai vencer cada duelo.'},
+      {k:'civic', nome:'Civic Doodle', j:'3 a 8', tr:'locais, nomes, interface', desenho:true, d:'Os jogadores completam os murais da cidade, desenhando por cima dos rabiscos uns dos outros.'},
+    ],
+    limites:[
+      'A voz dos apresentadores e as músicas continuam em inglês, com legendas em português.',
+      'As perguntas e outros itens traduzidos ficam sem a narração original, para a voz em inglês não falar outra coisa.',
+      'Imagens com texto na tela do jogo (logos e títulos desenhados) continuam em inglês.',
+      'Atualizações do jogo ou a verificação de arquivos da Steam podem desfazer a tradução. É só instalar de novo.',
+      'O antivírus pode reclamar do .exe por ele não ser assinado.',
+    ] },
+
   { n:'1', nome:'The Jackbox Party Pack', status:'disponivel', appid:331670, repo:'jackbox-party-pack-1-ptbr', semControle:true, instalador:'exe', versao:'23/12/2026', c:'#3d3d46',
     lead:"You Don't Know Jack 2015, Drawful e mais três jogos, traduzidos para o português do Brasil.",
     avisoCelular:true,
@@ -632,8 +710,8 @@ const FILEIRAS = [
   {id:'desenho', t:'Jogos de desenho', f:g => g.desenho},
   {id:'muitos', t:'Para muita gente (até 9 ou 10)', f:g => g.j && +g.j.split(' a ')[1] >= 9},
 ];
-const tile = g => `<button type="button" class="tile${FAIXA[g.p.status] ? ' breve ' + g.p.status : ''}" data-k="${g.id}" data-pack="${g.p.n}" data-nome="${g.nome.toLowerCase()}" style="${SEM_FUNDO[g.k] ? '--c:' + SEM_FUNDO[g.k] : `background-image:url(${FUNDO(g.k)})`}" aria-label="${g.nome}${FAIXA[g.p.status] ? ' (' + FAIXA[g.p.status].toLowerCase() + ')' : ''}">
-    ${FAIXA[g.p.status] ? `<span class="faixa">${FAIXA[g.p.status]}</span>` : ''}<img src="${LOGO(g.k)}" alt="" loading="lazy"></button>`;
+const tile = g => `<button type="button" class="tile${FAIXA[g.p.status] ? ' breve ' + g.p.status : g.p.avisoHumano ? ' breve provisoria' : ''}" data-k="${g.id}" data-pack="${g.p.n}" data-nome="${g.nome.toLowerCase()}" style="${SEM_FUNDO[g.k] ? '--c:' + SEM_FUNDO[g.k] : `background-image:url(${FUNDO(g.k)})`}" aria-label="${g.nome}${FAIXA[g.p.status] ? ' (' + FAIXA[g.p.status].toLowerCase() + ')' : g.p.avisoHumano ? ' (tradução de IA provisória)' : ''}">
+    ${FAIXA[g.p.status] ? `<span class="faixa">${FAIXA[g.p.status]}</span>` : g.p.avisoHumano ? `<span class="faixa">IA · provisória (jackbox.pt em breve)</span>` : ''}<img src="${LOGO(g.k)}" alt="" loading="lazy"></button>`;
 const seta = '<svg viewBox="0 0 40 56" aria-hidden="true"><path d="M8 4 34 28 8 52" fill="#ffe14d" stroke="#111" stroke-width="5" stroke-linejoin="round"/></svg>';
 $('#fileiras').innerHTML = FILEIRAS.map(r => `
   <section class="fileira" id="f-${r.id}" data-fil="${r.id}">
@@ -656,12 +734,16 @@ $('#pk-of').innerHTML = POR_NUMERO(PACKS.filter(p => p.status === 'oficial')).ma
 let vistaAtual = 'inicio';
 function vista(v){
   vistaAtual = v;
-  $('#vista-inicio').hidden = v !== 'inicio'; $('#vista-pacotes').hidden = v !== 'pacotes';
+  $('#vista-inicio').hidden = v !== 'inicio'; $('#vista-pacotes').hidden = v !== 'pacotes'; $('#vista-creditos').hidden = v !== 'creditos';
   document.querySelectorAll('.trilho a[data-v]').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  document.title = (v === 'pacotes' ? 'Pacotes · ' : '') + 'Jackbox Games — Kauã';
+  document.title = (v === 'pacotes' ? 'Pacotes · ' : v === 'creditos' ? 'Créditos · ' : '') + 'Jackbox Games — Kauã';
   scrollTo({top:0, behavior:'instant'}); setas();
 }
-addEventListener('hashchange', () => { if (location.hash === '#pacotes') vista('pacotes'); else if (location.hash === '#inicio' || !location.hash) vista('inicio'); });
+addEventListener('hashchange', () => {
+  if (location.hash === '#pacotes') vista('pacotes');
+  else if (location.hash === '#creditos') vista('creditos');
+  else if (location.hash === '#inicio' || !location.hash) vista('inicio');
+});
 
 function setas(){
   document.querySelectorAll('.fileira').forEach(f => {
@@ -715,7 +797,7 @@ function abre(html, origem){
 function fecha(){
   clearInterval(ciclo); info.classList.remove('on'); velado.classList.remove('on');
   document.querySelectorAll('.aberto').forEach(e => e.classList.remove('aberto'));
-  if (/^#(pp|jogo-)/.test(location.hash)) history.replaceState(null, '', vistaAtual === 'pacotes' ? '#pacotes' : location.pathname);
+  if (/^#(pp|jogo-)/.test(location.hash)) history.replaceState(null, '', vistaAtual === 'pacotes' ? '#pacotes' : vistaAtual === 'creditos' ? '#creditos' : location.pathname);
   if (quemAbriu) quemAbriu.focus({preventScroll:true}); quemAbriu = null;
 }
 velado.addEventListener('click', fecha);
@@ -750,6 +832,15 @@ function botaoPack(p){
   if (p.status === 'oficial') return `<a class="botao" href="${p.loja}" target="_blank" rel="noopener">Ver na Steam ↗</a>`;
   return `<span class="botao cinza" aria-disabled="true">Em breve</span>`;
 }
+const AVISO_HUMANO_PP4 = `<div class="alerta-hum">
+  <b>⚠ Tradução de IA · tradução humana em produção</b>
+  Esta é uma tradução feita por IA. Uma <strong>tradução humana</strong> está em produção pela equipe <strong>Jackbox em Português</strong> (<a href="https://jackbox.pt" target="_blank" rel="noopener">jackbox.pt</a>) e esta versão será removida quando ela for lançada. Recomendamos seguir eles nas redes sociais para mais detalhes.
+  <div class="redes">
+    <a href="https://jackbox.pt" target="_blank" rel="noopener">jackbox.pt</a>
+    <a href="https://twitter.com/jackboxpt" target="_blank" rel="noopener">X / Twitter</a>
+    <a href="https://bsky.app/profile/jackbox.pt" target="_blank" rel="noopener">Bluesky</a>
+  </div>
+</div>`;
 function abreJogo(k, origem){
   const g = JOGOS.find(x => x.id === k); if (!g) return; const a = g.k;
   if (g.p.adulto && !ok18()) return pede18(() => abreJogo(k, origem), origem);
@@ -760,6 +851,7 @@ function abreJogo(k, origem){
       <h3>${g.nome}</h3>
       <p>${g.d}</p>
       <div class="tags">${g.j ? `<span class="tag">${g.j} jogadores</span>` : ''}<span class="tag">${g.p.nome.replace('The Jackbox ', '')}</span><span class="tag">${ROTULO[g.p.status]}</span>${g.p.adulto ? '<span class="tag">para adultos</span>' : ''}</div>
+      ${g.p.avisoHumano ? AVISO_HUMANO_PP4 : ''}
       ${g.tr ? `<p><b>O que está traduzido:</b> ${g.tr}.</p>` : ''}
       ${g.p.status === 'oficial' ? '<p>Esse já vem em português do Brasil, com dublagem, direto da Jackbox. É só escolher o idioma no jogo.</p>' : ''}
       ${g.nota ? `<div class="alerta"><b>Ah, e…</b>${g.nota}</div>` : ''}
@@ -789,6 +881,7 @@ function abrePack(n, origem){
       <h3>${p.nome}</h3>
       <p>${p.lead}</p>
       <div class="tags"><span class="tag">${ROTULO[p.status]}</span>${p.jogos ? `<span class="tag">${p.jogos.length} ${p.jogos.length > 1 ? 'jogos' : 'jogo'}</span>` : ''}${p.adulto ? '<span class="tag">para adultos</span>' : ''}</div>
+      ${p.avisoHumano ? AVISO_HUMANO_PP4 : ''}
       ${botaoPack(p)}
       ${p.aviso ? `<div class="alerta"><b>⚠ Sobre as imagens do controle</b>${p.aviso}</div>` : ''}
       ${p.status === 'disponivel' ? `<h4>Como instalar</h4><ol class="passos">${passos}</ol>
@@ -813,7 +906,7 @@ const raiz = document.documentElement, g18ok = $('#gate-ok'), g18no = $('#gate-n
 let depois18 = null, volta18 = null;
 const ok18 = () => { try { return localStorage.getItem('jackbox-18') === 'ok'; } catch(e){ return false; } };
 function pede18(fn, origem){ depois18 = fn; volta18 = origem || null; raiz.classList.add('gated'); g18ok.focus(); }
-function fecha18(){ raiz.classList.remove('gated'); depois18 = null; if (volta18) volta18.focus({preventScroll:true}); volta18 = null; if (/^#(pp|jogo-)/.test(location.hash)) history.replaceState(null, '', vistaAtual === 'pacotes' ? '#pacotes' : location.pathname); }
+function fecha18(){ raiz.classList.remove('gated'); depois18 = null; if (volta18) volta18.focus({preventScroll:true}); volta18 = null; if (/^#(pp|jogo-)/.test(location.hash)) history.replaceState(null, '', vistaAtual === 'pacotes' ? '#pacotes' : vistaAtual === 'creditos' ? '#creditos' : location.pathname); }
 g18ok.addEventListener('click', () => { try { localStorage.setItem('jackbox-18', 'ok'); } catch(e){} raiz.classList.remove('gated'); const f = depois18; depois18 = null; if (f) f(); });
 g18no.addEventListener('click', e => { e.preventDefault(); fecha18(); });
 $('#gate').addEventListener('click', e => { if (e.target.id === 'gate') fecha18(); });
@@ -870,7 +963,7 @@ function amostra(g){
 /* abre direto pelo endereço: #pp7, #jogo-quip… */
 (() => {
   const h = location.hash, mp = h.match(/^#pp(\w+)$/), mj = h.match(/^#jogo-([\w-]+)$/);
-  vista(h === '#pacotes' ? 'pacotes' : 'inicio');
+  vista(h === '#pacotes' ? 'pacotes' : h === '#creditos' ? 'creditos' : 'inicio');
   if (mp) abrePack(mp[1]); else if (mj) abreJogo(mj[1]);
 })();
 </script>
@@ -881,7 +974,7 @@ function amostra(g){
   <p>Em português no Party Pack 10, Party Starter, Naughty Pack e Survey Scramble. No resto, em inglês.</p>
   <a class="ir" href="https://jackbox.tv" target="_blank" rel="noopener">Abrir jackbox.tv</a>
   <h3>Controle paralelo</h3>
-  <p>Em português nos Party Packs 1 ao 3, 5 ao 12 e no Party Starter.<br>Indisponível no Naughty Pack e no Survey Scramble.</p>
+  <p>Em português nos Party Packs 1 ao 12 e no Party Starter.<br>Indisponível no Naughty Pack e no Survey Scramble.</p>
   <a class="ir" href="https://kaua0f0m.github.io/jackbox-lol" target="_blank" rel="noopener">Abrir o controle paralelo</a>
 </dialog>
 <script>
